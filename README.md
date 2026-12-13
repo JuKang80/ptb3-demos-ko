@@ -1,0 +1,15 @@
+# ptb3-demos-ko
+
+**Psychtoolbox-3(PTB-3)** 공식 `PsychDemos`의 실행 코드는 한 글자도 바꾸지 않고 그대로 유지하면서, **영어 주석만 읽기 쉬운 한국어로 번역**해 모아 두는 저장소입니다.
+
+## 원칙
+- **폴더 구조 동일**: 공식 Psychtoolbox 배포판과 같은 `PsychDemos/` 경로 구조를 그대로 따릅니다.
+- **실행 코드 100% 무변경**: 주석과 빈 줄을 제외하면 원본 공식 데모 파일과 코드가 완전히 동일합니다.
+- **라이선스 준수**: 원본 Psychtoolbox-3의 [License.txt](License.txt)와 각 파일의 저작권·변경 이력 표기를 그대로 유지합니다. (`PsychContributed/` 등 비상업 전용 하위 폴더는 제외하고 오픈소스 `PsychDemos/`만 다룹니다.)
+
+## 번역 완료 목록 (`PsychDemos/`)
+
+| 파일 | 핵심 주제 | 한 줄 설명 |
+|---|---|---|
+| [`PsychDemos/GratingDemo.m`](PsychDemos/GratingDemo.m) | 정지 사인파 격자 | `meshgrid` + `sin` + 가우시안 마스크로 정지 격자 1장을 그리는 가장 단순한 데모 |
+| [`PsychDemos/DriftDemo2.m`](PsychDemos/DriftDemo2.m) | 움직이는 격자 · `DrawTexture` 회전 | 1D 텍스처 + `Screen('DrawTexture', ..., angle)` 회전 + 알파 블렌딩 가우시안 마스크 데모 |
