@@ -94,6 +94,10 @@
 | [`PsychDemos/MouseTraceDemo3.m`](PsychDemos/MouseTraceDemo3.m) | 마우스 궤적 그리기 v3 | 오프스크린 창 없이 `DrawLines` 배열 버퍼로 마우스 궤적을 그리는 최적화 데모 |
 | [`PsychDemos/SimpleSoundScheduleDemo.m`](PsychDemos/SimpleSoundScheduleDemo.m) | 오디오 스케줄 예약 재생 | `PsychPortAudio('UseSchedule')`로 여러 사운드 버퍼를 끊김 없이 예약·순차 재생하는 데모 |
 | [`PsychDemos/StereoViewer.m`](PsychDemos/StereoViewer.m) | 스테레오 이미지 뷰어 | 좌안·우안용 스테레오 이미지를 불러와 양안 분리 화면에 출력하는 기본 뷰어 데모 |
+| [`PsychDemos/FitGammaDemo.m`](PsychDemos/FitGammaDemo.m) | 모니터 감마(Gamma) 곡선 피팅 | 측정한 휘도 데이터에 멱함수·다항식 감마 보정 곡선을 피팅하고 플롯하는 데모 |
+| [`PsychDemos/BasicSoundChannelHoppingDemo.m`](PsychDemos/BasicSoundChannelHoppingDemo.m) | 다채널 오디오 채널 호핑 | `PsychPortAudio` 다채널 장치에서 지정한 출력 채널로 순차적으로 비프음을 내보내는 데모 |
+| [`PsychDemos/ValetonVanNorrenDemo.m`](PsychDemos/ValetonVanNorrenDemo.m) | Valeton–Van Norren 수용체 모델 | 원추세포 비선형 반응(Valeton & Van Norren) 모델을 계산·시각화하는 데모 |
+| [`PsychDemos/ArcDemo.m`](PsychDemos/ArcDemo.m) | 호(Arc) · 부채꼴 그리기 | `Screen('FillArc')`와 `Screen('FrameArc')`로 다양한 각도·색상의 호와 부채꼴을 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
