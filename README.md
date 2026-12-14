@@ -139,6 +139,9 @@
 | [`PsychDemos/MultiTouchMinimalDemo.m`](PsychDemos/MultiTouchMinimalDemo.m) | 멀티터치 최소 데모 | `TouchQueueCreate`/`TouchEventGet`으로 터치 입력 좌표를 실시간 추적하는 데모 |
 | [`PsychDemos/DotRotDemo.m`](PsychDemos/DotRotDemo.m) | 회전 점 자극 데모 | 동심원 상의 점들이 회전하는 운동 자극을 `DrawDots`로 렌더링하는 데모 |
 | [`PsychDemos/ReceivingTriggerFromSerialPortDemo.m`](PsychDemos/ReceivingTriggerFromSerialPortDemo.m) | 시리얼 포트 트리거 수신 데모 | `IOPort`로 fMRI/외부 장비 시리얼 트리거 신호를 대기·수신하는 데모 |
+| [`PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m`](PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m) | 대비 변조 노이즈 (우아한 방식) | `CreateProceduralNoise`와 셰이더 변조로 2차(대비 변조) 노이즈 자극을 그리는 데모 |
+| [`PsychDemos/ARToolkitDemo.m`](PsychDemos/ARToolkitDemo.m) | ARToolkit 마커 추적 데모 | `PsychCV` ARToolkit으로 카메라 영상 내 3D 마커 위치·자세를 실시간 추적하는 데모 |
+| [`PsychDemos/VideoIPWebcamCaptureDemo.m`](PsychDemos/VideoIPWebcamCaptureDemo.m) | IP 웹캠 비디오 캡처 데모 | GStreamer 스트리밍 파이프라인을 통해 네트워크 IP 카메라 영상을 캡처·재생하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
