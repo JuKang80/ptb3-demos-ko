@@ -73,3 +73,5 @@
 | [`PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m`](PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m) | OpenGL GLSL 셰이더 | 버텍스·프래그먼트 GLSL 셰이더를 불러와 3D 주전자에 동적 조명·효과를 입히는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/SpinningCubeDemo.m`](PsychDemos/OpenGL4MatlabDemos/SpinningCubeDemo.m) | 3D 회전 정육면체 | OpenGL 기본 조명과 면(face) 색상을 이용해 3D 정육면체를 회전시키는 입문 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/CylinderAnnulusOpenGLDemo.m`](PsychDemos/OpenGL4MatlabDemos/CylinderAnnulusOpenGLDemo.m) | 3D 원통 · 고리 자극 | `gluCylinder`와 `gluDisk`로 3D 원통·원형 고리(annulus) 시각 자극을 그리는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/ShepardZoomDemo.m`](PsychDemos/OpenGL4MatlabDemos/ShepardZoomDemo.m) | 셰퍼드 줌(무한 확대) 착시 | 무한히 확대·축소되는 것처럼 보이는 3D 원통 착시 자극(Shepard Zoom) 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m`](PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m) | 3D 수퍼셰이프 모핑 | Superformula 기반 3D 유기체 형태를 실시간으로 변형(morphing)해 렌더링하는 데모 |
