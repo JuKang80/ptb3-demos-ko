@@ -170,6 +170,8 @@
 | [`PsychDemos/IsomerizationsInEyeDemo.m`](PsychDemos/IsomerizationsInEyeDemo.m) | 안구 내 광수용체 이성질화 데모 | 사람 눈 광학·색각 모델을 바탕으로 자극 스펙트럼에 따른 원추·간상세포 이성질화율을 계산하는 데모 |
 | [`PsychDemos/VideoMultiCameraCaptureDemo.m`](PsychDemos/VideoMultiCameraCaptureDemo.m) | 다중 카메라 동시 캡처 데모 | 여러 대의 비디오 카메라 입력 스트림을 동시에 열어 다중 화면/텍스처로 캡처·표시하는 데모 |
 | [`PsychDemos/ImagingStereoDemo.m`](PsychDemos/ImagingStereoDemo.m) | 이미징 파이프라인 스테레오 데모 | `PsychImaging` 스테레오 모드로 양안 자극·좌우 안구 분할 및 3D 시차 실험을 구성하는 표준 데모 |
+| [`PsychDemos/VideoPluginCaptureDemo.m`](PsychDemos/VideoPluginCaptureDemo.m) | 비디오 플러그인 캡처 데모 | GStreamer 커스텀 비디오 처리 플러그인을 PTB 캡처 엔진에 연결해 실시간 변환·출력하는 데모 |
+| [`PsychDemos/HDRDebugViewer.m`](PsychDemos/HDRDebugViewer.m) | HDR 디버그 뷰어 | OpenEXR/HDR 이미지의 색역·최대 휘도(Nit)·PQ/HLG 메타데이터를 점검·시각화하는 디버깅 뷰어 |
 
 ## 논문 인용 안내 (Citation)
 
