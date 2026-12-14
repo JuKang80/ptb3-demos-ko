@@ -168,6 +168,8 @@
 | [`PsychDemos/Kinect3DDemo.m`](PsychDemos/Kinect3DDemo.m) | Kinect 3D 포인트 클라우드 데모 | `PsychKinect` 컬러·깊이 맵으로 3D 포인트 클라우드·메시 장면을 OpenGL로 실시간 렌더링하는 데모 |
 | [`PsychDemos/VideoTextureExtractionDemo.m`](PsychDemos/VideoTextureExtractionDemo.m) | 비디오 텍스처 추출 데모 | 재생 중인 동영상 프레임을 OpenGL 텍스처로 추출해 MATLAB 행렬·후처리에 활용하는 데모 |
 | [`PsychDemos/IsomerizationsInEyeDemo.m`](PsychDemos/IsomerizationsInEyeDemo.m) | 안구 내 광수용체 이성질화 데모 | 사람 눈 광학·색각 모델을 바탕으로 자극 스펙트럼에 따른 원추·간상세포 이성질화율을 계산하는 데모 |
+| [`PsychDemos/VideoMultiCameraCaptureDemo.m`](PsychDemos/VideoMultiCameraCaptureDemo.m) | 다중 카메라 동시 캡처 데모 | 여러 대의 비디오 카메라 입력 스트림을 동시에 열어 다중 화면/텍스처로 캡처·표시하는 데모 |
+| [`PsychDemos/ImagingStereoDemo.m`](PsychDemos/ImagingStereoDemo.m) | 이미징 파이프라인 스테레오 데모 | `PsychImaging` 스테레오 모드로 양안 자극·좌우 안구 분할 및 3D 시차 실험을 구성하는 표준 데모 |
 
 ## 논문 인용 안내 (Citation)
 
