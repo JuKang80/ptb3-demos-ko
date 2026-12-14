@@ -86,3 +86,11 @@
 | [`PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m`](PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m) | 3D OpenGL 최소 입문 · 지구본 | MOGL로 3D 조명·텍스처 매핑된 회전 지구본을 띄우는 가장 기본적인 3D 입문 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m`](PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m) | 3D 점 구름(`DrawDots3D`) | `moglDrawDots3D`로 수천 개의 3D 점을 입체 투시 투영으로 빠르게 그리는 데모 |
 | [`PsychDemos/PsychExampleExperiments/Contents.m`](PsychDemos/PsychExampleExperiments/Contents.m) | 예제 실험 목차 | 완전한 심리학 실험 구조 예제 폴더(`PsychExampleExperiments/`) 안내 |
+
+## 논문 인용 안내 (Citation)
+
+이 저장소의 데모를 학습하거나 연구에 활용한 뒤 논문을 작성하실 때는, Psychtoolbox 공식 안내에 따라 원본 개발팀의 다음 논문을 함께 인용해 주세요.
+
+- Brainard, D. H. (1997). The Psychophysics Toolbox. *Spatial Vision*, 10, 433–436.
+- Pelli, D. G. (1997). The VideoToolbox software for visual psychophysics: Transforming numbers into movies. *Spatial Vision*, 10, 437–442.
+- Kleiner, M., Brainard, D., & Pelli, D. (2007). What's new in Psychtoolbox-3? *Perception*, 36 (ECVP Abstract Supplement).
