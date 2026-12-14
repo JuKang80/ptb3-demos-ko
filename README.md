@@ -160,6 +160,8 @@
 | [`PsychDemos/BasicSoundScheduleDemo.m`](PsychDemos/BasicSoundScheduleDemo.m) | 고급 사운드 스케줄 데모 | `PsychPortAudio` 사운드 스케줄 기능으로 정밀 시각 동기화 오디오 시퀀스를 재생하는 데모 |
 | [`PsychDemos/GazeContingentDemo.m`](PsychDemos/GazeContingentDemo.m) | 시선 연동(Gaze-Contingent) 데모 | 마우스/아이트래커 위치에 따라 화면 중심와·주변부 이미지를 실시간 합성해 보여주는 데모 |
 | [`PsychDemos/RenderDemo.m`](PsychDemos/RenderDemo.m) | 색각 렌더링 데모 | 분광 데이터와 디스플레이 RGB 보정 행렬을 이용해 물리 기반 색각 자극을 렌더링하는 데모 |
+| [`PsychDemos/VideoRecordingDemo.m`](PsychDemos/VideoRecordingDemo.m) | 비디오·오디오 녹화 데모 | GStreamer 파이프라인으로 카메라 영상과 마이크 오디오를 파일로 녹화·저장하는 데모 |
+| [`PsychDemos/DatarecordingFromISCANDemo.m`](PsychDemos/DatarecordingFromISCANDemo.m) | ISCAN 아이트래커 시리얼 녹화 데모 | `IOPort`를 통해 ISCAN 시선 추적기의 실시간 시리얼 데이터를 비동기 기록하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
