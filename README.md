@@ -90,6 +90,10 @@
 | [`PsychDemos/NomogramDemo.m`](PsychDemos/NomogramDemo.m) | 색각 노모그램(Nomogram) 계산 | `PhotopigmentNomogram`으로 시세포 분광 감도 곡선을 계산해 플롯하는 데모 |
 | [`PsychDemos/ImageWarpingDemo.m`](PsychDemos/ImageWarpingDemo.m) | 이미지 와핑(기하학적 왜곡) | 제어점 격자(`CreateUniformGrid`)를 변형해 이미지를 실시간 기하학 왜곡(warping)하는 데모 |
 | [`PsychDemos/ProceduralSquareWaveDemo.m`](PsychDemos/ProceduralSquareWaveDemo.m) | 절차적 사각파(Square-Wave) 격자 | `CreateProceduralSquareWaveGrating`으로 날카로운 경계의 사각파 격자를 그리는 데모 |
+| [`PsychDemos/KinectDemo.m`](PsychDemos/KinectDemo.m) | Kinect 깊이·컬러 캡처 | `PsychKinect`로 Microsoft Kinect의 RGB 영상과 깊이(depth) 맵을 실시간 출력하는 데모 |
+| [`PsychDemos/MouseTraceDemo3.m`](PsychDemos/MouseTraceDemo3.m) | 마우스 궤적 그리기 v3 | 오프스크린 창 없이 `DrawLines` 배열 버퍼로 마우스 궤적을 그리는 최적화 데모 |
+| [`PsychDemos/SimpleSoundScheduleDemo.m`](PsychDemos/SimpleSoundScheduleDemo.m) | 오디오 스케줄 예약 재생 | `PsychPortAudio('UseSchedule')`로 여러 사운드 버퍼를 끊김 없이 예약·순차 재생하는 데모 |
+| [`PsychDemos/StereoViewer.m`](PsychDemos/StereoViewer.m) | 스테레오 이미지 뷰어 | 좌안·우안용 스테레오 이미지를 불러와 양안 분리 화면에 출력하는 기본 뷰어 데모 |
 
 ## 논문 인용 안내 (Citation)
 
