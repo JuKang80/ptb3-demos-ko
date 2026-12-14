@@ -61,3 +61,6 @@
 | [`PsychDemos/MovieDemos/SimpleMovieDemo.m`](PsychDemos/MovieDemos/SimpleMovieDemo.m) | 최소 동영상 재생 | `Screen('OpenMovie')`로 동영상 1편을 열어 재생하는 가장 단순한 데모 |
 | [`PsychDemos/MovieDemos/PlayInterlacedMovieDemo.m`](PsychDemos/MovieDemos/PlayInterlacedMovieDemo.m) | 인터레이스 동영상 디인터레이싱 | GLSL 셰이더로 인터레이스 영상을 실시간 디인터레이싱해 재생하는 데모 |
 | [`PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo2.m`](PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo2.m) | 끊김 없는 연속 동영상 재생 | 여러 동영상을 백그라운드에서 미리 열어 틈 없이(gapless) 연속 재생하는 데모 |
+| [`PsychDemos/MovieDemos/PlayDualMoviesDemo.m`](PsychDemos/MovieDemos/PlayDualMoviesDemo.m) | 두 동영상 동시 재생 | 두 개의 동영상 파일을 동시에 열어 나란히 동기화 재생하는 데모 |
+| [`PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo1.m`](PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo1.m) | 끊김 없는 연속 재생 v1 | 단일 화면에서 다음 동영상을 미리 준비해 틈 없이 전환·재생하는 데모 |
+| [`PsychDemos/MovieDemos/DetectionRTInVideoDemo.m`](PsychDemos/MovieDemos/DetectionRTInVideoDemo.m) | 동영상 중 반응시간 측정 | 동영상 재생과 동시에 시각 탐지 자극·키 입력 반응시간을 측정하는 데모 |
