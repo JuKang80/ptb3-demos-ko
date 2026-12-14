@@ -77,3 +77,5 @@
 | [`PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m`](PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m) | 3D 수퍼셰이프 모핑 | Superformula 기반 3D 유기체 형태를 실시간으로 변형(morphing)해 렌더링하는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphTextureDemo.m`](PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphTextureDemo.m) | 3D 텍스처 메쉬 모핑 | 여러 3D 형태 키(key shape)와 표면 텍스처를 보간해 실시간 모핑하는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/FDFDemo.m`](PsychDemos/OpenGL4MatlabDemos/FDFDemo.m) | 3D 점 형태소(Form-from-Motion) | OpenGL 3D 표면 위에 점을 흩뿌려 움직임으로부터 3D 형태를 지각하는 FDF 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/VRHMDDemo1.m`](PsychDemos/OpenGL4MatlabDemos/VRHMDDemo1.m) | VR HMD 3D 양안 렌더링 | `PsychVRHMD`로 가상현실 헤드셋 양안 시차·헤드 트래킹 기반 3D 장면을 렌더링하는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m`](PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m) | 3D 메쉬 모핑(`MorphDemo`) | 텍스처 없이 기본 3D 형태 키(key shape)들을 실시간 보간해 변형하는 모핑 데모 |
