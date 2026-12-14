@@ -164,6 +164,8 @@
 | [`PsychDemos/DatarecordingFromISCANDemo.m`](PsychDemos/DatarecordingFromISCANDemo.m) | ISCAN 아이트래커 시리얼 녹화 데모 | `IOPort`를 통해 ISCAN 시선 추적기의 실시간 시리얼 데이터를 비동기 기록하는 데모 |
 | [`PsychDemos/PsychRTBoxDemo.m`](PsychDemos/PsychRTBoxDemo.m) | RTBox 반응시간 박스 데모 | `PsychRTBox` 하드웨어 반응 상자를 이용한 밀리초 정밀 반응시간·트리거 측정 데모 |
 | [`PsychDemos/HDRMinimalisticOpenGLDemo.m`](PsychDemos/HDRMinimalisticOpenGLDemo.m) | HDR 최소 OpenGL 3D 데모 | `PsychImaging` HDR 파이프라인 위에서 3D OpenGL 지구를 렌더링하는 최소 데모 |
+| [`PsychDemos/BasicAMAndMixScheduleDemo.m`](PsychDemos/BasicAMAndMixScheduleDemo.m) | 오디오 AM 변조·믹싱 스케줄 데모 | `PsychPortAudio` 슬레이브 채널·사운드 스케줄을 이용해 진폭 변조(AM)와 다중 채널 믹싱을 구현하는 데모 |
+| [`PsychDemos/Kinect3DDemo.m`](PsychDemos/Kinect3DDemo.m) | Kinect 3D 포인트 클라우드 데모 | `PsychKinect` 컬러·깊이 맵으로 3D 포인트 클라우드·메시 장면을 OpenGL로 실시간 렌더링하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
