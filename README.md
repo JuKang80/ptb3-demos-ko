@@ -24,3 +24,6 @@
 | [`PsychDemos/PsychTutorials/AlphaImageTutorial.m`](PsychDemos/PsychTutorials/AlphaImageTutorial.m) | Alpha 블렌딩 튜토리얼 | 투명도 마스크·배경·전경 이미지를 `BlendFunction`으로 합성하는 단계별 튜토리얼 |
 | [`PsychDemos/PsychTutorials/PlayDualMoviesTutorial.m`](PsychDemos/PsychTutorials/PlayDualMoviesTutorial.m) | 다중 동영상 재생 | 두 개의 동영상 파일을 동시에 열어 프레임 단위로 동기화 재생하는 튜토리얼 |
 | [`PsychDemos/PsychTutorials/DriftingMaskedGratingTutorial.m`](PsychDemos/PsychTutorials/DriftingMaskedGratingTutorial.m) | 이동 격자 · 마스크 튜토리얼 | 1D/2D 격자와 마스크 `Texture` 조합으로 이동하는 격자 자극을 구현하는 튜토리얼 |
+| [`PsychDemos/PsychTutorials/GazeContingentTutorial.m`](PsychDemos/PsychTutorials/GazeContingentTutorial.m) | 시선 연동(Gaze-Contingent) 자극 | 마우스(시선 대용) 위치에 따라 원형 중심와 영역과 주변부 흐림 이미지를 실시간 합성하는 튜토리얼 |
+| [`PsychDemos/PsychExampleExperiments/OldNewRecognition/OldNewRecogExp.m`](PsychDemos/PsychExampleExperiments/OldNewRecognition/OldNewRecogExp.m) | 신구 재인 기억 실험 | 학습(Study)과 검사(Test) 단계로 구성된 전체 인지심리학 재인 실험과 결과 파일 저장 예제 |
+| [`PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m`](PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m) | 뮐러-라이어 착시 측정 | 양끝 화살촉 방향에 따른 선분 길이 지각 착시를 조절법으로 측정·플롯하는 실험 예제 |
