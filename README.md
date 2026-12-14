@@ -151,6 +151,9 @@
 | [`PsychDemos/ProceduralGarboriumDemo.m`](PsychDemos/ProceduralGarboriumDemo.m) | 절차적 가보 패치 군집 데모 | `CreateProceduralGabor`와 `DrawTextures`로 수백 개 가보 패치를 고속 렌더링하는 데모 |
 | [`PsychDemos/BasicSoundPhaseShiftDemo.m`](PsychDemos/BasicSoundPhaseShiftDemo.m) | 기본 사운드 위상 편이 데모 | `PsychPortAudio`로 양이(좌/우) 위상 차·음압 차를 가진 순음을 실시간 생성하는 데모 |
 | [`PsychDemos/DatarecordingFromSerialPortDemo.m`](PsychDemos/DatarecordingFromSerialPortDemo.m) | 시리얼 포트 데이터 녹화 데모 | `IOPort` 백그라운드 비동기 로깅으로 외부 장비 시리얼 데이터를 연속 기록하는 데모 |
+| [`PsychDemos/DotDemoStencil.m`](PsychDemos/DotDemoStencil.m) | 스텐실 마스크 점 자극 데모 | OpenGL 스텐실 버퍼로 원형·임의 영역을 마스킹해 RDK 점 자극을 그리는 데모 |
+| [`PsychDemos/VideoDVCamCaptureDemo.m`](PsychDemos/VideoDVCamCaptureDemo.m) | DV/FireWire 카메라 캡처 데모 | Linux/macOS에서 FireWire DV 캠코더 및 고속 카메라 영상을 캡처·재생하는 데모 |
+| [`PsychDemos/FastFilteredNoiseDemo.m`](PsychDemos/FastFilteredNoiseDemo.m) | 고속 공간 필터 노이즈 데모 | GPU FFT(`convolve`/`PsychImaging` 또는 셰이더)로 실시간 대역통과 필터링된 노이즈를 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
