@@ -50,3 +50,4 @@
 | [`PsychDemos/KbQueueDemo.m`](PsychDemos/KbQueueDemo.m) | `KbQueue` 고정밀 키 입력 | `KbQueueCreate`·`KbQueueStart`로 백그라운드에서 놓침 없이 키 입력 이벤트를 수집하는 데모 |
 | [`PsychDemos/PsychTutorials/ImageMixingTutorial.m`](PsychDemos/PsychTutorials/ImageMixingTutorial.m) | 실시간 이미지 합성(`ImageMixing`) | 두 이미지 `Texture`를 `BlendFunction`과 알파 가중치로 실시간 혼합·전환하는 튜토리얼 |
 | [`PsychDemos/PsychExampleExperiments/MinimumMotionExp.m`](PsychDemos/PsychExampleExperiments/MinimumMotionExp.m) | 최소 운동(Minimum Motion) 실험 | 색채 대립 격자의 위상·휘도 균형을 조절해 등휘도점(isoluminance)을 찾는 실험 예제 |
+| [`PsychDemos/PsychTutorials/AdditiveBlendingForLinearSuperpositionTutorial.m`](PsychDemos/PsychTutorials/AdditiveBlendingForLinearSuperpositionTutorial.m) | 가산 블렌딩 · 선형 중첩 | `GL_ONE, GL_ONE` 가산 블렌딩과 부동소수점 프레임버퍼로 다중 자극을 선형 중첩하는 튜토리얼 |
