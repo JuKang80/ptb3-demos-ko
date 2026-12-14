@@ -17,3 +17,6 @@
 | [`PsychDemos/ECVP2013/HelloAlphaDemo.m`](PsychDemos/ECVP2013/HelloAlphaDemo.m) | Alpha 블렌딩 기초 | `Screen('BlendFunction')`으로 RGBA 투명도가 적용된 사각형 3개를 겹쳐 그리는 최소 데모 |
 | [`PsychDemos/ECVP2013/HelloSpiralTextureDemo.m`](PsychDemos/ECVP2013/HelloSpiralTextureDemo.m) | 나선 Texture · 색상 변조 | `meshgrid` + `cart2pol`로 만든 나선 `Texture` 4개를 `DrawTextures`와 `colorMod`로 한 번에 그리는 데모 |
 | [`PsychDemos/ECVP2013/HelloAnimationDemo.m`](PsychDemos/ECVP2013/HelloAnimationDemo.m) | 사인파 왕복 애니메이션 | `GetFlipInterval`과 `Priority`를 사용해 빨간 사각형이 화면 좌우로 부드럽게 진동하는 애니메이션 데모 |
+| [`PsychDemos/ECVP2013/HelloShapesDemo.m`](PsychDemos/ECVP2013/HelloShapesDemo.m) | 기본 도형 그리기 | 사각형·타원·선·다각형의 채우기 및 테두리 두께·색상을 그리는 입문 데모 |
+| [`PsychDemos/ECVP2013/HelloGaborArrayDemo.m`](PsychDemos/ECVP2013/HelloGaborArrayDemo.m) | 절차적 Gabor 배열 · 고리 배치 | `CreateProceduralGabor`로 고리형 Gabor 배열을 만들고 각기 다른 위상 속도로 움직이는 데모 |
+| [`PsychDemos/AlphaImageDemo/AlphaImageDemo.m`](PsychDemos/AlphaImageDemo/AlphaImageDemo.m) | 가우시안 Alpha 마스크 | 마우스 커서 위치를 따라가며 가우시안 투명도 마스크로 이미지를 가려 보여주는 데모 |
