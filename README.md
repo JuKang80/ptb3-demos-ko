@@ -39,3 +39,6 @@
 | [`PsychDemos/FastNoiseDemo.m`](PsychDemos/FastNoiseDemo.m) | 고속 동적 노이즈 | 매 프레임 무작위 노이즈 `Texture`를 생성해 빠르게 화면에 출력하는 데모 |
 | [`PsychDemos/LinesDemo.m`](PsychDemos/LinesDemo.m) | 선 그리기 · 별빛 효과 | `Screen('DrawLines')`와 안티에일리어싱으로 수많은 선과 움직이는 별빛 효과를 그리는 데모 |
 | [`PsychDemos/DriftWaitDemo.m`](PsychDemos/DriftWaitDemo.m) | 이동 격자 · `WaitFrames` 타이밍 | `Flip` 주기를 조절하고 선명한 프레임 타이밍으로 격자를 이동시키는 데모 |
+| [`PsychDemos/DrawFormattedTextDemo.m`](PsychDemos/DrawFormattedTextDemo.m) | 서식 텍스트 정렬·줄바꿈 | `DrawFormattedText`로 중앙·좌우 정렬, 자동 줄바꿈, 90도 회전 텍스트를 출력하는 데모 |
+| [`PsychDemos/DrawFormattedText2Demo.m`](PsychDemos/DrawFormattedText2Demo.m) | 리치 서식 텍스트(`DrawFormattedText2`) | HTML 유사 태그로 글꼴·색상·정렬을 섞어 출력하는 `DrawFormattedText2` 데모 |
+| [`PsychDemos/FastMaskedNoiseDemo.m`](PsychDemos/FastMaskedNoiseDemo.m) | 고속 마스크 노이즈 | 고속 노이즈 `Texture` 위에 투명도 마스크를 씌워 원형/가우시안 영역만 보여주는 데모 |
