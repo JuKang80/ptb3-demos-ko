@@ -118,6 +118,10 @@
 | [`PsychDemos/MinExpEntStairDemo.m`](PsychDemos/MinExpEntStairDemo.m) | 최소 기대 엔트로피 계단법 | 베이지안 적응형 정신물리학 계단법(`MinExpEntStair`) 사용 예제 |
 | [`PsychDemos/VideoOfflineCaptureDemo.m`](PsychDemos/VideoOfflineCaptureDemo.m) | 오프라인 비디오 녹화 데모 | 비디오 캡처 영상을 디스크 동영상 파일로 녹화·저장하는 데모 |
 | [`PsychDemos/ExpandingRingsDemo.m`](PsychDemos/ExpandingRingsDemo.m) | 확장 링 애니메이션 | 시간에 따라 반지름이 커지는 동심원 링을 부드럽게 그리는 데모 |
+| [`PsychDemos/ProceduralSmoothedDiscsDemo.m`](PsychDemos/ProceduralSmoothedDiscsDemo.m) | 절차적 부드러운 원판 데모 | `CreateProceduralSmoothedDisc`로 안티앨리어싱된 원판 다발을 그리는 데모 |
+| [`PsychDemos/DrawMirroredTextDemo.m`](PsychDemos/DrawMirroredTextDemo.m) | 좌우 반전 텍스트 데모 | 텍스처 변환 행렬로 거울상(반전) 텍스트를 렌더링하는 데모 |
+| [`PsychDemos/ProceduralColorGratingDemo.m`](PsychDemos/ProceduralColorGratingDemo.m) | 절차적 컬러 격자 데모 | `CreateProceduralColorGrating`으로 색대비 사인파 격자를 그리는 데모 |
+| [`PsychDemos/SimpleHDRLinuxStereoDemo.m`](PsychDemos/SimpleHDRLinuxStereoDemo.m) | Linux HDR 스테레오 데모 | Linux Vulkan/OpenGL HDR 환경에서 스테레오 출력 파이프라인을 시연하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
