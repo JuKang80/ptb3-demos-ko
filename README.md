@@ -148,6 +148,9 @@
 | [`PsychDemos/PanelFitterDemo.m`](PsychDemos/PanelFitterDemo.m) | 패널 피터 스케일링 데모 | `PsychImaging` PanelFitter로 고정 해상도 백버퍼를 디스플레이 패널에 스케일링·매핑하는 데모 |
 | [`PsychDemos/MultiTouchDemo.m`](PsychDemos/MultiTouchDemo.m) | 멀티터치 궤적 데모 | 터치스크린/트랙패드 멀티터치 이벤트를 추적해 실시간 궤적과 ID를 시각화하는 데모 |
 | [`PsychDemos/ContrastModulatedNoiseTheClumsyStyleDemo.m`](PsychDemos/ContrastModulatedNoiseTheClumsyStyleDemo.m) | 대비 변조 노이즈 (전통 방식) | 셰이더 없이 2D 텍스처 합성과 알파 블렌딩으로 대비 변조 노이즈를 구현하는 비교 데모 |
+| [`PsychDemos/ProceduralGarboriumDemo.m`](PsychDemos/ProceduralGarboriumDemo.m) | 절차적 가보 패치 군집 데모 | `CreateProceduralGabor`와 `DrawTextures`로 수백 개 가보 패치를 고속 렌더링하는 데모 |
+| [`PsychDemos/BasicSoundPhaseShiftDemo.m`](PsychDemos/BasicSoundPhaseShiftDemo.m) | 기본 사운드 위상 편이 데모 | `PsychPortAudio`로 양이(좌/우) 위상 차·음압 차를 가진 순음을 실시간 생성하는 데모 |
+| [`PsychDemos/DatarecordingFromSerialPortDemo.m`](PsychDemos/DatarecordingFromSerialPortDemo.m) | 시리얼 포트 데이터 녹화 데모 | `IOPort` 백그라운드 비동기 로깅으로 외부 장비 시리얼 데이터를 연속 기록하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
