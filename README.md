@@ -157,6 +157,9 @@
 | [`PsychDemos/ImagingStereoMoviePlayer.m`](PsychDemos/ImagingStereoMoviePlayer.m) | 스테레오 동영상 플레이어 | `PsychImaging` 스테레오 파이프라인으로 좌/우 안구용 동영상을 동기 재생하는 데모 |
 | [`PsychDemos/ApriltagsDemo.m`](PsychDemos/ApriltagsDemo.m) | AprilTags 마커 추적 데모 | 카메라 영상에서 AprilTag 피듀셜 마커 ID와 3D 자세를 검출·추적하는 데모 |
 | [`PsychDemos/BubbleDemo.m`](PsychDemos/BubbleDemo.m) | 버블(가우시안 창) 시지각 데모 | 마우스/시선 위치 주변만 가우시안 버블 마스크로 노출해 시지각 탐색을 구현하는 데모 |
+| [`PsychDemos/BasicSoundScheduleDemo.m`](PsychDemos/BasicSoundScheduleDemo.m) | 고급 사운드 스케줄 데모 | `PsychPortAudio` 사운드 스케줄 기능으로 정밀 시각 동기화 오디오 시퀀스를 재생하는 데모 |
+| [`PsychDemos/GazeContingentDemo.m`](PsychDemos/GazeContingentDemo.m) | 시선 연동(Gaze-Contingent) 데모 | 마우스/아이트래커 위치에 따라 화면 중심와·주변부 이미지를 실시간 합성해 보여주는 데모 |
+| [`PsychDemos/RenderDemo.m`](PsychDemos/RenderDemo.m) | 색각 렌더링 데모 | 분광 데이터와 디스플레이 RGB 보정 행렬을 이용해 물리 기반 색각 자극을 렌더링하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
