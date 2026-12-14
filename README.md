@@ -67,3 +67,6 @@
 | [`PsychDemos/MovieDemos/LoadMovieIntoTexturesDemo.m`](PsychDemos/MovieDemos/LoadMovieIntoTexturesDemo.m) | 동영상 전체 프레임 Texture 로드 | 동영상의 모든 프레임을 미리 `Texture` 배열로 읽어 둔 뒤 고속 재생하는 데모 |
 | [`PsychDemos/MovieDemos/PlayMoviesDemo.m`](PsychDemos/MovieDemos/PlayMoviesDemo.m) | 다기능 동영상 재생기 | 재생 속도·음량·반복·키보드 탐색 등 동영상 재생 전반을 제어하는 표준 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/Contents.m`](PsychDemos/OpenGL4MatlabDemos/Contents.m) | OpenGL 3D 데모 목차 | MATLAB용 OpenGL(MOGL) 3D 그래픽스 데모 폴더(`OpenGL4MatlabDemos/`) 안내 |
+| [`PsychDemos/OpenGL4MatlabDemos/UtahTeapotDemo.m`](PsychDemos/OpenGL4MatlabDemos/UtahTeapotDemo.m) | 3D 유타 주전자 회전 | MOGL의 `glutSolidTeapot`으로 조명·음영이 적용된 3D 주전자를 회전시키는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/FloatTextureDemo.m`](PsychDemos/OpenGL4MatlabDemos/FloatTextureDemo.m) | OpenGL 부동소수점 텍스처 | 32비트 부동소수점 OpenGL 텍스처를 생성해 3D 사각형에 매핑하는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/SpinningMovieCube.m`](PsychDemos/OpenGL4MatlabDemos/SpinningMovieCube.m) | 3D 정육면체 동영상 텍스처 | 회전하는 3D 정육면체의 각 면에 실시간 동영상 프레임을 텍스처로 입혀 재생하는 데모 |
