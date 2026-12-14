@@ -174,6 +174,7 @@
 | [`PsychDemos/HDRDebugViewer.m`](PsychDemos/HDRDebugViewer.m) | HDR 디버그 뷰어 | OpenEXR/HDR 이미지의 색역·최대 휘도(Nit)·PQ/HLG 메타데이터를 점검·시각화하는 디버깅 뷰어 |
 | [`PsychDemos/DelayedSoundFeedbackDemo.m`](PsychDemos/DelayedSoundFeedbackDemo.m) | 지연 청각 피드백(DAF) 데모 | `PsychPortAudio` 전이중 오디오로 말소리 입력을 정밀 지연시켜 되돌려주는 청각 피드백 데모 |
 | [`PsychDemos/TurnTableDemo.m`](PsychDemos/TurnTableDemo.m) | 턴테이블 3D 회전 자극 데모 | 마우스/자동 회전으로 3D 모델과 광원을 턴테이블처럼 회전시키며 렌더링하는 데모 |
+| [`PsychDemos/HDRViewer.m`](PsychDemos/HDRViewer.m) | HDR 이미지 뷰어 | OpenEXR 등 고동적범위(HDR) 이미지를 불러와 톤매핑·노출·HDR 디스플레이 모드로 감상·분석하는 뷰어 |
 
 ## 논문 인용 안내 (Citation)
 
