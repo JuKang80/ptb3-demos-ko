@@ -162,6 +162,8 @@
 | [`PsychDemos/RenderDemo.m`](PsychDemos/RenderDemo.m) | 색각 렌더링 데모 | 분광 데이터와 디스플레이 RGB 보정 행렬을 이용해 물리 기반 색각 자극을 렌더링하는 데모 |
 | [`PsychDemos/VideoRecordingDemo.m`](PsychDemos/VideoRecordingDemo.m) | 비디오·오디오 녹화 데모 | GStreamer 파이프라인으로 카메라 영상과 마이크 오디오를 파일로 녹화·저장하는 데모 |
 | [`PsychDemos/DatarecordingFromISCANDemo.m`](PsychDemos/DatarecordingFromISCANDemo.m) | ISCAN 아이트래커 시리얼 녹화 데모 | `IOPort`를 통해 ISCAN 시선 추적기의 실시간 시리얼 데이터를 비동기 기록하는 데모 |
+| [`PsychDemos/PsychRTBoxDemo.m`](PsychDemos/PsychRTBoxDemo.m) | RTBox 반응시간 박스 데모 | `PsychRTBox` 하드웨어 반응 상자를 이용한 밀리초 정밀 반응시간·트리거 측정 데모 |
+| [`PsychDemos/HDRMinimalisticOpenGLDemo.m`](PsychDemos/HDRMinimalisticOpenGLDemo.m) | HDR 최소 OpenGL 3D 데모 | `PsychImaging` HDR 파이프라인 위에서 3D OpenGL 지구를 렌더링하는 최소 데모 |
 
 ## 논문 인용 안내 (Citation)
 
