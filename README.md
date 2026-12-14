@@ -30,3 +30,6 @@
 | [`PsychDemos/DrawSomeTextDemo.m`](PsychDemos/DrawSomeTextDemo.m) | 기본 텍스트 출력 | `Screen('DrawText')`와 `DrawFormattedText`로 화면에 다양한 글꼴·색상 텍스트를 그리는 기본 데모 |
 | [`PsychDemos/FontDemo.m`](PsychDemos/FontDemo.m) | 글꼴 목록 · 스타일 설정 | 설치된 글꼴을 확인하고 텍스트 크기·스타일·글꼴을 바꿔 출력하는 데모 |
 | [`PsychDemos/MouseTraceDemo2.m`](PsychDemos/MouseTraceDemo2.m) | 마우스 궤적 그리기 v2 | `GetMouse`로 마우스 좌표를 추적하며 `Screen('DrawLines')`로 부드럽게 선을 그리는 데모 |
+| [`PsychDemos/MouseTraceDemo.m`](PsychDemos/MouseTraceDemo.m) | 마우스 궤적 그리기 v1 | 마우스를 드래그해 오프스크린 창(`OpenOffscreenWindow`)에 선을 그리는 기본 데모 |
+| [`PsychDemos/MouseMotionRecordingDemo.m`](PsychDemos/MouseMotionRecordingDemo.m) | 마우스 이동 궤적 기록 | 마우스 이동 좌표를 시간과 함께 배열에 기록하고 플롯하는 데모 |
+| [`PsychDemos/LineStippleDemo.m`](PsychDemos/LineStippleDemo.m) | 점선(Line Stipple) 패턴 | `Screen('LineStipple')`로 다양한 점선·파선 패턴을 그리는 데모 |
