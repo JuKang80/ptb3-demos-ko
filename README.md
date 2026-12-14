@@ -102,6 +102,10 @@
 | [`PsychDemos/ImageUndistortionDemo.m`](PsychDemos/ImageUndistortionDemo.m) | 렌즈·모니터 왜곡 보정 | 미리 측정한 보정 맵으로 이미지의 기하학적 왜곡을 실시간 역보정해 출력하는 데모 |
 | [`PsychDemos/ProceduralSmoothedDiscMaskDemo.m`](PsychDemos/ProceduralSmoothedDiscMaskDemo.m) | 절차적 원형 마스크(Smooth Disc) | `CreateProceduralSmoothedDisc`로 가장자리가 부드러운 원형 마스크 자극을 그리는 데모 |
 | [`PsychDemos/ProceduralSmoothedApertureSineGratingDemo.m`](PsychDemos/ProceduralSmoothedApertureSineGratingDemo.m) | 절차적 부드러운 개구부 사인파 격자 | `CreateProceduralSmoothedApertureSineGrating`으로 원형 개구부가 적용된 격자를 그리는 데모 |
+| [`PsychDemos/SpriteDemo.m`](PsychDemos/SpriteDemo.m) | 스프라이트 애니메이션 | 오프스크린 텍스처 스프라이트를 화면에 이동·애니메이션으로 그리는 데모 |
+| [`PsychDemos/DrawManuallyAntiAliasedTextDemo.m`](PsychDemos/DrawManuallyAntiAliasedTextDemo.m) | 수동 안티앨리어싱 텍스트 | 오프스크린/고해상도 렌더링과 다운샘플링으로 수동 안티앨리어싱 텍스트를 그리는 데모 |
+| [`PsychDemos/VideoCaptureToMatlabDemo.m`](PsychDemos/VideoCaptureToMatlabDemo.m) | 비디오 캡처 → MATLAB 배열 | 비디오 캡처 프레임을 MATLAB/Octave 행렬로 가져와 처리하는 데모 |
+| [`PsychDemos/VideoDelayLoopMiniDemo.m`](PsychDemos/VideoDelayLoopMiniDemo.m) | 비디오 지연 루프 미니 데모 | 카메라 입력 영상을 텍스처 링 버퍼로 지연 재생하는 최소 루프 데모 |
 
 ## 논문 인용 안내 (Citation)
 
