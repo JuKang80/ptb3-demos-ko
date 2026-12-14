@@ -70,3 +70,6 @@
 | [`PsychDemos/OpenGL4MatlabDemos/UtahTeapotDemo.m`](PsychDemos/OpenGL4MatlabDemos/UtahTeapotDemo.m) | 3D 유타 주전자 회전 | MOGL의 `glutSolidTeapot`으로 조명·음영이 적용된 3D 주전자를 회전시키는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/FloatTextureDemo.m`](PsychDemos/OpenGL4MatlabDemos/FloatTextureDemo.m) | OpenGL 부동소수점 텍스처 | 32비트 부동소수점 OpenGL 텍스처를 생성해 3D 사각형에 매핑하는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/SpinningMovieCube.m`](PsychDemos/OpenGL4MatlabDemos/SpinningMovieCube.m) | 3D 정육면체 동영상 텍스처 | 회전하는 3D 정육면체의 각 면에 실시간 동영상 프레임을 텍스처로 입혀 재생하는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m`](PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m) | OpenGL GLSL 셰이더 | 버텍스·프래그먼트 GLSL 셰이더를 불러와 3D 주전자에 동적 조명·효과를 입히는 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/SpinningCubeDemo.m`](PsychDemos/OpenGL4MatlabDemos/SpinningCubeDemo.m) | 3D 회전 정육면체 | OpenGL 기본 조명과 면(face) 색상을 이용해 3D 정육면체를 회전시키는 입문 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/CylinderAnnulusOpenGLDemo.m`](PsychDemos/OpenGL4MatlabDemos/CylinderAnnulusOpenGLDemo.m) | 3D 원통 · 고리 자극 | `gluCylinder`와 `gluDisk`로 3D 원통·원형 고리(annulus) 시각 자극을 그리는 데모 |
