@@ -142,6 +142,9 @@
 | [`PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m`](PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m) | 대비 변조 노이즈 (우아한 방식) | `CreateProceduralNoise`와 셰이더 변조로 2차(대비 변조) 노이즈 자극을 그리는 데모 |
 | [`PsychDemos/ARToolkitDemo.m`](PsychDemos/ARToolkitDemo.m) | ARToolkit 마커 추적 데모 | `PsychCV` ARToolkit으로 카메라 영상 내 3D 마커 위치·자세를 실시간 추적하는 데모 |
 | [`PsychDemos/VideoIPWebcamCaptureDemo.m`](PsychDemos/VideoIPWebcamCaptureDemo.m) | IP 웹캠 비디오 캡처 데모 | GStreamer 스트리밍 파이프라인을 통해 네트워크 IP 카메라 영상을 캡처·재생하는 데모 |
+| [`PsychDemos/MultiTouchPinchDemo.m`](PsychDemos/MultiTouchPinchDemo.m) | 멀티터치 핀치 줌 데모 | 두 손가락 핀치/회전 제스처로 이미지 크기와 각도를 실시간 조작하는 데모 |
+| [`PsychDemos/CalDemo.m`](PsychDemos/CalDemo.m) | 디스플레이 캘리브레이션 데모 | 감마 테이블과 분광 복사계 캘리브레이션 데이터를 불러와 색상을 보정·검증하는 데모 |
+| [`PsychDemos/DrawHighQualityUnicodeTextDemo.m`](PsychDemos/DrawHighQualityUnicodeTextDemo.m) | 고품질 유니코드 텍스트 데모 | `DrawFormattedText2` 등 고품질 폰트 렌더러로 다국어 유니코드 텍스트를 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
