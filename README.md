@@ -172,6 +172,8 @@
 | [`PsychDemos/ImagingStereoDemo.m`](PsychDemos/ImagingStereoDemo.m) | 이미징 파이프라인 스테레오 데모 | `PsychImaging` 스테레오 모드로 양안 자극·좌우 안구 분할 및 3D 시차 실험을 구성하는 표준 데모 |
 | [`PsychDemos/VideoPluginCaptureDemo.m`](PsychDemos/VideoPluginCaptureDemo.m) | 비디오 플러그인 캡처 데모 | GStreamer 커스텀 비디오 처리 플러그인을 PTB 캡처 엔진에 연결해 실시간 변환·출력하는 데모 |
 | [`PsychDemos/HDRDebugViewer.m`](PsychDemos/HDRDebugViewer.m) | HDR 디버그 뷰어 | OpenEXR/HDR 이미지의 색역·최대 휘도(Nit)·PQ/HLG 메타데이터를 점검·시각화하는 디버깅 뷰어 |
+| [`PsychDemos/DelayedSoundFeedbackDemo.m`](PsychDemos/DelayedSoundFeedbackDemo.m) | 지연 청각 피드백(DAF) 데모 | `PsychPortAudio` 전이중 오디오로 말소리 입력을 정밀 지연시켜 되돌려주는 청각 피드백 데모 |
+| [`PsychDemos/TurnTableDemo.m`](PsychDemos/TurnTableDemo.m) | 턴테이블 3D 회전 자극 데모 | 마우스/자동 회전으로 3D 모델과 광원을 턴테이블처럼 회전시키며 렌더링하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
