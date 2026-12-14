@@ -133,6 +133,9 @@
 | [`PsychDemos/VideoCaptureDemo.m`](PsychDemos/VideoCaptureDemo.m) | 실시간 비디오 캡처 데모 | 카메라 라이브 영상을 캡처해 화면에 실시간 재생하고 파라미터를 제어하는 데모 |
 | [`PsychDemos/StereoDemo.m`](PsychDemos/StereoDemo.m) | 스테레오 양안시 데모 | 다양한 스테레오 모드(셔터, 아나글리프, 듀얼 디스플레이 등)로 양안 자극을 제시하는 데모 |
 | [`PsychDemos/DriftDemo6.m`](PsychDemos/DriftDemo6.m) | 이동 격자 데모 6 | 두 개의 독립 회전·이동 사인파 격자를 알파 블렌딩으로 합성해 플레이드 패턴을 만드는 데모 |
+| [`PsychDemos/DKLDemo.m`](PsychDemos/DKLDemo.m) | DKL 색공간 데모 | Derrington-Krauskopf-Lennie(DKL) 색공간 변환과 색대비 자극을 시연하는 데모 |
+| [`PsychDemos/BlurredMipmapDemo.m`](PsychDemos/BlurredMipmapDemo.m) | 밉맵 블러 데모 | OpenGL 밉맵 레벨 선택(`GL_LINEAR_MIPMAP_LINEAR`)으로 이미지 블러를 시연하는 데모 |
+| [`PsychDemos/SimpleVoiceTriggerDemo.m`](PsychDemos/SimpleVoiceTriggerDemo.m) | 단순 음성 트리거 데모 | `PsychPortAudio` 입력 음량 임계값으로 음성 반응 시점(Voice Onset)을 측정하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
