@@ -122,6 +122,10 @@
 | [`PsychDemos/DrawMirroredTextDemo.m`](PsychDemos/DrawMirroredTextDemo.m) | 좌우 반전 텍스트 데모 | 텍스처 변환 행렬로 거울상(반전) 텍스트를 렌더링하는 데모 |
 | [`PsychDemos/ProceduralColorGratingDemo.m`](PsychDemos/ProceduralColorGratingDemo.m) | 절차적 컬러 격자 데모 | `CreateProceduralColorGrating`으로 색대비 사인파 격자를 그리는 데모 |
 | [`PsychDemos/SimpleHDRLinuxStereoDemo.m`](PsychDemos/SimpleHDRLinuxStereoDemo.m) | Linux HDR 스테레오 데모 | Linux Vulkan/OpenGL HDR 환경에서 스테레오 출력 파이프라인을 시연하는 데모 |
+| [`PsychDemos/ProceduralNoiseDemo.m`](PsychDemos/ProceduralNoiseDemo.m) | 절차적 노이즈 데모 | `CreateProceduralNoise` GPU 셰이더로 실시간 2D 노이즈 자극을 생성하는 데모 |
+| [`PsychDemos/DriftDemo3.m`](PsychDemos/DriftDemo3.m) | 이동 격자 데모 3 | OpenGL 텍스처 래핑과 셰이더/텍스처 좌표 이동으로 이동 사인파 격자를 그리는 데모 |
+| [`PsychDemos/ClutAnimDemo.m`](PsychDemos/ClutAnimDemo.m) | CLUT 색상표 애니메이션 | 하드웨어 감마/CLUT 테이블을 갱신해 색상 순환 애니메이션을 구현하는 데모 |
+| [`PsychDemos/SimpleHDRDemo.m`](PsychDemos/SimpleHDRDemo.m) | 단순 HDR 출력 데모 | `PsychImaging` HDR 파이프라인으로 고동적범위(HDR10/scRGB) 자극을 출력하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
