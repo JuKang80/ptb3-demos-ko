@@ -166,6 +166,8 @@
 | [`PsychDemos/HDRMinimalisticOpenGLDemo.m`](PsychDemos/HDRMinimalisticOpenGLDemo.m) | HDR 최소 OpenGL 3D 데모 | `PsychImaging` HDR 파이프라인 위에서 3D OpenGL 지구를 렌더링하는 최소 데모 |
 | [`PsychDemos/BasicAMAndMixScheduleDemo.m`](PsychDemos/BasicAMAndMixScheduleDemo.m) | 오디오 AM 변조·믹싱 스케줄 데모 | `PsychPortAudio` 슬레이브 채널·사운드 스케줄을 이용해 진폭 변조(AM)와 다중 채널 믹싱을 구현하는 데모 |
 | [`PsychDemos/Kinect3DDemo.m`](PsychDemos/Kinect3DDemo.m) | Kinect 3D 포인트 클라우드 데모 | `PsychKinect` 컬러·깊이 맵으로 3D 포인트 클라우드·메시 장면을 OpenGL로 실시간 렌더링하는 데모 |
+| [`PsychDemos/VideoTextureExtractionDemo.m`](PsychDemos/VideoTextureExtractionDemo.m) | 비디오 텍스처 추출 데모 | 재생 중인 동영상 프레임을 OpenGL 텍스처로 추출해 MATLAB 행렬·후처리에 활용하는 데모 |
+| [`PsychDemos/IsomerizationsInEyeDemo.m`](PsychDemos/IsomerizationsInEyeDemo.m) | 안구 내 광수용체 이성질화 데모 | 사람 눈 광학·색각 모델을 바탕으로 자극 스펙트럼에 따른 원추·간상세포 이성질화율을 계산하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
