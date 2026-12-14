@@ -36,3 +36,6 @@
 | [`PsychDemos/MovingLineDemo.m`](PsychDemos/MovingLineDemo.m) | 이동하는 선 · 수직 동기 | 화면을 가로질러 이동하는 선을 `Flip` 주기에 맞춰 그리는 기본 애니메이션 데모 |
 | [`PsychDemos/BasicSoundOutputDemo.m`](PsychDemos/BasicSoundOutputDemo.m) | PsychPortAudio 사운드 출력 | `PsychPortAudio`로 저지연 삐 소리(beep)를 지정 횟수만큼 반복 재생하는 기본 오디오 데모 |
 | [`PsychDemos/DriftDemo.m`](PsychDemos/DriftDemo.m) | 이동 사인파 격자 v1 | 미리 만든 격자 프레임 `Texture` 배열을 순차 `DrawTexture`로 재생해 움직이는 격자를 보여 주는 데모 |
+| [`PsychDemos/FastNoiseDemo.m`](PsychDemos/FastNoiseDemo.m) | 고속 동적 노이즈 | 매 프레임 무작위 노이즈 `Texture`를 생성해 빠르게 화면에 출력하는 데모 |
+| [`PsychDemos/LinesDemo.m`](PsychDemos/LinesDemo.m) | 선 그리기 · 별빛 효과 | `Screen('DrawLines')`와 안티에일리어싱으로 수많은 선과 움직이는 별빛 효과를 그리는 데모 |
+| [`PsychDemos/DriftWaitDemo.m`](PsychDemos/DriftWaitDemo.m) | 이동 격자 · `WaitFrames` 타이밍 | `Flip` 주기를 조절하고 선명한 프레임 타이밍으로 격자를 이동시키는 데모 |
