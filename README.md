@@ -154,6 +154,9 @@
 | [`PsychDemos/DotDemoStencil.m`](PsychDemos/DotDemoStencil.m) | 스텐실 마스크 점 자극 데모 | OpenGL 스텐실 버퍼로 원형·임의 영역을 마스킹해 RDK 점 자극을 그리는 데모 |
 | [`PsychDemos/VideoDVCamCaptureDemo.m`](PsychDemos/VideoDVCamCaptureDemo.m) | DV/FireWire 카메라 캡처 데모 | Linux/macOS에서 FireWire DV 캠코더 및 고속 카메라 영상을 캡처·재생하는 데모 |
 | [`PsychDemos/FastFilteredNoiseDemo.m`](PsychDemos/FastFilteredNoiseDemo.m) | 고속 공간 필터 노이즈 데모 | GPU FFT(`convolve`/`PsychImaging` 또는 셰이더)로 실시간 대역통과 필터링된 노이즈를 그리는 데모 |
+| [`PsychDemos/ImagingStereoMoviePlayer.m`](PsychDemos/ImagingStereoMoviePlayer.m) | 스테레오 동영상 플레이어 | `PsychImaging` 스테레오 파이프라인으로 좌/우 안구용 동영상을 동기 재생하는 데모 |
+| [`PsychDemos/ApriltagsDemo.m`](PsychDemos/ApriltagsDemo.m) | AprilTags 마커 추적 데모 | 카메라 영상에서 AprilTag 피듀셜 마커 ID와 3D 자세를 검출·추적하는 데모 |
+| [`PsychDemos/BubbleDemo.m`](PsychDemos/BubbleDemo.m) | 버블(가우시안 창) 시지각 데모 | 마우스/시선 위치 주변만 가우시안 버블 마스크로 노출해 시지각 탐색을 구현하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
