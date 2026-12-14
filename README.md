@@ -145,6 +145,9 @@
 | [`PsychDemos/MultiTouchPinchDemo.m`](PsychDemos/MultiTouchPinchDemo.m) | 멀티터치 핀치 줌 데모 | 두 손가락 핀치/회전 제스처로 이미지 크기와 각도를 실시간 조작하는 데모 |
 | [`PsychDemos/CalDemo.m`](PsychDemos/CalDemo.m) | 디스플레이 캘리브레이션 데모 | 감마 테이블과 분광 복사계 캘리브레이션 데이터를 불러와 색상을 보정·검증하는 데모 |
 | [`PsychDemos/DrawHighQualityUnicodeTextDemo.m`](PsychDemos/DrawHighQualityUnicodeTextDemo.m) | 고품질 유니코드 텍스트 데모 | `DrawFormattedText2` 등 고품질 폰트 렌더러로 다국어 유니코드 텍스트를 그리는 데모 |
+| [`PsychDemos/PanelFitterDemo.m`](PsychDemos/PanelFitterDemo.m) | 패널 피터 스케일링 데모 | `PsychImaging` PanelFitter로 고정 해상도 백버퍼를 디스플레이 패널에 스케일링·매핑하는 데모 |
+| [`PsychDemos/MultiTouchDemo.m`](PsychDemos/MultiTouchDemo.m) | 멀티터치 궤적 데모 | 터치스크린/트랙패드 멀티터치 이벤트를 추적해 실시간 궤적과 ID를 시각화하는 데모 |
+| [`PsychDemos/ContrastModulatedNoiseTheClumsyStyleDemo.m`](PsychDemos/ContrastModulatedNoiseTheClumsyStyleDemo.m) | 대비 변조 노이즈 (전통 방식) | 셰이더 없이 2D 텍스처 합성과 알파 블렌딩으로 대비 변조 노이즈를 구현하는 비교 데모 |
 
 ## 논문 인용 안내 (Citation)
 
