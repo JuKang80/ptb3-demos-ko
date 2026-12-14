@@ -49,3 +49,4 @@
 | [`PsychDemos/DotDemo.m`](PsychDemos/DotDemo.m) | 무작위 점 운동(RDK) | `Screen('DrawDots')`로 원형 조리개 안에서 움직이는 수백 개의 점(dot)을 그리는 데모 |
 | [`PsychDemos/KbQueueDemo.m`](PsychDemos/KbQueueDemo.m) | `KbQueue` 고정밀 키 입력 | `KbQueueCreate`·`KbQueueStart`로 백그라운드에서 놓침 없이 키 입력 이벤트를 수집하는 데모 |
 | [`PsychDemos/PsychTutorials/ImageMixingTutorial.m`](PsychDemos/PsychTutorials/ImageMixingTutorial.m) | 실시간 이미지 합성(`ImageMixing`) | 두 이미지 `Texture`를 `BlendFunction`과 알파 가중치로 실시간 혼합·전환하는 튜토리얼 |
+| [`PsychDemos/PsychExampleExperiments/MinimumMotionExp.m`](PsychDemos/PsychExampleExperiments/MinimumMotionExp.m) | 최소 운동(Minimum Motion) 실험 | 색채 대립 격자의 위상·휘도 균형을 조절해 등휘도점(isoluminance)을 찾는 실험 예제 |
