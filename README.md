@@ -58,3 +58,6 @@
 | [`PsychDemos/GPGPUDemos/GPUFFTMoviePlaybackDemo.m`](PsychDemos/GPGPUDemos/GPUFFTMoviePlaybackDemo.m) | GPU FFT 실시간 동영상 필터링 | 재생 중인 동영상 프레임에 실시간 2D GPU FFT 필터링을 적용하는 데모 |
 | [`PsychDemos/GPGPUDemos/GPUFFTVideoCaptureDemo.m`](PsychDemos/GPGPUDemos/GPUFFTVideoCaptureDemo.m) | GPU FFT 실시간 웹캠 필터링 | 실시간 비디오 캡처 영상에 GPU 기반 2D FFT 필터링을 적용하는 데모 |
 | [`PsychDemos/MovieDemos/Contents.m`](PsychDemos/MovieDemos/Contents.m) | 동영상 데모 목차 | GStreamer 기반 동영상 재생 데모 폴더(`MovieDemos/`) 안내 |
+| [`PsychDemos/MovieDemos/SimpleMovieDemo.m`](PsychDemos/MovieDemos/SimpleMovieDemo.m) | 최소 동영상 재생 | `Screen('OpenMovie')`로 동영상 1편을 열어 재생하는 가장 단순한 데모 |
+| [`PsychDemos/MovieDemos/PlayInterlacedMovieDemo.m`](PsychDemos/MovieDemos/PlayInterlacedMovieDemo.m) | 인터레이스 동영상 디인터레이싱 | GLSL 셰이더로 인터레이스 영상을 실시간 디인터레이싱해 재생하는 데모 |
+| [`PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo2.m`](PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo2.m) | 끊김 없는 연속 동영상 재생 | 여러 동영상을 백그라운드에서 미리 열어 틈 없이(gapless) 연속 재생하는 데모 |
