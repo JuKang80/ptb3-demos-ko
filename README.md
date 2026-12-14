@@ -86,6 +86,10 @@
 | [`PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m`](PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m) | 3D OpenGL 최소 입문 · 지구본 | MOGL로 3D 조명·텍스처 매핑된 회전 지구본을 띄우는 가장 기본적인 3D 입문 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m`](PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m) | 3D 점 구름(`DrawDots3D`) | `moglDrawDots3D`로 수천 개의 3D 점을 입체 투시 투영으로 빠르게 그리는 데모 |
 | [`PsychDemos/PsychExampleExperiments/Contents.m`](PsychDemos/PsychExampleExperiments/Contents.m) | 예제 실험 목차 | 완전한 심리학 실험 구조 예제 폴더(`PsychExampleExperiments/`) 안내 |
+| [`PsychDemos/ErrorCatchDemo.m`](PsychDemos/ErrorCatchDemo.m) | `try-catch` 예외 처리 | 실험 중 오류 발생 시 `sca`로 화면을 안전하게 닫고 오류를 재전달하는 `try-catch` 패턴 데모 |
+| [`PsychDemos/NomogramDemo.m`](PsychDemos/NomogramDemo.m) | 색각 노모그램(Nomogram) 계산 | `PhotopigmentNomogram`으로 시세포 분광 감도 곡선을 계산해 플롯하는 데모 |
+| [`PsychDemos/ImageWarpingDemo.m`](PsychDemos/ImageWarpingDemo.m) | 이미지 와핑(기하학적 왜곡) | 제어점 격자(`CreateUniformGrid`)를 변형해 이미지를 실시간 기하학 왜곡(warping)하는 데모 |
+| [`PsychDemos/ProceduralSquareWaveDemo.m`](PsychDemos/ProceduralSquareWaveDemo.m) | 절차적 사각파(Square-Wave) 격자 | `CreateProceduralSquareWaveGrating`으로 날카로운 경계의 사각파 격자를 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
