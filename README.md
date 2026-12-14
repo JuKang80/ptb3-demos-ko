@@ -64,3 +64,6 @@
 | [`PsychDemos/MovieDemos/PlayDualMoviesDemo.m`](PsychDemos/MovieDemos/PlayDualMoviesDemo.m) | 두 동영상 동시 재생 | 두 개의 동영상 파일을 동시에 열어 나란히 동기화 재생하는 데모 |
 | [`PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo1.m`](PsychDemos/MovieDemos/PlayMoviesWithoutGapDemo1.m) | 끊김 없는 연속 재생 v1 | 단일 화면에서 다음 동영상을 미리 준비해 틈 없이 전환·재생하는 데모 |
 | [`PsychDemos/MovieDemos/DetectionRTInVideoDemo.m`](PsychDemos/MovieDemos/DetectionRTInVideoDemo.m) | 동영상 중 반응시간 측정 | 동영상 재생과 동시에 시각 탐지 자극·키 입력 반응시간을 측정하는 데모 |
+| [`PsychDemos/MovieDemos/LoadMovieIntoTexturesDemo.m`](PsychDemos/MovieDemos/LoadMovieIntoTexturesDemo.m) | 동영상 전체 프레임 Texture 로드 | 동영상의 모든 프레임을 미리 `Texture` 배열로 읽어 둔 뒤 고속 재생하는 데모 |
+| [`PsychDemos/MovieDemos/PlayMoviesDemo.m`](PsychDemos/MovieDemos/PlayMoviesDemo.m) | 다기능 동영상 재생기 | 재생 속도·음량·반복·키보드 탐색 등 동영상 재생 전반을 제어하는 표준 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/Contents.m`](PsychDemos/OpenGL4MatlabDemos/Contents.m) | OpenGL 3D 데모 목차 | MATLAB용 OpenGL(MOGL) 3D 그래픽스 데모 폴더(`OpenGL4MatlabDemos/`) 안내 |
