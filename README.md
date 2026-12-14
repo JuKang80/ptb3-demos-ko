@@ -51,3 +51,7 @@
 | [`PsychDemos/PsychTutorials/ImageMixingTutorial.m`](PsychDemos/PsychTutorials/ImageMixingTutorial.m) | 실시간 이미지 합성(`ImageMixing`) | 두 이미지 `Texture`를 `BlendFunction`과 알파 가중치로 실시간 혼합·전환하는 튜토리얼 |
 | [`PsychDemos/PsychExampleExperiments/MinimumMotionExp.m`](PsychDemos/PsychExampleExperiments/MinimumMotionExp.m) | 최소 운동(Minimum Motion) 실험 | 색채 대립 격자의 위상·휘도 균형을 조절해 등휘도점(isoluminance)을 찾는 실험 예제 |
 | [`PsychDemos/PsychTutorials/AdditiveBlendingForLinearSuperpositionTutorial.m`](PsychDemos/PsychTutorials/AdditiveBlendingForLinearSuperpositionTutorial.m) | 가산 블렌딩 · 선형 중첩 | `GL_ONE, GL_ONE` 가산 블렌딩과 부동소수점 프레임버퍼로 다중 자극을 선형 중첩하는 튜토리얼 |
+| [`PsychDemos/ECVP2013/Contents.m`](PsychDemos/ECVP2013/Contents.m) | ECVP 2013 데모 목차 | ECVP 2013 워크숍 입문 데모 폴더 안내 |
+| [`PsychDemos/OpenEXRImages/Contents.m`](PsychDemos/OpenEXRImages/Contents.m) | OpenEXR HDR 이미지 안내 | OpenEXR 샘플 HDR 이미지 출처 및 라이선스 안내 |
+| [`PsychDemos/GPGPUDemos/Contents.m`](PsychDemos/GPGPUDemos/Contents.m) | GPGPU 데모 목차 | GPU 병렬 연산(GPGPU) 기반 고속 영상처리 데모 폴더 안내 |
+| [`PsychDemos/GPGPUDemos/GPUFFTDemo1.m`](PsychDemos/GPGPUDemos/GPUFFTDemo1.m) | GPU FFT 고속 푸리에 변환 | `PsychGPUControl`과 GLSL 셰이더로 실시간 2D FFT 필터링을 수행하는 데모 |
