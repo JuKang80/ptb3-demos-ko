@@ -114,6 +114,10 @@
 | [`PsychDemos/SimpleImageMixingDemo.m`](PsychDemos/SimpleImageMixingDemo.m) | 단순 이미지 혼합 데모 | 두 이미지를 알파 블렌딩·텍스처 연산으로 간단히 합성하는 데모 |
 | [`PsychDemos/VRHMDDemo.m`](PsychDemos/VRHMDDemo.m) | VR HMD 기본 데모 | `PsychVRHMD`로 가상현실 헤드셋에 스테레오 장면을 렌더링하는 데모 |
 | [`PsychDemos/MandelbrotDemo.m`](PsychDemos/MandelbrotDemo.m) | 망델브로트 셰이더 데모 | GLSL 프래그먼트 셰이더로 망델브로트 집합을 실시간 렌더링하는 데모 |
+| [`PsychDemos/IsomerizationsInDishDemo.m`](PsychDemos/IsomerizationsInDishDemo.m) | 배양 접시 이성질화 데모 | 망막 광수용체 이성질화율 계산을 시연하는 데모 (Psychtoolbox 색각/생물물리 도구) |
+| [`PsychDemos/MinExpEntStairDemo.m`](PsychDemos/MinExpEntStairDemo.m) | 최소 기대 엔트로피 계단법 | 베이지안 적응형 정신물리학 계단법(`MinExpEntStair`) 사용 예제 |
+| [`PsychDemos/VideoOfflineCaptureDemo.m`](PsychDemos/VideoOfflineCaptureDemo.m) | 오프라인 비디오 녹화 데모 | 비디오 캡처 영상을 디스크 동영상 파일로 녹화·저장하는 데모 |
+| [`PsychDemos/ExpandingRingsDemo.m`](PsychDemos/ExpandingRingsDemo.m) | 확장 링 애니메이션 | 시간에 따라 반지름이 커지는 동심원 링을 부드럽게 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
