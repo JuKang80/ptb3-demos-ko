@@ -126,6 +126,10 @@
 | [`PsychDemos/DriftDemo3.m`](PsychDemos/DriftDemo3.m) | 이동 격자 데모 3 | OpenGL 텍스처 래핑과 셰이더/텍스처 좌표 이동으로 이동 사인파 격자를 그리는 데모 |
 | [`PsychDemos/ClutAnimDemo.m`](PsychDemos/ClutAnimDemo.m) | CLUT 색상표 애니메이션 | 하드웨어 감마/CLUT 테이블을 갱신해 색상 순환 애니메이션을 구현하는 데모 |
 | [`PsychDemos/SimpleHDRDemo.m`](PsychDemos/SimpleHDRDemo.m) | 단순 HDR 출력 데모 | `PsychImaging` HDR 파이프라인으로 고동적범위(HDR10/scRGB) 자극을 출력하는 데모 |
+| [`PsychDemos/AudioTunnel3DDemo.m`](PsychDemos/AudioTunnel3DDemo.m) | 3D 오디오 터널 데모 | OpenGL 3D 터널 시각 자극과 OpenAL 3D 공간 음향을 결합한 데모 |
+| [`PsychDemos/AlphaRotateDemo.m`](PsychDemos/AlphaRotateDemo.m) | 알파 회전 격자 데모 | 알파 블렌딩과 회전을 조합해 가보/격자 자극을 겹쳐 그리는 데모 |
+| [`PsychDemos/AudioTunnel3DDemo2.m`](PsychDemos/AudioTunnel3DDemo2.m) | 3D 오디오 터널 데모 2 | `PsychPortAudio`와 OpenGL 3D 터널 시각 자극을 동기화한 공간 음향 데모 |
+| [`PsychDemos/DriftDemo5.m`](PsychDemos/DriftDemo5.m) | 이동 격자 데모 5 | `Screen('DrawTexture')` 두 겹 알파 블렌딩으로 대조도/격자 중첩을 구현하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
