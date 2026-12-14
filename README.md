@@ -130,6 +130,9 @@
 | [`PsychDemos/AlphaRotateDemo.m`](PsychDemos/AlphaRotateDemo.m) | 알파 회전 격자 데모 | 알파 블렌딩과 회전을 조합해 가보/격자 자극을 겹쳐 그리는 데모 |
 | [`PsychDemos/AudioTunnel3DDemo2.m`](PsychDemos/AudioTunnel3DDemo2.m) | 3D 오디오 터널 데모 2 | `PsychPortAudio`와 OpenGL 3D 터널 시각 자극을 동기화한 공간 음향 데모 |
 | [`PsychDemos/DriftDemo5.m`](PsychDemos/DriftDemo5.m) | 이동 격자 데모 5 | `Screen('DrawTexture')` 두 겹 알파 블렌딩으로 대조도/격자 중첩을 구현하는 데모 |
+| [`PsychDemos/VideoCaptureDemo.m`](PsychDemos/VideoCaptureDemo.m) | 실시간 비디오 캡처 데모 | 카메라 라이브 영상을 캡처해 화면에 실시간 재생하고 파라미터를 제어하는 데모 |
+| [`PsychDemos/StereoDemo.m`](PsychDemos/StereoDemo.m) | 스테레오 양안시 데모 | 다양한 스테레오 모드(셔터, 아나글리프, 듀얼 디스플레이 등)로 양안 자극을 제시하는 데모 |
+| [`PsychDemos/DriftDemo6.m`](PsychDemos/DriftDemo6.m) | 이동 격자 데모 6 | 두 개의 독립 회전·이동 사인파 격자를 알파 블렌딩으로 합성해 플레이드 패턴을 만드는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
