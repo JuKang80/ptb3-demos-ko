@@ -136,6 +136,9 @@
 | [`PsychDemos/DKLDemo.m`](PsychDemos/DKLDemo.m) | DKL 색공간 데모 | Derrington-Krauskopf-Lennie(DKL) 색공간 변환과 색대비 자극을 시연하는 데모 |
 | [`PsychDemos/BlurredMipmapDemo.m`](PsychDemos/BlurredMipmapDemo.m) | 밉맵 블러 데모 | OpenGL 밉맵 레벨 선택(`GL_LINEAR_MIPMAP_LINEAR`)으로 이미지 블러를 시연하는 데모 |
 | [`PsychDemos/SimpleVoiceTriggerDemo.m`](PsychDemos/SimpleVoiceTriggerDemo.m) | 단순 음성 트리거 데모 | `PsychPortAudio` 입력 음량 임계값으로 음성 반응 시점(Voice Onset)을 측정하는 데모 |
+| [`PsychDemos/MultiTouchMinimalDemo.m`](PsychDemos/MultiTouchMinimalDemo.m) | 멀티터치 최소 데모 | `TouchQueueCreate`/`TouchEventGet`으로 터치 입력 좌표를 실시간 추적하는 데모 |
+| [`PsychDemos/DotRotDemo.m`](PsychDemos/DotRotDemo.m) | 회전 점 자극 데모 | 동심원 상의 점들이 회전하는 운동 자극을 `DrawDots`로 렌더링하는 데모 |
+| [`PsychDemos/ReceivingTriggerFromSerialPortDemo.m`](PsychDemos/ReceivingTriggerFromSerialPortDemo.m) | 시리얼 포트 트리거 수신 데모 | `IOPort`로 fMRI/외부 장비 시리얼 트리거 신호를 대기·수신하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
