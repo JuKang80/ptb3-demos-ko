@@ -13,3 +13,5 @@
 |---|---|---|
 | [`PsychDemos/GratingDemo.m`](PsychDemos/GratingDemo.m) | 정지 사인파 격자 | `meshgrid` + `sin` + 가우시안 마스크로 정지 격자 1장을 그리는 가장 단순한 데모 |
 | [`PsychDemos/DriftDemo2.m`](PsychDemos/DriftDemo2.m) | 움직이는 격자 · `DrawTexture` 회전 | 1D 텍스처 + `Screen('DrawTexture', ..., angle)` 회전 + 알파 블렌딩 가우시안 마스크 데모 |
+| [`PsychDemos/ECVP2013/HelloWorldDemo.m`](PsychDemos/ECVP2013/HelloWorldDemo.m) | 최소 창 열기 · 텍스트 출력 | `PsychDefaultSetup(2)` + `PsychImaging` 창 생성 + `DrawFormattedText` + `Flip` 최소 입문 데모 |
+| [`PsychDemos/ECVP2013/HelloAlphaDemo.m`](PsychDemos/ECVP2013/HelloAlphaDemo.m) | Alpha 블렌딩 기초 | `Screen('BlendFunction')`으로 RGBA 투명도가 적용된 사각형 3개를 겹쳐 그리는 최소 데모 |
