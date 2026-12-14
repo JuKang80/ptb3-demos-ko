@@ -20,3 +20,7 @@
 | [`PsychDemos/ECVP2013/HelloShapesDemo.m`](PsychDemos/ECVP2013/HelloShapesDemo.m) | 기본 도형 그리기 | 사각형·타원·선·다각형의 채우기 및 테두리 두께·색상을 그리는 입문 데모 |
 | [`PsychDemos/ECVP2013/HelloGaborArrayDemo.m`](PsychDemos/ECVP2013/HelloGaborArrayDemo.m) | 절차적 Gabor 배열 · 고리 배치 | `CreateProceduralGabor`로 고리형 Gabor 배열을 만들고 각기 다른 위상 속도로 움직이는 데모 |
 | [`PsychDemos/AlphaImageDemo/AlphaImageDemo.m`](PsychDemos/AlphaImageDemo/AlphaImageDemo.m) | 가우시안 Alpha 마스크 | 마우스 커서 위치를 따라가며 가우시안 투명도 마스크로 이미지를 가려 보여주는 데모 |
+| [`PsychDemos/PsychTutorials/ImagingVideoCaptureDemo.m`](PsychDemos/PsychTutorials/ImagingVideoCaptureDemo.m) | 실시간 비디오 캡처 · Texture | `Screen('OpenVideoCapture')`로 웹캠 영상을 실시간 캡처해 `Flip` 루프에 표시하는 데모 |
+| [`PsychDemos/PsychTutorials/AlphaImageTutorial.m`](PsychDemos/PsychTutorials/AlphaImageTutorial.m) | Alpha 블렌딩 튜토리얼 | 투명도 마스크·배경·전경 이미지를 `BlendFunction`으로 합성하는 단계별 튜토리얼 |
+| [`PsychDemos/PsychTutorials/PlayDualMoviesTutorial.m`](PsychDemos/PsychTutorials/PlayDualMoviesTutorial.m) | 다중 동영상 재생 | 두 개의 동영상 파일을 동시에 열어 프레임 단위로 동기화 재생하는 튜토리얼 |
+| [`PsychDemos/PsychTutorials/DriftingMaskedGratingTutorial.m`](PsychDemos/PsychTutorials/DriftingMaskedGratingTutorial.m) | 이동 격자 · 마스크 튜토리얼 | 1D/2D 격자와 마스크 `Texture` 조합으로 이동하는 격자 자극을 구현하는 튜토리얼 |
