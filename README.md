@@ -45,3 +45,6 @@
 | [`PsychDemos/BasicSoundInputDemo.m`](PsychDemos/BasicSoundInputDemo.m) | PsychPortAudio 사운드 녹음 | `PsychPortAudio`로 마이크 입력을 저지연 녹음하고 WAV 파일 저장 및 재생하는 데모 |
 | [`PsychDemos/GarboriumDemo.m`](PsychDemos/GarboriumDemo.m) | 대량 절차적 Gabor 무리 | 수백 개의 절차적 Gabor 패치를 한 번의 `DrawTextures` 호출로 실시간 렌더링하는 데모 |
 | [`PsychDemos/KbDemo.m`](PsychDemos/KbDemo.m) | `KbCheck` · `KbWait` 키보드 입력 | `KbName('UnifyKeyNames')`로 키 이름 매핑 후 `KbWait`·`KbCheck`로 반응시간과 키 상태를 측정하는 데모 |
+| [`PsychDemos/ProceduralGaborDemo.m`](PsychDemos/ProceduralGaborDemo.m) | 절차적 Gabor 패치 | `CreateProceduralGabor`로 실시간 변조 가능한 단일 Gabor 자극을 그리는 데모 |
+| [`PsychDemos/DotDemo.m`](PsychDemos/DotDemo.m) | 무작위 점 운동(RDK) | `Screen('DrawDots')`로 원형 조리개 안에서 움직이는 수백 개의 점(dot)을 그리는 데모 |
+| [`PsychDemos/KbQueueDemo.m`](PsychDemos/KbQueueDemo.m) | `KbQueue` 고정밀 키 입력 | `KbQueueCreate`·`KbQueueStart`로 백그라운드에서 놓침 없이 키 입력 이벤트를 수집하는 데모 |
