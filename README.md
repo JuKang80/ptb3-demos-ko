@@ -83,3 +83,6 @@
 | [`PsychDemos/OpenGL4MatlabDemos/FDFDemo.m`](PsychDemos/OpenGL4MatlabDemos/FDFDemo.m) | 3D 점 형태소(Form-from-Motion) | OpenGL 3D 표면 위에 점을 흩뿌려 움직임으로부터 3D 형태를 지각하는 FDF 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/VRHMDDemo1.m`](PsychDemos/OpenGL4MatlabDemos/VRHMDDemo1.m) | VR HMD 3D 양안 렌더링 | `PsychVRHMD`로 가상현실 헤드셋 양안 시차·헤드 트래킹 기반 3D 장면을 렌더링하는 데모 |
 | [`PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m`](PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m) | 3D 메쉬 모핑(`MorphDemo`) | 텍스처 없이 기본 3D 형태 키(key shape)들을 실시간 보간해 변형하는 모핑 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m`](PsychDemos/OpenGL4MatlabDemos/MinimalisticOpenGLDemo.m) | 3D OpenGL 최소 입문 · 지구본 | MOGL로 3D 조명·텍스처 매핑된 회전 지구본을 띄우는 가장 기본적인 3D 입문 데모 |
+| [`PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m`](PsychDemos/OpenGL4MatlabDemos/DrawDots3DDemo.m) | 3D 점 구름(`DrawDots3D`) | `moglDrawDots3D`로 수천 개의 3D 점을 입체 투시 투영으로 빠르게 그리는 데모 |
+| [`PsychDemos/PsychExampleExperiments/Contents.m`](PsychDemos/PsychExampleExperiments/Contents.m) | 예제 실험 목차 | 완전한 심리학 실험 구조 예제 폴더(`PsychExampleExperiments/`) 안내 |
