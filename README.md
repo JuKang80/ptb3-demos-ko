@@ -110,6 +110,10 @@
 | [`PsychDemos/BlurredVideoCaptureDemo.m`](PsychDemos/BlurredVideoCaptureDemo.m) | 블러 비디오 캡처 데모 | 실시간 비디오 캡처 프레임에 셰이더 블러 효과를 적용해 출력하는 데모 |
 | [`PsychDemos/DriftDemo4.m`](PsychDemos/DriftDemo4.m) | 이동 격자 데모 4 | `DrawTexture` 회전·텍스처 좌표 스크롤로 이동 사인파 격자를 그리는 데모 |
 | [`PsychDemos/Contents.m`](PsychDemos/Contents.m) | PsychDemos 목차 | `PsychDemos` 폴더 내 전체 데모 파일 목록과 한 줄 요약 |
+| [`PsychDemos/RaspberryPiGPIODemo.m`](PsychDemos/RaspberryPiGPIODemo.m) | Raspberry Pi GPIO 데모 | Raspberry Pi GPIO/LED 제어와 PTB 타이밍을 연동하는 데모 |
+| [`PsychDemos/SimpleImageMixingDemo.m`](PsychDemos/SimpleImageMixingDemo.m) | 단순 이미지 혼합 데모 | 두 이미지를 알파 블렌딩·텍스처 연산으로 간단히 합성하는 데모 |
+| [`PsychDemos/VRHMDDemo.m`](PsychDemos/VRHMDDemo.m) | VR HMD 기본 데모 | `PsychVRHMD`로 가상현실 헤드셋에 스테레오 장면을 렌더링하는 데모 |
+| [`PsychDemos/MandelbrotDemo.m`](PsychDemos/MandelbrotDemo.m) | 망델브로트 셰이더 데모 | GLSL 프래그먼트 셰이더로 망델브로트 집합을 실시간 렌더링하는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
