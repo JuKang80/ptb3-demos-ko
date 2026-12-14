@@ -42,3 +42,6 @@
 | [`PsychDemos/DrawFormattedTextDemo.m`](PsychDemos/DrawFormattedTextDemo.m) | 서식 텍스트 정렬·줄바꿈 | `DrawFormattedText`로 중앙·좌우 정렬, 자동 줄바꿈, 90도 회전 텍스트를 출력하는 데모 |
 | [`PsychDemos/DrawFormattedText2Demo.m`](PsychDemos/DrawFormattedText2Demo.m) | 리치 서식 텍스트(`DrawFormattedText2`) | HTML 유사 태그로 글꼴·색상·정렬을 섞어 출력하는 `DrawFormattedText2` 데모 |
 | [`PsychDemos/FastMaskedNoiseDemo.m`](PsychDemos/FastMaskedNoiseDemo.m) | 고속 마스크 노이즈 | 고속 노이즈 `Texture` 위에 투명도 마스크를 씌워 원형/가우시안 영역만 보여주는 데모 |
+| [`PsychDemos/BasicSoundInputDemo.m`](PsychDemos/BasicSoundInputDemo.m) | PsychPortAudio 사운드 녹음 | `PsychPortAudio`로 마이크 입력을 저지연 녹음하고 WAV 파일 저장 및 재생하는 데모 |
+| [`PsychDemos/GarboriumDemo.m`](PsychDemos/GarboriumDemo.m) | 대량 절차적 Gabor 무리 | 수백 개의 절차적 Gabor 패치를 한 번의 `DrawTextures` 호출로 실시간 렌더링하는 데모 |
+| [`PsychDemos/KbDemo.m`](PsychDemos/KbDemo.m) | `KbCheck` · `KbWait` 키보드 입력 | `KbName('UnifyKeyNames')`로 키 이름 매핑 후 `KbWait`·`KbCheck`로 반응시간과 키 상태를 측정하는 데모 |
