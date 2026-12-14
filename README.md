@@ -98,6 +98,10 @@
 | [`PsychDemos/BasicSoundChannelHoppingDemo.m`](PsychDemos/BasicSoundChannelHoppingDemo.m) | 다채널 오디오 채널 호핑 | `PsychPortAudio` 다채널 장치에서 지정한 출력 채널로 순차적으로 비프음을 내보내는 데모 |
 | [`PsychDemos/ValetonVanNorrenDemo.m`](PsychDemos/ValetonVanNorrenDemo.m) | Valeton–Van Norren 수용체 모델 | 원추세포 비선형 반응(Valeton & Van Norren) 모델을 계산·시각화하는 데모 |
 | [`PsychDemos/ArcDemo.m`](PsychDemos/ArcDemo.m) | 호(Arc) · 부채꼴 그리기 | `Screen('FillArc')`와 `Screen('FrameArc')`로 다양한 각도·색상의 호와 부채꼴을 그리는 데모 |
+| [`PsychDemos/SadowskiDemo.m`](PsychDemos/SadowskiDemo.m) | 색각 순응 · 사도우스키 착시 | 보색 잔상·색각 순응 효과를 이용한 Sadowski 색채 착시 데모 |
+| [`PsychDemos/ImageUndistortionDemo.m`](PsychDemos/ImageUndistortionDemo.m) | 렌즈·모니터 왜곡 보정 | 미리 측정한 보정 맵으로 이미지의 기하학적 왜곡을 실시간 역보정해 출력하는 데모 |
+| [`PsychDemos/ProceduralSmoothedDiscMaskDemo.m`](PsychDemos/ProceduralSmoothedDiscMaskDemo.m) | 절차적 원형 마스크(Smooth Disc) | `CreateProceduralSmoothedDisc`로 가장자리가 부드러운 원형 마스크 자극을 그리는 데모 |
+| [`PsychDemos/ProceduralSmoothedApertureSineGratingDemo.m`](PsychDemos/ProceduralSmoothedApertureSineGratingDemo.m) | 절차적 부드러운 개구부 사인파 격자 | `CreateProceduralSmoothedApertureSineGrating`으로 원형 개구부가 적용된 격자를 그리는 데모 |
 
 ## 논문 인용 안내 (Citation)
 
