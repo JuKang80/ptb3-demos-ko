@@ -106,6 +106,10 @@
 | [`PsychDemos/DrawManuallyAntiAliasedTextDemo.m`](PsychDemos/DrawManuallyAntiAliasedTextDemo.m) | 수동 안티앨리어싱 텍스트 | 오프스크린/고해상도 렌더링과 다운샘플링으로 수동 안티앨리어싱 텍스트를 그리는 데모 |
 | [`PsychDemos/VideoCaptureToMatlabDemo.m`](PsychDemos/VideoCaptureToMatlabDemo.m) | 비디오 캡처 → MATLAB 배열 | 비디오 캡처 프레임을 MATLAB/Octave 행렬로 가져와 처리하는 데모 |
 | [`PsychDemos/VideoDelayLoopMiniDemo.m`](PsychDemos/VideoDelayLoopMiniDemo.m) | 비디오 지연 루프 미니 데모 | 카메라 입력 영상을 텍스처 링 버퍼로 지연 재생하는 최소 루프 데모 |
+| [`PsychDemos/VignettingCorrectionDemo.m`](PsychDemos/VignettingCorrectionDemo.m) | 비네팅 보정 데모 | `PsychImaging` 비네팅/휘도 균일화 보정 파이프라인 사용 예제 |
+| [`PsychDemos/BlurredVideoCaptureDemo.m`](PsychDemos/BlurredVideoCaptureDemo.m) | 블러 비디오 캡처 데모 | 실시간 비디오 캡처 프레임에 셰이더 블러 효과를 적용해 출력하는 데모 |
+| [`PsychDemos/DriftDemo4.m`](PsychDemos/DriftDemo4.m) | 이동 격자 데모 4 | `DrawTexture` 회전·텍스처 좌표 스크롤로 이동 사인파 격자를 그리는 데모 |
+| [`PsychDemos/Contents.m`](PsychDemos/Contents.m) | PsychDemos 목차 | `PsychDemos` 폴더 내 전체 데모 파일 목록과 한 줄 요약 |
 
 ## 논문 인용 안내 (Citation)
 
