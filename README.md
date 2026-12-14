@@ -27,3 +27,6 @@
 | [`PsychDemos/PsychTutorials/GazeContingentTutorial.m`](PsychDemos/PsychTutorials/GazeContingentTutorial.m) | 시선 연동(Gaze-Contingent) 자극 | 마우스(시선 대용) 위치에 따라 원형 중심와 영역과 주변부 흐림 이미지를 실시간 합성하는 튜토리얼 |
 | [`PsychDemos/PsychExampleExperiments/OldNewRecognition/OldNewRecogExp.m`](PsychDemos/PsychExampleExperiments/OldNewRecognition/OldNewRecogExp.m) | 신구 재인 기억 실험 | 학습(Study)과 검사(Test) 단계로 구성된 전체 인지심리학 재인 실험과 결과 파일 저장 예제 |
 | [`PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m`](PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m) | 뮐러-라이어 착시 측정 | 양끝 화살촉 방향에 따른 선분 길이 지각 착시를 조절법으로 측정·플롯하는 실험 예제 |
+| [`PsychDemos/DrawSomeTextDemo.m`](PsychDemos/DrawSomeTextDemo.m) | 기본 텍스트 출력 | `Screen('DrawText')`와 `DrawFormattedText`로 화면에 다양한 글꼴·색상 텍스트를 그리는 기본 데모 |
+| [`PsychDemos/FontDemo.m`](PsychDemos/FontDemo.m) | 글꼴 목록 · 스타일 설정 | 설치된 글꼴을 확인하고 텍스트 크기·스타일·글꼴을 바꿔 출력하는 데모 |
+| [`PsychDemos/MouseTraceDemo2.m`](PsychDemos/MouseTraceDemo2.m) | 마우스 궤적 그리기 v2 | `GetMouse`로 마우스 좌표를 추적하며 `Screen('DrawLines')`로 부드럽게 선을 그리는 데모 |
