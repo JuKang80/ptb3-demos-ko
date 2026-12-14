@@ -33,3 +33,6 @@
 | [`PsychDemos/MouseTraceDemo.m`](PsychDemos/MouseTraceDemo.m) | 마우스 궤적 그리기 v1 | 마우스를 드래그해 오프스크린 창(`OpenOffscreenWindow`)에 선을 그리는 기본 데모 |
 | [`PsychDemos/MouseMotionRecordingDemo.m`](PsychDemos/MouseMotionRecordingDemo.m) | 마우스 이동 궤적 기록 | 마우스 이동 좌표를 시간과 함께 배열에 기록하고 플롯하는 데모 |
 | [`PsychDemos/LineStippleDemo.m`](PsychDemos/LineStippleDemo.m) | 점선(Line Stipple) 패턴 | `Screen('LineStipple')`로 다양한 점선·파선 패턴을 그리는 데모 |
+| [`PsychDemos/MovingLineDemo.m`](PsychDemos/MovingLineDemo.m) | 이동하는 선 · 수직 동기 | 화면을 가로질러 이동하는 선을 `Flip` 주기에 맞춰 그리는 기본 애니메이션 데모 |
+| [`PsychDemos/BasicSoundOutputDemo.m`](PsychDemos/BasicSoundOutputDemo.m) | PsychPortAudio 사운드 출력 | `PsychPortAudio`로 저지연 삐 소리(beep)를 지정 횟수만큼 반복 재생하는 기본 오디오 데모 |
+| [`PsychDemos/DriftDemo.m`](PsychDemos/DriftDemo.m) | 이동 사인파 격자 v1 | 미리 만든 격자 프레임 `Texture` 배열을 순차 `DrawTexture`로 재생해 움직이는 격자를 보여 주는 데모 |
