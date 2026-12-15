@@ -183,6 +183,9 @@
 | [`PsychDocumentation/SyncTrouble.m`](PsychDocumentation/SyncTrouble.m) | 수직 동기화(Sync) 문제 해결 | VBL 동기화 실패 원인, OS·드라이버별 해결책, 타이밍 테스트 및 디버깅 가이드 |
 | [`PsychDocumentation/MultiDisplaySetups.m`](PsychDocumentation/MultiDisplaySetups.m) | 다중 디스플레이 설정 안내 | 멀티 모니터 환경에서의 자극 제시·타이밍 이슈와 `Screen` 화면 번호 구성 안내 |
 | [`PsychDocumentation/RetinaDisplay.m`](PsychDocumentation/RetinaDisplay.m) | Retina / HiDPI 디스플레이 안내 | macOS Retina 및 고해상도(HiDPI) 디스플레이에서의 픽셀 스케일링·좌표계·`PsychImaging` 설정 가이드 |
+| [`PsychDocumentation/BeampositionQueries.m`](PsychDocumentation/BeampositionQueries.m) | 빔 포지션 쿼리(Beamposition) 안내 | GPU 스캔라인 빔 위치 조회를 통한 VBL 타임스탬프 정밀 측정 원리와 OS·하드웨어별 제약·해결 가이드 |
+| [`PsychDocumentation/VRRSupport.m`](PsychDocumentation/VRRSupport.m) | 가변 주사율(VRR / FreeSync·G-Sync) 안내 | FreeSync/Adaptive Sync/G-Sync 기반 가변 주사율 디스플레이에서의 미세 타이밍 제어 및 설정 가이드 |
+| [`PsychDocumentation/HybridGraphics.m`](PsychDocumentation/HybridGraphics.m) | 하이브리드 그래픽스(Optimus 등) 안내 | 내장·외장 GPU 전환(Optimus/Enduro/Switchable Graphics) 노트북에서의 타이밍·동기화 이슈와 해결 방법 |
 
 ## 논문 인용 안내 (Citation)
 
