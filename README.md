@@ -176,6 +176,14 @@
 | [`PsychDemos/TurnTableDemo.m`](PsychDemos/TurnTableDemo.m) | 턴테이블 3D 회전 자극 데모 | 마우스/자동 회전으로 3D 모델과 광원을 턴테이블처럼 회전시키며 렌더링하는 데모 |
 | [`PsychDemos/HDRViewer.m`](PsychDemos/HDRViewer.m) | HDR 이미지 뷰어 | OpenEXR 등 고동적범위(HDR) 이미지를 불러와 톤매핑·노출·HDR 디스플레이 모드로 감상·분석하는 뷰어 |
 
+## 번역 완료 목록 (`PsychDocumentation/`)
+
+| 파일 | 핵심 주제 | 한 줄 설명 |
+|---|---|---|
+| [`PsychDocumentation/SyncTrouble.m`](PsychDocumentation/SyncTrouble.m) | 수직 동기화(Sync) 문제 해결 | VBL 동기화 실패 원인, OS·드라이버별 해결책, 타이밍 테스트 및 디버깅 가이드 |
+| [`PsychDocumentation/MultiDisplaySetups.m`](PsychDocumentation/MultiDisplaySetups.m) | 다중 디스플레이 설정 안내 | 멀티 모니터 환경에서의 자극 제시·타이밍 이슈와 `Screen` 화면 번호 구성 안내 |
+| [`PsychDocumentation/RetinaDisplay.m`](PsychDocumentation/RetinaDisplay.m) | Retina / HiDPI 디스플레이 안내 | macOS Retina 및 고해상도(HiDPI) 디스플레이에서의 픽셀 스케일링·좌표계·`PsychImaging` 설정 가이드 |
+
 ## 논문 인용 안내 (Citation)
 
 이 저장소의 데모를 학습하거나 연구에 활용한 뒤 논문을 작성하실 때는, Psychtoolbox 공식 안내에 따라 원본 개발팀의 다음 논문을 함께 인용해 주세요.

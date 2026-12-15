@@ -16,9 +16,9 @@ import pathlib
 import re
 import sys
 
-ORIG_ROOT = pathlib.Path("/Users/user/Documents/MATLAB/Psychtoolbox/PsychDemos")
+PTB_ROOT = pathlib.Path("/Users/user/Documents/MATLAB/Psychtoolbox")
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-TRAN_ROOT = REPO_ROOT / "PsychDemos"
+TARGET_DIRS = ["PsychDemos", "PsychDocumentation", "PsychBasic"]
 README_PATH = REPO_ROOT / "README.md"
 
 PRAGMA_RE = re.compile(r"%#ok(?:<[^>]*>)?")
@@ -93,23 +93,29 @@ def parse_matlab(path: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
 
 
 def main() -> int:
-    if not ORIG_ROOT.is_dir():
-        print(f"ERROR: Official PsychDemos not found at {ORIG_ROOT}")
+    if not PTB_ROOT.is_dir():
+        print(f"ERROR: Official Psychtoolbox not found at {PTB_ROOT}")
         return 1
 
     readme_text = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
-    tran_files = sorted(TRAN_ROOT.rglob("*.m"))
-    if not tran_files:
-        print("ERROR: No translated .m files found under PsychDemos/")
+    file_pairs: list[tuple[str, pathlib.Path, pathlib.Path]] = []
+    for folder in TARGET_DIRS:
+        tran_dir = REPO_ROOT / folder
+        orig_dir = PTB_ROOT / folder
+        if not tran_dir.is_dir():
+            continue
+        for tran in sorted(tran_dir.rglob("*.m")):
+            rel = tran.relative_to(tran_dir)
+            file_pairs.append((f"{folder}/{rel.as_posix()}", orig_dir / rel, tran))
+
+    if not file_pairs:
+        print("ERROR: No translated .m files found under target directories")
         return 1
 
     failures = 0
     warnings = 0
 
-    for tran in tran_files:
-        rel = tran.relative_to(TRAN_ROOT)
-        rel_repo = f"PsychDemos/{rel.as_posix()}"
-        orig = ORIG_ROOT / rel
+    for rel_repo, orig, tran in file_pairs:
 
         raw_bytes = tran.read_bytes()
         try:
@@ -161,7 +167,7 @@ def main() -> int:
 
         print(f"OK   [{rel_repo}]: {len(orig_exec)}/{len(tran_exec)} executable lines identical, pragmas={len(tran_pragmas)}")
 
-    print(f"\nSummary: {len(tran_files)} file(s) checked, {failures} failure(s), {warnings} warning(s).")
+    print(f"\nSummary: {len(file_pairs)} file(s) checked, {failures} failure(s), {warnings} warning(s).")
     return 1 if failures else 0
 
 
