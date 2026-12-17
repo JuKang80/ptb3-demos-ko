@@ -186,6 +186,12 @@
 | [`PsychDocumentation/BeampositionQueries.m`](PsychDocumentation/BeampositionQueries.m) | 빔 포지션 쿼리(Beamposition) 안내 | GPU 스캔라인 빔 위치 조회를 통한 VBL 타임스탬프 정밀 측정 원리와 OS·하드웨어별 제약·해결 가이드 |
 | [`PsychDocumentation/VRRSupport.m`](PsychDocumentation/VRRSupport.m) | 가변 주사율(VRR / FreeSync·G-Sync) 안내 | FreeSync/Adaptive Sync/G-Sync 기반 가변 주사율 디스플레이에서의 미세 타이밍 제어 및 설정 가이드 |
 | [`PsychDocumentation/HybridGraphics.m`](PsychDocumentation/HybridGraphics.m) | 하이브리드 그래픽스(Optimus 등) 안내 | 내장·외장 GPU 전환(Optimus/Enduro/Switchable Graphics) 노트북에서의 타이밍·동기화 이슈와 해결 방법 |
+| [`PsychDocumentation/AntiAliasing.m`](PsychDocumentation/AntiAliasing.m) | 안티앨리어싱(Anti-Aliasing) 기법 | `Screen('OpenWindow')`의 `multisample`을 활용한 Multisampling/Supersampling(FSAA) 원리와 성능·메모리 트레이드오프 안내 |
+| [`PsychDocumentation/ConserveVRAMSettings.m`](PsychDocumentation/ConserveVRAMSettings.m) | VRAM 절약·드라이버 워크어라운드 플래그 | `Screen('Preference','ConserveVRAM',mode)`의 비트 플래그별 하드웨어·드라이버 문제 우회 설정과 주의점 안내 |
+| [`PsychDocumentation/Contents.m`](PsychDocumentation/Contents.m) | PsychDocumentation 폴더 목차 | PsychDocumentation 폴더의 도움말 파일과 주제별 문서 안내 |
+| [`PsychDocumentation/DisplayOutputMappings.m`](PsychDocumentation/DisplayOutputMappings.m) | 디스플레이 출력 매핑(crtc·MUX) 안내 | 멀티 디스플레이 환경에서 GPU 출력 커넥터와 crtc 매핑 문제의 원인과 `Screen('Preference','ScreenToHead')` 해결 방법 |
+| [`PsychDocumentation/DrawTextEncodingLocaleSettings.m`](PsychDocumentation/DrawTextEncodingLocaleSettings.m) | 텍스트 인코딩·로캘 설정 | 유니코드/UTF-8 문자열을 `Screen('DrawText')`에 전달하기 위한 인코딩·언어 설정과 데모 코드 |
+| [`PsychDocumentation/DrawTextPlugin.m`](PsychDocumentation/DrawTextPlugin.m) | DrawText 플러그인 텍스트 렌더러 문제 해결 | FreeType-2/FontConfig 기반 `Screen('DrawText')` 플러그인 로더의 OS별 설치·캐시 삭제·문제 해결 안내 |
 
 ## 논문 인용 안내 (Citation)
 
