@@ -198,6 +198,12 @@
 | [`PsychDocumentation/NVision3D.m`](PsychDocumentation/NVision3D.m) | NVidia NVision 스테레오 안경 지원 안내 | USB 셔터 안경(NVision stereo kit)용 `stereomode 1/11` 설정과 Linux `PsychLinuxConfiguration`·`nvstusb` 설정 단계 |
 | [`PsychDocumentation/OpenXR.m`](PsychDocumentation/OpenXR.m) | OpenXR VR/XR 지원 설정 안내 | Psychtoolbox OpenXR 런타임(MonadoXR·SteamVR·OculusVR) 설정, 지원 확장 기능, 시선 추적·타임스탬프 제약 안내 |
 | [`PsychDocumentation/ProceduralShadingAPI.m`](PsychDocumentation/ProceduralShadingAPI.m) | 절차적 셰이딩 API(파라미터·GLSL 속성) 안내 | 절차적 셰이더에 데이터를 전달하는 방법과 `srcRect`·`dstRect`·`modulateColor`·`auxParameters` 등 버텍스 속성 설명 |
+| [`PsychDocumentation/PsychPaidSupportAndServices.m`](PsychDocumentation/PsychPaidSupportAndServices.m) | 유료 지원·커뮤니티 멤버십 안내 | `PsychPaidSupportAndServices` 함수로 유료 지원 멤버십 라이선스 확인과 인증 토큰 생성, Psychtoolbox 후원 배경 설명 |
+| [`PsychDocumentation/PsychtoolboxKernelDriver.m`](PsychDocumentation/PsychtoolboxKernelDriver.m) | PsychtoolboxKernelDriver(OS-X 커널 드라이버) 안내 | macOS용 저수준 커널 확장(kext) 드라이버의 설치·업그레이드·SIP 설정과 GPU별 지원 기능 안내 |
+| [`PsychDocumentation/RaspberryPiSetup.m`](PsychDocumentation/RaspberryPiSetup.m) | RaspberryPi 설정·최적화 안내 | RaspberryPi 2~5에서 RPi OS 설정, Full HD/4K 출력, 오디오·GPIO·H264 재생 최적화 방법 |
+| [`PsychDocumentation/TouchInput.m`](PsychDocumentation/TouchInput.m) | 터치 입력 장치 지원 안내 | Linux X11/Windows에서 터치스크린·터치패드 입력을 위한 `TouchQueue`/`TouchEvent` 함수와 드라이버 설정 안내 |
+| [`PsychDocumentation/UseTheSource.m`](PsychDocumentation/UseTheSource.m) | Psychtoolbox 소스 코드 접근 안내 | GitHub/Git 저장소에서 C 소스 코드(MEX)를 받고 `trunk`/`beta` 브랜치를 이해하는 방법 |
+| [`PsychDocumentation/VideoRecording.m`](PsychDocumentation/VideoRecording.m) | 비디오 녹화 파라미터·코덱 설정 안내 | GStreamer/DC1394 기반 녹화의 고수준·저수준 코덱·비트레이트·프로파일·멀티플렉서 설정 안내 |
 
 ## 논문 인용 안내 (Citation)
 
