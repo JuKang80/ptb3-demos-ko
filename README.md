@@ -192,6 +192,12 @@
 | [`PsychDocumentation/DisplayOutputMappings.m`](PsychDocumentation/DisplayOutputMappings.m) | 디스플레이 출력 매핑(crtc·MUX) 안내 | 멀티 디스플레이 환경에서 GPU 출력 커넥터와 crtc 매핑 문제의 원인과 `Screen('Preference','ScreenToHead')` 해결 방법 |
 | [`PsychDocumentation/DrawTextEncodingLocaleSettings.m`](PsychDocumentation/DrawTextEncodingLocaleSettings.m) | 텍스트 인코딩·로캘 설정 | 유니코드/UTF-8 문자열을 `Screen('DrawText')`에 전달하기 위한 인코딩·언어 설정과 데모 코드 |
 | [`PsychDocumentation/DrawTextPlugin.m`](PsychDocumentation/DrawTextPlugin.m) | DrawText 플러그인 텍스트 렌더러 문제 해결 | FreeType-2/FontConfig 기반 `Screen('DrawText')` 플러그인 로더의 OS별 설치·캐시 삭제·문제 해결 안내 |
+| [`PsychDocumentation/GStreamer.m`](PsychDocumentation/GStreamer.m) | GStreamer 미디어 프레임워크 설치 안내 | 멀티미디어 재생·녹화·캡처와 macOS/Windows 텍스트 렌더링에 필요한 GStreamer 버전·설치·문제 해결 안내 |
+| [`PsychDocumentation/InstallKinect.m`](PsychDocumentation/InstallKinect.m) | Kinect 드라이버 설치 안내 | Windows/Linux/macOS에서 Kinect(OpenKinect·libfreenect) 드라이버 설치와 `InstallKinect` 스크립트 사용법 |
+| [`PsychDocumentation/LinuxGameMode.m`](PsychDocumentation/LinuxGameMode.m) | Linux GameMode 성능 최적화 안내 | `Priority(n)`과 `gamemode` 패키지로 Linux 실시간 성능·CPU/GPU 최적화를 설정하는 방법 |
+| [`PsychDocumentation/NVision3D.m`](PsychDocumentation/NVision3D.m) | NVidia NVision 스테레오 안경 지원 안내 | USB 셔터 안경(NVision stereo kit)용 `stereomode 1/11` 설정과 Linux `PsychLinuxConfiguration`·`nvstusb` 설정 단계 |
+| [`PsychDocumentation/OpenXR.m`](PsychDocumentation/OpenXR.m) | OpenXR VR/XR 지원 설정 안내 | Psychtoolbox OpenXR 런타임(MonadoXR·SteamVR·OculusVR) 설정, 지원 확장 기능, 시선 추적·타임스탬프 제약 안내 |
+| [`PsychDocumentation/ProceduralShadingAPI.m`](PsychDocumentation/ProceduralShadingAPI.m) | 절차적 셰이딩 API(파라미터·GLSL 속성) 안내 | 절차적 셰이더에 데이터를 전달하는 방법과 `srcRect`·`dstRect`·`modulateColor`·`auxParameters` 등 버텍스 속성 설명 |
 
 ## 논문 인용 안내 (Citation)
 
