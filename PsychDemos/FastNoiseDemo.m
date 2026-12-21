@@ -18,7 +18,7 @@ function FastNoiseDemo(numRects, rectSize, scale, syncToVBL, dontclear)
 % 않고 그대로 복제하는데, 무작위 픽셀 값들의 통계적 독립성을 유지하려면
 % 이 방식이 중요합니다!
 %
-% syncToVBL = 1이면 버퍼 스왑(bufferswap)을 수직 동기(vertical retrace)에
+% syncToVBL = 1이면 버퍼 스왑(bufferswap)을 수직 귀선(vertical retrace)에
 % 맞춥니다. 0이면 그리기가 끝나는 즉시 스왑합니다. 0 값은 시스템 전체를
 % 벤치마크할 때 유용합니다. 측정된 프레임 레이트가 모니터 주사율에 제한되지
 % 않기 때문에 루프에 얼마나 여유가 남아 있는지 체감할 수 있습니다.
@@ -59,7 +59,7 @@ if nargin < 3 || isempty(scale)
 end
 
 if nargin < 4 || isempty(syncToVBL)
-    syncToVBL = 1; % 기본값은 수직 동기(vertical retrace)에 맞춥니다.
+    syncToVBL = 1; % 기본값은 수직 귀선(vertical retrace)에 맞춥니다.
 end
 
 if syncToVBL > 0
@@ -138,7 +138,7 @@ try
         end
         
         % 노이즈 패치를 백버퍼에 그리기 완료: 버퍼 스왑을 시작합니다.
-        % 'asyncflag'가 0이면 버퍼 스왑이 수직 동기(vertical retrace)에
+        % 'asyncflag'가 0이면 버퍼 스왑이 수직 귀선(vertical retrace)에
         % 맞춰집니다. 'asyncflag'가 2이면 버퍼 스왑이 즉시 일어납니다.
         % 벤치마크 용도로만 유용합니다!
         Screen('Flip', win, 0, dontclear, asyncflag);

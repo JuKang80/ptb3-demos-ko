@@ -7,9 +7,9 @@ function FastMaskedNoiseDemo(numRects, rectSize, scale)
 % numRects = 프레임마다 생성해서 그릴 무작위 패치의 개수입니다.
 %
 % rectSize = 생성할 무작위 노이즈 이미지의 크기로, 가로세로 각각 rectSize
-%            픽셀입니다. Psychtoolbox 노이즈 Texture의 크기이기도 합니다.
+%            픽셀입니다. Psychtoolbox 노이즈 텍스처의 크기이기도 합니다.
 %
-% scale = 그릴 때 Texture에 적용할 확대/축소 배율입니다. 예를 들어
+% scale = 그릴 때 텍스처에 적용할 확대/축소 배율입니다. 예를 들어
 % scale = 2로 설정하면 입력 노이즈 이미지의 가로·세로 두 배 크기의 이미지를
 % 그리기 위해 각 노이즈 픽셀이 복제됩니다. 이 데모에서는 최근접 이웃
 % 필터(nearest neighbour filter)가 적용됩니다. 즉 픽셀은 쌍선형 필터링되지 않고
@@ -23,8 +23,8 @@ function FastMaskedNoiseDemo(numRects, rectSize, scale)
 % 있습니다.
 %
 % - Aperture를 그리는 것도 거의 공짜입니다. 즉 이 데모는 마스킹이 없는
-% FastNoiseDemo만큼 빠르게 실행됩니다. 최신 그래픽 하드웨어가 Texture 그리기와
-% Alpha 블렌딩에 매우 최적화되어 있기 때문입니다. Aperture Texture는 빠른
+% FastNoiseDemo만큼 빠르게 실행됩니다. 최신 그래픽 하드웨어가 텍스처 그리기와
+% Alpha 블렌딩에 매우 최적화되어 있기 때문입니다. Aperture 텍스처는 빠른
 % 온보드 VRAM(onboard VRAM)에 캐시되어 그리기 속도를 높입니다.
 %
 % - 그리기 속도는 자극 이미지의 특성보다 Matlab이 새로운 무작위 점(dot) 숫자
@@ -83,8 +83,8 @@ try
         dstRect(i,:)=CenterRectOnPoint(objRect * scale, xc, yc);
     end
 
-    % 보기 좋은 Aperture Texture를 만듭니다. 오프스크린 창도 Texture처럼
-    % 쓸 수 있으므로 노이즈 Texture와 정확히 같은 크기 'objRect'의 오프스크린
+    % 보기 좋은 Aperture 텍스처를 만듭니다. 오프스크린 창도 텍스처처럼
+    % 쓸 수 있으므로 노이즈 텍스처와 정확히 같은 크기 'objRect'의 오프스크린
     % 창을 회색 기본 배경으로 엽니다. 이렇게 하면 표준 Screen 그리기 명령으로
     % Aperture를 '그릴' 수 있습니다:
     aperture=Screen('OpenOffscreenwindow', win, 128, objRect);
@@ -106,7 +106,7 @@ try
     Screen('TextStyle', aperture, 1);
     DrawFormattedText(aperture, 'Subliminal\n\nMessage', 'center', 'center', [255 0 0 (255 * 0.5 * rand)]);
     
-    % Alpha 블렌딩을 켭니다. 'aperture' Texture의 Alpha 채널(투명도 채널)이
+    % Alpha 블렌딩을 켭니다. 'aperture' 텍스처의 Alpha 채널(투명도 채널)이
     % 올바르게 사용되도록 해 줍니다. 즉, 프레임버퍼에 새 픽셀을 그릴 때마다
     % 프레임버퍼의 새 색상은 기존 색상 값 dstcolor와 현재 그리는 색상 srccolor의
     % 가중 평균이 됩니다. 그리기 색상의 Alpha 값 srcalpha가 가중치로 사용됩니다:
@@ -116,7 +116,7 @@ try
     % newcolor = srccolor * srcalpha + dstcolor * (1-srcalpha).
     %
     % 이 블렌딩 모드를 사용하면 불투명도가 현재 펜 색상의 Alpha 값(도형 그리기)이나
-    % Texture의 Alpha 채널로 조절되는 반투명 도형이나 Texture 이미지를 그릴 수
+    % 텍스처의 Alpha 채널로 조절되는 반투명 도형이나 텍스처 이미지를 그릴 수
     % 있습니다. Alpha 블렌딩은 여러 방식으로 설정할 수 있습니다. 자세한 내용은
     % help PsychAlphaBlending 또는 help GL_SRC_ALPHA를 참고하세요.
     Screen('BlendFunction', win, GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -124,7 +124,7 @@ try
     % 프레임 카운터를 0으로 초기화합니다.
     count = 0;    
 
-    % 최초 Flip을 수행하고 수직 동기(retrace)에 맞춥니다:
+    % 최초 Flip을 수행하고 수직 귀선(vertical retrace)에 맞춥니다:
     vbl = Screen('Flip', win);
 
     % 표시 루프 시작 시각을 기록합니다:
@@ -139,14 +139,14 @@ try
             % rectSize 노이즈 픽셀 크기이며 각 픽셀은 독립적으로 계산됩니다:
             noiseimg=(50*randn(rectSize, rectSize) + 128);
 
-            % Texture 'tex'로 변환합니다:
+            % 텍스처 'tex'로 변환합니다:
             tex=Screen('MakeTexture', win, noiseimg);
 
-            % 목적지 사각형 'dstRect(i,:)'로 정의된 화면 위치에 Texture를
+            % 목적지 사각형 'dstRect(i,:)'로 정의된 화면 위치에 텍스처를
             % 그립니다. dstRect가 노이즈 이미지 'noiseimg'보다 크면 PTB가
             % 노이즈 이미지를 자동으로 확대합니다. 노이즈 이미지를 그릴 때
             % 'filterMode' 플래그를 0으로 설정합니다. 이렇게 하면 쌍선형 필터가
-            % 꺼지고 표준 최근접 이웃 필터로 대체됩니다. 이는 노이즈 Texture에서
+            % 꺼지고 표준 최근접 이웃 필터로 대체됩니다. 이는 노이즈 텍스처에서
             % 노이즈 픽셀의 통계적 독립성을 유지하는 데 중요합니다! 기본 쌍선형
             % 필터링은 확대를 적용할 때 국소적 상관(local correlations)을 만들어
             % 냅니다:
@@ -157,7 +157,7 @@ try
             % 이미지가 비쳐 보입니다:
             Screen('DrawTexture', win, aperture, [], dstRect(i,:), [], 0);
             
-            % 그리기가 끝나면 노이즈 Texture를 버립니다.
+            % 그리기가 끝나면 노이즈 텍스처를 버립니다.
             Screen('Close', tex);
         end % 다음 노이즈 이미지...
         
@@ -173,15 +173,15 @@ try
         
         % 버퍼 스왑(buffer-swap)을 시작합니다.
         %
-        % 여기서는 'Flip'에 대해 'vbl + 0.5*ifi' 시각 이후의 다음 수직 동기
+        % 여기서는 'Flip'에 대해 'vbl + 0.5*ifi' 시각 이후의 다음 수직 귀선
         % 시점에 스왑하도록 요청합니다. 즉, 마지막으로 자극을 갱신한 뒤 정확히
         % 모니터 주사 간격 1회 뒤가 마감 시한입니다. Flip에 명시적인 마감 시한을
         % 주면 내부의 프레임 누락(skipped frame) 감지가 더 안정적으로 동작합니다.
         % 왜냐하면 올바른 타이밍이 어떠해야 하는지에 대한 단순한 "모델"이 생기기
         % 때문이며, 그렇지 않으면 우리가 원하는 바를 읽어 내려고(즉, 그럴듯하지만
         % 틀릴 수 있는 추측을 하려고) 해야 합니다. PTB는 이 마감 시한을 지키도록
-        % 내부 동작을 최적화하려고도 합니다. 평소처럼 반환되는 vbl 값에는 수직
-        % 동기에 맞춰 버퍼 스왑이 실제로 일어난 시각에 대한 좋은 추정치가
+        % 내부 동작을 최적화하려고도 합니다. 평소처럼 반환되는 vbl 값에는
+        % 수직 귀선에 맞춰 버퍼 스왑이 실제로 일어난 시각에 대한 좋은 추정치가
         % 담깁니다. vbl은 이후 Flip 호출의 기준선이 됩니다.
         vbl = Screen('Flip', win, vbl + 0.5*ifi);
 

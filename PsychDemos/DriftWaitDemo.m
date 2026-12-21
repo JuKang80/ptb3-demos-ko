@@ -54,7 +54,8 @@ try
     % 이 스크립트는 OpenGL 기반 Psychtoolbox 버전에서만 사용할 수 있는
     % Psychtoolbox 명령을 호출합니다. (지금까지는 OS X Psychtoolbox만
     % OpenGL 기반입니다.) OpenGL Psychtoolbox가 없는 컴퓨터에서 이 스크립트를
-    % 실행하려고 하면 AssertOpenGL 명령이 오류 메시지를 출력합니다.
+    % 실행하려고 하면 AssertPsychOpenGL 명령이 오류 메시지를 출력합니다.
+    % [역주] 원문의 AssertPsychOpenGL은 존재하지 않는 함수명이며, 실제로 호출하는 함수는 아래의 AssertOpenGL입니다.
     AssertOpenGL;
 
     % 화면 목록을 가져와 화면 번호가 가장 큰 것을 선택합니다.

@@ -23,7 +23,7 @@ function FastFilteredNoiseDemo(validate, filtertype, rectSize, kwidth, scale, sy
 % 그대로 복제되는데, 무작위 픽셀 값들의 통계적 독립성을 유지하려면 이 점이
 % 중요합니다!
 %
-% syncToVBL = 1이면 버퍼 스왑을 수직 주사선(retrace)에 동기화합니다. 0이면
+% syncToVBL = 1이면 버퍼 스왑을 수직 귀선(vertical retrace)에 동기화합니다. 0이면
 % 그리기가 끝나는 즉시 스왑합니다. 0 값은 시스템 전체의 벤치마크에 유용합니다.
 % 측정된 프레임레이트가 모니터 refresh rate에 제한되지 않으므로, 루프에 아직
 % 얼마만큼의 여유(headroom)가 있는지 느낄 수 있습니다.
@@ -77,7 +77,7 @@ if nargin < 5 || isempty(scale)
 end
 
 if nargin < 6 || isempty(syncToVBL)
-    syncToVBL = 1; % 기본값은 수직 주사선(retrace)에 동기화입니다.
+    syncToVBL = 1; % 기본값은 수직 귀선(vertical retrace)에 동기화입니다.
 end
 
 if syncToVBL > 0
@@ -240,7 +240,7 @@ try
         end
 
         % 백버퍼에 노이즈 패치 그리기를 마쳤습니다. 버퍼 스왑을 시작합니다.
-        % 'asyncflag'가 0이면 버퍼 스왑이 수직 주사선(retrace)에 동기화됩니다.
+        % 'asyncflag'가 0이면 버퍼 스왑이 수직 귀선(vertical retrace)에 동기화됩니다.
         % 'asyncflag'가 2이면 버퍼 스왑이 즉시 일어납니다. 벤치마크에만
         % 유용합니다!
         Screen('Flip', win, 0, dontclear, asyncflag);
