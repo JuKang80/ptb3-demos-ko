@@ -187,15 +187,15 @@ try
     % 배경색으로 초기 디스플레이 상태를 명확히 설정하기 위해 첫 Flip을 수행합니다:
     Screen('Flip', wptr);
     
-    % 비디오 리프레시 간격의 지속 시간을 조회합니다: 엄밀히는 두 Flip 사이의
+    % 화면 주사율(refresh rate) 간격의 지속 시간을 조회합니다: 엄밀히는 두 Flip 사이의
     % 최소 가능 시간 간격이지만, 몇 가지 특수한 프레임 순차 스테레오 설정을
-    % 제외한 모든 설정에서 비디오 리프레시 간격의 지속 시간과 같습니다:
+    % 제외한 모든 설정에서 화면 주사율(refresh rate) 간격의 지속 시간과 같습니다:
     flipinterval = Screen('GetFlipInterval',wptr);
     
     driftratehz = 2      % hz
     ASSUMEDREFRESHRATE = 1/flipinterval %#ok<*NOPRT> % 가정한 refresh rate
     period = 1/driftratehz; % 초
-    nframes = round(ASSUMEDREFRESHRATE*period); % 사이클당 프레임(수직 리트레이스) 수
+    nframes = round(ASSUMEDREFRESHRATE*period); % 사이클당 프레임(수직 귀선) 수
     if mod(ASSUMEDREFRESHRATE,driftratehz)
         warning('Drift period is not a multiple of monitor refresh interval: rounding'); %#ok<*WNTAG> % 매 프레임을 새로 그리면 피할 수 있음
         fprintf('Stipulated drift rate: %f Hz, actual %f Hz\n', driftratehz, 1/(flipinterval*nframes));
@@ -270,7 +270,7 @@ try
         loopcount=0; whichframe=0;
         [xi, yi, button] = GetMouse(wptr);
 
-        % 시행 시작 시 Flip하여 리트레이스와 동기화하고 시행 시작 타임스탬프 'vbl'을 얻습니다:
+        % 시행 시작 시 Flip하여 수직 귀선과 동기화하고 시행 시작 타임스탬프 'vbl'을 얻습니다:
         vbl = Screen('Flip', wptr);
 
         while ~keyisdown && ~any(button) % 키나 마우스 버튼을 누를 때까지 조정 가능한 휘도로 운동을 표시하는 루프: 약 1 msec
@@ -328,7 +328,7 @@ try
                 bphosvals(:,BACKINDEX) = ADAPTRGB(3);
             end
 
-            % 다음 비디오 리프레시에 사용할 CLUT 선택:
+            % 다음 화면 주사(refresh)에 사용할 CLUT 선택:
             currentcols = [rphosvals(whichframe+1,:)'  gphosvals(whichframe+1,:)'  bphosvals(whichframe+1,:)']; % 현재 프레임의 rgb 삼중값 목록
 
             % 타이밍 확인:
@@ -392,7 +392,7 @@ try
                 Screen('LoadNormalizedGammaTable', wptr, currentcols, 2);
             end
             
-            % 다음 디스플레이 수직 리트레이스에 업데이트된 자극 이미지(또는 Bits++
+            % 다음 디스플레이 수직 귀선에 업데이트된 자극 이미지(또는 Bits++
             % CLUT만 갱신된 같은 이미지)를 표시합니다(시각 인자 = []). 다음 draw
             % cycle에서 프레임버퍼를 완전히 덮어쓰므로 Flip 후 프레임버퍼 지우기를
             % 비활성화합니다( == 1):

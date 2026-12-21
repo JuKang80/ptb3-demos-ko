@@ -129,7 +129,7 @@
 %
 %
 % 32768 == kPsychBusyWaitForVBLBeforeBufferSwapRequest
-% 수직 귀선와 동기화된 Screen('Flip')가 요청되고 빔포지션 조회가 지원되는 경우, GPU에 이중 버퍼 교체 요청을 제출하기
+% 수직 귀선과 동기화된 Screen('Flip')가 요청되고 빔포지션 조회가 지원되는 경우, GPU에 이중 버퍼 교체 요청을 제출하기
 % 전에 수직 블랭크 구간(VBL)의 시작을 기다리기 위해 CPU 점유율이 높은 바쁜 대기(스핀 대기) 루프를 사용합니다. 이는 VBL와의
 % 동기화 지원이 심하게 망가진 GPU를 위한 최후의 수단 우회책으로 의도된 것입니다. 현재 알려진 유일한 예는 Apple Leopard
 % 운영체제에서 NVidia Geforce 8000 GPU 이상과 함께 프레임 순차 스테레오 모드로 사용할 때입니다. 이는 매우 높은 CPU
