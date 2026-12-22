@@ -205,6 +205,21 @@
 | [`PsychDocumentation/UseTheSource.m`](PsychDocumentation/UseTheSource.m) | Psychtoolbox 소스 코드 접근 안내 | GitHub/Git 저장소에서 C 소스 코드(MEX)를 받고 `trunk`/`beta` 브랜치를 이해하는 방법 |
 | [`PsychDocumentation/VideoRecording.m`](PsychDocumentation/VideoRecording.m) | 비디오 녹화 파라미터·코덱 설정 안내 | GStreamer/DC1394 기반 녹화의 고수준·저수준 코덱·비트레이트·프로파일·멀티플렉서 설정 안내 |
 
+## 공식 문서 한국어 요약 가이드 (`docs/`)
+
+공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. (Issue #4)
+
+| 파일 | 대상 함수 | 한 줄 설명 |
+|---|---|---|
+| [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` | OS별 고정밀 실시간 시계 조회, 사전 로드 타이밍 조언 및 정밀도 안내 |
+| [`docs/PsychBasic/WaitSecs.md`](docs/PsychBasic/WaitSecs.md) | `WaitSecs` | 구간 대기·`'UntilTime'` 무드리프트 대기·`'YieldSecs'` 호출과 OS별 제약 정리 |
+| [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` | 실시간 스케줄링 우선순위 설정과 OS X·Windows·Linux별 단계·강등·메모리 잠금 주의사항 |
+| [`docs/Screen/Close.md`](docs/Screen/Close.md) | `Screen('Close')` | 온스크린 창·오프스크린 창·텍스처 단일/일괄/선택 해제 동작 정리 |
+| [`docs/Screen/DrawingFinished.md`](docs/Screen/DrawingFinished.md) | `Screen('DrawingFinished')` | `Flip` 전 그리기 완료 힌트, `dontclear` 일치 규칙 및 `sync=1` 측정 주의사항 |
+| [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` | 이미지 행렬→OpenGL 텍스처 변환, `specialFlags`·`floatprecision`·HDR·셰이더 설정 정리 |
+| [`docs/Screen/DrawTexture.md`](docs/Screen/DrawTexture.md) | `Screen('DrawTexture')` | 텍스처 회전·`filterMode` 밉맵 블러·`globalAlpha`/`modulateColor`·셰이더 그리기 안내 |
+| [`docs/Screen/FillRect.md`](docs/Screen/FillRect.md) | `Screen('FillRect')` | 단일/다중 사각형 채우기 행렬 형식과 전체 창 지우기 시 `Flip` 배경색 갱신 효과 |
+
 ## 논문 인용 안내 (Citation)
 
 이 저장소의 데모를 학습하거나 연구에 활용한 뒤 논문을 작성하실 때는, Psychtoolbox 공식 안내에 따라 원본 개발팀의 다음 논문을 함께 인용해 주세요.
