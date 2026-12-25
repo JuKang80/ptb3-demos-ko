@@ -1,0 +1,11 @@
+# PsychOpenXR('SetTimeWarp') — TimeWarp 모드 조회·설정 (deprecated, 아무 동작 안 함)
+
+- 원문: https://psychtoolbox.org/docs/PsychOpenXR
+- 확인 날짜: 2026-12-24
+- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+
+`oldSetting = PsychOpenXR('SetTimeWarp', hmd [, enable]);`
+
+'TimeWarp' 모드의 이전 설정을 `oldSetting`으로 반환하고, 선택적으로 `enable` 파라미터를 1이나 0으로 지정해 모드를 켜거나 꺼요.
+
+Deprecated: 이 함수는 아무 동작도 하지 않아요. PsychVRHMD와의 (하위) 호환을 위해서만 존재해요.
