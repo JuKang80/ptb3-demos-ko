@@ -1,0 +1,15 @@
+# alGetListener3f — OpenAL alGetListener3f 인터페이스
+
+- 원문: https://psychtoolbox.org/docs/alGetListener3f
+- 확인 날짜: 2026-12-25
+- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+
+MOAL wrap 폴더의 함수로, OpenAL 함수 alGetListener3f에 대한 인터페이스예요.
+
+사용법: `[ value1, value2, value3 ] = alGetListener3f( param )`
+
+원문은 C 함수를 `void alGetListener3f(ALenum`까지만 적고 잘려 있어요.
+
+[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+
+파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetListener3f.m`예요.
