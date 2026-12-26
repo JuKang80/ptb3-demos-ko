@@ -1,6 +1,6 @@
 # EyelinkShortDemos — 짧은 Eyelink 데모 폴더 안내
 
-- 원문: http://psychtoolbox.org/docs/EyelinkToolbox (메인 페이지 폴더 설명)
+- 원문: https://psychtoolbox.org/docs/EyelinkToolbox (메인 페이지 폴더 설명)
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
 

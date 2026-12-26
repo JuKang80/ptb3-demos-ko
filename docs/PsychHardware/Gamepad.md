@@ -1,6 +1,6 @@
 # Gamepad — USB 게임 컨트롤러 상태 읽기
 
-- 원문: http://psychtoolbox.org/docs/Gamepad
+- 원문: https://psychtoolbox.org/docs/Gamepad
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
 

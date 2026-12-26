@@ -1,6 +1,6 @@
 # EyelinkBasicLegacy — 경고용으로 남긴 구식 기능 폴더
 
-- 원문: http://psychtoolbox.org/docs/EyelinkBasic (EyelinkBasic 목록 설명 기준, 단독 페이지는 404로 확인)
+- 원문: https://psychtoolbox.org/docs/EyelinkBasic (EyelinkBasic 목록 설명 기준, 단독 페이지는 404로 확인)
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (목록 설명 전체를 재구성)
 

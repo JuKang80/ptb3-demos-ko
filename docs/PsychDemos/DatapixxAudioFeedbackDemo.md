@@ -1,6 +1,6 @@
 # DatapixxAudioFeedbackDemo — Datapixx 마이크 입력 피드백 예제
 
-- 원문: http://psychtoolbox.org/docs/Datapixx-SetMicrophoneSchedule (하위 명령 페이지의 예제 언급 기준, 단독 페이지 404 확인)
+- 원문: https://psychtoolbox.org/docs/Datapixx-SetMicrophoneSchedule (하위 명령 페이지의 예제 언급 기준, 단독 페이지 404 확인)
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (언급 맥락을 설명으로 재구성)
 

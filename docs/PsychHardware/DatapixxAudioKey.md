@@ -1,6 +1,6 @@
 # DatapixxAudioKey — DataPixx 오디오 키/보이스 키 (프로토타입)
 
-- 원문: http://psychtoolbox.org/docs/DatapixxAudioKey
+- 원문: https://psychtoolbox.org/docs/DatapixxAudioKey
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (하위 명령 핵심 전부)
 

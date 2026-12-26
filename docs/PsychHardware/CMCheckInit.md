@@ -1,6 +1,6 @@
 # CMCheckInit — 색 측정기 초기화
 
-- 원문: http://psychtoolbox.org/docs/CMCheckInit
+- 원문: https://psychtoolbox.org/docs/CMCheckInit
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (변경 이력은 생략)
 

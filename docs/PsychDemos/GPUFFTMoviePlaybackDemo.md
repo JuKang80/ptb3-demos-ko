@@ -1,6 +1,6 @@
 # GPUFFTMoviePlaybackDemo — GPGPU 2D-FFT 라이브 무비 필터링 데모
 
-- 원문: http://psychtoolbox.org/docs/GPUFFTMoviePlaybackDemo
+- 원문: https://psychtoolbox.org/docs/GPUFFTMoviePlaybackDemo
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문
 

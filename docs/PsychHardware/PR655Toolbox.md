@@ -1,6 +1,6 @@
 # PR655Toolbox — PR655 색도계와 통신
 
-- 원문: http://psychtoolbox.org/docs/PsychHardware
+- 원문: https://psychtoolbox.org/docs/PsychHardware
 - 확인 날짜: 2026-12-25
 - 번역 범위: PsychHardware 목록 설명 (단독 페이지는 2026-12-25 확인 시 404, 세부 함수 목록 미확인)
 

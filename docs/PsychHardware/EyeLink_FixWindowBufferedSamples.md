@@ -1,6 +1,6 @@
 # EyeLink_FixWindowBufferedSamples — 버퍼 샘플로 고정 창 판정 데모
 
-- 원문: http://psychtoolbox.org/docs/EyeLink_FixWindowBufferedSamples
+- 원문: https://psychtoolbox.org/docs/EyeLink_FixWindowBufferedSamples
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (이벤트·샘플 필드 목록 포함)
 

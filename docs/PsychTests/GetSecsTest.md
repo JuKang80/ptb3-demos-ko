@@ -22,7 +22,7 @@ GetSecsTest([n=100000])
 
 2007년 11월 26일 'beta' 이후 PTB 릴리스부터 PTB는 타이머 문제를 더 찾기 위한 런타임 확인 몇 가지도 수행해요. 이 확인은 스크립트가 실행되는 동안 항상 수행되므로, 스크립트 실행 중 Matlab 프롬프트에 타이머 문제에 대한 "CRITICAL-WARNING" 메시지가 보이면 진지하게 받아들이라고 해요.
 
-시계 문제가 있을 수 있는 시스템 구성, 배경 정보, 문제 해결 팁에 대한 더 많은(최신) 정보는 Psychtoolbox Wiki FAQ 절, 특히 http://psychtoolbox.org/wikka.php?wakka=FaqGetSecsTestFails 를 방문하라고 해요.
+시계 문제가 있을 수 있는 시스템 구성, 배경 정보, 문제 해결 팁에 대한 더 많은(최신) 정보는 Psychtoolbox Wiki FAQ 절, 특히 https://psychtoolbox.org/wikka.php?wakka=FaqGetSecsTestFails 를 방문하라고 해요.
 
 참고로 현재 최근 Linux 배포판을 실행하는 PC 하드웨어나 MacOS/X를 실행하는 Apple Macintosh 컴퓨터에는 타이머와 시계에 알려진 문제가 없다고 해요. 그래서 이 테스트의 첫 버전은 MS-Windows만을 대상으로 해요.
 

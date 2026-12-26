@@ -1,6 +1,6 @@
 # EyeLink_BufferedEndSacEvents — 버퍼 도약 종료 이벤트 데모
 
-- 원문: http://psychtoolbox.org/docs/EyeLink_BufferedEndSacEvents
+- 원문: https://psychtoolbox.org/docs/EyeLink_BufferedEndSacEvents
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (이벤트·샘플 필드 목록 포함)
 

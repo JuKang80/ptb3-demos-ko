@@ -1,6 +1,6 @@
 # BitsPlusIdentityClutTest — Bits+/Bits#·VPixx 신호 전송 테스트
 
-- 원문: http://psychtoolbox.org/docs/BitsPlusIdentityClutTest
+- 원문: https://psychtoolbox.org/docs/BitsPlusIdentityClutTest
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (사용법·테스트 절차·부분 성공 증상 포함)
 

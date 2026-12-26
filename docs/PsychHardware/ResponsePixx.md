@@ -1,6 +1,6 @@
 # ResponsePixx — ResponsePixx 반응 버튼 박스 제어
 
-- 원문: http://psychtoolbox.org/docs/ResponsePixx
+- 원문: https://psychtoolbox.org/docs/ResponsePixx
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (하위 명령 핵심 전부)
 

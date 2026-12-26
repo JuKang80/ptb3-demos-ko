@@ -1,6 +1,6 @@
 # UtahTeapotDemo — MATLAB-OpenGL 툴박스 사용 데모
 
-- 원문: http://psychtoolbox.org/docs/UtahTeapotDemo
+- 원문: https://psychtoolbox.org/docs/UtahTeapotDemo
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문
 

@@ -1,6 +1,6 @@
 # PsychHID('USBControlTransfer') — USB 컨트롤 전송
 
-- 원문: http://psychtoolbox.org/docs/PsychHID-USBControlTransfer
+- 원문: https://psychtoolbox.org/docs/PsychHID-USBControlTransfer
 - 확인 날짜: 2026-12-23
 - 번역 범위: 전문 (핵심 전부)
 

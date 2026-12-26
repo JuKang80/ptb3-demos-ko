@@ -1,6 +1,6 @@
 # EyelinkCleanupHelper — 문자 출력 복원 도우미
 
-- 원문: http://psychtoolbox.org/docs/EyelinkCleanupHelper
+- 원문: https://psychtoolbox.org/docs/EyelinkCleanupHelper
 - 확인 날짜: 2026-12-24
 - 번역 범위: 전문 (원문 본문이 한 줄 주석뿐이에요)
 

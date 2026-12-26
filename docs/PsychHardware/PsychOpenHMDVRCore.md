@@ -1,6 +1,6 @@
 # PsychOpenHMDVRCore — OpenHMD 지원 VR 하드웨어 드라이버
 
-- 원문: http://psychtoolbox.org/docs/PsychOpenHMDVRCore
+- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (사용법 목록 전부)
 

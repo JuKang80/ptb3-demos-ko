@@ -1,6 +1,6 @@
 # DaqCalls — Daq 툴박스 함수별 호출 예시 목록
 
-- 원문: http://psychtoolbox.org/docs/DaqCalls
+- 원문: https://psychtoolbox.org/docs/DaqCalls
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (함수 목록과 동작 여부는 원문 표기 그대로)
 

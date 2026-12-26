@@ -1,6 +1,6 @@
 # PsychHID('RawState') — HID 요소의 원시 상태
 
-- 원문: https://psychtoolbox.org/docs/PsychHID (사용법), http://psychtoolbox.org/docs/PsychHID-CalibratedState (RawState 설명)
+- 원문: https://psychtoolbox.org/docs/PsychHID (사용법), https://psychtoolbox.org/docs/PsychHID-CalibratedState (RawState 설명)
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌 (단독 페이지는 이번 실행 검색에서 직접 회수되지 않아 개요 사용법과 CalibratedState 설명으로 재구성, 단독 페이지 본문은 미확인)
 

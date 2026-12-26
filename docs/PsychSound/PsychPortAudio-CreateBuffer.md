@@ -1,6 +1,6 @@
 # PsychPortAudio('CreateBuffer') — 동적 오디오 재생 버퍼 만들기
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-CreateBuffer
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-CreateBuffer
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성
 

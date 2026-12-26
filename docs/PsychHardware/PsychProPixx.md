@@ -1,6 +1,6 @@
 # PsychProPixx — ProPixx 고속 표시 모드 (실험적)
 
-- 원문: http://psychtoolbox.org/docs/PsychProPixx
+- 원문: https://psychtoolbox.org/docs/PsychProPixx
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (하위 명령 핵심 전부)
 

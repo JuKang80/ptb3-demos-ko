@@ -1,6 +1,6 @@
 # PsychHID('KbTriggerWait') — 트리거 키 누름 기다리기 (직접 호출 금지)
 
-- 원문: http://psychtoolbox.org/docs/PsychHID-KbTriggerWait
+- 원문: https://psychtoolbox.org/docs/PsychHID-KbTriggerWait
 - 확인 날짜: 2026-12-23
 - 번역 범위: 전문 (짧은 문서라 핵심 전부)
 

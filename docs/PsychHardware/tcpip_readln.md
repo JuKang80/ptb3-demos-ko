@@ -1,6 +1,6 @@
 # tcpip_readln — 개행으로 끝나는 한 줄 읽기
 
-- 원문: http://psychtoolbox.org/docs/tcpip_readln
+- 원문: https://psychtoolbox.org/docs/tcpip_readln
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성
 

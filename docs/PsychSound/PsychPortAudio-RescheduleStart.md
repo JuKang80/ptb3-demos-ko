@@ -1,6 +1,6 @@
 # PsychPortAudio('RescheduleStart') — 예약된 시작 시각 바꾸기
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-RescheduleStart
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-RescheduleStart
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
 

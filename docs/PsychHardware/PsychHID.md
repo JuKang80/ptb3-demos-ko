@@ -27,7 +27,7 @@ Screen처럼 내장 도움말이 있어요. MATLAB 명령줄에 `PsychHID`를 �
 예로 `numberOfDevices = PsychHID('NumDevices')`는 컴퓨터에 연결된 USB HID 장치 수를 반환해요. 원문은 "Return the the number…"라고 적어요.
 [역주] "the"가 두 번 겹친 원문 오타예요.
 
-NumDevices 단독 공식 페이지는 2026-12-23 확인 시 404였어요. 그래서 단독 번역 파일은 만들지 않고 이 개요에 사용법만 남겨요. 그 밖의 하위 명령 단독 페이지 존재 여부는 미확인이에요.
+NumDevices 단독 공식 페이지는 2026-12-23 확인 시 404였어요. 이 개요의 사용법 예시를 정리한 별도 요약 문서(`PsychHID-NumDevices.md`)를 함께 참고할 수 있으며, 그 밖의 하위 명령 단독 페이지 존재 여부는 미확인이에요.
 
 ## 배경
 

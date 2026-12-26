@@ -1,6 +1,6 @@
 # PsychKinectCore('SetBaseCalibration') — 카메라 보정 행렬 설정·조회
 
-- 원문: http://psychtoolbox.org/docs/PsychKinectCore-SetBaseCalibration
+- 원문: https://psychtoolbox.org/docs/PsychKinectCore-SetBaseCalibration
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
 

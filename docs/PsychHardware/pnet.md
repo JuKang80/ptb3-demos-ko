@@ -1,6 +1,6 @@
 # pnet — MATLAB TCP·UDP 통신 IO 함수
 
-- 원문: http://psychtoolbox.org/docs/pnet
+- 원문: https://psychtoolbox.org/docs/pnet
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (TCP·UDP 명령 전체 요지)
 

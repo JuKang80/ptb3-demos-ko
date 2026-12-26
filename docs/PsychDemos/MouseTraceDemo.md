@@ -6,6 +6,6 @@
 
 `MouseTraceDemo`
 
-마우스로 곡선을 그리는 PsychDemos 데모예요. PsychDemos 목록 설명으로는 화면에서 마우스를 추적해 윤곽을 그리는 데모예요. 관련 항목은 PsychDemos, MouseTraceDemo2, GetMouse예요. 호출 구문의 인자는 원문에 없어 미확인예요.
+마우스로 곡선을 그리는 PsychDemos 데모예요. PsychDemos 목록 설명으로는 화면에서 마우스를 추적해 윤곽을 그리는 데모예요. 관련 항목은 PsychDemos, MouseTraceDemo2, GetMouse예요. 호출 구문의 인자는 원문에 없어 미확인이에요.
 
 파일 위치는 `Psychtoolbox/PsychDemos/MouseTraceDemo.m`이에요.

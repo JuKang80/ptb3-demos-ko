@@ -1,6 +1,6 @@
 # Minolta Toolbox — Minolta LS-110 휘도계 데이터 읽기
 
-- 원문: http://psychtoolbox.org/docs/PsychHardware
+- 원문: https://psychtoolbox.org/docs/PsychHardware
 - 확인 날짜: 2026-12-25
 - 번역 범위: PsychHardware 목록의 Minolta Toolbox 절 (단독 페이지 미확인)
 

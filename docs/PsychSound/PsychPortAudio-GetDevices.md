@@ -1,6 +1,6 @@
 # PsychPortAudio('GetDevices') — 사용 가능한 오디오 장치 목록
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-GetDevices
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-GetDevices
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
 

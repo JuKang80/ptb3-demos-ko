@@ -1,6 +1,6 @@
 # tcpip_read — tcpip 연결에서 바이트·원소 읽기
 
-- 원문: http://psychtoolbox.org/docs/tcpip_read
+- 원문: https://psychtoolbox.org/docs/tcpip_read
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (예시 포함)
 

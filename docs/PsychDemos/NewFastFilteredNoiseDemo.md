@@ -1,6 +1,6 @@
 # NewFastFilteredNoiseDemo — GLSL 셰이더로 노이즈 패치 만들고 거르기
 
-- 원문: http://psychtoolbox.org/docs/NewFastFilteredNoiseDemo
+- 원문: https://psychtoolbox.org/docs/NewFastFilteredNoiseDemo
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌
 

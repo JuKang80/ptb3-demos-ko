@@ -1,6 +1,6 @@
 # SoundTrigger — PsychSound 녹음·캡처 기본 테스트·데모 (PsychObsolete)
 
-- 원문: http://psychtoolbox.org/docs/SoundTrigger
+- 원문: https://psychtoolbox.org/docs/SoundTrigger
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌
 

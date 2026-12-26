@@ -1,6 +1,6 @@
 # EyelinkSounds — EyelinkToolbox 소리 폴더
 
-- 원문: http://psychtoolbox.org/docs/eyelinktoolboxchangelog (변경 이력의 폴더 이름 언급 기준, 단독 페이지는 404로 확인)
+- 원문: https://psychtoolbox.org/docs/eyelinktoolboxchangelog (변경 이력의 폴더 이름 언급 기준, 단독 페이지는 404로 확인)
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (언급 부분 재구성)
 
