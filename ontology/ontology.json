@@ -2,23 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "generator": "scripts/build_ontology.py",
-    "docs_parsed": 1420,
+    "docs_parsed": 1495,
     "demos_parsed": 160,
     "cooccurrence_min_count": 5,
     "variant": "full"
   },
   "stats": {
-    "node_count": 1448,
-    "edge_count": 1895,
+    "node_count": 1525,
+    "edge_count": 2131,
     "nodes_by_type": {
-      "concept": 12,
-      "function": 1420,
+      "concept": 13,
+      "function": 1495,
       "goal": 6,
-      "pitfall": 10
+      "pitfall": 11
     },
     "nodes_by_tier": {
-      "archive": 1372,
-      "core": 76
+      "archive": 1435,
+      "core": 90
     },
     "functions_by_category": {
       "General": 3,
@@ -26,19 +26,22 @@
       "PsychContributed": 21,
       "PsychDemos": 160,
       "PsychHardware": 862,
+      "PsychOneliners": 16,
+      "PsychProbability": 32,
+      "PsychRects": 27,
       "PsychSound": 113,
       "PsychTests": 80,
       "Screen": 109
     },
     "edges_by_type": {
-      "alternative_to": 5,
-      "belongs_to_goal": 53,
-      "causes_pitfall": 17,
+      "alternative_to": 6,
+      "belongs_to_goal": 70,
+      "causes_pitfall": 19,
       "co_occurs_in_demos": 925,
-      "illustrates_concept": 56,
-      "paired_with": 15,
-      "requires": 13,
-      "see_also": 811
+      "illustrates_concept": 70,
+      "paired_with": 27,
+      "requires": 15,
+      "see_also": 999
     }
   },
   "nodes": [
@@ -150,7 +153,7 @@
       "id": "concept:os-scheduling",
       "type": "concept",
       "title": "프로세스 우선순위와 실시간 스케줄링",
-      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙.",
+      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 애매한 동작이 발생할 수 있어 실기 검증이 필수다.",
       "tier": "core"
     },
     {
@@ -172,6 +175,13 @@
       "type": "concept",
       "title": "텍스처 업로드와 GPU 렌더링",
       "summary": "MATLAB 이미지 행렬을 GPU 텍스처로 미리 올려두고 시행 루프 안에서 빠르게 회전·크기 조절하며 그리는 구조.",
+      "tier": "core"
+    },
+    {
+      "id": "concept:trial-randomization",
+      "type": "concept",
+      "title": "시행 순서 무작위화와 조건 섞기",
+      "summary": "실험 조건표나 자극 목록을 Shuffle 등으로 무작위 재배열해 순서 효과를 통제하고 재현 가능하게 기록하는 설계 원칙.",
       "tier": "core"
     },
     {
@@ -223,6 +233,14 @@
       "tier": "core"
     },
     {
+      "id": "pitfall:priority-external-device",
+      "type": "pitfall",
+      "title": "Priority 상향 시 외부 장치 드라이버·I/O 충돌 및 OS별 동작 편차",
+      "summary": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 사용할 때 Priority/MaxPriority 설정이 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있으므로 반드시 실제 장비 환경에서 실기 검증해야 한다.",
+      "severity": "high",
+      "tier": "core"
+    },
+    {
       "id": "pitfall:sync-failure",
       "type": "pitfall",
       "title": "Sync Failure (수직 귀선 동기화 테스트 실패)",
@@ -267,6 +285,34 @@
       "official_url": "https://psychtoolbox.org/docs/AssertOpenGL",
       "demo_count": 77,
       "beginner_role": "OpenGL 기반 PTB-3 환경 여부를 스크립트 시작 시 검증"
+    },
+    {
+      "id": "fn:BlackIndex",
+      "type": "function",
+      "tier": "core",
+      "title": "BlackIndex",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "BlackIndex는 현재 화면 색 깊이(screen depth)의 표준 색상 룩업 테이블(CLUT)을 가정했을 때 검은색을 만들어 내는 색상 값(CLUT 인덱스)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/BlackIndex.md",
+      "official_url": "https://psychtoolbox.org/docs/BlackIndex",
+      "demo_count": 0,
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 검은색 값(0) 조회"
+    },
+    {
+      "id": "fn:CenterRectOnPointd",
+      "type": "function",
+      "tier": "core",
+      "title": "CenterRectOnPointd",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "CenterRectOnPointd는 사각형(rect)의 중심이 지정한 (x, y) 좌표에 오도록 평행 이동하며, 정수 픽셀로 반올림하지 않고 부동소수점(floating point) 좌표를 그대로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/CenterRectOnPointd.md",
+      "official_url": "https://psychtoolbox.org/docs/CenterRectOnPointd",
+      "demo_count": 0,
+      "beginner_role": "사각형 자극의 중심을 (x, y) 좌표에 부동소수점 정밀도로 배치"
     },
     {
       "id": "fn:DrawFormattedText",
@@ -323,6 +369,20 @@
       "official_url": "https://psychtoolbox.org/docs/HideCursor",
       "demo_count": 35,
       "beginner_role": "실험 진행 중 화면에서 마우스 커서 숨기기"
+    },
+    {
+      "id": "fn:IsInRect",
+      "type": "function",
+      "tier": "core",
+      "title": "IsInRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "IsInRect는 좌표 (x, y)가 지정한 사각형 rect 내부에 위치하는지 판별하는 함수입니다.",
+      "doc_path": "docs/PsychRects/IsInRect.md",
+      "official_url": "https://psychtoolbox.org/docs/IsInRect",
+      "demo_count": 0,
+      "beginner_role": "마우스 클릭·시선 좌표 (x, y)가 자극 영역(rect) 내부인지 판정"
     },
     {
       "id": "fn:KbCheck",
@@ -465,6 +525,20 @@
       "beginner_role": "참가자 키 입력이 MATLAB 명령 창으로 전달되지 않도록 차단·복원"
     },
     {
+      "id": "fn:MakeBeep",
+      "type": "function",
+      "tier": "core",
+      "title": "MakeBeep",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "MakeBeep은 지정한 주파수(freq, Hz)와 지속 시간(duration, 초)의 순음(pure tone) 비프음 파형 배열을 생성하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/MakeBeep.md",
+      "official_url": "https://psychtoolbox.org/docs/MakeBeep",
+      "demo_count": 0,
+      "beginner_role": "지정 주파수·길이·샘플링 레이트의 순음 비프 파형 배열 생성"
+    },
+    {
       "id": "fn:MaxPriority",
       "type": "function",
       "tier": "core",
@@ -479,6 +553,20 @@
       "beginner_role": "현재 창과 환경에서 안전한 최대 우선순위 수준 조회"
     },
     {
+      "id": "fn:OffsetRect",
+      "type": "function",
+      "tier": "core",
+      "title": "OffsetRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "OffsetRect는 사각형(oldRect)을 지정한 가로 이동량 x와 세로 이동량 y만큼 평행 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/OffsetRect.md",
+      "official_url": "https://psychtoolbox.org/docs/OffsetRect",
+      "demo_count": 0,
+      "beginner_role": "사각형 또는 사각형 배열을 지정한 (dx, dy)만큼 평행 이동"
+    },
+    {
       "id": "fn:Priority",
       "type": "function",
       "tier": "core",
@@ -491,6 +579,20 @@
       "official_url": "https://psychtoolbox.org/docs/Priority",
       "demo_count": 20,
       "beginner_role": "실험 중 프로세스 실행 우선순위를 높여 타이밍 지터 완화"
+    },
+    {
+      "id": "fn:PsychDefaultSetup",
+      "type": "function",
+      "tier": "core",
+      "title": "PsychDefaultSetup",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "PsychDefaultSetup은 Psychtoolbox 실험 스크립트 맨 앞에서 반복적으로 작성하던 기본 초기화(boilerplate) 작업을 지정한 수준(featureLevel)에 따라 한 번에 수행해 주는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/PsychDefaultSetup.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychDefaultSetup",
+      "demo_count": 0,
+      "beginner_role": "AssertOpenGL·UnifyKeyNames·0~1 색상 범위 초기화를 featureLevel로 일괄 설정"
     },
     {
       "id": "fn:PsychImaging",
@@ -575,6 +677,20 @@
       "official_url": "https://psychtoolbox.org/docs/PsychPortAudio-Stop",
       "demo_count": 9,
       "beginner_role": "진행 중인 오디오 재생을 정지하고 종료 타임스탬프 수집"
+    },
+    {
+      "id": "fn:RectCenter",
+      "type": "function",
+      "tier": "core",
+      "title": "RectCenter",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectCenter는 사각형(rect)의 중심에 가장 가까운 정수 좌표 [x, y]를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectCenter.md",
+      "official_url": "https://psychtoolbox.org/docs/RectCenter",
+      "demo_count": 0,
+      "beginner_role": "열린 창이나 사각형 영역의 정중앙 좌표 [xCenter, yCenter] 계산"
     },
     {
       "id": "fn:RestrictKeysForKbCheck",
@@ -829,6 +945,20 @@
       "beginner_role": "지시문·텍스트 자극의 글자 크기 설정"
     },
     {
+      "id": "fn:SetRect",
+      "type": "function",
+      "tier": "core",
+      "title": "SetRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "SetRect는 지정한 네 경계 좌표(left, top, right, bottom)로 Psychtoolbox 사각형 벡터를 생성하는 함수입니다.",
+      "doc_path": "docs/PsychRects/SetRect.md",
+      "official_url": "https://psychtoolbox.org/docs/SetRect",
+      "demo_count": 0,
+      "beginner_role": "[left top right bottom] 규약의 PTB 사각형 벡터 생성"
+    },
+    {
       "id": "fn:ShowCursor",
       "type": "function",
       "tier": "core",
@@ -841,6 +971,20 @@
       "official_url": "https://psychtoolbox.org/docs/ShowCursor",
       "demo_count": 34,
       "beginner_role": "실험 종료·복구 시 마우스 커서 다시 표시"
+    },
+    {
+      "id": "fn:Shuffle",
+      "type": "function",
+      "tier": "core",
+      "title": "Shuffle",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "Shuffle은 입력 벡터, 행렬, 또는 고차원 배열 X의 원소 순서를 무작위로 섞고(randomly sort), 그 재배열 결과 Y와 순열 인덱스 index를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/Shuffle.md",
+      "official_url": "https://psychtoolbox.org/docs/Shuffle",
+      "demo_count": 0,
+      "beginner_role": "시행 순서·조건 배열을 무작위로 섞고 순열 인덱스 반환"
     },
     {
       "id": "fn:Snd",
@@ -899,6 +1043,34 @@
       "beginner_role": "지정 시간(또는 절대 시각)까지 정밀 대기(ITI·짧은 지연)"
     },
     {
+      "id": "fn:WhiteIndex",
+      "type": "function",
+      "tier": "core",
+      "title": "WhiteIndex",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "WhiteIndex는 현재 화면 색 깊이(screen depth)의 표준 색상 룩업 테이블(CLUT)을 가정했을 때 흰색을 만들어 내는 강도값(intensity value)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/WhiteIndex.md",
+      "official_url": "https://psychtoolbox.org/docs/WhiteIndex",
+      "demo_count": 0,
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 흰색 값(255 또는 1) 조회"
+    },
+    {
+      "id": "fn:WrapString",
+      "type": "function",
+      "tier": "core",
+      "title": "WrapString",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "WrapString은 문자열의 일부 공백을 줄바꿈 문자('\\n')로 바꾸어, 단어를 중간에 끊지 않으면서 각 줄이 지정한 최대 글자 수(maxLineLength)를 넘지 않도록 자동 줄바꿈해 주는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/WrapString.md",
+      "official_url": "https://psychtoolbox.org/docs/WrapString",
+      "demo_count": 0,
+      "beginner_role": "단어를 끊지 않고 지정 글자 수에 맞춰 지시문 문자열 자동 줄바꿈"
+    },
+    {
       "id": "fn:psychlasterror",
       "type": "function",
       "tier": "core",
@@ -925,6 +1097,20 @@
       "official_url": "https://psychtoolbox.org/docs/psychrethrow",
       "demo_count": 66,
       "beginner_role": "화면·커서 정리 후 원래 오류 스택을 깔끔하게 재출력"
+    },
+    {
+      "id": "fn:sca",
+      "type": "function",
+      "tier": "core",
+      "title": "sca",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "sca는 자주 쓰이는 Screen('CloseAll'); 명령을 짧게 줄여 호출하는 편의 래퍼(wrapper) 함수로, 열려 있는 모든 온스크린 창을 닫고 디스플레이·커서 상태를 정리합니다.",
+      "doc_path": "docs/PsychOneliners/sca.md",
+      "official_url": "https://psychtoolbox.org/docs/sca",
+      "demo_count": 0,
+      "beginner_role": "모든 창 닫기·커서 복원·CLUT 복구를 한 줄로 수행하는 표준 종료 래퍼"
     },
     {
       "id": "fn:ARToolkitDemo",
@@ -963,6 +1149,32 @@
       "summary": "호출 구문은 AdditiveBlendingForLinearSuperpositionTutorial([outputdevice='None'][, overlay=1][, colorclut=0][, doGainCorrection=0][, useVulkan=0]);예요.",
       "doc_path": "docs/PsychDemos/AdditiveBlendingForLinearSuperpositionTutorial.md",
       "official_url": "https://psychtoolbox.org/docs/AdditiveBlendingForLinearSuperpositionTutorial",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AdjoinRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "AdjoinRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "AdjoinRect는 한 사각형(rect)을 기준 사각형(fixedRect)의 지정한 변 바깥쪽에 맞닿도록 평행 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/AdjoinRect.md",
+      "official_url": "https://psychtoolbox.org/docs/AdjoinRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AlignRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlignRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "AlignRect는 한 사각형(rect)의 중심 또는 특정 변을 기준 사각형(fixedRect)의 대응하는 중심·변에 맞도록 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/AlignRect.md",
+      "official_url": "https://psychtoolbox.org/docs/AlignRect",
       "demo_count": 0
     },
     {
@@ -1109,6 +1321,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:ArrangeRects",
+      "type": "function",
+      "tier": "archive",
+      "title": "ArrangeRects",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "ArrangeRects는 windowRect 크기 영역 안에 objectRect 비율을 가진 n개의 객체를 시각적으로 균형 있게 배치할 수 있도록 연속된 n개의 사각형 배열을 계산하는 함수입니다.",
+      "doc_path": "docs/PsychRects/ArrangeRects.md",
+      "official_url": "https://psychtoolbox.org/docs/ArrangeRects",
+      "demo_count": 0
+    },
+    {
       "id": "fn:AsyncFlipTest",
       "type": "function",
       "tier": "archive",
@@ -1236,6 +1461,32 @@
       "summary": "EyelinkToolbox 개요는 BRMIC 폴더에 EyelinkToolbox 논문에 실린 원래 예제가 들어 있다고 설명해요.",
       "doc_path": "docs/PsychSound/BRMIC.md",
       "official_url": "https://psychtoolbox.org/docs/EyelinkToolbox",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:BalanceFactors",
+      "type": "function",
+      "tier": "archive",
+      "title": "BalanceFactors",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "BalanceFactors는 주어진 요인(factor) 수준들을 모든 조합에 대해 균형 있게 배정하고, 선택적으로 시행 순서를 무작위로 섞어 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/BalanceFactors.md",
+      "official_url": "https://psychtoolbox.org/docs/BalanceFactors",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:BalanceTrials",
+      "type": "function",
+      "tier": "archive",
+      "title": "BalanceTrials",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "BalanceTrials는 주어진 요인(factor) 수준들을 모든 조합에 대해 균형 있게 배정하고, 선택적으로 시행 순서를 무작위로 섞어 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/BalanceTrials.md",
+      "official_url": "https://psychtoolbox.org/docs/BalanceTrials",
       "demo_count": 0
     },
     {
@@ -1561,6 +1812,19 @@
       "summary": "BubbleDemo(mode, ms, myimgfile)",
       "doc_path": "docs/PsychDemos/BubbleDemo.md",
       "official_url": "https://psychtoolbox.org/docs/BubbleDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:BuildMarkovK",
+      "type": "function",
+      "tier": "archive",
+      "title": "BuildMarkovK",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "BuildMarkovK는 Pratt(pp.",
+      "doc_path": "docs/PsychProbability/BuildMarkovK.md",
+      "official_url": "https://psychtoolbox.org/docs/BuildMarkovK",
       "demo_count": 0
     },
     {
@@ -1980,6 +2244,45 @@
       "demo_count": 0
     },
     {
+      "id": "fn:CenterRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "CenterRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "CenterRect는 첫 번째 사각형(rect)을 두 번째 기준 사각형(fixedRect)의 정중앙에 오도록 정수 오프셋(integer offset)만큼 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/CenterRect.md",
+      "official_url": "https://psychtoolbox.org/docs/CenterRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CenterRectArrayOnPoint",
+      "type": "function",
+      "tier": "archive",
+      "title": "CenterRectArrayOnPoint",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "CenterRectArrayOnPoint는 여러 개의 사각형 묶음(rects) 전체의 경계 상자(bounding box) 중심이 지정한 좌표 (x, y)에 놓이도록 그룹 전체를 한꺼번에 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/CenterRectArrayOnPoint.md",
+      "official_url": "https://psychtoolbox.org/docs/CenterRectArrayOnPoint",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CenterRectOnPoint",
+      "type": "function",
+      "tier": "archive",
+      "title": "CenterRectOnPoint",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "CenterRectOnPoint는 사각형(rect)의 중심이 지정한 (x, y) 좌표에 오도록 평행 이동하며, 결과를 정수 픽셀 위치로 반올림해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/CenterRectOnPoint.md",
+      "official_url": "https://psychtoolbox.org/docs/CenterRectOnPoint",
+      "demo_count": 0
+    },
+    {
       "id": "fn:CharAvail",
       "type": "function",
       "tier": "archive",
@@ -1993,6 +2296,71 @@
       "demo_count": 0
     },
     {
+      "id": "fn:ChiSqrCumulative",
+      "type": "function",
+      "tier": "archive",
+      "title": "ChiSqrCumulative",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ChiSqrCumulative는 자유도 v인 카이제곱(chi-squared) 누적분포함수(CDF)를 계산하여, 카이제곱 통계량이 X2 이하일 확률 P(X2|v)를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ChiSqrCumulative.md",
+      "official_url": "https://psychtoolbox.org/docs/ChiSqrCumulative",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ChiSquarePDF",
+      "type": "function",
+      "tier": "archive",
+      "title": "ChiSquarePDF",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ChiSquarePDF는 자유도 df를 갖는 카이제곱(chi-squared) 분포의 확률밀도함수(PDF) 값을 x에서 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ChiSquarePDF.md",
+      "official_url": "https://psychtoolbox.org/docs/ChiSquarePDF",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ChooseKFromN",
+      "type": "function",
+      "tier": "archive",
+      "title": "ChooseKFromN",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ChooseKFromN은 n개의 정수(1부터 n) 중에서 중복 없이 서로 다른 k개의 정수를 무작위로 선택해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ChooseKFromN.md",
+      "official_url": "https://psychtoolbox.org/docs/ChooseKFromN",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ClipRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "ClipRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "ClipRect는 두 사각형 a와 b가 겹치는 영역(교집합, intersection)을 사각형으로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/ClipRect.md",
+      "official_url": "https://psychtoolbox.org/docs/ClipRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ClockRandSeed",
+      "type": "function",
+      "tier": "archive",
+      "title": "ClockRandSeed",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ClockRandSeed는 현재 시각(time-of-day clock), 고해상도 타이머, 또는 운영체제 난수원 등 충분히 무작위적인 소스를 이용해 MATLAB/GNU Octave의 난수 생성기 시드(seed)를 초기화하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ClockRandSeed.md",
+      "official_url": "https://psychtoolbox.org/docs/ClockRandSeed",
+      "demo_count": 0
+    },
+    {
       "id": "fn:ClutAnimDemo",
       "type": "function",
       "tier": "archive",
@@ -2003,6 +2371,58 @@
       "summary": "호출 구문은 ClutAnimDemo([method=2])예요.",
       "doc_path": "docs/PsychDemos/ClutAnimDemo.md",
       "official_url": "https://psychtoolbox.org/docs/ClutAnimDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CoinFlip",
+      "type": "function",
+      "tier": "archive",
+      "title": "CoinFlip",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "CoinFlip은 1이 나올 확률이 p인 동전 던지기(베르누이 분포, Bernoulli) 통계에 따라 0과 1로 이루어진 난수 목록 x를 ndraws개 생성하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/CoinFlip.md",
+      "official_url": "https://psychtoolbox.org/docs/CoinFlip",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CoinFlipPDF",
+      "type": "function",
+      "tier": "archive",
+      "title": "CoinFlipPDF",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "CoinFlipPDF는 앞면(1)이 나올 확률이 p인 동전 던지기(CoinFlip, 베르누이 분포)에서 확률변수 x가 관측될 확률을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/CoinFlipPDF.md",
+      "official_url": "https://psychtoolbox.org/docs/CoinFlipPDF",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ColMean",
+      "type": "function",
+      "tier": "archive",
+      "title": "ColMean",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ColMean은 입력 행렬 matrix의 열별 평균(column mean)을 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ColMean.md",
+      "official_url": "https://psychtoolbox.org/docs/ColMean",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ColStd",
+      "type": "function",
+      "tier": "archive",
+      "title": "ColStd",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "ColStd는 입력 행렬 matrix의 열별 표준편차(column standard deviation)를 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/ColStd.md",
+      "official_url": "https://psychtoolbox.org/docs/ColStd",
       "demo_count": 0
     },
     {
@@ -2201,6 +2621,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:CombVec",
+      "type": "function",
+      "tier": "archive",
+      "title": "CombVec",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "CombVec은 임의 개수의 입력 행렬(열 벡터들의 집합)을 받아, 각 입력에서 하나씩 열 벡터를 골라 이어 붙인 모든 가능한 조합(Cartesian product) 행렬을 생성하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/CombVec.md",
+      "official_url": "https://psychtoolbox.org/docs/CombVec",
+      "demo_count": 0
+    },
+    {
       "id": "fn:ContrastModulatedNoiseTheClumsyStyleDemo",
       "type": "function",
       "tier": "archive",
@@ -2250,6 +2683,19 @@
       "summary": "Screen('CopyWindow')의 서로 다른 경로에 대한 기본 정확성 테스트예요.",
       "doc_path": "docs/PsychTests/CopyWindowTest.md",
       "official_url": "https://psychtoolbox.org/docs/CopyWindowTest",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CovToCorr",
+      "type": "function",
+      "tier": "archive",
+      "title": "CovToCorr",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "CovToCorr는 공분산 행렬(covariance matrix) K로부터 상관 행렬(correlation matrix) corr을 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/CovToCorr.md",
+      "official_url": "https://psychtoolbox.org/docs/CovToCorr",
       "demo_count": 0
     },
     {
@@ -7076,6 +7522,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:FindNeighborCorr",
+      "type": "function",
+      "tier": "archive",
+      "title": "FindNeighborCorr",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "FindNeighborCorr는 데이터셋 X에서 최근접 이웃 상관(nearest neighbor correlation)을 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/FindNeighborCorr.md",
+      "official_url": "https://psychtoolbox.org/docs/FindNeighborCorr",
+      "demo_count": 0
+    },
+    {
       "id": "fn:FindSerialPort",
       "type": "function",
       "tier": "archive",
@@ -7544,6 +8003,32 @@
       "demo_count": 6
     },
     {
+      "id": "fn:GetEchoNumber",
+      "type": "function",
+      "tier": "archive",
+      "title": "GetEchoNumber",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "GetEchoNumber는 온스크린 창(window)에 안내 문구와 입력 문자를 표시하면서 키보드로 숫자를 입력받아 수치로 변환해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/GetEchoNumber.md",
+      "official_url": "https://psychtoolbox.org/docs/GetEchoNumber",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:GetEchoString",
+      "type": "function",
+      "tier": "archive",
+      "title": "GetEchoString",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "GetEchoString은 온스크린 창(window)에 안내 문구와 참가자가 입력하는 문자를 실시간으로 표시하면서, <return> 또는 <enter> 키로 종료되는 문자열 입력을 받는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/GetEchoString.md",
+      "official_url": "https://psychtoolbox.org/docs/GetEchoString",
+      "demo_count": 0
+    },
+    {
       "id": "fn:GetGamepadIndices",
       "type": "function",
       "tier": "archive",
@@ -7765,6 +8250,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:GrayIndex",
+      "type": "function",
+      "tier": "archive",
+      "title": "GrayIndex",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "GrayIndex는 0(검은색)부터 1(흰색) 사이의 비율(reflectance)을 지정해 현재 화면 색 깊이의 표준 CLUT 기준 회색 값을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/GrayIndex.md",
+      "official_url": "https://psychtoolbox.org/docs/GrayIndex",
+      "demo_count": 0
+    },
+    {
       "id": "fn:Griffin-PowerMate",
       "type": "function",
       "tier": "archive",
@@ -7775,6 +8273,19 @@
       "summary": "PsychHardware 목록의 PsychPowerMate 항목은 Linux 전용으로, Griffin Technologies PowerMate USB 노브용 드라이버라고 설명해요.",
       "doc_path": "docs/PsychHardware/Griffin-PowerMate.md",
       "official_url": "https://psychtoolbox.org/docs/PsychHardware",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:GrowRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "GrowRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "GrowRect는 사각형의 네 변을 지정한 픽셀 수만큼 바깥쪽으로 넓혀 사각형을 키우는 함수입니다.",
+      "doc_path": "docs/PsychRects/GrowRect.md",
+      "official_url": "https://psychtoolbox.org/docs/GrowRect",
       "demo_count": 0
     },
     {
@@ -8464,6 +8975,84 @@
       "summary": "MATLAB용 OpenAL 래퍼 moal을 초기화해요.",
       "doc_path": "docs/PsychSound/InitializeMatlabOpenAL.md",
       "official_url": "https://psychtoolbox.org/docs/InitializeMatlabOpenAL",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:InsetRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "InsetRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "InsetRect는 사각형의 좌우 변을 dh만큼, 상하 변을 dv만큼 안쪽으로 밀어 넣어 사각형을 축소(음수 전달 시 확장)하는 함수입니다.",
+      "doc_path": "docs/PsychRects/InsetRect.md",
+      "official_url": "https://psychtoolbox.org/docs/InsetRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:IsEmptyRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "IsEmptyRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "IsEmptyRect는 주어진 사각형 a가 비어 있는지(면적 없음 또는 역전된 좌표인지) 판별해 비어 있으면 1, 그렇지 않으면 0을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/IsEmptyRect.md",
+      "official_url": "https://psychtoolbox.org/docs/IsEmptyRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:IsLinux",
+      "type": "function",
+      "tier": "archive",
+      "title": "IsLinux",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "IsLinux는 현재 운영체제가 Linux인지 판별해 논리값(true/false)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/IsLinux.md",
+      "official_url": "https://psychtoolbox.org/docs/IsLinux",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:IsOSX",
+      "type": "function",
+      "tier": "archive",
+      "title": "IsOSX",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "IsOSX는 현재 운영체제가 macOS인지 판별해 논리값(true/false)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/IsOSX.md",
+      "official_url": "https://psychtoolbox.org/docs/IsOSX",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:IsOctave",
+      "type": "function",
+      "tier": "archive",
+      "title": "IsOctave",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "IsOctave는 현재 스크립트가 MathWorks MATLAB이 아닌 GNU/Octave 환경에서 실행 중인지 판별해 논리값(true/false)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/IsOctave.md",
+      "official_url": "https://psychtoolbox.org/docs/IsOctave",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:IsWin",
+      "type": "function",
+      "tier": "archive",
+      "title": "IsWin",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "IsWin은 현재 운영체제가 Windows인지 판별해 논리값(true/false)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/IsWin.md",
+      "official_url": "https://psychtoolbox.org/docs/IsWin",
       "demo_count": 0
     },
     {
@@ -9169,6 +9758,32 @@
       "demo_count": 0
     },
     {
+      "id": "fn:MultiNormalDraw",
+      "type": "function",
+      "tier": "archive",
+      "title": "MultiNormalDraw",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "MultiNormalDraw는 평균 벡터 u와 공분산 행렬 K를 갖는 다변량 정규분포(multivariate normal distribution)에서 표본 n개를 추출하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/MultiNormalDraw.md",
+      "official_url": "https://psychtoolbox.org/docs/MultiNormalDraw",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:MultiNormalPDF",
+      "type": "function",
+      "tier": "archive",
+      "title": "MultiNormalPDF",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "MultiNormalPDF는 평균 벡터 u와 공분산 행렬 K를 갖는 다변량 정규분포 N(u, K)의 확률밀도 p(x)를 계산하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/MultiNormalPDF.md",
+      "official_url": "https://psychtoolbox.org/docs/MultiNormalPDF",
+      "demo_count": 0
+    },
+    {
       "id": "fn:MultiTouchDemo",
       "type": "function",
       "tier": "archive",
@@ -9234,6 +9849,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:NRandPerm",
+      "type": "function",
+      "tier": "archive",
+      "title": "NRandPerm",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "NRandPerm은 1부터 n까지의 정수 무작위 순열에서 중복 없이 nret개의 정수를 무작위로 선택해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/NRandPerm.md",
+      "official_url": "https://psychtoolbox.org/docs/NRandPerm",
+      "demo_count": 0
+    },
+    {
       "id": "fn:NVision",
       "type": "function",
       "tier": "archive",
@@ -9244,6 +9872,19 @@
       "summary": "PsychHardware 목록은 Linux용 nvstusb-extractfw를 NVidia NVision 키트의 펌웨어를 추출하는 도구라고 설명하고, 자세한 내용은 NVision3D 도움말을 보라고 안내해요.",
       "doc_path": "docs/PsychHardware/NVision.md",
       "official_url": "https://psychtoolbox.org/docs/PsychHardware",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NameFrequency",
+      "type": "function",
+      "tier": "archive",
+      "title": "NameFrequency",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "NameFrequency는 헤르츠(Hz) 단위의 주파수 숫자(fValue)를 받아 사람이 읽기 쉬운 단위 접두사(MHz, GHz 등)가 붙은 문자열로 변환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/NameFrequency.md",
+      "official_url": "https://psychtoolbox.org/docs/NameFrequency",
       "demo_count": 0
     },
     {
@@ -9400,6 +10041,58 @@
       "summary": "서로 다른 광수용체 노모그램(nomogram)의 모양을 비교해요.",
       "doc_path": "docs/PsychDemos/NomogramDemo.md",
       "official_url": "https://psychtoolbox.org/docs/NomogramDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormalCumulative",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormalCumulative",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "NormalCumulative는 평균 u와 분산 var를 갖는 단변량 정규분포 N(u, var)에서 표본이 x보다 작을 확률(단변량 정규 누적분포함수, CDF)을 계산하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/NormalCumulative.md",
+      "official_url": "https://psychtoolbox.org/docs/NormalCumulative",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormalDraw",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormalDraw",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "NormalDraw는 평균 u와 분산 var를 갖는 단변량 정규분포 N(u, var)에서 ndraws개의 표본을 생성해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/NormalDraw.md",
+      "official_url": "https://psychtoolbox.org/docs/NormalDraw",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormalPDF",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormalPDF",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "NormalPDF는 평균 u와 분산 theVar를 갖는 단변량 정규분포의 확률밀도함수(PDF) 값 p(x)를 목록 x의 각 원소에 대해 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/NormalPDF.md",
+      "official_url": "https://psychtoolbox.org/docs/NormalPDF",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormalProb",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormalProb",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "NormalProb는 평균 u와 분산 var를 갖는 단변량 정규분포 N(u, var)의 확률변수가 구간 [center - width/2, center + width/2] 안에 놓일 확률을 계산하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/NormalProb.md",
+      "official_url": "https://psychtoolbox.org/docs/NormalProb",
       "demo_count": 0
     },
     {
@@ -10362,6 +11055,19 @@
       "summary": "oldverbosity = PsychDataPixx('Verbosity' [, verbosity]);",
       "doc_path": "docs/PsychHardware/PsychDataPixx-Verbosity.md",
       "official_url": "https://psychtoolbox.org/docs/PsychDataPixx",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:PsychDebugWindowConfiguration",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychDebugWindowConfiguration",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "PsychDebugWindowConfiguration은 단일 모니터 환경에서 실험 스크립트를 쉽게 디버깅할 수 있도록 Psychtoolbox 온스크린 창을 반투명 모드로 전환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/PsychDebugWindowConfiguration.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychDebugWindowConfiguration",
       "demo_count": 0
     },
     {
@@ -14824,6 +15530,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:PsychtoolboxRoot",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychtoolboxRoot",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "PsychtoolboxRoot는 Psychtoolbox 설치 폴더 이름이 변경된 경우에도 현재 설치된 Psychtoolbox 루트 폴더의 경로를 안정적으로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/PsychtoolboxRoot.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychtoolboxRoot",
+      "demo_count": 0
+    },
+    {
       "id": "fn:PsychtoolboxVersion",
       "type": "function",
       "tier": "archive",
@@ -14889,6 +15608,84 @@
       "demo_count": 0
     },
     {
+      "id": "fn:RandDim",
+      "type": "function",
+      "tier": "archive",
+      "title": "RandDim",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "RandDim은 임의 개수의 차원을 가진 입력 배열 in에서 지정한 차원(dim)을 따라 원소 순서를 무작위로 섞는 함수입니다.",
+      "doc_path": "docs/PsychProbability/RandDim.md",
+      "official_url": "https://psychtoolbox.org/docs/RandDim",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RandLim",
+      "type": "function",
+      "tier": "archive",
+      "title": "RandLim",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "RandLim은 하한 LOWER와 상한 UPPER 사이의 균등분포(uniform distribution)에서 의사난수(pseudo-random values)를 추출해 지정된 크기 N의 배열로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/RandLim.md",
+      "official_url": "https://psychtoolbox.org/docs/RandLim",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RandSample",
+      "type": "function",
+      "tier": "archive",
+      "title": "RandSample",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "RandSample은 공식 PsychProbability 색인 페이지에서 \"목록에서 무작위 표본을 추출하는 함수(Get a random sample from a list)\"로 안내되는 항목이며, 실제 공식 단독 문서는 PsychRandSample(https://psychtoolbox.org/docs/PsychRandSa…",
+      "doc_path": "docs/PsychProbability/RandSample.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychProbability",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RandSel",
+      "type": "function",
+      "tier": "archive",
+      "title": "RandSel",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "RandSel은 집합(배열) in에서 원소를 복원 추출(with replenishment, 뽑은 원소를 다시 넣고 중복 선택 허용) 방식으로 무작위 선택해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/RandSel.md",
+      "official_url": "https://psychtoolbox.org/docs/RandSel",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:Randi",
+      "type": "function",
+      "tier": "archive",
+      "title": "Randi",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "Randi는 1:n 범위에서 무작위 정수 표본을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/Randi.md",
+      "official_url": "https://psychtoolbox.org/docs/Randi",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:Ranint",
+      "type": "function",
+      "tier": "archive",
+      "title": "Ranint",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "Ranint은 1:n 범위에서 dim개의 무작위 정수를 선택해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/Ranint.md",
+      "official_url": "https://psychtoolbox.org/docs/Ranint",
+      "demo_count": 0
+    },
+    {
       "id": "fn:RaspberryPiGPIODemo",
       "type": "function",
       "tier": "archive",
@@ -14912,6 +15709,123 @@
       "summary": "ReceivingTriggerFromSerialPortDemo([sampleFreq=120][, baudRate=115200][, portSpec=auto-detect][, specialSettings=None])",
       "doc_path": "docs/PsychDemos/ReceivingTriggerFromSerialPortDemo.md",
       "official_url": "https://psychtoolbox.org/docs/ReceivingTriggerFromSerialPortDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectBottom",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectBottom",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectBottom은 Psychtoolbox 사각형 벡터에서 아래쪽 좌표(yBottom)가 저장된 요소의 인덱스를 반환하는 상수 함수입니다.",
+      "doc_path": "docs/PsychRects/RectBottom.md",
+      "official_url": "https://psychtoolbox.org/docs/RectBottom",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectCenterd",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectCenterd",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectCenterd는 사각형(rect)의 정확한 중심 좌표 [x, y]를 정수 반올림 없이 부동소수점 값 그대로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectCenterd.md",
+      "official_url": "https://psychtoolbox.org/docs/RectCenterd",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectHeight",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectHeight",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectHeight는 사각형(rect)의 세로 높이(height)를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectHeight.md",
+      "official_url": "https://psychtoolbox.org/docs/RectHeight",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectLeft",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectLeft",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectLeft는 Psychtoolbox 사각형 벡터에서 왼쪽 좌표(xLeft)가 저장된 요소의 인덱스를 반환하는 상수 함수입니다.",
+      "doc_path": "docs/PsychRects/RectLeft.md",
+      "official_url": "https://psychtoolbox.org/docs/RectLeft",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectOfMatrix",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectOfMatrix",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectOfMatrix는 이미지로 표현된 MATLAB 행렬(mat)을 입력받아 그 경계를 나타내는 Psychtoolbox 사각형(rect)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectOfMatrix.md",
+      "official_url": "https://psychtoolbox.org/docs/RectOfMatrix",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectRight",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectRight",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectRight는 Psychtoolbox 사각형 벡터에서 오른쪽 좌표(xRight)가 저장된 요소의 인덱스를 반환하는 상수 함수입니다.",
+      "doc_path": "docs/PsychRects/RectRight.md",
+      "official_url": "https://psychtoolbox.org/docs/RectRight",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectSize",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectSize",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectSize는 사각형(rect)의 가로 너비(width)와 세로 높이(height)를 함께 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectSize.md",
+      "official_url": "https://psychtoolbox.org/docs/RectSize",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectTop",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectTop",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectTop은 Psychtoolbox 사각형 벡터에서 위쪽 좌표(yTop)가 저장된 요소의 인덱스를 반환하는 상수 함수입니다.",
+      "doc_path": "docs/PsychRects/RectTop.md",
+      "official_url": "https://psychtoolbox.org/docs/RectTop",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:RectWidth",
+      "type": "function",
+      "tier": "archive",
+      "title": "RectWidth",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectWidth는 사각형(rect)의 가로 너비(width)를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectWidth.md",
+      "official_url": "https://psychtoolbox.org/docs/RectWidth",
       "demo_count": 0
     },
     {
@@ -15120,6 +16034,32 @@
       "summary": "호출 구문은 SadowskiDemo([imgName])이에요.",
       "doc_path": "docs/PsychDemos/SadowskiDemo.md",
       "official_url": "https://psychtoolbox.org/docs/SadowskiDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:Sample",
+      "type": "function",
+      "tier": "archive",
+      "title": "Sample",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "Sample은 입력 벡터 또는 행렬 X에서 무작위 표본과 그 위치 인덱스를 추출해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/Sample.md",
+      "official_url": "https://psychtoolbox.org/docs/Sample",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ScaleRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "ScaleRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "ScaleRect는 사각형의 좌우 좌표에 가로 배율(horizontalFactor)을 곱하고 상하 좌표에 세로 배율(verticalFactor)을 곱해 사각형 크기를 배율 조정하는 함수입니다.",
+      "doc_path": "docs/PsychRects/ScaleRect.md",
+      "official_url": "https://psychtoolbox.org/docs/ScaleRect",
       "demo_count": 0
     },
     {
@@ -16423,6 +17363,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:SizeOfRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "SizeOfRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "SizeOfRect는 Psychtoolbox 사각형([left, top, right, bottom])을 입력받아 해당 영역의 모든 픽셀을 담을 수 있는 최소 MATLAB 배열(이미지) 크기 [rows, columns]를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/SizeOfRect.md",
+      "official_url": "https://psychtoolbox.org/docs/SizeOfRect",
+      "demo_count": 0
+    },
+    {
       "id": "fn:SoundDemos",
       "type": "function",
       "tier": "archive",
@@ -16774,6 +17727,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:URandSel",
+      "type": "function",
+      "tier": "archive",
+      "title": "URandSel",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "URandSel은 집합(배열) in에서 각 원소를 최대 한 번만 선택하는 비복원 추출(sampling without replacement) 방식으로 무작위 선택해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/URandSel.md",
+      "official_url": "https://psychtoolbox.org/docs/URandSel",
+      "demo_count": 0
+    },
+    {
       "id": "fn:USB-1024LS",
       "type": "function",
       "tier": "archive",
@@ -16823,6 +17789,45 @@
       "summary": "PsychHardware 목록은 Daq 폴더가 1608FS도 제어한다고 설명해요.",
       "doc_path": "docs/PsychHardware/USB-1608FS.md",
       "official_url": "https://psychtoolbox.org/docs/PsychHardware",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:UnionRect",
+      "type": "function",
+      "tier": "archive",
+      "title": "UnionRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "UnionRect는 두 사각형 a와 b를 모두 포함하는 가장 작은 사각형(최소 외접 사각형, bounding rect)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/UnionRect.md",
+      "official_url": "https://psychtoolbox.org/docs/UnionRect",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:UniqueAndN",
+      "type": "function",
+      "tier": "archive",
+      "title": "UniqueAndN",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "UniqueAndN은 입력 배열 input에서 정렬된 고유 원소(unique elements)와 각 원소가 배열에 몇 번 등장했는지(출현 횟수)를 함께 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/UniqueAndN.md",
+      "official_url": "https://psychtoolbox.org/docs/UniqueAndN",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:UniqueNoSorting",
+      "type": "function",
+      "tier": "archive",
+      "title": "UniqueNoSorting",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "UniqueNoSorting은 MATLAB의 unique와 유사하게 벡터 sequence의 고유 원소를 추출하되, 값을 오름차순으로 정렬하지 않고 최초 등장 순서 또는 최종 등장(소멸) 순서를 유지해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/UniqueNoSorting.md",
+      "official_url": "https://psychtoolbox.org/docs/UniqueNoSorting",
       "demo_count": 0
     },
     {
@@ -18779,6 +19784,13 @@
       "note": "이전 키가 눌려 있을 때 즉시 통과하는 문제를 피하려면 KbWait 대신 KbStrokeWait가 안전하다."
     },
     {
+      "source": "fn:Screen:CloseAll",
+      "target": "fn:sca",
+      "type": "alternative_to",
+      "origin": "curated",
+      "note": "단순 Screen('CloseAll') 대신 커서·CLUT 복구까지 포함하는 sca가 종료 및 try-catch 복구에서 표준으로 널리 쓰인다."
+    },
+    {
       "source": "fn:Screen:DrawText",
       "target": "fn:DrawFormattedText",
       "type": "alternative_to",
@@ -18802,6 +19814,24 @@
     {
       "source": "fn:AssertOpenGL",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -18832,6 +19862,18 @@
     {
       "source": "fn:HideCursor",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "goal:keyboard-mouse",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -18896,14 +19938,32 @@
       "origin": "curated"
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "goal:audio-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "goal:precise-timing",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
     {
+      "source": "fn:OffsetRect",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:Priority",
       "target": "goal:precise-timing",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -18940,6 +20000,18 @@
     {
       "source": "fn:PsychPortAudio:Stop",
       "target": "goal:audio-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -19058,6 +20130,12 @@
       "origin": "curated"
     },
     {
+      "source": "fn:SetRect",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:ShowCursor",
       "target": "goal:keyboard-mouse",
       "type": "belongs_to_goal",
@@ -19066,6 +20144,12 @@
     {
       "source": "fn:ShowCursor",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -19094,6 +20178,24 @@
       "origin": "curated"
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "goal:diagnostics-hardware",
       "type": "belongs_to_goal",
@@ -19113,6 +20215,18 @@
     },
     {
       "source": "fn:psychrethrow",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
+      "target": "goal:diagnostics-hardware",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
       "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
@@ -19151,6 +20265,20 @@
       "type": "causes_pitfall",
       "origin": "curated",
       "note": "ListenChar(2) 미사용 시 키 입력이 명령 창에 누적되고, 오류 시 ListenChar(0) 미복구 시 입력이 막힌다."
+    },
+    {
+      "source": "fn:MaxPriority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "origin": "curated",
+      "note": "MaxPriority 반환값은 최신 외부 하드웨어 드라이버 호환성을 보장하지 않으므로 외부 장치 연동 환경에서는 반드시 실기 검증 후 적용해야 한다."
+    },
+    {
+      "source": "fn:Priority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "origin": "curated",
+      "note": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 Priority를 높이면 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있어 실기 검증이 필요하다."
     },
     {
       "source": "fn:PsychPortAudio:Open",
@@ -33118,6 +34246,18 @@
       "origin": "curated"
     },
     {
+      "source": "fn:BlackIndex",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:DrawFormattedText",
       "target": "concept:text-rendering",
       "type": "illustrates_concept",
@@ -33138,6 +34278,12 @@
     {
       "source": "fn:HideCursor",
       "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "concept:coordinate-color",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -33202,14 +34348,44 @@
       "origin": "curated"
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "concept:low-latency-audio",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "concept:os-scheduling",
       "type": "illustrates_concept",
       "origin": "curated"
     },
     {
+      "source": "fn:OffsetRect",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:Priority",
       "target": "concept:os-scheduling",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:imaging-pipeline",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:key-filtering",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -33252,6 +34428,12 @@
     {
       "source": "fn:PsychPortAudio:Stop",
       "target": "concept:low-latency-audio",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "concept:coordinate-color",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -33400,8 +34582,20 @@
       "origin": "curated"
     },
     {
+      "source": "fn:SetRect",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:ShowCursor",
       "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "concept:trial-randomization",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -33436,6 +34630,18 @@
       "origin": "curated"
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "concept:text-rendering",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "concept:sync-diagnostics",
       "type": "illustrates_concept",
@@ -33446,6 +34652,26 @@
       "target": "concept:sync-diagnostics",
       "type": "illustrates_concept",
       "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
+      "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenter",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "RectCenter로 구한 기준 중심 좌표에 CenterRectOnPointd로 자극 사각형을 부동소수점 정밀도로 배치한다."
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "SetRect로 기준 크기 사각형을 생성한 뒤 CenterRectOnPointd로 원하는 위치에 배치한다."
     },
     {
       "source": "fn:DrawFormattedText",
@@ -33460,6 +34686,13 @@
       "type": "paired_with",
       "origin": "curated",
       "note": "실험 시작 시 숨긴 커서는 종료 및 오류 복구 시 반드시 ShowCursor로 복원한다."
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:GetMouse",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "GetMouse로 읽은 커서 좌표 (x, y)가 자극 버튼 rect 내부인지 IsInRect로 판정한다."
     },
     {
       "source": "fn:KbCheck",
@@ -33490,11 +34723,46 @@
       "note": "실험 종료 시 생성한 키보드 큐를 KbQueueRelease로 반드시 해제한다."
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "MakeBeep으로 생성한 순음 파형을 PsychPortAudio('FillBuffer')에 적재해 저지연으로 재생한다."
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "SetRect로 만든 사각형을 OffsetRect로 평행 이동하거나 다중 위치 사각형 배열로 복제한다."
+    },
+    {
       "source": "fn:Priority",
       "target": "fn:MaxPriority",
       "type": "paired_with",
       "origin": "curated",
-      "note": "MaxPriority(win)로 안전한 상한을 구해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다."
+      "note": "MaxPriority(win)로 상한을 조회해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 편차가 생길 수 있어 실기 검증이 필수다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:AssertOpenGL",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(0~2)은 스크립트 시작 시 AssertOpenGL을 포함해 기본 초기화를 일괄 수행한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:KbName",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(1) 이상은 KbName('UnifyKeyNames')를 자동 호출해 OS 간 키 이름을 통일한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:PsychImaging",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(2)의 0~1 정규화 색상 범위는 PsychImaging('OpenWindow', ...)와 함께 사용할 때 자동 적용된다."
     },
     {
       "source": "fn:PsychPortAudio:Open",
@@ -33509,6 +34777,13 @@
       "type": "paired_with",
       "origin": "curated",
       "note": "Start로 시작한 재생은 Stop으로 정지하거나 완료 타임스탬프를 수거한다."
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:Screen:OpenWindow",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "OpenWindow가 반환한 windowRect에서 화면 정중앙 좌표 [xCenter, yCenter]를 구하는 것이 표준 패턴이다."
     },
     {
       "source": "fn:Screen:DrawText",
@@ -33546,11 +34821,39 @@
       "note": "실험 종료 및 catch 블록에서 열린 창을 반드시 CloseAll(또는 sca)로 닫는다."
     },
     {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:sca",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "실험 종료 및 catch 블록에서 열린 창과 커서·CLUT 상태를 sca로 안전하게 정리한다."
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:BlackIndex",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "화면의 흰색·검은색 값을 함께 조회해 배경·자극 대비와 중간 회색 기준을 계산한다."
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:DrawFormattedText",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "긴 실험 지시문을 WrapString으로 사전 줄바꿈하거나 DrawFormattedText의 wrapat 인자와 함께 활용한다."
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "fn:psychrethrow",
       "type": "paired_with",
       "origin": "curated",
       "note": "try-catch에서 화면을 닫은 뒤 psychrethrow(psychlasterror)로 원 오류를 재출력한다."
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "origin": "curated",
+      "note": "BlackIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
     },
     {
       "source": "fn:KbQueueCheck",
@@ -33644,6 +34947,85 @@
       "note": "창을 열기 전에 Screen('Screens')로 대상 화면 번호를 확인하는 것이 안전하다."
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "origin": "curated",
+      "note": "WhiteIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AdjoinRect",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlignRect",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:AlphaAdditionTest",
       "target": "fn:AlphaBlendingTest",
       "type": "see_also",
@@ -33664,6 +35046,78 @@
     {
       "source": "fn:AlphaMultiplicationTest",
       "target": "fn:AlphaBlendingTest",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ArrangeRects",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ArrangeRects",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ArrangeRects",
+      "target": "fn:SetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AssertOpenGL",
+      "target": "fn:IsLinux",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AssertOpenGL",
+      "target": "fn:IsOSX",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AssertOpenGL",
+      "target": "fn:IsWin",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BalanceFactors",
+      "target": "fn:BalanceTrials",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BalanceTrials",
+      "target": "fn:BalanceFactors",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:GrayIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:WhiteIndex",
       "type": "see_also",
       "origin": "docs"
     },
@@ -33700,6 +35154,120 @@
     {
       "source": "fn:CalDemo",
       "target": "fn:RenderDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRect",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRect",
+      "target": "fn:CenterRectArrayOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRect",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRect",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRect",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectArrayOnPoint",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectArrayOnPoint",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectArrayOnPoint",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectArrayOnPoint",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPoint",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPoint",
+      "target": "fn:CenterRectArrayOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPoint",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPoint",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPoint",
+      "target": "fn:RectCenter",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenter",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenterd",
       "type": "see_also",
       "origin": "docs"
     },
@@ -33742,6 +35310,24 @@
     {
       "source": "fn:CharAvail",
       "target": "fn:ListenChar",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ClipRect",
+      "target": "fn:IsEmptyRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ClipRect",
+      "target": "fn:IsInRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ClipRect",
+      "target": "fn:UnionRect",
       "type": "see_also",
       "origin": "docs"
     },
@@ -35336,6 +36922,12 @@
       "origin": "docs"
     },
     {
+      "source": "fn:DrawFormattedText",
+      "target": "fn:WrapString",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:DrawFormattedText2",
       "target": "fn:DrawFormattedText",
       "type": "see_also",
@@ -35344,6 +36936,12 @@
     {
       "source": "fn:DrawFormattedText2",
       "target": "fn:DrawFormattedText2Demo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DrawFormattedText2",
+      "target": "fn:WrapString",
       "type": "see_also",
       "origin": "docs"
     },
@@ -35554,6 +37152,36 @@
     {
       "source": "fn:GetClicks",
       "target": "fn:SetMouse",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GetEchoNumber",
+      "target": "fn:GetEchoString",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GetEchoNumber",
+      "target": "fn:KbCheck",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GetEchoString",
+      "target": "fn:GetChar",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GetEchoString",
+      "target": "fn:GetEchoNumber",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GetEchoString",
+      "target": "fn:KbCheck",
       "type": "see_also",
       "origin": "docs"
     },
@@ -35804,6 +37432,48 @@
       "origin": "docs"
     },
     {
+      "source": "fn:GrayIndex",
+      "target": "fn:BlackIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrayIndex",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrayIndex",
+      "target": "fn:Screen:LoadNormalizedGammaTable",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrayIndex",
+      "target": "fn:WhiteIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrowRect",
+      "target": "fn:InsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrowRect",
+      "target": "fn:IsEmptyRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GrowRect",
+      "target": "fn:ScaleRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:HideCursor",
       "target": "fn:SetMouse",
       "type": "see_also",
@@ -35830,6 +37500,138 @@
     {
       "source": "fn:IOPort-OpenSerialPort",
       "target": "fn:Screen:CloseAll",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InsetRect",
+      "target": "fn:GrowRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InsetRect",
+      "target": "fn:IsEmptyRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InsetRect",
+      "target": "fn:ScaleRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsEmptyRect",
+      "target": "fn:ClipRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsEmptyRect",
+      "target": "fn:IsInRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsEmptyRect",
+      "target": "fn:RectHeight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsEmptyRect",
+      "target": "fn:RectWidth",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:ClipRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:GetMouse",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:IsEmptyRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsLinux",
+      "target": "fn:IsOSX",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsLinux",
+      "target": "fn:IsOctave",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsLinux",
+      "target": "fn:IsWin",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOSX",
+      "target": "fn:IsLinux",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOSX",
+      "target": "fn:IsOctave",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOSX",
+      "target": "fn:IsWin",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOctave",
+      "target": "fn:IsLinux",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOctave",
+      "target": "fn:IsOSX",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsOctave",
+      "target": "fn:IsWin",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsWin",
+      "target": "fn:IsLinux",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsWin",
+      "target": "fn:IsOSX",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:IsWin",
+      "target": "fn:IsOctave",
       "type": "see_also",
       "origin": "docs"
     },
@@ -36338,6 +38140,36 @@
       "origin": "docs"
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "fn:Beeper",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:Open",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:Snd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "fn:Priority",
       "type": "see_also",
@@ -36374,6 +38206,42 @@
       "origin": "docs"
     },
     {
+      "source": "fn:NameFrequency",
+      "target": "fn:Screen:Computer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:CenterRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:CenterRectArrayOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:Priority",
       "target": "fn:Rush",
       "type": "see_also",
@@ -36382,6 +38250,54 @@
     {
       "source": "fn:Priority",
       "target": "fn:Screen:Windows",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDebugWindowConfiguration",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDebugWindowConfiguration",
+      "target": "fn:Screen:Preference",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDebugWindowConfiguration",
+      "target": "fn:sca",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:AssertOpenGL",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:KbName",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:Screen:ColorRange",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:Screen:OpenWindow",
       "type": "see_also",
       "origin": "docs"
     },
@@ -36926,8 +38842,332 @@
       "origin": "docs"
     },
     {
+      "source": "fn:PsychtoolboxRoot",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychtoolboxRoot",
+      "target": "fn:PsychtoolboxVersion",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:PsychtoolboxVersion",
       "target": "fn:Screen:Version",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RandSample",
+      "target": "fn:Randi",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RandSample",
+      "target": "fn:Sample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RandSample",
+      "target": "fn:Shuffle",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Randi",
+      "target": "fn:RandSample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Randi",
+      "target": "fn:Ranint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Randi",
+      "target": "fn:Sample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Randi",
+      "target": "fn:Shuffle",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Ranint",
+      "target": "fn:Randi",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectBottom",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectBottom",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectBottom",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectBottom",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectBottom",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:RectCenterd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:RectSize",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenterd",
+      "target": "fn:CenterRectOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenterd",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenterd",
+      "target": "fn:RectCenter",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectHeight",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectHeight",
+      "target": "fn:RectSize",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectHeight",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectHeight",
+      "target": "fn:RectWidth",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectHeight",
+      "target": "fn:SizeOfRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectLeft",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectLeft",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectLeft",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectLeft",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectLeft",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectOfMatrix",
+      "target": "fn:RectSize",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectOfMatrix",
+      "target": "fn:SetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectOfMatrix",
+      "target": "fn:SizeOfRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectRight",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectRight",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectRight",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectRight",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectRight",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectSize",
+      "target": "fn:RectCenter",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectSize",
+      "target": "fn:RectHeight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectSize",
+      "target": "fn:RectWidth",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectSize",
+      "target": "fn:SizeOfRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectTop",
+      "target": "fn:AdjoinRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectTop",
+      "target": "fn:AlignRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectTop",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectTop",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectTop",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectWidth",
+      "target": "fn:RectHeight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectWidth",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectWidth",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectWidth",
+      "target": "fn:RectSize",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectWidth",
+      "target": "fn:SizeOfRect",
       "type": "see_also",
       "origin": "docs"
     },
@@ -36994,6 +39234,42 @@
     {
       "source": "fn:Rush",
       "target": "fn:Snd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Sample",
+      "target": "fn:RandSample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Sample",
+      "target": "fn:Randi",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Sample",
+      "target": "fn:Shuffle",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ScaleRect",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ScaleRect",
+      "target": "fn:GrowRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ScaleRect",
+      "target": "fn:InsetRect",
       "type": "see_also",
       "origin": "docs"
     },
@@ -37306,6 +39582,12 @@
     {
       "source": "fn:Screen:ConstrainCursor",
       "target": "fn:SetMouse",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:ConstrainCursor",
+      "target": "fn:sca",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38396,6 +40678,84 @@
       "origin": "docs"
     },
     {
+      "source": "fn:SetRect",
+      "target": "fn:RectBottom",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetRect",
+      "target": "fn:RectLeft",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetRect",
+      "target": "fn:RectOfMatrix",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetRect",
+      "target": "fn:RectRight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetRect",
+      "target": "fn:RectTop",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "fn:RandDim",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "fn:RandSample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "fn:Randi",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "fn:Sample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SizeOfRect",
+      "target": "fn:RectHeight",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SizeOfRect",
+      "target": "fn:RectOfMatrix",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SizeOfRect",
+      "target": "fn:RectSize",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SizeOfRect",
+      "target": "fn:RectWidth",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:Snd",
       "target": "fn:Beeper",
       "type": "see_also",
@@ -38403,7 +40763,31 @@
     },
     {
       "source": "fn:Snd",
+      "target": "fn:MakeBeep",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Snd",
       "target": "fn:PsychPortAudio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:UnionRect",
+      "target": "fn:CenterRectArrayOnPoint",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:UnionRect",
+      "target": "fn:ClipRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:UnionRect",
+      "target": "fn:IsEmptyRect",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38462,6 +40846,48 @@
       "origin": "docs"
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "fn:BlackIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:GrayIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:DrawFormattedText",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:Screen:DrawText",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:Screen:TextBounds",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:pnet",
       "target": "fn:pnet_getvar",
       "type": "see_also",
@@ -38506,6 +40932,18 @@
     {
       "source": "fn:pnet",
       "target": "fn:webserver_demo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:sca",
+      "target": "fn:Screen:CloseAll",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:sca",
+      "target": "fn:ShowCursor",
       "type": "see_also",
       "origin": "docs"
     }

@@ -92,7 +92,7 @@
       "id": "concept:os-scheduling",
       "type": "concept",
       "title": "프로세스 우선순위와 실시간 스케줄링",
-      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙."
+      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 애매한 동작이 발생할 수 있어 실기 검증이 필수다."
     },
     {
       "id": "concept:kb-polling-vs-queue",
@@ -117,6 +117,12 @@
       "type": "concept",
       "title": "수직 귀선 동기화 테스트와 오류 복구",
       "summary": "OpenWindow 시작 시 수행되는 VBL 동기화 검사와 VBLSyncTest 진단, 그리고 try-catch 내 안전한 화면·커서 복구 패턴."
+    },
+    {
+      "id": "concept:trial-randomization",
+      "type": "concept",
+      "title": "시행 순서 무작위화와 조건 섞기",
+      "summary": "실험 조건표나 자극 목록을 Shuffle 등으로 무작위 재배열해 순서 효과를 통제하고 재현 가능하게 기록하는 설계 원칙."
     }
   ],
   "pitfalls": [
@@ -188,6 +194,13 @@
       "type": "pitfall",
       "title": "오류 발생 시 창·커서·우선순위 미복구로 화면 잠김",
       "summary": "try-catch 블록 없이 오류가 발생하면 전체화면 창이 닫히지 않거나 커서·Priority·ListenChar가 복구되지 않아 MATLAB 조작이 어려워진다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:priority-external-device",
+      "type": "pitfall",
+      "title": "Priority 상향 시 외부 장치 드라이버·I/O 충돌 및 OS별 동작 편차",
+      "summary": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 사용할 때 Priority/MaxPriority 설정이 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있으므로 반드시 실제 장비 환경에서 실기 검증해야 한다.",
       "severity": "high"
     }
   ],
@@ -527,6 +540,90 @@
       "goals": ["goal:diagnostics-hardware", "goal:window-setup"],
       "concepts": ["concept:sync-diagnostics"],
       "beginner_role": "화면·커서 정리 후 원래 오류 스택을 깔끔하게 재출력"
+    },
+    {
+      "id": "fn:CenterRectOnPointd",
+      "doc_path": "docs/PsychRects/CenterRectOnPointd.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "사각형 자극의 중심을 (x, y) 좌표에 부동소수점 정밀도로 배치"
+    },
+    {
+      "id": "fn:OffsetRect",
+      "doc_path": "docs/PsychRects/OffsetRect.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "사각형 또는 사각형 배열을 지정한 (dx, dy)만큼 평행 이동"
+    },
+    {
+      "id": "fn:SetRect",
+      "doc_path": "docs/PsychRects/SetRect.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "[left top right bottom] 규약의 PTB 사각형 벡터 생성"
+    },
+    {
+      "id": "fn:RectCenter",
+      "doc_path": "docs/PsychRects/RectCenter.md",
+      "goals": ["goal:visual-stimuli", "goal:window-setup"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "열린 창이나 사각형 영역의 정중앙 좌표 [xCenter, yCenter] 계산"
+    },
+    {
+      "id": "fn:IsInRect",
+      "doc_path": "docs/PsychRects/IsInRect.md",
+      "goals": ["goal:keyboard-mouse", "goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "마우스 클릭·시선 좌표 (x, y)가 자극 영역(rect) 내부인지 판정"
+    },
+    {
+      "id": "fn:Shuffle",
+      "doc_path": "docs/PsychProbability/Shuffle.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:trial-randomization"],
+      "beginner_role": "시행 순서·조건 배열을 무작위로 섞고 순열 인덱스 반환"
+    },
+    {
+      "id": "fn:PsychDefaultSetup",
+      "doc_path": "docs/PsychOneliners/PsychDefaultSetup.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:imaging-pipeline", "concept:key-filtering", "concept:coordinate-color"],
+      "beginner_role": "AssertOpenGL·UnifyKeyNames·0~1 색상 범위 초기화를 featureLevel로 일괄 설정"
+    },
+    {
+      "id": "fn:sca",
+      "doc_path": "docs/PsychOneliners/sca.md",
+      "goals": ["goal:window-setup", "goal:diagnostics-hardware"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "모든 창 닫기·커서 복원·CLUT 복구를 한 줄로 수행하는 표준 종료 래퍼"
+    },
+    {
+      "id": "fn:WhiteIndex",
+      "doc_path": "docs/PsychOneliners/WhiteIndex.md",
+      "goals": ["goal:window-setup", "goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 흰색 값(255 또는 1) 조회"
+    },
+    {
+      "id": "fn:BlackIndex",
+      "doc_path": "docs/PsychOneliners/BlackIndex.md",
+      "goals": ["goal:window-setup", "goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 검은색 값(0) 조회"
+    },
+    {
+      "id": "fn:WrapString",
+      "doc_path": "docs/PsychOneliners/WrapString.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:text-rendering"],
+      "beginner_role": "단어를 끊지 않고 지정 글자 수에 맞춰 지시문 문자열 자동 줄바꿈"
+    },
+    {
+      "id": "fn:MakeBeep",
+      "doc_path": "docs/PsychOneliners/MakeBeep.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "지정 주파수·길이·샘플링 레이트의 순음 비프 파형 배열 생성"
     }
   ],
   "edges": [
@@ -624,7 +721,7 @@
       "source": "fn:Priority",
       "target": "fn:MaxPriority",
       "type": "paired_with",
-      "note": "MaxPriority(win)로 안전한 상한을 구해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다."
+      "note": "MaxPriority(win)로 상한을 조회해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 편차가 생길 수 있어 실기 검증이 필수다."
     },
     {
       "source": "fn:HideCursor",
@@ -829,6 +926,108 @@
       "target": "pitfall:sync-failure",
       "type": "causes_pitfall",
       "note": "동기화 실패 또는 프레임 지터가 의심될 때 하드웨어 타이밍을 정량 진단한다."
+    },
+    {
+      "source": "fn:Priority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "note": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 Priority를 높이면 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있어 실기 검증이 필요하다."
+    },
+    {
+      "source": "fn:MaxPriority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "note": "MaxPriority 반환값은 최신 외부 하드웨어 드라이버 호환성을 보장하지 않으므로 외부 장치 연동 환경에서는 반드시 실기 검증 후 적용해야 한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:AssertOpenGL",
+      "type": "paired_with",
+      "note": "PsychDefaultSetup(0~2)은 스크립트 시작 시 AssertOpenGL을 포함해 기본 초기화를 일괄 수행한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:KbName",
+      "type": "paired_with",
+      "note": "PsychDefaultSetup(1) 이상은 KbName('UnifyKeyNames')를 자동 호출해 OS 간 키 이름을 통일한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:PsychImaging",
+      "type": "paired_with",
+      "note": "PsychDefaultSetup(2)의 0~1 정규화 색상 범위는 PsychImaging('OpenWindow', ...)와 함께 사용할 때 자동 적용된다."
+    },
+    {
+      "source": "fn:Screen:CloseAll",
+      "target": "fn:sca",
+      "type": "alternative_to",
+      "note": "단순 Screen('CloseAll') 대신 커서·CLUT 복구까지 포함하는 sca가 종료 및 try-catch 복구에서 표준으로 널리 쓰인다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:sca",
+      "type": "paired_with",
+      "note": "실험 종료 및 catch 블록에서 열린 창과 커서·CLUT 상태를 sca로 안전하게 정리한다."
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:BlackIndex",
+      "type": "paired_with",
+      "note": "화면의 흰색·검은색 값을 함께 조회해 배경·자극 대비와 중간 회색 기준을 계산한다."
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "note": "WhiteIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "note": "BlackIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:Screen:OpenWindow",
+      "type": "paired_with",
+      "note": "OpenWindow가 반환한 windowRect에서 화면 정중앙 좌표 [xCenter, yCenter]를 구하는 것이 표준 패턴이다."
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenter",
+      "type": "paired_with",
+      "note": "RectCenter로 구한 기준 중심 좌표에 CenterRectOnPointd로 자극 사각형을 부동소수점 정밀도로 배치한다."
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "note": "SetRect로 기준 크기 사각형을 생성한 뒤 CenterRectOnPointd로 원하는 위치에 배치한다."
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "note": "SetRect로 만든 사각형을 OffsetRect로 평행 이동하거나 다중 위치 사각형 배열로 복제한다."
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:GetMouse",
+      "type": "paired_with",
+      "note": "GetMouse로 읽은 커서 좌표 (x, y)가 자극 버튼 rect 내부인지 IsInRect로 판정한다."
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:DrawFormattedText",
+      "type": "paired_with",
+      "note": "긴 실험 지시문을 WrapString으로 사전 줄바꿈하거나 DrawFormattedText의 wrapat 인자와 함께 활용한다."
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "paired_with",
+      "note": "MakeBeep으로 생성한 순음 파형을 PsychPortAudio('FillBuffer')에 적재해 저지연으로 재생한다."
     }
   ]
 }
