@@ -1,6 +1,6 @@
 # PsychImaging — GPU 이미지 처리 파이프라인 설정
 
-- 원문: http://psychtoolbox.org/docs/PsychImaging
+- 원문: https://psychtoolbox.org/docs/PsychImaging
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성 (원문이 매우 길어 설정 흐름과 대표 태스크만. 전체 태스크 목록은 미확인)
 

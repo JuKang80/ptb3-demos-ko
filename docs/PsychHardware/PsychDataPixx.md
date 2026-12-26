@@ -1,6 +1,6 @@
 # PsychDataPixx — DataPixx 고수준 제어 드라이버
 
-- 원문: http://psychtoolbox.org/docs/PsychDataPixx
+- 원문: https://psychtoolbox.org/docs/PsychDataPixx
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (명령별 핵심 전부, 내부 콜백은 묶음)
 

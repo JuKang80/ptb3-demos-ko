@@ -1,6 +1,6 @@
 # webserver_demo — WWW 서버 데모 (설명 표기 차이 있음)
 
-- 원문: http://psychtoolbox.org/docs/webserver_demo
+- 원문: https://psychtoolbox.org/docs/webserver_demo
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (단독 페이지와 목록 설명 대조 포함)
 

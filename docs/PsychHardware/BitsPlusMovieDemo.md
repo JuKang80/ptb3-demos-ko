@@ -1,6 +1,6 @@
 # BitsPlusMovieDemo — Bits++ 룩업 테이블 애니메이션 데모
 
-- 원문: http://psychtoolbox.org/docs/BitsPlusMovieDemo
+- 원문: https://psychtoolbox.org/docs/BitsPlusMovieDemo
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (원문 전체 요지)
 

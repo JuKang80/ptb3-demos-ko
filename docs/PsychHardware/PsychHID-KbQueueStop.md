@@ -1,6 +1,6 @@
 # PsychHID('KbQueueStop') — 입력 이벤트 큐 수집 중단
 
-- 원문: http://psychtoolbox.org/docs/PsychHID-KbQueueStop
+- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueStop
 - 확인 날짜: 2026-12-23
 - 번역 범위: 전문 (짧은 문서라 핵심 전부)
 

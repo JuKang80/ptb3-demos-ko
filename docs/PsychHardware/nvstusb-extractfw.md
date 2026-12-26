@@ -1,6 +1,6 @@
 # nvstusb-extractfw — NVidia NVision 키트 펌웨어 추출 (Linux)
 
-- 원문: http://psychtoolbox.org/docs/PsychHardware
+- 원문: https://psychtoolbox.org/docs/PsychHardware
 - 확인 날짜: 2026-12-25
 - 번역 범위: PsychHardware 목록 설명과 NVision3D 문서의 도구 설명 발췌 (단독 페이지 미확인)
 

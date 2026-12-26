@@ -1,6 +1,6 @@
 # alSourcei — OpenAL alSourcei 함수 인터페이스
 
-- 원문: http://psychtoolbox.org/docs/alSourcei
+- 원문: https://psychtoolbox.org/docs/alSourcei
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부, C 함수 시그니처는 원문에서 잘려 미확인)
 

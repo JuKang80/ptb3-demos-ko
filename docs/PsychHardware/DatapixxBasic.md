@@ -1,6 +1,6 @@
 # DatapixxBasic — VPixx 장치 기본 지원 폴더
 
-- 원문: http://psychtoolbox.org/docs/DatapixxBasic
+- 원문: https://psychtoolbox.org/docs/DatapixxBasic
 - 확인 날짜: 2026-12-23
 - 번역 범위: 전문 (폴더 소개)
 

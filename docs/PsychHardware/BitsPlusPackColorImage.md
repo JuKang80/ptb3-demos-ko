@@ -1,6 +1,6 @@
 # BitsPlusPackColorImage — Bits++용 컬러 이미지 변환
 
-- 원문: http://psychtoolbox.org/docs/BitsPlusPackColorImage
+- 원문: https://psychtoolbox.org/docs/BitsPlusPackColorImage
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성
 

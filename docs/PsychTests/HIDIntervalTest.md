@@ -1,6 +1,6 @@
 # HIDIntervalTest — HID 샘플링 간격 보여 주기
 
-- 원문: http://psychtoolbox.org/docs/HIDIntervalTest
+- 원문: https://psychtoolbox.org/docs/HIDIntervalTest
 - 확인 날짜: 2026-12-25
 - 번역 범위: 핵심 발췌·설명 재구성
 

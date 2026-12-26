@@ -1,6 +1,6 @@
 # EyeLink_GCFastSamples — 빠른 온라인 샘플 데모
 
-- 원문: http://psychtoolbox.org/docs/EyeLink_GCFastSamples
+- 원문: https://psychtoolbox.org/docs/EyeLink_GCFastSamples
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (샘플 속성 목록 포함)
 

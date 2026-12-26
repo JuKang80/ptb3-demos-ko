@@ -1,6 +1,6 @@
 # PsychPortAudio('GetDeviceSettings') — 같이 보기에만 적힌 하위 명령
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-GetDevices
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-GetDevices
 - 확인 날짜: 2026-12-25
 - 번역 범위: 같이 보기(See also) 표기 확인 (단독 페이지와 호출 구문 미확인)
 

@@ -1,6 +1,6 @@
 # CMUBox — CMU·PST·Bitwhacker·fORP 반응 박스
 
-- 원문: http://psychtoolbox.org/docs/CMUBox
+- 원문: https://psychtoolbox.org/docs/CMUBox
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
 

@@ -1,6 +1,6 @@
 # USB-1408FS — Daq 폴더 대상 장치(언급 기준)
 
-- 원문: http://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
+- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (목록 설명 재구성)
 

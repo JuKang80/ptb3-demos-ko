@@ -1,6 +1,6 @@
 # PsychHID('KbQueueStart') — 입력 이벤트 큐 시작
 
-- 원문: http://psychtoolbox.org/docs/PsychHID-KbQueueStart
+- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueStart
 - 확인 날짜: 2026-12-23
 - 번역 범위: 전문 (짧은 문서라 핵심 전부)
 

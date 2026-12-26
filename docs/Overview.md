@@ -1,6 +1,6 @@
 # Overview — Psychtoolbox란 무엇인가
 
-- 원문: http://psychtoolbox.org/overview.html
+- 원문: https://psychtoolbox.org/overview.html
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성 (전문 번역 아님)
 

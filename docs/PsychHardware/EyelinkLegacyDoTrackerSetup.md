@@ -1,6 +1,6 @@
 # EyelinkLegacyDoTrackerSetup — 구형 트래커 설정 (deprecated)
 
-- 원문: http://psychtoolbox.org/docs/EyelinkLegacyDoTrackerSetup
+- 원문: https://psychtoolbox.org/docs/EyelinkLegacyDoTrackerSetup
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성
 

@@ -1,6 +1,6 @@
 # Gamepad('GetAxisRawMapping') — 축 원시 매핑 조회 안내
 
-- 원문: http://psychtoolbox.org/docs/Gamepad
+- 원문: https://psychtoolbox.org/docs/Gamepad
 - 확인 날짜: 2026-12-25
 - 번역 범위: 핵심 발췌 (Gamepad 메인 페이지 성능 팁 기준, 한국어 설명·요약 재구성. 단독 페이지 미확인)
 

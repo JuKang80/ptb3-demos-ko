@@ -1,6 +1,6 @@
 # tcpip_status — tcpip 연결 상태값 반환
 
-- 원문: http://psychtoolbox.org/docs/tcpip_status
+- 원문: https://psychtoolbox.org/docs/tcpip_status
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (상태값 전부 포함)
 

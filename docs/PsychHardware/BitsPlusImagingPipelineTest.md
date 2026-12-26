@@ -1,6 +1,6 @@
 # BitsPlusImagingPipelineTest — Mono++/Color++ 이미징 파이프라인 테스트
 
-- 원문: http://psychtoolbox.org/docs/BitsPlusImagingPipelineTest
+- 원문: https://psychtoolbox.org/docs/BitsPlusImagingPipelineTest
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (선택 인자 전부 포함)
 

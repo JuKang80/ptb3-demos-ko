@@ -1,6 +1,6 @@
 # tcpip_sendvar — MATLAB 변수 보내기 (원문 설명 복사 오류로 보임)
 
-- 원문: http://psychtoolbox.org/docs/tcpip_sendvar
+- 원문: https://psychtoolbox.org/docs/tcpip_sendvar
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성
 

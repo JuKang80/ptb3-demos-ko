@@ -1,6 +1,6 @@
 # PsychPortAudio('DirectInputMonitoring') — 직접 입력 모니터링 설정
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-DirectInputMonitoring
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-DirectInputMonitoring
 - 확인 날짜: 2026-12-25
 - 번역 범위: 핵심 발췌 (호출 구문·인자·반환값 중심, 한국어 설명·요약 재구성)
 

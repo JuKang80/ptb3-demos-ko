@@ -1,6 +1,6 @@
 # EyelinkTransferFileHelper — EDF 파일 복사·피드백 도우미
 
-- 원문: http://psychtoolbox.org/docs/EyelinkTransferFileHelper
+- 원문: https://psychtoolbox.org/docs/EyelinkTransferFileHelper
 - 확인 날짜: 2026-12-24
 - 번역 범위: 전문 (짧은 함수 설명이라 핵심을 모두 담았어요)
 

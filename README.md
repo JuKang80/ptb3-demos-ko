@@ -207,7 +207,25 @@
 
 ## 공식 문서 한국어 요약 가이드 (`docs/`)
 
-공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. (Issue #4)
+공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. 현재 **10개 폴더, 총 1,420개** 문서가 수록되어 있습니다. (Issue #4)
+
+### 폴더별 요약 (`docs/`, 총 1,420개)
+
+| 폴더 | 문서 수 | 주요 수록 범위 |
+|---|---:|---|
+| [`docs/`](docs/) (루트) | 3 | 전체 개요·이미징 파이프라인·동기화 문제 해결 ([`Overview.md`](docs/Overview.md), [`PsychImaging.md`](docs/PsychImaging.md), [`SyncTrouble.md`](docs/SyncTrouble.md)) |
+| [`docs/PsychBasic/`](docs/PsychBasic/) | 72 | `GetSecs`·`WaitSecs`·`Priority`·키보드(`KbCheck`/`KbQueue`)·마우스 등 핵심 기본 함수 |
+| [`docs/Screen/`](docs/Screen/) | 109 | `Screen` 하위 명령 전체 (`OpenWindow`, `Flip`, 텍스처·도형·텍스트·OpenGL·비디오 등) |
+| [`docs/PsychSound/`](docs/PsychSound/) | 113 | `PsychPortAudio` 저지연 오디오 API 및 OpenAL/MOAL 3D 공간 음향 함수 |
+| [`docs/PsychHardware/`](docs/PsychHardware/) | 846 | `IOPort`·`PsychHID`·Datapixx/VPixx·Eyelink·Cedrus/RTBox·VR/HMD 하위 명령 등 하드웨어 인터페이스 |
+| [`docs/PsychHardware/PsychGamepad/`](docs/PsychHardware/PsychGamepad/) | 8 | 게임패드 축(`Axis*`)·방향키(`Hat*`) 상수 가이드 |
+| [`docs/PsychHardware/PsychVRToolbox/`](docs/PsychHardware/PsychVRToolbox/) | 8 | `PsychVRHMD`·`PsychOpenXR`·`PsychOculusVR`·`PsychOpenHMDVR` 개요 및 테스트 문서 |
+| [`docs/PsychDemos/`](docs/PsychDemos/) | 160 | 공식 `PsychDemos` 데모 스크립트별 한국어 문서 요약 |
+| [`docs/PsychTests/`](docs/PsychTests/) | 80 | 타이밍·색각·동기화·하드웨어 진단용 `PsychTests` 테스트 문서 요약 |
+| [`docs/PsychContributed/`](docs/PsychContributed/) | 21 | `PsychContributed` 관련 공식 웹 문서 요약 (`.m` 소스 미포함, 설명 요약만 수록) |
+| **합계** | **1,420** | |
+
+### 핵심 입문 가이드 바로가기
 
 | 파일 | 대상 함수 | 한 줄 설명 |
 |---|---|---|

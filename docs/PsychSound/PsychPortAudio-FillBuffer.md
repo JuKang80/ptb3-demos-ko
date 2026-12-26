@@ -1,6 +1,6 @@
 # PsychPortAudio('FillBuffer') — 재생 버퍼에 오디오 데이터 채우기
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-FillBuffer
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-FillBuffer
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성
 

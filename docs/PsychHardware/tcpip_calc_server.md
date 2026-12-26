@@ -1,6 +1,6 @@
 # tcpip_calc_server — 원격 기계의 feval 호출 기다리기
 
-- 원문: http://psychtoolbox.org/docs/tcpip_calc_server
+- 원문: https://psychtoolbox.org/docs/tcpip_calc_server
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성
 

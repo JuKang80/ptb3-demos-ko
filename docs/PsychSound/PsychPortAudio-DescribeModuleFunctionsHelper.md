@@ -1,6 +1,6 @@
 # PsychPortAudio('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
-- 원문: http://psychtoolbox.org/docs/PsychPortAudio-DescribeModuleFunctionsHelper
+- 원문: https://psychtoolbox.org/docs/PsychPortAudio-DescribeModuleFunctionsHelper
 - 확인 날짜: 2026-12-25
 - 번역 범위: 전문에 가까운 핵심 발췌 (단독 페이지가 짧아 호출 구문과 설명 전체를 옮김, 한국어 설명·요약 재구성)
 

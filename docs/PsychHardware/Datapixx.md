@@ -1,6 +1,6 @@
 # Datapixx — VPixx DataPixx 저수준 제어 MEX 개요
 
-- 원문: http://psychtoolbox.org/docs/Datapixx
+- 원문: https://psychtoolbox.org/docs/Datapixx
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (하위 명령 전체 목록은 계열별로 묶음, 개별 명령 상세는 단독 페이지 참조)
 

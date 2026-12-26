@@ -1,6 +1,6 @@
 # CMUBox('Status') — 반응 박스 내부 상태 조회
 
-- 원문: http://psychtoolbox.org/docs/CMUBox
+- 원문: https://psychtoolbox.org/docs/CMUBox
 - 확인 날짜: 2026-12-25
 - 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
 

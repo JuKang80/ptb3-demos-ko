@@ -1,6 +1,6 @@
 # GetKeypadIndices — 키패드 장치 인덱스 찾기
 
-- 원문: http://psychtoolbox.org/docs/GetKeypadIndices
+- 원문: https://psychtoolbox.org/docs/GetKeypadIndices
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
 
