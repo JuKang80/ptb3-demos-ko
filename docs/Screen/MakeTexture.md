@@ -1,5 +1,7 @@
 # Screen('MakeTexture')
 
+> 📘 원문 번역본: [Screen('MakeTexture') — 원문 충실 번역](../../docs-full-ko/Screen/MakeTexture.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/Screen-MakeTexture
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `Screen('MakeTexture')` 문서 전체 요약·재구성 (이미지 행렬 채널·알파·HDR, `optimizeForDrawAngle`, `specialFlags`, `floatprecision`, `textureOrientation`, `textureShader`). 단, 문서에 미기재된 `specialFlags` 비트 값 및 `specialFlags == 4`의 GPU별 최대 이미지 크기 제한은 원문 미확인(`미확인`).

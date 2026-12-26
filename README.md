@@ -208,9 +208,9 @@
 
 ## 공식 문서 한국어 요약 가이드 (`docs/`)
 
-공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. 현재 **13개 폴더, 총 1,495개** 문서가 수록되어 있습니다. (Issue #4, #44 · 출처·검증 한계는 [`ATTRIBUTION.md`](ATTRIBUTION.md) 참고)
+공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. 현재 **16개 섹션(하위 폴더 포함 18개 경로), 총 1,578개** 문서가 수록되어 있습니다. (Issue #4, #44, #47 · 출처·검증 한계는 [`ATTRIBUTION.md`](ATTRIBUTION.md) 참고)
 
-### 폴더별 요약 (`docs/`, 총 1,495개)
+### 폴더별 요약 (`docs/`, 총 1,578개)
 
 | 폴더 | 문서 수 | 주요 수록 범위 |
 |---|---:|---|
@@ -220,6 +220,11 @@
 | [`docs/PsychRects/`](docs/PsychRects/) | 27 | `SetRect`·`RectCenter`·`CenterRectOnPointd`·`OffsetRect`·`IsInRect` 등 사각형 좌표 계산 유틸리티 |
 | [`docs/PsychProbability/`](docs/PsychProbability/) | 32 | `Shuffle`·`RandSample`·`Sample`·`BalanceTrials`·`CoinFlip` 등 시행 무작위화·확률 분포 함수 |
 | [`docs/PsychOneliners/`](docs/PsychOneliners/) | 16 | `PsychDefaultSetup`·`sca`·`WhiteIndex`·`BlackIndex`·`WrapString`·`MakeBeep` 등 핵심 입문 유틸리티 |
+| [`docs/PsychAlphaBlending/`](docs/PsychAlphaBlending/) | 10 | `AlphaBlend`·`AlphaSourceTerm`·`AlphaDestinationTerm`·`MaskImageIn`/`Out` 등 알파 블렌딩·마스크 보조 함수 |
+| [`docs/PsychGLImageProcessing/`](docs/PsychGLImageProcessing/) | 34 | `CreateGLOperator`·`Add2DConvolutionToGLOperator`·`BitsPlusPlus`·`CreateDisplayWarp` 등 GLSL 이미징 파이프라인 함수 |
+| [`docs/Psychometric/`](docs/Psychometric/) | 25 | `ComputeWeibTAFC`·`ComputeNakaRushton`·`ComputeLogistic`·`AreaUnderROC` 등 정신물리학 함수 피팅·ROC 분석 |
+| [`docs/Quest/`](docs/Quest/) | 13 | `QuestCreate`·`QuestUpdate`·`QuestQuantile`·`QuestMean`·`QuestDemo` 등 베이지안 적응형 역치 추정(QUEST) 함수 |
+| [`docs/PsychStairCase/`](docs/PsychStairCase/) | 1 | `MinExpEntStair` 최소 기대 엔트로피 적응형 계단법 |
 | [`docs/PsychSound/`](docs/PsychSound/) | 113 | `PsychPortAudio` 저지연 오디오 API 및 OpenAL/MOAL 3D 공간 음향 함수 |
 | [`docs/PsychHardware/`](docs/PsychHardware/) | 846 | `IOPort`·`PsychHID`·Datapixx/VPixx·Eyelink·Cedrus/RTBox·VR/HMD 하위 명령 등 하드웨어 인터페이스 |
 | [`docs/PsychHardware/PsychGamepad/`](docs/PsychHardware/PsychGamepad/) | 8 | 게임패드 축(`Axis*`)·방향키(`Hat*`) 상수 가이드 |
@@ -227,7 +232,24 @@
 | [`docs/PsychDemos/`](docs/PsychDemos/) | 160 | 공식 `PsychDemos` 데모 스크립트별 한국어 문서 요약 |
 | [`docs/PsychTests/`](docs/PsychTests/) | 80 | 타이밍·색각·동기화·하드웨어 진단용 `PsychTests` 테스트 문서 요약 |
 | [`docs/PsychContributed/`](docs/PsychContributed/) | 21 | `PsychContributed` 관련 공식 웹 문서 요약 (`.m` 소스 미포함, 설명 요약만 수록) |
-| **합계** | **1,495** | |
+| **합계** | **1,578** | |
+
+## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
+
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 입문 핵심 **10개** 문서 1차 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+
+| 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
+|---|---|---|
+| [`docs-full-ko/Screen/OpenWindow.md`](docs-full-ko/Screen/OpenWindow.md) | [`docs/Screen/OpenWindow.md`](docs/Screen/OpenWindow.md) | `Screen('OpenWindow')` |
+| [`docs-full-ko/Screen/Flip.md`](docs-full-ko/Screen/Flip.md) | [`docs/Screen/Flip.md`](docs/Screen/Flip.md) | `Screen('Flip')` |
+| [`docs-full-ko/Screen/CloseAll.md`](docs-full-ko/Screen/CloseAll.md) | [`docs/Screen/CloseAll.md`](docs/Screen/CloseAll.md) | `Screen('CloseAll')` |
+| [`docs-full-ko/Screen/FillRect.md`](docs-full-ko/Screen/FillRect.md) | [`docs/Screen/FillRect.md`](docs/Screen/FillRect.md) | `Screen('FillRect')` |
+| [`docs-full-ko/Screen/DrawLines.md`](docs-full-ko/Screen/DrawLines.md) | [`docs/Screen/DrawLines.md`](docs/Screen/DrawLines.md) | `Screen('DrawLines')` |
+| [`docs-full-ko/Screen/MakeTexture.md`](docs-full-ko/Screen/MakeTexture.md) | [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` |
+| [`docs-full-ko/Screen/DrawTexture.md`](docs-full-ko/Screen/DrawTexture.md) | [`docs/Screen/DrawTexture.md`](docs/Screen/DrawTexture.md) | `Screen('DrawTexture')` |
+| [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
+| [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
+| [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
 
 ### 핵심 입문 가이드 바로가기
 

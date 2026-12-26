@@ -1,5 +1,7 @@
 # Screen('Flip') — 버퍼를 바꾸고 타임스탬프 받기
 
+> 📘 원문 번역본: [Screen('Flip') — 원문 충실 번역](../../docs-full-ko/Screen/Flip.md)
+
 - 원문: https://psychtoolbox.org/docs/Screen-Flip
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성

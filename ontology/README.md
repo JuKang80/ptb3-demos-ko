@@ -8,7 +8,7 @@
 |---|---|---|
 | `curated_layers.json` | 수작업 큐레이션 원본 (순수 PTB-3 전용) | Goal 6개, Concept 13개, Pitfall 11개, 핵심 입문 함수 60개 및 의미 엣지 정의 |
 | `ontology-core.json` | 경량 코어 서브셋 (`tier: "core"`) | 정적 웹 초기 로딩·입문자 탐색 그래프용 (90개 노드 + 핵심 엣지) |
-| `ontology.json` | 전체 아카이브 그래프 (`core` + `archive`) | 전체 `docs/` 1,495개 문서 + `see_also` + `PsychDemos` 동시 출현 그래프 |
+| `ontology.json` | 전체 아카이브 그래프 (`core` + `archive`) | 전체 `docs/` 1,578개 문서 + `see_also` + `PsychDemos` 동시 출현 그래프 |
 
 ## 2. 4-Node / Typed-Edge 스키마
 
@@ -37,7 +37,7 @@
 ## 3. `ontology-core.json` vs `ontology.json`
 
 - **`ontology-core.json`**: `goal`(6) + `concept`(13) + `pitfall`(11) + 핵심 `function`(60) = **90개 노드**와 이 노드들 사이의 엣지만 담은 경량 파일입니다. 정적 웹(GitHub Pages 등)에서 첫 화면을 즉시 렌더링하고 "실험 목적 → 개념 → 함수 → 함정" 흐름을 탐색할 때 사용합니다.
-- **`ontology.json`**: `docs/**/*.md` 전체 1,495개 문서와 큐레이션 30개 노드를 합친 **1,525개 노드** 전체 그래프입니다. 전체 API 검색, `see_also` 탐색, `PsychDemos` 전체 동시 출현 네트워크 분석에 사용합니다.
+- **`ontology.json`**: `docs/**/*.md` 전체 1,578개 문서와 큐레이션 30개 노드를 합친 **1,608개 노드** 전체 그래프입니다. 전체 API 검색, `see_also` 탐색, `PsychDemos` 전체 동시 출현 네트워크 분석에 사용합니다.
 
 ## 4. 1-커맨드 재생성 및 검증
 

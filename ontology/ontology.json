@@ -2,35 +2,40 @@
   "meta": {
     "schema_version": "1.0.0",
     "generator": "scripts/build_ontology.py",
-    "docs_parsed": 1495,
+    "docs_parsed": 1578,
     "demos_parsed": 160,
     "cooccurrence_min_count": 5,
     "variant": "full"
   },
   "stats": {
-    "node_count": 1525,
-    "edge_count": 2131,
+    "node_count": 1608,
+    "edge_count": 2387,
     "nodes_by_type": {
       "concept": 13,
-      "function": 1495,
+      "function": 1578,
       "goal": 6,
       "pitfall": 11
     },
     "nodes_by_tier": {
-      "archive": 1435,
+      "archive": 1518,
       "core": 90
     },
     "functions_by_category": {
       "General": 3,
+      "PsychAlphaBlending": 10,
       "PsychBasic": 72,
       "PsychContributed": 21,
       "PsychDemos": 160,
+      "PsychGLImageProcessing": 34,
       "PsychHardware": 862,
       "PsychOneliners": 16,
       "PsychProbability": 32,
       "PsychRects": 27,
       "PsychSound": 113,
+      "PsychStairCase": 1,
       "PsychTests": 80,
+      "Psychometric": 25,
+      "Quest": 13,
       "Screen": 109
     },
     "edges_by_type": {
@@ -41,7 +46,7 @@
       "illustrates_concept": 70,
       "paired_with": 27,
       "requires": 15,
-      "see_also": 999
+      "see_also": 1255
     }
   },
   "nodes": [
@@ -714,7 +719,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('BlendFunction')은 지정한 창 windowIndex의 현재 알파 블렌딩(alpha-blending) 모드와 색상 버퍼 쓰기 마스크(color buffer writemask)를 조회하거나 새로 설정합니다.",
+      "summary": "지정한 창의 알파 블렌딩 모드와 색상 채널별 쓰기 마스크를 조회하거나 변경하고, 이전 설정을 반환합니다.",
       "doc_path": "docs/Screen/BlendFunction.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-BlendFunction",
       "demo_count": 36,
@@ -728,7 +733,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('Close')는 지정한 온스크린 창, 오프스크린 창, 또는 텍스처를 닫고 해제합니다.",
+      "summary": "지정한 온스크린 창, 오프스크린 창 또는 텍스처를 닫고 메모리를 해제합니다.",
       "doc_path": "docs/Screen/Close.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-Close",
       "demo_count": 39,
@@ -742,7 +747,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('CloseAll')은 현재 열려 있는 모든 온스크린 창, 오프스크린 창, 텍스처, 동영상(movies), 비디오 소스(video sources)를 한꺼번에 닫고 리소스를 해제합니다.",
+      "summary": "열려 있는 모든 온스크린 창, 오프스크린 창, 텍스처, 동영상, 비디오 소스를 한꺼번에 닫고 거의 모든 리소스를 해제합니다.",
       "doc_path": "docs/Screen/CloseAll.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-CloseAll",
       "demo_count": 4,
@@ -1139,6 +1144,58 @@
       "demo_count": 0
     },
     {
+      "id": "fn:Add2DConvolutionToGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "Add2DConvolutionToGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "OpenGL 이미지 처리 연산자(gloperator)에 비분리(non-separable) 2D 컨볼루션 커널 셰이더를 추가합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/Add2DConvolutionToGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/Add2DConvolutionToGLOperator",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:Add2DSeparableConvolutionToGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "Add2DSeparableConvolutionToGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "GLOperator에 두 개의 1D 커널(kernel1, kernel2)을 순차 적용하는 분리형(separable) 2D 컨볼루션 연산을 추가합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/Add2DSeparableConvolutionToGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/Add2DSeparableConvolutionToGLOperator",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AddImageUndistortionToGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "AddImageUndistortionToGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "기하학적으로 왜곡된 텍스처나 오프스크린 창 이미지를 보정할 수 있도록 GLOperator에 왜곡 보정 연산을 추가합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/AddImageUndistortionToGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/AddImageUndistortionToGLOperator",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AddToGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "AddToGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "기존 GLOperator에 사용자 정의 GLSL 이미지 처리 셰이더를 새 처리 슬롯으로 추가합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/AddToGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/AddToGLOperator",
+      "demo_count": 0
+    },
+    {
       "id": "fn:AdditiveBlendingForLinearSuperpositionTutorial",
       "type": "function",
       "tier": "archive",
@@ -1191,6 +1248,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:AlphaBlend",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlphaBlend",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "AlphaBlend는 Screen이 창(window)에서 수행하는 OpenGL 알파 블렌딩(alpha blending) 결과를 MATLAB 행렬 연산으로 시뮬레이션해 일치하는 결과 이미지를 계산하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/AlphaBlend.md",
+      "official_url": "https://psychtoolbox.org/docs/AlphaBlend",
+      "demo_count": 0
+    },
+    {
       "id": "fn:AlphaBlendSettingTest",
       "type": "function",
       "tier": "archive",
@@ -1214,6 +1284,19 @@
       "summary": "OpenGL 알파 블렌딩을 테스트해요.",
       "doc_path": "docs/PsychTests/AlphaBlendingTest.md",
       "official_url": "https://psychtoolbox.org/docs/AlphaBlendingTest",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AlphaDestinationTerm",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlphaDestinationTerm",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "AlphaDestinationTerm은 OpenGL 알파 블렌딩 과정에서 대상(destination) 이미지 행렬에 알파 팩터를 곱하는 단계를 시뮬레이션하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/AlphaDestinationTerm.md",
+      "official_url": "https://psychtoolbox.org/docs/AlphaDestinationTerm",
       "demo_count": 0
     },
     {
@@ -1282,6 +1365,45 @@
       "demo_count": 0
     },
     {
+      "id": "fn:AlphaSourceTerm",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlphaSourceTerm",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "AlphaSourceTerm은 OpenGL 알파 블렌딩 과정에서 소스(source) 이미지 행렬에 알파 팩터를 곱하는 단계를 시뮬레이션하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/AlphaSourceTerm.md",
+      "official_url": "https://psychtoolbox.org/docs/AlphaSourceTerm",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AlphaSum",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlphaSum",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "AlphaSum은 알파 블렌딩으로 결합되는 두 이미지 항(image1, image2)의 합을 Screen의 동작 방식에 맞게 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/AlphaSum.md",
+      "official_url": "https://psychtoolbox.org/docs/AlphaSum",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AlphaTimes",
+      "type": "function",
+      "tier": "archive",
+      "title": "AlphaTimes",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "AlphaTimes는 Screen 알파 블렌딩과 동일한 방식으로 이미지 행렬과 알파(alpha)를 원소별로 곱하고 반올림(pointwise multiply and round)해 반환하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/AlphaTimes.md",
+      "official_url": "https://psychtoolbox.org/docs/AlphaTimes",
+      "demo_count": 0
+    },
+    {
       "id": "fn:AnalyzeTiming",
       "type": "function",
       "tier": "archive",
@@ -1318,6 +1440,19 @@
       "summary": "OSX에서 Screen('FillArc', ...) 함수를 보여 주는 데모예요.",
       "doc_path": "docs/PsychDemos/ArcDemo.md",
       "official_url": "https://psychtoolbox.org/docs/ArcDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:AreaUnderROC",
+      "type": "function",
+      "tier": "archive",
+      "title": "AreaUnderROC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "ROC 곡선 좌표 행렬을 받아 사다리꼴 적분으로 곡선 아래 면적(AUC)을 계산합니다.",
+      "doc_path": "docs/Psychometric/AreaUnderROC.md",
+      "official_url": "https://psychtoolbox.org/docs/AreaUnderROC",
       "demo_count": 0
     },
     {
@@ -1734,6 +1869,19 @@
       "summary": "Mono++ 모드에서 Bits++ 박스는 빨강·초록 채널을 써서 픽셀당 14비트 실제 강도 해상도를 제공해요.",
       "doc_path": "docs/PsychHardware/BitsPlusPackMonoImage.md",
       "official_url": "https://psychtoolbox.org/docs/BitsPlusPackMonoImage",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:BitsPlusPlus",
+      "type": "function",
+      "tier": "archive",
+      "title": "BitsPlusPlus",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Cambridge Research Systems(CRS)의 Bits++ 및 Bits# 장치와 연동해 아날로그 디스플레이에 14비트 정밀도의 자극 출력, T-Lock DIO 제어, Bits# USB 직렬 통신을 수행하는 인터페이스 함수입니다.",
+      "doc_path": "docs/PsychGLImageProcessing/BitsPlusPlus.md",
+      "official_url": "https://psychtoolbox.org/docs/BitsPlusPlus",
       "demo_count": 0
     },
     {
@@ -2634,6 +2782,71 @@
       "demo_count": 0
     },
     {
+      "id": "fn:ComputeLogistic",
+      "type": "function",
+      "tier": "archive",
+      "title": "ComputeLogistic",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "입력 자극 수준 x와 매개변수 a, b로 밑이 10인 로지스틱 함수 y = 1 / (1 + 10^-(a*x + b)) 값을 계산합니다.",
+      "doc_path": "docs/Psychometric/ComputeLogistic.md",
+      "official_url": "https://psychtoolbox.org/docs/ComputeLogistic",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ComputeNakaRushton",
+      "type": "function",
+      "tier": "archive",
+      "title": "ComputeNakaRushton",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "대비(contrast) 벡터에 대해 Naka-Rushton 비선형 반응 함수를 계산합니다.",
+      "doc_path": "docs/Psychometric/ComputeNakaRushton.md",
+      "official_url": "https://psychtoolbox.org/docs/ComputeNakaRushton",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ComputeOptimalBeta",
+      "type": "function",
+      "tier": "archive",
+      "title": "ComputeOptimalBeta",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "신호탐지이론(SDT) Yes-No 실험에서 사전 확률과 보상·비용 행렬에 따라 기댓값을 최대화하는 최적 우도비 기준 beta를 계산합니다.",
+      "doc_path": "docs/Psychometric/ComputeOptimalBeta.md",
+      "official_url": "https://psychtoolbox.org/docs/ComputeOptimalBeta",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ComputeWeibTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "ComputeWeibTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "2지선다(TAFC) 과제용 Weibull 함수 pCorrect = 1.0 - 0.5 * exp(-(x ./ alpha).^beta)의 정답 확률을 계산합니다.",
+      "doc_path": "docs/Psychometric/ComputeWeibTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/ComputeWeibTAFC",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:ComputeWeibYN",
+      "type": "function",
+      "tier": "archive",
+      "title": "ComputeWeibYN",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "Yes-No 과제용 Weibull 함수 pyes = 1.0 - exp(-(x ./ alpha).^beta)의 \"예(Yes)\" 반응 확률을 계산합니다.",
+      "doc_path": "docs/Psychometric/ComputeWeibYN.md",
+      "official_url": "https://psychtoolbox.org/docs/ComputeWeibYN",
+      "demo_count": 0
+    },
+    {
       "id": "fn:ContrastModulatedNoiseTheClumsyStyleDemo",
       "type": "function",
       "tier": "archive",
@@ -2686,6 +2899,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:CountSlotsInGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "CountSlotsInGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "지정한 GLOperator에 등록된 개별 이미지 처리 연산(슬롯)의 개수를 반환합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CountSlotsInGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/CountSlotsInGLOperator",
+      "demo_count": 0
+    },
+    {
       "id": "fn:CovToCorr",
       "type": "function",
       "tier": "archive",
@@ -2696,6 +2922,162 @@
       "summary": "CovToCorr는 공분산 행렬(covariance matrix) K로부터 상관 행렬(correlation matrix) corr을 계산해 반환하는 함수입니다.",
       "doc_path": "docs/PsychProbability/CovToCorr.md",
       "official_url": "https://psychtoolbox.org/docs/CovToCorr",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateDisplayWarp",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateDisplayWarp",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "디스플레이 기하학 캘리브레이션 파일(calibfilename)을 읽어 지정한 온스크린 창에 적용할 기하학 워프(warp) 구조체를 생성하는 내부 도우미 함수입니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateDisplayWarp.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateDisplayWarp",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateGLOperator",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateGLOperator",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Screen('TransformTexture')의 transformProxy 인자로 넘겨 텍스처에 GPU 이미지 처리를 적용할 GLOperator 핸들을 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateGLOperator.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateGLOperator",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralColorGrating",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralColorGrating",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "두 색상(color1, color2) 사이를 오가는 사인파 또는 사각파 컬러 격자(grating)를 GPU에서 실시간으로 그리는 프로시저럴 텍스처를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralColorGrating.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralColorGrating",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralGabor",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralGabor",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "OpenGL GLSL 셰이더를 이용해 가보(Gabor) 자극 패치를 GPU에서 빠르고 정확하게 그리는 프로시저럴 텍스처를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralGabor.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralGabor",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralNoise",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralNoise",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "OpenGL GLSL 셰이더로 Perlin 계열 랜덤 노이즈 자극 패치를 GPU에서 빠르게 생성해 그리는 프로시저럴 텍스처를 만듭니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralNoise.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralNoise",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralSineGrating",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralSineGrating",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "사인파 격자(sine grating) 자극 패치를 GPU 셰이더에서 실시간으로 그리는 프로시저럴 텍스처를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralSineGrating.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralSineGrating",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralSmoothedApertureSineGrating",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralSmoothedApertureSineGrating",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "가장자리가 부드럽게 감쇠하는 원형 개구부(smoothed aperture)를 가진 사인파 격자 프로시저럴 텍스처를 GPU에서 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralSmoothedApertureSineGrating.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralSmoothedApertureSineGrating",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralSmoothedDisc",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralSmoothedDisc",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "가장자리가 부드럽게 처리된 원판(smoothed disc) 자극 또는 반전 마스크를 GPU에서 빠르게 그리는 프로시저럴 텍스처를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralSmoothedDisc.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralSmoothedDisc",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateProceduralSquareWaveGrating",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateProceduralSquareWaveGrating",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "사각파 격자(square-wave grating) 자극 패치를 GPU 셰이더에서 실시간으로 그리는 프로시저럴 텍스처를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateProceduralSquareWaveGrating.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateProceduralSquareWaveGrating",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreatePseudoGrayLUT",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreatePseudoGrayLUT",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "표준 8비트(또는 10·12비트) RGB 프레임버퍼에서 색상 채널 미세 차이를 활용해 지각 휘도 단계를 높이는 PseudoGray(Bit-Stealing)용 uint16 RGB16 룩업 테이블을 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreatePseudoGrayLUT.md",
+      "official_url": "https://psychtoolbox.org/docs/CreatePseudoGrayLUT",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateResolutionPyramid",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateResolutionPyramid",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "GL_TEXTURE_2D 텍스처나 오프스크린 창을 1×1 크기까지 단계적으로 다운샘플링해 OpenGL 밉맵(mip-map) 해상도 피라미드를 구축합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateResolutionPyramid.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateResolutionPyramid",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:CreateSinglePassImageProcessingShader",
+      "type": "function",
+      "tier": "archive",
+      "title": "CreateSinglePassImageProcessingShader",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Screen('DrawTexture')에 바로 연결해 배경색 마스킹이나 4채널 가중 합산 같은 단일 패스 이미지 처리를 수행하는 GLSL 셰이더를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/CreateSinglePassImageProcessingShader.md",
+      "official_url": "https://psychtoolbox.org/docs/CreateSinglePassImageProcessingShader",
       "demo_count": 0
     },
     {
@@ -5871,6 +6253,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:DbToLog",
+      "type": "function",
+      "tier": "archive",
+      "title": "DbToLog",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "데시벨(dB) 값을 20으로 나누어 상용로그(log10) 단위로 변환합니다.",
+      "doc_path": "docs/Psychometric/DbToLog.md",
+      "official_url": "https://psychtoolbox.org/docs/DbToLog",
+      "demo_count": 0
+    },
+    {
       "id": "fn:DeinterlacerTest",
       "type": "function",
       "tier": "archive",
@@ -5920,6 +6315,84 @@
       "summary": "DisableKeysForKbCheck는 KbCheck와 KbWait가 무시해야 할 키들의 키 코드(keycode) 벡터를 지정하는 함수입니다.",
       "doc_path": "docs/PsychBasic/DisableKeysForKbCheck.md",
       "official_url": "https://psychtoolbox.org/docs/DisableKeysForKbCheck",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionBVL",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionBVL",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "UC Berkeley Banks Vision Lab(BVL)의 2차원 3차 다항식 피팅 방식을 사용해 디스플레이의 기하학 왜곡을 대화형으로 보정하고 캘리브레이션 파일을 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionBVL.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionBVL",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionBezier",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionBezier",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "마우스와 키보드로 베지에(Bezier/NURBS) 곡면 제어점을 옮겨가며 프로젝터·CRT 디스플레이의 기하학 왜곡 보정 파일을 만드는 대화형 캘리브레이션 도구입니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionBezier.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionBezier",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionCSV",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionCSV",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "세미콜론(;) 구분 ASCII CSV 파일에 정의된 사각형 워프 메쉬(NVidia Warp API 호환 형식)를 불러와 PTB 기하학 왜곡 보정 파일로 변환합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionCSV.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionCSV",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionHalfCylinder",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionHalfCylinder",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "평면 이미지를 반원통(half-cylinder) 또는 구면(sphere) 스크린에 투사할 때 발생하는 기하학 왜곡을 대화형으로 보정해 캘리브레이션 파일을 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionHalfCylinder.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionHalfCylinder",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionLabRiggerMouseStim",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionLabRiggerMouseStim",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "단일 평면 모니터로 마우스 시각 자극을 제시할 때 필요한 시야 왜곡 보정 행렬을 LabRigger 방식으로 계산해 DisplayUndistortionCSV 호환 캘리브레이션 파일로 저장하는 템플릿 함수입니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionLabRiggerMouseStim.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionLabRiggerMouseStim",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:DisplayUndistortionSphere",
+      "type": "function",
+      "tier": "archive",
+      "title": "DisplayUndistortionSphere",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "구면(sphere) 또는 반구면 투사 스크린의 기하학 왜곡 보정 파일을 만들기 위해 내부적으로 DisplayUndistortionHalfCylinder()를 호출하는 래퍼 함수입니다.",
+      "doc_path": "docs/PsychGLImageProcessing/DisplayUndistortionSphere.md",
+      "official_url": "https://psychtoolbox.org/docs/DisplayUndistortionSphere",
       "demo_count": 0
     },
     {
@@ -7522,6 +7995,32 @@
       "demo_count": 0
     },
     {
+      "id": "fn:FindAlphaWeibTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "FindAlphaWeibTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "지정한 기울기 beta를 가진 2AFC(TAFC) Weibull 함수가 pCorrect 정답률에서 원하는 threshold 값을 갖도록 척도 매개변수 alpha를 역산합니다.",
+      "doc_path": "docs/Psychometric/FindAlphaWeibTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/FindAlphaWeibTAFC",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FindEpsWeibTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "FindEpsWeibTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "2AFC(TAFC) Weibull 심리측정 함수(gamma = 0.5, delta = 0)에서 특정 정답률 pCorrect에 해당하는 로그 오프셋 epsilon을 계산합니다.",
+      "doc_path": "docs/Psychometric/FindEpsWeibTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/FindEpsWeibTAFC",
+      "demo_count": 0
+    },
+    {
       "id": "fn:FindNeighborCorr",
       "type": "function",
       "tier": "archive",
@@ -7548,6 +8047,32 @@
       "demo_count": 0
     },
     {
+      "id": "fn:FindThreshWeibTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "FindThreshWeibTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "2AFC(TAFC) Weibull 심리측정 함수(ComputeWeibTAFC)를 역으로 풀어 지정한 정답 확률 pCorrect에 해당하는 자극 역치를 구합니다.",
+      "doc_path": "docs/Psychometric/FindThreshWeibTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/FindThreshWeibTAFC",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FindThreshWeibYN",
+      "type": "function",
+      "tier": "archive",
+      "title": "FindThreshWeibYN",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "Yes-No Weibull 심리측정 함수(ComputeWeibYN)를 역으로 풀어 지정한 \"예(Yes)\" 반응 확률에 해당하는 자극 역치를 계산합니다.",
+      "doc_path": "docs/Psychometric/FindThreshWeibYN.md",
+      "official_url": "https://psychtoolbox.org/docs/FindThreshWeibYN",
+      "demo_count": 0
+    },
+    {
       "id": "fn:FitConeFundamentalsTest",
       "type": "function",
       "tier": "archive",
@@ -7558,6 +8083,19 @@
       "summary": "호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요.",
       "doc_path": "docs/PsychTests/FitConeFundamentalsTest.md",
       "official_url": "https://psychtoolbox.org/docs/FitConeFundamentalsTest",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitCumNormYN",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitCumNormYN",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "Yes-No 실험 데이터(inputs, nYes, nNo)에 누적 정규분포(cumulative normal) 함수를 최대우도법(MLE)으로 적합하고 평균과 분산을 추정합니다.",
+      "doc_path": "docs/Psychometric/FitCumNormYN.md",
+      "official_url": "https://psychtoolbox.org/docs/FitCumNormYN",
       "demo_count": 0
     },
     {
@@ -7584,6 +8122,84 @@
       "summary": "FitGamma 함수를 써서 측정된 감마 자료에 여러 함수를 맞추는(fitting) 방법을 보여 주는 데모예요.",
       "doc_path": "docs/PsychDemos/FitGammaDemo.md",
       "official_url": "https://psychtoolbox.org/docs/FitGammaDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitLogistic",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitLogistic",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "데이터 쌍 (x, y)를 로짓 좌표 log10((1 - y) ./ y)로 선형 변환한 뒤 최소제곱 회귀로 로지스틱 함수 y = 1 / (1 + 10^-(a*x + b))의 매개변수 a, b를 빠르게 추정합니다.",
+      "doc_path": "docs/Psychometric/FitLogistic.md",
+      "official_url": "https://psychtoolbox.org/docs/FitLogistic",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitLogitYN",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitLogitYN",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "Yes-No 실험의 응답 횟수 데이터(inputs, nYes, nNo)에 로지스틱 함수 pYes = 1 / (1 + 10^-(a*inputs + b))를 해석적으로 적합하고 50% 역치까지 함께 구합니다.",
+      "doc_path": "docs/Psychometric/FitLogitYN.md",
+      "official_url": "https://psychtoolbox.org/docs/FitLogitYN",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitNakaRushton",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitNakaRushton",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "관측된 대비(contrast)와 반응(response) 데이터에 3-매개변수 Naka-Rushton 함수([Rmax, sigma, n])를 제약 최적화(fmincon)로 적합합니다.",
+      "doc_path": "docs/Psychometric/FitNakaRushton.md",
+      "official_url": "https://psychtoolbox.org/docs/FitNakaRushton",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitWeibAlphTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitWeibAlphTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "기울기 beta0를 고정한 상태에서 2AFC(TAFC) 심리측정 데이터에 Weibull 함수의 척도 매개변수 alpha만 최대우도법(MLE)으로 적합하고 92% 정답 역치를 계산합니다.",
+      "doc_path": "docs/Psychometric/FitWeibAlphTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/FitWeibAlphTAFC",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitWeibTAFC",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitWeibTAFC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "2AFC(TAFC) 실험 데이터에 Weibull 함수의 alpha와 beta를 최대우도법(MLE)으로 동시 적합하고 92% 정답 역치를 계산합니다.",
+      "doc_path": "docs/Psychometric/FitWeibTAFC.md",
+      "official_url": "https://psychtoolbox.org/docs/FitWeibTAFC",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:FitWeibYN",
+      "type": "function",
+      "tier": "archive",
+      "title": "FitWeibYN",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "Yes-No 실험 데이터에 Weibull 함수의 alpha와 beta를 최대우도법(MLE)으로 적합하고 50% 반응 역치를 계산합니다.",
+      "doc_path": "docs/Psychometric/FitWeibYN.md",
+      "official_url": "https://psychtoolbox.org/docs/FitWeibYN",
       "demo_count": 0
     },
     {
@@ -8208,6 +8824,19 @@
       "summary": "입력 'event'를 확장한 버전을 반환해요.",
       "doc_path": "docs/PsychHardware/GetTouchValuators.md",
       "official_url": "https://psychtoolbox.org/docs/GetTouchValuators",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:GiveFeedback",
+      "type": "function",
+      "tier": "archive",
+      "title": "GiveFeedback",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "참가자 응답의 정오 여부에 따라 Snd로 짧은 비프음을 재생합니다.",
+      "doc_path": "docs/Psychometric/GiveFeedback.md",
+      "official_url": "https://psychtoolbox.org/docs/GiveFeedback",
       "demo_count": 0
     },
     {
@@ -8991,6 +9620,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:InvertLogistic",
+      "type": "function",
+      "tier": "archive",
+      "title": "InvertLogistic",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "밑이 10인 로지스틱 함수 y = 1 / (1 + 10^-(a*x + b))의 역함수를 계산해 목표 확률 y에 대응하는 자극 수준 x를 구합니다.",
+      "doc_path": "docs/Psychometric/InvertLogistic.md",
+      "official_url": "https://psychtoolbox.org/docs/InvertLogistic",
+      "demo_count": 0
+    },
+    {
       "id": "fn:IsEmptyRect",
       "type": "function",
       "tier": "archive",
@@ -9420,6 +10062,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:LogToDb",
+      "type": "function",
+      "tier": "archive",
+      "title": "LogToDb",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "상용로그(log10) 단위 값에 20을 곱해 데시벨(dB) 단위로 변환합니다.",
+      "doc_path": "docs/Psychometric/LogToDb.md",
+      "official_url": "https://psychtoolbox.org/docs/LogToDb",
+      "demo_count": 0
+    },
+    {
       "id": "fn:LosslessMovieWritingTest",
       "type": "function",
       "tier": "archive",
@@ -9498,6 +10153,19 @@
       "demo_count": 0
     },
     {
+      "id": "fn:MakeTextureDrawShader",
+      "type": "function",
+      "tier": "archive",
+      "title": "MakeTextureDrawShader",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Screen('MakeTexture') 또는 Screen('DrawTexture(s)')에 연결해 RGB 색상만 독립적으로 스크롤·이동하면서 알파 마스크를 고정하거나 프리멀티플라이드 알파를 적용하는 GLSL 셰이더를 생성합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/MakeTextureDrawShader.md",
+      "official_url": "https://psychtoolbox.org/docs/MakeTextureDrawShader",
+      "demo_count": 0
+    },
+    {
       "id": "fn:MakeTextureTimingTest",
       "type": "function",
       "tier": "archive",
@@ -9521,6 +10189,32 @@
       "summary": "MandelbrotDemo는 프랙털 만델브로 집합(Mandelbrot set)을 GPU로 시각화해요.",
       "doc_path": "docs/PsychDemos/MandelbrotDemo.md",
       "official_url": "https://psychtoolbox.org/docs/MandelbrotDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:MaskImageIn",
+      "type": "function",
+      "tier": "archive",
+      "title": "MaskImageIn",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "MaskImageIn은 이미지 행렬 m의 알파(alpha) 값을 조정해, 값이 0인 픽셀은 완전 투명하게 만들고 0이 아닌 픽셀은 불투명하게(콘텐츠를 포함하도록) 설정한 행렬을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/MaskImageIn.md",
+      "official_url": "https://psychtoolbox.org/docs/MaskImageIn",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:MaskImageOut",
+      "type": "function",
+      "tier": "archive",
+      "title": "MaskImageOut",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "MaskImageOut은 이미지 행렬 m의 알파(alpha) 값을 조정해, 값이 0인 픽셀은 불투명하게 만들고 0이 아닌 픽셀은 완전 투명하게(콘텐츠를 제외하도록) 설정한 행렬을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/MaskImageOut.md",
+      "official_url": "https://psychtoolbox.org/docs/MaskImageOut",
       "demo_count": 0
     },
     {
@@ -9560,6 +10254,19 @@
       "summary": "호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요.",
       "doc_path": "docs/PsychTests/MelanopsinFundamentalTest.md",
       "official_url": "https://psychtoolbox.org/docs/MelanopsinFundamentalTest",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:MinExpEntStair",
+      "type": "function",
+      "tier": "archive",
+      "title": "MinExpEntStair",
+      "category": "PsychStairCase",
+      "subdir": "PsychStairCase",
+      "doc_kind": "api",
+      "summary": "MinExpEntStair는 다음 시행에서 정보 이득(information gain)이 최대가 되도록 기대 엔트로피를 최소화(minimum expected entropy)하는 프로브(probe) 값을 선택하는 베이지안 적응형 계단 절차(adaptive staircase)입니다.",
+      "doc_path": "docs/PsychStairCase/MinExpEntStair.md",
+      "official_url": "https://psychtoolbox.org/docs/MinExpEntStair",
       "demo_count": 0
     },
     {
@@ -10044,6 +10751,32 @@
       "demo_count": 0
     },
     {
+      "id": "fn:NormLikelyRatio",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormLikelyRatio",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "단변량 정규분포를 따르는 신호 분포와 잡음 분포에 대해 관측값 x에서의 우도비 l(x) = f_signal(x) / f_noise(x)와 각 확률밀도를 계산합니다.",
+      "doc_path": "docs/Psychometric/NormLikelyRatio.md",
+      "official_url": "https://psychtoolbox.org/docs/NormLikelyRatio",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormLogLikelyRatio",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormLogLikelyRatio",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "단변량 정규분포를 따르는 신호 분포와 잡음 분포에 대해 관측값 x에서의 자연로그 우도비 log(l(x))와 각 로그 확률밀도를 계산합니다.",
+      "doc_path": "docs/Psychometric/NormLogLikelyRatio.md",
+      "official_url": "https://psychtoolbox.org/docs/NormLogLikelyRatio",
+      "demo_count": 0
+    },
+    {
       "id": "fn:NormalCumulative",
       "type": "function",
       "tier": "archive",
@@ -10093,6 +10826,19 @@
       "summary": "NormalProb는 평균 u와 분산 var를 갖는 단변량 정규분포 N(u, var)의 확률변수가 구간 [center - width/2, center + width/2] 안에 놓일 확률을 계산하는 함수입니다.",
       "doc_path": "docs/PsychProbability/NormalProb.md",
       "official_url": "https://psychtoolbox.org/docs/NormalProb",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:NormalROC",
+      "type": "function",
+      "tier": "archive",
+      "title": "NormalROC",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "신호와 잡음 정규분포의 평균·분산과 로그 의사결정 기준 벡터 logbetas를 받아 log(l(x)) > logbetas 영역을 해석적으로 풀어 ROC 곡선 좌표를 계산합니다.",
+      "doc_path": "docs/Psychometric/NormalROC.md",
+      "official_url": "https://psychtoolbox.org/docs/NormalROC",
       "demo_count": 0
     },
     {
@@ -10614,6 +11360,19 @@
       "doc_path": "docs/PsychBasic/PsychCV.md",
       "official_url": "https://psychtoolbox.org/docs/PsychCV",
       "demo_count": 3
+    },
+    {
+      "id": "fn:PsychColorCorrection",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychColorCorrection",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "PTB 이미징 파이프라인에 내장된 GPU 색·감마 보정 메서드(SimpleGamma, LookupTable, LookupTable3D, GainMatrix, MatrixMultiply4, SensorToPrimary, xyYToXYZ, AnaglyphStereo 등)를 설정하고 실행 중 매개변수를 변경합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/PsychColorCorrection.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychColorCorrection",
+      "demo_count": 0
     },
     {
       "id": "fn:PsychComputeSHA",
@@ -11159,6 +11918,19 @@
       "summary": "PsychHardware 아래 PsychGamepad 폴더의 목록이에요.",
       "doc_path": "docs/PsychHardware/PsychGamepad.md",
       "official_url": "https://psychtoolbox.org/docs/PsychGamepad",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:PsychHDR",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychHDR",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "PsychImaging('AddTask', 'General', 'EnableHDR')로 활성화한 HDR-10 디스플레이 출력의 지원 여부 확인, 디스플레이 HDR 속성 조회, 메타데이터 갱신, 로컬 디밍 제어를 수행합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/PsychHDR.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychHDR",
       "demo_count": 0
     },
     {
@@ -15504,6 +16276,32 @@
       "demo_count": 0
     },
     {
+      "id": "fn:PsychVideoSwitcher",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychVideoSwitcher",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Xiangrui Li 등의 VideoSwitcher 비디오 감쇠기 장치를 제어해 최대 16비트 정밀도 휘도 출력, RGB/휘도 모드 전환, 녹색 채널 TTL 트리거 출력, 보정 LUT 변환을 수행합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/PsychVideoSwitcher.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychVideoSwitcher",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:PsychVulkan",
+      "type": "function",
+      "tier": "archive",
+      "title": "PsychVulkan",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "Vulkan v1.1 이상을 지원하는 OS 및 그래픽 하드웨어에서 특수 디스플레이·연산 작업을 위해 Khronos Vulkan API 지원 여부를 확인하고 드라이버 디버그 설정을 제어합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/PsychVulkan.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychVulkan",
+      "demo_count": 0
+    },
+    {
       "id": "fn:PsychWatchDog",
       "type": "function",
       "tier": "archive",
@@ -15582,6 +16380,149 @@
       "demo_count": 0
     },
     {
+      "id": "fn:QuestBetaAnalysis",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestBetaAnalysis",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestBetaAnalysis는 beta(심리측정 함수의 기울기)를 자유 매개변수로 두고 QUEST 데이터를 분석해 alpha(logC 기준 역치)와 beta의 평균 추정치를 추정·출력하는 저수준 함수입니다.",
+      "doc_path": "docs/Quest/QuestBetaAnalysis.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestBetaAnalysis",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestCreate",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestCreate",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestCreate는 역치(threshold) 측정에 필요한 사전 분포, 심리측정 함수 매개변수, 내부 탐색 테이블을 모두 담은 QUEST 구조체 q를 생성·초기화하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestCreate.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestCreate",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestDemo",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestDemo",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestDemo는 Psychtoolbox의 베이지안 적응형 역치 추정 도구 상자(QUEST)의 핵심 원리와 사용 조언을 설명하고, 3가지 QUEST 절차를 직접 비교·실행해 볼 수 있는 입문 데모 스크립트입니다.",
+      "doc_path": "docs/Quest/QuestDemo.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestMean",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestMean",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestMean은 QUEST 사후 확률밀도함수(posterior PDF)의 평균(mean)으로 계산한 역치 추정치를 반환하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestMean.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestMean",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestMode",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestMode",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestMode는 QUEST 사후 확률밀도함수(posterior PDF)의 최빈값(mode) 역치 추정치와 그 지점의 비정규화 PDF 값을 반환하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestMode.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestMode",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestP",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestP",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestP는 역치가 x = 0에 위치한다고 가정할 때, 상대 강도 x에서 관찰자가 정답(또는 \"예(yes)\") 반응을 보일 확률(즉, q에 저장된 심리측정 함수 값)을 반환하는 저수준 함수입니다.",
+      "doc_path": "docs/Quest/QuestP.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestP",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestPdf",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestPdf",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestPdf는 QUEST 구조체 q에서 후보 역치 t에 해당하는 확률밀도(정규화되지 않았을 수 있음)를 반환하는 저수준 함수입니다.",
+      "doc_path": "docs/Quest/QuestPdf.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestPdf",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestQuantile",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestQuantile",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestQuantile은 QUEST 구조체 q의 사후 확률밀도함수(posterior PDF)에서 지정한 분위수(quantile) 또는 다음 시행에 가장 많은 정보를 주는 최적 추천 강도를 반환하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestQuantile.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestQuantile",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestRecompute",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestRecompute",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestRecompute는 구조체 q의 매개변수로 심리측정 함수를 다시 계산한 뒤, 누적된 시행 이력(q.intensity, q.response)을 이용해 사후 확률밀도함수(PDF)를 처음부터 재구성하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestRecompute.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestRecompute",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestSd",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestSd",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestSd는 QUEST 역치 사후 분포(posterior PDF)의 표준편차(sd)를 계산해 반환하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestSd.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestSd",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestSimulate",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestSimulate",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestSimulate는 실제 역치가 tActual인 가상 관찰자에게 자극 강도 intensity를 제시했을 때의 반응을 시뮬레이션해 반환하는 저수준 함수입니다.",
+      "doc_path": "docs/Quest/QuestSimulate.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestSimulate",
+      "demo_count": 0
+    },
+    {
       "id": "fn:QuestTest",
       "type": "function",
       "tier": "archive",
@@ -15592,6 +16533,32 @@
       "summary": "호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요.",
       "doc_path": "docs/PsychTests/QuestTest.md",
       "official_url": "https://psychtoolbox.org/docs/QuestTest",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestTrials",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestTrials",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestTrials는 QUEST 구조체 q에 기록된 시행 이력을 강도 순으로 정렬하고, 각 강도별 반응 빈도를 집계해 반환하는 저수준 함수입니다.",
+      "doc_path": "docs/Quest/QuestTrials.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestTrials",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:QuestUpdate",
+      "type": "function",
+      "tier": "archive",
+      "title": "QuestUpdate",
+      "category": "Quest",
+      "subdir": "Quest",
+      "doc_kind": "api",
+      "summary": "QuestUpdate는 완료된 시행의 실제 자극 강도(intensity)와 관찰자 반응(response)을 QUEST 구조체 q에 반영해 갱신하는 함수입니다.",
+      "doc_path": "docs/Quest/QuestUpdate.md",
+      "official_url": "https://psychtoolbox.org/docs/QuestUpdate",
       "demo_count": 0
     },
     {
@@ -16070,7 +17037,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('AddAudioBufferToMovie')는 오디오 데이터 샘플이 담긴 버퍼를 동영상 moviePtr에 추가하는 함수입니다.",
+      "summary": "오디오 샘플 행렬을 동영상 moviePtr의 오디오 트랙에 이어 붙입니다.",
       "doc_path": "docs/Screen/AddAudioBufferToMovie.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-AddAudioBufferToMovie",
       "demo_count": 1
@@ -16083,7 +17050,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('AddFrameToMovie')는 온스크린 창, 오프스크린 창, 또는 텍스처에서 이미지를 읽어와 동영상의 새 비디오 프레임으로 추가합니다.",
+      "summary": "온스크린 창, 오프스크린 창 또는 텍스처에서 이미지를 읽어 동영상의 새 비디오 프레임으로 추가합니다.",
       "doc_path": "docs/Screen/AddFrameToMovie.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-AddFrameToMovie",
       "demo_count": 1
@@ -16096,7 +17063,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('AsyncFlipBegin')은 지정한 온스크린 창의 전면(front)과 후면(back) 디스플레이 표면을 비동기적으로 교체하는 Flip을 예약합니다.",
+      "summary": "온스크린 창의 화면 전환(Flip)을 예약하고 완료를 기다리지 않고 즉시 제어권을 돌려줍니다.",
       "doc_path": "docs/Screen/AsyncFlipBegin.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-AsyncFlipBegin",
       "demo_count": 0
@@ -16109,7 +17076,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('AsyncFlipCheckEnd')는 앞서 Screen('AsyncFlipBegin')으로 예약한 비동기 Flip 작업이 완료되었는지 기다리지 않고(non-blocking) 확인합니다.",
+      "summary": "Screen('AsyncFlipBegin')으로 예약한 비동기 Flip이 끝났는지 실행을 멈추지 않고(non-blocking) 확인합니다.",
       "doc_path": "docs/Screen/AsyncFlipCheckEnd.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-AsyncFlipCheckEnd",
       "demo_count": 0
@@ -16122,7 +17089,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('AsyncFlipEnd')는 앞서 Screen('AsyncFlipBegin')으로 예약한 비동기 Flip 작업이 완료될 때까지 기다린 뒤, 해당 Flip의 타임스탬프와 진단 정보를 반환합니다.",
+      "summary": "Screen('AsyncFlipBegin')으로 예약한 비동기 Flip이 끝날 때까지 기다린 뒤 타임스탬프와 진단 정보를 반환합니다.",
       "doc_path": "docs/Screen/AsyncFlipEnd.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-AsyncFlipEnd",
       "demo_count": 0
@@ -16135,7 +17102,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('BeginOpenGL')은 외부 OpenGL 코드가 windowPtr에 직접 렌더링할 수 있도록 창을 준비합니다.",
+      "summary": "mogl, Eyelink-Toolbox, 서드파티 MEX 파일 같은 외부 OpenGL 코드가 Psychtoolbox 창에 직접 그릴 수 있도록 렌더링 상태를 전환합니다.",
       "doc_path": "docs/Screen/BeginOpenGL.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-BeginOpenGL",
       "demo_count": 19
@@ -16148,7 +17115,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('CloseMovie')는 moviePtr로 지정한 동영상 객체를 닫고 연결된 모든 리소스를 해제합니다.",
+      "summary": "moviePtr로 지정한 동영상 객체를 닫고 연결된 모든 리소스를 해제합니다.",
       "doc_path": "docs/Screen/CloseMovie.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-CloseMovie",
       "demo_count": 13
@@ -16161,7 +17128,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('CloseVideoCapture')는 capturePtr로 지정된 비디오 캡처 장치를 닫고, 원문 그대로 관련된 모든 리소스를 해제합니다(\"release all associated ressources\").",
+      "summary": "capturePtr로 지정한 비디오 캡처 장치를 닫고 연결된 모든 리소스를 해제합니다.",
       "doc_path": "docs/Screen/CloseVideoCapture.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-CloseVideoCapture",
       "demo_count": 15
@@ -16174,7 +17141,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('ColorRange')는 지정한 창(windowPtr) 또는 그와 연결된 오프스크린 창(offscreen window)에 그릴 때 PTB가 허용하는 색상 성분 최대값(maximumvalue)과 클램핑(clamping) 동작, 그리고 Screen('MakeTexture')의 double 입력 처리 방식을 설…",
+      "summary": "지정한 창과 연결된 오프스크린 창에서 허용하는 색상 최대값(maximumvalue), 클램핑 동작, MakeTexture의 double 입력 처리 방식을 조회하거나 변경합니다.",
       "doc_path": "docs/Screen/ColorRange.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-ColorRange",
       "demo_count": 2
@@ -16187,7 +17154,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('Computer')는 현재 실행 중인 컴퓨터와 운영체제 환경에 관한 정보를 구조체(comp)로 조회해 반환하는 함수입니다.",
+      "summary": "현재 실행 중인 컴퓨터와 운영체제 환경 정보를 구조체 comp로 반환합니다.",
       "doc_path": "docs/Screen/Computer.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-Computer",
       "demo_count": 1
@@ -16200,7 +17167,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('ConfigureDisplay')는 가상 화면 screenNumber에 연결된 개별 디스플레이 출력 outputId의 설정(setting)을 조회하거나 변경합니다.",
+      "summary": "가상 화면 screenNumber에 연결된 개별 디스플레이 출력 outputId의 밝기, 디더링, 주사율, 스캔아웃 등의 설정을 조회하거나 변경합니다.",
       "doc_path": "docs/Screen/ConfigureDisplay.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-ConfigureDisplay",
       "demo_count": 0
@@ -16213,7 +17180,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('ConstrainCursor')는 지정한 온스크린 창(windowIndex) 내부의 특정 영역으로 마우스 커서 위치를 제한(가두기)하거나 설정된 제약을 해제하는 하위 명령입니다.",
+      "summary": "지정한 온스크린 창 내부의 특정 사각형 영역이나 창 전체로 마우스 커서 이동을 제한하거나, 설정된 제한을 해제합니다.",
       "doc_path": "docs/Screen/ConstrainCursor.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-ConstrainCursor",
       "demo_count": 0
@@ -17259,6 +18226,58 @@
       "demo_count": 0
     },
     {
+      "id": "fn:SetAnaglyphStereoParameters",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetAnaglyphStereoParameters",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "이미징 파이프라인으로 연 애너글리프(anaglyph) 스테레오 창의 좌우안 색상 게인, 휘도 변환 가중치, 반전 모드, 컬러 애너글리프 행렬, 모노스코픽 오버레이를 실행 중에 변경합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/SetAnaglyphStereoParameters.md",
+      "official_url": "https://psychtoolbox.org/docs/SetAnaglyphStereoParameters",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SetCompressedStereoSideBySideParameters",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetCompressedStereoSideBySideParameters",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "좌우안 프레임을 가로로 절반 압축해 한 프레임버퍼에 나란히 배치하는 HDMI 압축 Side-by-Side 스테레오의 오프셋과 배율 매개변수를 변경합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/SetCompressedStereoSideBySideParameters.md",
+      "official_url": "https://psychtoolbox.org/docs/SetCompressedStereoSideBySideParameters",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SetDestinationAlpha",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetDestinationAlpha",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "SetDestinationAlpha는 지정한 OpenGL 대상 블렌딩 팩터(destinationFactorStr)로 알파 블렌딩을 수행할 때 원하는 alpha 값이 대상 알파로 선택되도록, 소스 이미지 또는 대상 이미지의 적절한 위치에 alpha를 삽입하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/SetDestinationAlpha.md",
+      "official_url": "https://psychtoolbox.org/docs/SetDestinationAlpha",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SetImageAlpha",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetImageAlpha",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "SetImageAlpha는 이미지를 담은 행렬을 입력받아 해당 이미지의 알파 평면(alpha plane)을 지정한 값 alpha로 설정하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/SetImageAlpha.md",
+      "official_url": "https://psychtoolbox.org/docs/SetImageAlpha",
+      "demo_count": 0
+    },
+    {
       "id": "fn:SetMouse",
       "type": "function",
       "tier": "archive",
@@ -17272,6 +18291,45 @@
       "demo_count": 24
     },
     {
+      "id": "fn:SetSourceAlpha",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetSourceAlpha",
+      "category": "PsychAlphaBlending",
+      "subdir": "PsychAlphaBlending",
+      "doc_kind": "api",
+      "summary": "SetSourceAlpha는 지정한 OpenGL 소스 블렌딩 팩터(sourceFactorStr)로 알파 블렌딩을 수행할 때 원하는 alpha 값이 적용되도록, 소스 이미지 또는 대상 이미지의 적절한 위치에 alpha를 삽입하는 함수입니다.",
+      "doc_path": "docs/PsychAlphaBlending/SetSourceAlpha.md",
+      "official_url": "https://psychtoolbox.org/docs/SetSourceAlpha",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SetStereoBlueLineSyncParameters",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetStereoBlueLineSyncParameters",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "프레임 순차 스테레오 모드(셔터 안경·CrystalEyes 등)에서 화면 하단에 그려지는 좌우안 동기화 선(blue line sync)의 수직 위치, 가로 길이 비율, 색상을 설정하거나 활성화합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/SetStereoBlueLineSyncParameters.md",
+      "official_url": "https://psychtoolbox.org/docs/SetStereoBlueLineSyncParameters",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SetStereoSideBySideParameters",
+      "type": "function",
+      "tier": "archive",
+      "title": "SetStereoSideBySideParameters",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "스테레오 모드 4(비압축 좌우) 또는 5(교차 좌우)로 연 창의 좌안·우안 이미지 오프셋, 배율, 합성 셰이더 및 좌표 단위를 변경합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/SetStereoSideBySideParameters.md",
+      "official_url": "https://psychtoolbox.org/docs/SetStereoSideBySideParameters",
+      "demo_count": 0
+    },
+    {
       "id": "fn:ShepardZoomDemo",
       "type": "function",
       "tier": "archive",
@@ -17282,6 +18340,19 @@
       "summary": "셰퍼드 톤 착시의 일종의 시각 버전을 구현한 데모예요.",
       "doc_path": "docs/PsychDemos/ShepardZoomDemo.md",
       "official_url": "https://psychtoolbox.org/docs/ShepardZoomDemo",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:SimWeibTAFCObs",
+      "type": "function",
+      "tier": "archive",
+      "title": "SimWeibTAFCObs",
+      "category": "Psychometric",
+      "subdir": "Psychometric",
+      "doc_kind": "api",
+      "summary": "주어진 alpha, beta를 가진 2AFC(TAFC) Weibull 심리측정 함수에 따라 로그 자극 강도 log10Intensity에서의 확률적 정답(1) 또는 오답(0) 응답을 1회 시뮬레이션합니다.",
+      "doc_path": "docs/Psychometric/SimWeibTAFCObs.md",
+      "official_url": "https://psychtoolbox.org/docs/SimWeibTAFCObs",
       "demo_count": 0
     },
     {
@@ -18088,6 +19159,19 @@
       "summary": "EyelinkToolbox 개요의 인용 문헌 목록에는 Pelli(1997)의 \"The VideoToolbox software for visual psychophysics: Transforming numbers into movies\"가 실려 있어요.",
       "doc_path": "docs/PsychHardware/VideoToolbox.md",
       "official_url": "https://psychtoolbox.org/docs/EyelinkToolbox",
+      "demo_count": 0
+    },
+    {
+      "id": "fn:VignetCalibration",
+      "type": "function",
+      "tier": "archive",
+      "title": "VignetCalibration",
+      "category": "PsychGLImageProcessing",
+      "subdir": "PsychGLImageProcessing",
+      "doc_kind": "api",
+      "summary": "화면 주변부가 어두워지는 비네팅(vignetting) 휘도 불균일을 가우시안 또는 지수 함수로 근사해 대화형으로 보정하고, 픽셀별 게인 행렬 캘리브레이션 파일을 저장합니다.",
+      "doc_path": "docs/PsychGLImageProcessing/VignetCalibration.md",
+      "official_url": "https://psychtoolbox.org/docs/VignetCalibration",
       "demo_count": 0
     },
     {
@@ -34954,6 +36038,84 @@
       "note": "WhiteIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
     },
     {
+      "source": "fn:Add2DConvolutionToGLOperator",
+      "target": "fn:Add2DSeparableConvolutionToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Add2DConvolutionToGLOperator",
+      "target": "fn:CreateGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Add2DConvolutionToGLOperator",
+      "target": "fn:Screen:TransformTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Add2DSeparableConvolutionToGLOperator",
+      "target": "fn:Add2DConvolutionToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Add2DSeparableConvolutionToGLOperator",
+      "target": "fn:CreateGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Add2DSeparableConvolutionToGLOperator",
+      "target": "fn:Screen:TransformTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddImageUndistortionToGLOperator",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddImageUndistortionToGLOperator",
+      "target": "fn:CreateGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddImageUndistortionToGLOperator",
+      "target": "fn:DisplayUndistortionBVL",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddImageUndistortionToGLOperator",
+      "target": "fn:ImageUndistortionDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddToGLOperator",
+      "target": "fn:CountSlotsInGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddToGLOperator",
+      "target": "fn:CreateGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AddToGLOperator",
+      "target": "fn:CreateSinglePassImageProcessingShader",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:AdjoinRect",
       "target": "fn:AlignRect",
       "type": "see_also",
@@ -35038,6 +36200,12 @@
       "origin": "docs"
     },
     {
+      "source": "fn:AlphaDestinationTerm",
+      "target": "fn:AlphaSourceTerm",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:AlphaMultiplicationAccuracyTest",
       "target": "fn:AlphaBlendingTest",
       "type": "see_also",
@@ -35046,6 +36214,42 @@
     {
       "source": "fn:AlphaMultiplicationTest",
       "target": "fn:AlphaBlendingTest",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlphaSourceTerm",
+      "target": "fn:AlphaDestinationTerm",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlphaSum",
+      "target": "fn:AlphaDestinationTerm",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlphaSum",
+      "target": "fn:AlphaSourceTerm",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AlphaTimes",
+      "target": "fn:AlphaSum",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AreaUnderROC",
+      "target": "fn:ComputeOptimalBeta",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:AreaUnderROC",
+      "target": "fn:NormalROC",
       "type": "see_also",
       "origin": "docs"
     },
@@ -35094,6 +36298,24 @@
     {
       "source": "fn:BalanceTrials",
       "target": "fn:BalanceFactors",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BitsPlusPlus",
+      "target": "fn:BitsPlusDemos",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BitsPlusPlus",
+      "target": "fn:PsychColorCorrection",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BitsPlusPlus",
+      "target": "fn:PsychImaging",
       "type": "see_also",
       "origin": "docs"
     },
@@ -35328,6 +36550,324 @@
     {
       "source": "fn:ClipRect",
       "target": "fn:UnionRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeLogistic",
+      "target": "fn:FitLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeLogistic",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeLogistic",
+      "target": "fn:InvertLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeNakaRushton",
+      "target": "fn:FitNakaRushton",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeOptimalBeta",
+      "target": "fn:NormLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeOptimalBeta",
+      "target": "fn:NormLogLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeOptimalBeta",
+      "target": "fn:NormalROC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibTAFC",
+      "target": "fn:ComputeWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibTAFC",
+      "target": "fn:FindAlphaWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibTAFC",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibTAFC",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibYN",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibYN",
+      "target": "fn:FindThreshWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:ComputeWeibYN",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CountSlotsInGLOperator",
+      "target": "fn:AddToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CountSlotsInGLOperator",
+      "target": "fn:CreateGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateDisplayWarp",
+      "target": "fn:AddImageUndistortionToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateDisplayWarp",
+      "target": "fn:DisplayUndistortionBVL",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateDisplayWarp",
+      "target": "fn:DisplayUndistortionBezier",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateDisplayWarp",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateGLOperator",
+      "target": "fn:AddToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateGLOperator",
+      "target": "fn:CountSlotsInGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateGLOperator",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateGLOperator",
+      "target": "fn:Screen:TransformTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralColorGrating",
+      "target": "fn:CreateProceduralSineGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralColorGrating",
+      "target": "fn:CreateProceduralSquareWaveGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralColorGrating",
+      "target": "fn:ProceduralColorGratingDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralGabor",
+      "target": "fn:ProceduralGaborDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralGabor",
+      "target": "fn:ProceduralGarboriumDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralGabor",
+      "target": "fn:Screen:DrawTextures",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralNoise",
+      "target": "fn:ProceduralNoiseDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralNoise",
+      "target": "fn:Screen:DrawTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralNoise",
+      "target": "fn:Screen:DrawTextures",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSineGrating",
+      "target": "fn:CreateProceduralSmoothedApertureSineGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSineGrating",
+      "target": "fn:CreateProceduralSquareWaveGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSineGrating",
+      "target": "fn:Screen:DrawTextures",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedApertureSineGrating",
+      "target": "fn:CreateProceduralSineGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedApertureSineGrating",
+      "target": "fn:CreateProceduralSmoothedDisc",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedApertureSineGrating",
+      "target": "fn:ProceduralSmoothedApertureSineGratingDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedDisc",
+      "target": "fn:ProceduralSmoothedDiscMaskDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedDisc",
+      "target": "fn:ProceduralSmoothedDiscsDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSmoothedDisc",
+      "target": "fn:Screen:BlendFunction",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSquareWaveGrating",
+      "target": "fn:CreateProceduralColorGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSquareWaveGrating",
+      "target": "fn:CreateProceduralSineGrating",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateProceduralSquareWaveGrating",
+      "target": "fn:ProceduralSquareWaveDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreatePseudoGrayLUT",
+      "target": "fn:BitsPlusPlus",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreatePseudoGrayLUT",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreatePseudoGrayLUT",
+      "target": "fn:PsychVideoSwitcher",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateResolutionPyramid",
+      "target": "fn:Screen:DrawTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateResolutionPyramid",
+      "target": "fn:Screen:MakeTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateSinglePassImageProcessingShader",
+      "target": "fn:MakeTextureDrawShader",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateSinglePassImageProcessingShader",
+      "target": "fn:Screen:BlendFunction",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CreateSinglePassImageProcessingShader",
+      "target": "fn:Screen:DrawTexture",
       "type": "see_also",
       "origin": "docs"
     },
@@ -36874,6 +38414,12 @@
       "origin": "docs"
     },
     {
+      "source": "fn:DbToLog",
+      "target": "fn:LogToDb",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:DisableKeysForKbCheck",
       "target": "fn:CharAvail",
       "type": "see_also",
@@ -36912,6 +38458,114 @@
     {
       "source": "fn:DisableKeysForKbCheck",
       "target": "fn:KbWait",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBVL",
+      "target": "fn:AddImageUndistortionToGLOperator",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBVL",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBVL",
+      "target": "fn:DisplayUndistortionBezier",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBVL",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBezier",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBezier",
+      "target": "fn:DisplayUndistortionBVL",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionBezier",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionCSV",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionCSV",
+      "target": "fn:DisplayUndistortionLabRiggerMouseStim",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionCSV",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionHalfCylinder",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionHalfCylinder",
+      "target": "fn:DisplayUndistortionSphere",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionHalfCylinder",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionLabRiggerMouseStim",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionLabRiggerMouseStim",
+      "target": "fn:DisplayUndistortionCSV",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionLabRiggerMouseStim",
+      "target": "fn:ImageUndistortionDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionSphere",
+      "target": "fn:CreateDisplayWarp",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DisplayUndistortionSphere",
+      "target": "fn:DisplayUndistortionHalfCylinder",
       "type": "see_also",
       "origin": "docs"
     },
@@ -36990,6 +38644,288 @@
     {
       "source": "fn:EyelinkTests",
       "target": "fn:SR-ResearchDemos",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindAlphaWeibTAFC",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindAlphaWeibTAFC",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindAlphaWeibTAFC",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindEpsWeibTAFC",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindEpsWeibTAFC",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindEpsWeibTAFC",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindEpsWeibTAFC",
+      "target": "fn:QuestP",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibTAFC",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibTAFC",
+      "target": "fn:FindAlphaWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibTAFC",
+      "target": "fn:FindThreshWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibTAFC",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibYN",
+      "target": "fn:ComputeWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibYN",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FindThreshWeibYN",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitCumNormYN",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitCumNormYN",
+      "target": "fn:FitWeibAlphTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitCumNormYN",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitCumNormYN",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitCumNormYN",
+      "target": "fn:NormalCumulative",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogistic",
+      "target": "fn:ComputeLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogistic",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogistic",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogistic",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogistic",
+      "target": "fn:InvertLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogitYN",
+      "target": "fn:ComputeLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogitYN",
+      "target": "fn:FitCumNormYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogitYN",
+      "target": "fn:FitLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogitYN",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitLogitYN",
+      "target": "fn:InvertLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitNakaRushton",
+      "target": "fn:ComputeNakaRushton",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibAlphTAFC",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibAlphTAFC",
+      "target": "fn:FitCumNormYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibAlphTAFC",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibAlphTAFC",
+      "target": "fn:FitWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibAlphTAFC",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:FindThreshWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:FitCumNormYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:FitWeibAlphTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibTAFC",
+      "target": "fn:FitWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:ComputeWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:FindThreshWeibYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:FitCumNormYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:FitLogitYN",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:FitWeibAlphTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:FitWeibYN",
+      "target": "fn:FitWeibTAFC",
       "type": "see_also",
       "origin": "docs"
     },
@@ -37432,6 +39368,18 @@
       "origin": "docs"
     },
     {
+      "source": "fn:GiveFeedback",
+      "target": "fn:Snd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:GiveFeedback",
+      "target": "fn:WaitSecs",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:GrayIndex",
       "target": "fn:BlackIndex",
       "type": "see_also",
@@ -37518,6 +39466,24 @@
     {
       "source": "fn:InsetRect",
       "target": "fn:ScaleRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InvertLogistic",
+      "target": "fn:ComputeLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InvertLogistic",
+      "target": "fn:FitLogistic",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:InvertLogistic",
+      "target": "fn:FitLogitYN",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38134,6 +40100,12 @@
       "origin": "docs"
     },
     {
+      "source": "fn:LogToDb",
+      "target": "fn:DbToLog",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:MachAbsoluteTimeClockFrequency",
       "target": "fn:Priority",
       "type": "see_also",
@@ -38170,6 +40142,48 @@
       "origin": "docs"
     },
     {
+      "source": "fn:MakeTextureDrawShader",
+      "target": "fn:CreateSinglePassImageProcessingShader",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeTextureDrawShader",
+      "target": "fn:Screen:DrawTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeTextureDrawShader",
+      "target": "fn:Screen:MakeTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MaskImageIn",
+      "target": "fn:MaskImageOut",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MaskImageIn",
+      "target": "fn:SetImageAlpha",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MaskImageOut",
+      "target": "fn:MaskImageIn",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MaskImageOut",
+      "target": "fn:SetImageAlpha",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "fn:Priority",
       "type": "see_also",
@@ -38184,6 +40198,12 @@
     {
       "source": "fn:MaxPriority",
       "target": "fn:Screen:Preference",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MinExpEntStair",
+      "target": "fn:MinExpEntStairDemo",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38208,6 +40228,84 @@
     {
       "source": "fn:NameFrequency",
       "target": "fn:Screen:Computer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLikelyRatio",
+      "target": "fn:ComputeOptimalBeta",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLikelyRatio",
+      "target": "fn:NormLogLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLikelyRatio",
+      "target": "fn:NormalPDF",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLikelyRatio",
+      "target": "fn:NormalROC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLogLikelyRatio",
+      "target": "fn:ComputeOptimalBeta",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLogLikelyRatio",
+      "target": "fn:NormLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLogLikelyRatio",
+      "target": "fn:NormalPDF",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormLogLikelyRatio",
+      "target": "fn:NormalROC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormalROC",
+      "target": "fn:AreaUnderROC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormalROC",
+      "target": "fn:ComputeOptimalBeta",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormalROC",
+      "target": "fn:NormLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormalROC",
+      "target": "fn:NormLogLikelyRatio",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:NormalROC",
+      "target": "fn:NormalCumulative",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38250,6 +40348,30 @@
     {
       "source": "fn:Priority",
       "target": "fn:Screen:Windows",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychColorCorrection",
+      "target": "fn:BitsPlusPlus",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychColorCorrection",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychColorCorrection",
+      "target": "fn:SetAnaglyphStereoParameters",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychColorCorrection",
+      "target": "fn:VignetCalibration",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38298,6 +40420,30 @@
     {
       "source": "fn:PsychDefaultSetup",
       "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychHDR",
+      "target": "fn:HDRViewer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychHDR",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychHDR",
+      "target": "fn:PsychVulkan",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychHDR",
+      "target": "fn:SimpleHDRDemo",
       "type": "see_also",
       "origin": "docs"
     },
@@ -38842,6 +40988,42 @@
       "origin": "docs"
     },
     {
+      "source": "fn:PsychVideoSwitcher",
+      "target": "fn:BitsPlusPlus",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychVideoSwitcher",
+      "target": "fn:CreatePseudoGrayLUT",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychVideoSwitcher",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychVulkan",
+      "target": "fn:MultiWindowVulkanTest",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychVulkan",
+      "target": "fn:PsychHDR",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychVulkan",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:PsychtoolboxRoot",
       "target": "fn:PsychDefaultSetup",
       "type": "see_also",
@@ -38856,6 +41038,282 @@
     {
       "source": "fn:PsychtoolboxVersion",
       "target": "fn:Screen:Version",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestBetaAnalysis",
+      "target": "fn:QuestRecompute",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestCreate",
+      "target": "fn:QuestBetaAnalysis",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestCreate",
+      "target": "fn:QuestRecompute",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestCreate",
+      "target": "fn:QuestTrials",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestCreate",
+      "target": "fn:QuestUpdate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestBetaAnalysis",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestSd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestDemo",
+      "target": "fn:QuestUpdate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMean",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMean",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMean",
+      "target": "fn:QuestSd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMode",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMode",
+      "target": "fn:QuestPdf",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestMode",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestP",
+      "target": "fn:QuestPdf",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestP",
+      "target": "fn:QuestTrials",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestPdf",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestPdf",
+      "target": "fn:QuestP",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestPdf",
+      "target": "fn:QuestRecompute",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestQuantile",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestQuantile",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestQuantile",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestQuantile",
+      "target": "fn:QuestRecompute",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestSd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestSimulate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestRecompute",
+      "target": "fn:QuestUpdate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSd",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSd",
+      "target": "fn:QuestMode",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSd",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSimulate",
+      "target": "fn:QuestDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSimulate",
+      "target": "fn:QuestRecompute",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestSimulate",
+      "target": "fn:QuestUpdate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestTrials",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestTrials",
+      "target": "fn:QuestP",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestUpdate",
+      "target": "fn:QuestCreate",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestUpdate",
+      "target": "fn:QuestMean",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestUpdate",
+      "target": "fn:QuestQuantile",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:QuestUpdate",
+      "target": "fn:QuestRecompute",
       "type": "see_also",
       "origin": "docs"
     },
@@ -39298,30 +41756,6 @@
       "origin": "docs"
     },
     {
-      "source": "fn:Screen:AddAudioBufferToMovie",
-      "target": "fn:Screen:GetMovieImage",
-      "type": "see_also",
-      "origin": "docs"
-    },
-    {
-      "source": "fn:Screen:AddAudioBufferToMovie",
-      "target": "fn:Screen:GetMovieTimeIndex",
-      "type": "see_also",
-      "origin": "docs"
-    },
-    {
-      "source": "fn:Screen:AddAudioBufferToMovie",
-      "target": "fn:Screen:PlayMovie",
-      "type": "see_also",
-      "origin": "docs"
-    },
-    {
-      "source": "fn:Screen:AddAudioBufferToMovie",
-      "target": "fn:Screen:SetMovieTimeIndex",
-      "type": "see_also",
-      "origin": "docs"
-    },
-    {
       "source": "fn:Screen:AddFrameToMovie",
       "target": "fn:Screen:CopyWindow",
       "type": "see_also",
@@ -39473,6 +41907,18 @@
     },
     {
       "source": "fn:Screen:Close",
+      "target": "fn:Screen:CloseAll",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Close",
+      "target": "fn:Screen:MakeTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Close",
       "target": "fn:Screen:OpenOffscreenWindow",
       "type": "see_also",
       "origin": "docs"
@@ -39485,6 +41931,12 @@
     },
     {
       "source": "fn:Screen:CloseAll",
+      "target": "fn:Screen:Close",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseAll",
       "target": "fn:Screen:OpenOffscreenWindow",
       "type": "see_also",
       "origin": "docs"
@@ -39492,6 +41944,12 @@
     {
       "source": "fn:Screen:CloseAll",
       "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseAll",
+      "target": "fn:sca",
       "type": "see_also",
       "origin": "docs"
     },
@@ -39504,6 +41962,12 @@
     {
       "source": "fn:Screen:CloseMovie",
       "target": "fn:Screen:GetMovieTimeIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseMovie",
+      "target": "fn:Screen:OpenMovie",
       "type": "see_also",
       "origin": "docs"
     },
@@ -39527,6 +41991,12 @@
     },
     {
       "source": "fn:Screen:CloseVideoCapture",
+      "target": "fn:Screen:OpenVideoCapture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseVideoCapture",
       "target": "fn:Screen:StartVideoCapture",
       "type": "see_also",
       "origin": "docs"
@@ -39539,6 +42009,12 @@
     },
     {
       "source": "fn:Screen:ColorRange",
+      "target": "fn:Screen:MakeTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:ColorRange",
       "target": "fn:Screen:OpenOffscreenWindow",
       "type": "see_also",
       "origin": "docs"
@@ -39546,6 +42022,24 @@
     {
       "source": "fn:Screen:ColorRange",
       "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Computer",
+      "target": "fn:IsLinux",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Computer",
+      "target": "fn:IsOSX",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Computer",
+      "target": "fn:IsWin",
       "type": "see_also",
       "origin": "docs"
     },
@@ -39570,12 +42064,6 @@
     {
       "source": "fn:Screen:ConstrainCursor",
       "target": "fn:Screen:CloseAll",
-      "type": "see_also",
-      "origin": "docs"
-    },
-    {
-      "source": "fn:Screen:ConstrainCursor",
-      "target": "fn:Screen:HideCursorHelper",
       "type": "see_also",
       "origin": "docs"
     },
@@ -40666,6 +43154,60 @@
       "origin": "docs"
     },
     {
+      "source": "fn:SetAnaglyphStereoParameters",
+      "target": "fn:ImagingStereoDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetAnaglyphStereoParameters",
+      "target": "fn:PsychColorCorrection",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetAnaglyphStereoParameters",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetCompressedStereoSideBySideParameters",
+      "target": "fn:ImagingStereoDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetCompressedStereoSideBySideParameters",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetCompressedStereoSideBySideParameters",
+      "target": "fn:SetStereoSideBySideParameters",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetDestinationAlpha",
+      "target": "fn:SetSourceAlpha",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetImageAlpha",
+      "target": "fn:MaskImageIn",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetImageAlpha",
+      "target": "fn:MaskImageOut",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:SetMouse",
       "target": "fn:GetClicks",
       "type": "see_also",
@@ -40708,6 +43250,48 @@
       "origin": "docs"
     },
     {
+      "source": "fn:SetSourceAlpha",
+      "target": "fn:SetDestinationAlpha",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoBlueLineSyncParameters",
+      "target": "fn:ImagingStereoDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoBlueLineSyncParameters",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoBlueLineSyncParameters",
+      "target": "fn:Screen:SelectStereoDrawBuffer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoSideBySideParameters",
+      "target": "fn:ImagingStereoDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoSideBySideParameters",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SetStereoSideBySideParameters",
+      "target": "fn:SetCompressedStereoSideBySideParameters",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:Shuffle",
       "target": "fn:RandDim",
       "type": "see_also",
@@ -40728,6 +43312,24 @@
     {
       "source": "fn:Shuffle",
       "target": "fn:Sample",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SimWeibTAFCObs",
+      "target": "fn:CoinFlip",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SimWeibTAFCObs",
+      "target": "fn:ComputeWeibTAFC",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:SimWeibTAFCObs",
+      "target": "fn:QuestSimulate",
       "type": "see_also",
       "origin": "docs"
     },
@@ -40800,6 +43402,24 @@
     {
       "source": "fn:VideoOfflineCaptureDemo",
       "target": "fn:VideoDelayLoopMiniDemo",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:VignetCalibration",
+      "target": "fn:PsychColorCorrection",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:VignetCalibration",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:VignetCalibration",
+      "target": "fn:VignettingCorrectionDemo",
       "type": "see_also",
       "origin": "docs"
     },
