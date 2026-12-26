@@ -2,39 +2,42 @@
   "meta": {
     "schema_version": "1.0.0",
     "generator": "scripts/build_ontology.py",
-    "docs_parsed": 1420,
+    "docs_parsed": 1495,
     "demos_parsed": 160,
     "cooccurrence_min_count": 5,
     "variant": "core"
   },
   "stats": {
-    "node_count": 76,
-    "edge_count": 681,
+    "node_count": 90,
+    "edge_count": 753,
     "nodes_by_type": {
-      "concept": 12,
-      "function": 48,
+      "concept": 13,
+      "function": 60,
       "goal": 6,
-      "pitfall": 10
+      "pitfall": 11
     },
     "nodes_by_tier": {
-      "core": 76
+      "core": 90
     },
     "functions_by_category": {
       "General": 2,
       "PsychBasic": 23,
+      "PsychOneliners": 6,
+      "PsychProbability": 1,
+      "PsychRects": 5,
       "PsychSound": 5,
       "PsychTests": 1,
       "Screen": 17
     },
     "edges_by_type": {
-      "alternative_to": 5,
-      "belongs_to_goal": 53,
-      "causes_pitfall": 17,
+      "alternative_to": 6,
+      "belongs_to_goal": 70,
+      "causes_pitfall": 19,
       "co_occurs_in_demos": 487,
-      "illustrates_concept": 56,
-      "paired_with": 15,
-      "requires": 13,
-      "see_also": 35
+      "illustrates_concept": 70,
+      "paired_with": 27,
+      "requires": 15,
+      "see_also": 59
     }
   },
   "nodes": [
@@ -146,7 +149,7 @@
       "id": "concept:os-scheduling",
       "type": "concept",
       "title": "프로세스 우선순위와 실시간 스케줄링",
-      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙.",
+      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 애매한 동작이 발생할 수 있어 실기 검증이 필수다.",
       "tier": "core"
     },
     {
@@ -168,6 +171,13 @@
       "type": "concept",
       "title": "텍스처 업로드와 GPU 렌더링",
       "summary": "MATLAB 이미지 행렬을 GPU 텍스처로 미리 올려두고 시행 루프 안에서 빠르게 회전·크기 조절하며 그리는 구조.",
+      "tier": "core"
+    },
+    {
+      "id": "concept:trial-randomization",
+      "type": "concept",
+      "title": "시행 순서 무작위화와 조건 섞기",
+      "summary": "실험 조건표나 자극 목록을 Shuffle 등으로 무작위 재배열해 순서 효과를 통제하고 재현 가능하게 기록하는 설계 원칙.",
       "tier": "core"
     },
     {
@@ -219,6 +229,14 @@
       "tier": "core"
     },
     {
+      "id": "pitfall:priority-external-device",
+      "type": "pitfall",
+      "title": "Priority 상향 시 외부 장치 드라이버·I/O 충돌 및 OS별 동작 편차",
+      "summary": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 사용할 때 Priority/MaxPriority 설정이 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있으므로 반드시 실제 장비 환경에서 실기 검증해야 한다.",
+      "severity": "high",
+      "tier": "core"
+    },
+    {
       "id": "pitfall:sync-failure",
       "type": "pitfall",
       "title": "Sync Failure (수직 귀선 동기화 테스트 실패)",
@@ -263,6 +281,34 @@
       "official_url": "https://psychtoolbox.org/docs/AssertOpenGL",
       "demo_count": 77,
       "beginner_role": "OpenGL 기반 PTB-3 환경 여부를 스크립트 시작 시 검증"
+    },
+    {
+      "id": "fn:BlackIndex",
+      "type": "function",
+      "tier": "core",
+      "title": "BlackIndex",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "BlackIndex는 현재 화면 색 깊이(screen depth)의 표준 색상 룩업 테이블(CLUT)을 가정했을 때 검은색을 만들어 내는 색상 값(CLUT 인덱스)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/BlackIndex.md",
+      "official_url": "https://psychtoolbox.org/docs/BlackIndex",
+      "demo_count": 0,
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 검은색 값(0) 조회"
+    },
+    {
+      "id": "fn:CenterRectOnPointd",
+      "type": "function",
+      "tier": "core",
+      "title": "CenterRectOnPointd",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "CenterRectOnPointd는 사각형(rect)의 중심이 지정한 (x, y) 좌표에 오도록 평행 이동하며, 정수 픽셀로 반올림하지 않고 부동소수점(floating point) 좌표를 그대로 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/CenterRectOnPointd.md",
+      "official_url": "https://psychtoolbox.org/docs/CenterRectOnPointd",
+      "demo_count": 0,
+      "beginner_role": "사각형 자극의 중심을 (x, y) 좌표에 부동소수점 정밀도로 배치"
     },
     {
       "id": "fn:DrawFormattedText",
@@ -319,6 +365,20 @@
       "official_url": "https://psychtoolbox.org/docs/HideCursor",
       "demo_count": 35,
       "beginner_role": "실험 진행 중 화면에서 마우스 커서 숨기기"
+    },
+    {
+      "id": "fn:IsInRect",
+      "type": "function",
+      "tier": "core",
+      "title": "IsInRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "IsInRect는 좌표 (x, y)가 지정한 사각형 rect 내부에 위치하는지 판별하는 함수입니다.",
+      "doc_path": "docs/PsychRects/IsInRect.md",
+      "official_url": "https://psychtoolbox.org/docs/IsInRect",
+      "demo_count": 0,
+      "beginner_role": "마우스 클릭·시선 좌표 (x, y)가 자극 영역(rect) 내부인지 판정"
     },
     {
       "id": "fn:KbCheck",
@@ -461,6 +521,20 @@
       "beginner_role": "참가자 키 입력이 MATLAB 명령 창으로 전달되지 않도록 차단·복원"
     },
     {
+      "id": "fn:MakeBeep",
+      "type": "function",
+      "tier": "core",
+      "title": "MakeBeep",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "MakeBeep은 지정한 주파수(freq, Hz)와 지속 시간(duration, 초)의 순음(pure tone) 비프음 파형 배열을 생성하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/MakeBeep.md",
+      "official_url": "https://psychtoolbox.org/docs/MakeBeep",
+      "demo_count": 0,
+      "beginner_role": "지정 주파수·길이·샘플링 레이트의 순음 비프 파형 배열 생성"
+    },
+    {
       "id": "fn:MaxPriority",
       "type": "function",
       "tier": "core",
@@ -475,6 +549,20 @@
       "beginner_role": "현재 창과 환경에서 안전한 최대 우선순위 수준 조회"
     },
     {
+      "id": "fn:OffsetRect",
+      "type": "function",
+      "tier": "core",
+      "title": "OffsetRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "OffsetRect는 사각형(oldRect)을 지정한 가로 이동량 x와 세로 이동량 y만큼 평행 이동하는 함수입니다.",
+      "doc_path": "docs/PsychRects/OffsetRect.md",
+      "official_url": "https://psychtoolbox.org/docs/OffsetRect",
+      "demo_count": 0,
+      "beginner_role": "사각형 또는 사각형 배열을 지정한 (dx, dy)만큼 평행 이동"
+    },
+    {
       "id": "fn:Priority",
       "type": "function",
       "tier": "core",
@@ -487,6 +575,20 @@
       "official_url": "https://psychtoolbox.org/docs/Priority",
       "demo_count": 20,
       "beginner_role": "실험 중 프로세스 실행 우선순위를 높여 타이밍 지터 완화"
+    },
+    {
+      "id": "fn:PsychDefaultSetup",
+      "type": "function",
+      "tier": "core",
+      "title": "PsychDefaultSetup",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "PsychDefaultSetup은 Psychtoolbox 실험 스크립트 맨 앞에서 반복적으로 작성하던 기본 초기화(boilerplate) 작업을 지정한 수준(featureLevel)에 따라 한 번에 수행해 주는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/PsychDefaultSetup.md",
+      "official_url": "https://psychtoolbox.org/docs/PsychDefaultSetup",
+      "demo_count": 0,
+      "beginner_role": "AssertOpenGL·UnifyKeyNames·0~1 색상 범위 초기화를 featureLevel로 일괄 설정"
     },
     {
       "id": "fn:PsychImaging",
@@ -571,6 +673,20 @@
       "official_url": "https://psychtoolbox.org/docs/PsychPortAudio-Stop",
       "demo_count": 9,
       "beginner_role": "진행 중인 오디오 재생을 정지하고 종료 타임스탬프 수집"
+    },
+    {
+      "id": "fn:RectCenter",
+      "type": "function",
+      "tier": "core",
+      "title": "RectCenter",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "RectCenter는 사각형(rect)의 중심에 가장 가까운 정수 좌표 [x, y]를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychRects/RectCenter.md",
+      "official_url": "https://psychtoolbox.org/docs/RectCenter",
+      "demo_count": 0,
+      "beginner_role": "열린 창이나 사각형 영역의 정중앙 좌표 [xCenter, yCenter] 계산"
     },
     {
       "id": "fn:RestrictKeysForKbCheck",
@@ -825,6 +941,20 @@
       "beginner_role": "지시문·텍스트 자극의 글자 크기 설정"
     },
     {
+      "id": "fn:SetRect",
+      "type": "function",
+      "tier": "core",
+      "title": "SetRect",
+      "category": "PsychRects",
+      "subdir": "PsychRects",
+      "doc_kind": "api",
+      "summary": "SetRect는 지정한 네 경계 좌표(left, top, right, bottom)로 Psychtoolbox 사각형 벡터를 생성하는 함수입니다.",
+      "doc_path": "docs/PsychRects/SetRect.md",
+      "official_url": "https://psychtoolbox.org/docs/SetRect",
+      "demo_count": 0,
+      "beginner_role": "[left top right bottom] 규약의 PTB 사각형 벡터 생성"
+    },
+    {
       "id": "fn:ShowCursor",
       "type": "function",
       "tier": "core",
@@ -837,6 +967,20 @@
       "official_url": "https://psychtoolbox.org/docs/ShowCursor",
       "demo_count": 34,
       "beginner_role": "실험 종료·복구 시 마우스 커서 다시 표시"
+    },
+    {
+      "id": "fn:Shuffle",
+      "type": "function",
+      "tier": "core",
+      "title": "Shuffle",
+      "category": "PsychProbability",
+      "subdir": "PsychProbability",
+      "doc_kind": "api",
+      "summary": "Shuffle은 입력 벡터, 행렬, 또는 고차원 배열 X의 원소 순서를 무작위로 섞고(randomly sort), 그 재배열 결과 Y와 순열 인덱스 index를 반환하는 함수입니다.",
+      "doc_path": "docs/PsychProbability/Shuffle.md",
+      "official_url": "https://psychtoolbox.org/docs/Shuffle",
+      "demo_count": 0,
+      "beginner_role": "시행 순서·조건 배열을 무작위로 섞고 순열 인덱스 반환"
     },
     {
       "id": "fn:Snd",
@@ -895,6 +1039,34 @@
       "beginner_role": "지정 시간(또는 절대 시각)까지 정밀 대기(ITI·짧은 지연)"
     },
     {
+      "id": "fn:WhiteIndex",
+      "type": "function",
+      "tier": "core",
+      "title": "WhiteIndex",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "WhiteIndex는 현재 화면 색 깊이(screen depth)의 표준 색상 룩업 테이블(CLUT)을 가정했을 때 흰색을 만들어 내는 강도값(intensity value)을 반환하는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/WhiteIndex.md",
+      "official_url": "https://psychtoolbox.org/docs/WhiteIndex",
+      "demo_count": 0,
+      "beginner_role": "현재 화면·창 색상 범위에 맞는 흰색 값(255 또는 1) 조회"
+    },
+    {
+      "id": "fn:WrapString",
+      "type": "function",
+      "tier": "core",
+      "title": "WrapString",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "WrapString은 문자열의 일부 공백을 줄바꿈 문자('\\n')로 바꾸어, 단어를 중간에 끊지 않으면서 각 줄이 지정한 최대 글자 수(maxLineLength)를 넘지 않도록 자동 줄바꿈해 주는 함수입니다.",
+      "doc_path": "docs/PsychOneliners/WrapString.md",
+      "official_url": "https://psychtoolbox.org/docs/WrapString",
+      "demo_count": 0,
+      "beginner_role": "단어를 끊지 않고 지정 글자 수에 맞춰 지시문 문자열 자동 줄바꿈"
+    },
+    {
       "id": "fn:psychlasterror",
       "type": "function",
       "tier": "core",
@@ -921,6 +1093,20 @@
       "official_url": "https://psychtoolbox.org/docs/psychrethrow",
       "demo_count": 66,
       "beginner_role": "화면·커서 정리 후 원래 오류 스택을 깔끔하게 재출력"
+    },
+    {
+      "id": "fn:sca",
+      "type": "function",
+      "tier": "core",
+      "title": "sca",
+      "category": "PsychOneliners",
+      "subdir": "PsychOneliners",
+      "doc_kind": "api",
+      "summary": "sca는 자주 쓰이는 Screen('CloseAll'); 명령을 짧게 줄여 호출하는 편의 래퍼(wrapper) 함수로, 열려 있는 모든 온스크린 창을 닫고 디스플레이·커서 상태를 정리합니다.",
+      "doc_path": "docs/PsychOneliners/sca.md",
+      "official_url": "https://psychtoolbox.org/docs/sca",
+      "demo_count": 0,
+      "beginner_role": "모든 창 닫기·커서 복원·CLUT 복구를 한 줄로 수행하는 표준 종료 래퍼"
     }
   ],
   "edges": [
@@ -937,6 +1123,13 @@
       "type": "alternative_to",
       "origin": "curated",
       "note": "이전 키가 눌려 있을 때 즉시 통과하는 문제를 피하려면 KbWait 대신 KbStrokeWait가 안전하다."
+    },
+    {
+      "source": "fn:Screen:CloseAll",
+      "target": "fn:sca",
+      "type": "alternative_to",
+      "origin": "curated",
+      "note": "단순 Screen('CloseAll') 대신 커서·CLUT 복구까지 포함하는 sca가 종료 및 try-catch 복구에서 표준으로 널리 쓰인다."
     },
     {
       "source": "fn:Screen:DrawText",
@@ -962,6 +1155,24 @@
     {
       "source": "fn:AssertOpenGL",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -992,6 +1203,18 @@
     {
       "source": "fn:HideCursor",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "goal:keyboard-mouse",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -1056,14 +1279,32 @@
       "origin": "curated"
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "goal:audio-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "goal:precise-timing",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
     {
+      "source": "fn:OffsetRect",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:Priority",
       "target": "goal:precise-timing",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -1100,6 +1341,18 @@
     {
       "source": "fn:PsychPortAudio:Stop",
       "target": "goal:audio-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -1218,6 +1471,12 @@
       "origin": "curated"
     },
     {
+      "source": "fn:SetRect",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:ShowCursor",
       "target": "goal:keyboard-mouse",
       "type": "belongs_to_goal",
@@ -1226,6 +1485,12 @@
     {
       "source": "fn:ShowCursor",
       "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "goal:visual-stimuli",
       "type": "belongs_to_goal",
       "origin": "curated"
     },
@@ -1254,6 +1519,24 @@
       "origin": "curated"
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "goal:visual-stimuli",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "goal:diagnostics-hardware",
       "type": "belongs_to_goal",
@@ -1273,6 +1556,18 @@
     },
     {
       "source": "fn:psychrethrow",
+      "target": "goal:window-setup",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
+      "target": "goal:diagnostics-hardware",
+      "type": "belongs_to_goal",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
       "target": "goal:window-setup",
       "type": "belongs_to_goal",
       "origin": "curated"
@@ -1311,6 +1606,20 @@
       "type": "causes_pitfall",
       "origin": "curated",
       "note": "ListenChar(2) 미사용 시 키 입력이 명령 창에 누적되고, 오류 시 ListenChar(0) 미복구 시 입력이 막힌다."
+    },
+    {
+      "source": "fn:MaxPriority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "origin": "curated",
+      "note": "MaxPriority 반환값은 최신 외부 하드웨어 드라이버 호환성을 보장하지 않으므로 외부 장치 연동 환경에서는 반드시 실기 검증 후 적용해야 한다."
+    },
+    {
+      "source": "fn:Priority",
+      "target": "pitfall:priority-external-device",
+      "type": "causes_pitfall",
+      "origin": "curated",
+      "note": "아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 함께 Priority를 높이면 드라이버·I/O 응답과 충돌하거나 OS별로 애매하게 동작할 수 있어 실기 검증이 필요하다."
     },
     {
       "source": "fn:PsychPortAudio:Open",
@@ -8708,6 +9017,18 @@
       "origin": "curated"
     },
     {
+      "source": "fn:BlackIndex",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:DrawFormattedText",
       "target": "concept:text-rendering",
       "type": "illustrates_concept",
@@ -8728,6 +9049,12 @@
     {
       "source": "fn:HideCursor",
       "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "concept:coordinate-color",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -8792,14 +9119,44 @@
       "origin": "curated"
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "concept:low-latency-audio",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:MaxPriority",
       "target": "concept:os-scheduling",
       "type": "illustrates_concept",
       "origin": "curated"
     },
     {
+      "source": "fn:OffsetRect",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:Priority",
       "target": "concept:os-scheduling",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:imaging-pipeline",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "concept:key-filtering",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -8842,6 +9199,12 @@
     {
       "source": "fn:PsychPortAudio:Stop",
       "target": "concept:low-latency-audio",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "concept:coordinate-color",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -8990,8 +9353,20 @@
       "origin": "curated"
     },
     {
+      "source": "fn:SetRect",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:ShowCursor",
       "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:Shuffle",
+      "target": "concept:trial-randomization",
       "type": "illustrates_concept",
       "origin": "curated"
     },
@@ -9026,6 +9401,18 @@
       "origin": "curated"
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "concept:coordinate-color",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "concept:text-rendering",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "concept:sync-diagnostics",
       "type": "illustrates_concept",
@@ -9036,6 +9423,26 @@
       "target": "concept:sync-diagnostics",
       "type": "illustrates_concept",
       "origin": "curated"
+    },
+    {
+      "source": "fn:sca",
+      "target": "concept:sync-diagnostics",
+      "type": "illustrates_concept",
+      "origin": "curated"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenter",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "RectCenter로 구한 기준 중심 좌표에 CenterRectOnPointd로 자극 사각형을 부동소수점 정밀도로 배치한다."
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "SetRect로 기준 크기 사각형을 생성한 뒤 CenterRectOnPointd로 원하는 위치에 배치한다."
     },
     {
       "source": "fn:DrawFormattedText",
@@ -9050,6 +9457,13 @@
       "type": "paired_with",
       "origin": "curated",
       "note": "실험 시작 시 숨긴 커서는 종료 및 오류 복구 시 반드시 ShowCursor로 복원한다."
+    },
+    {
+      "source": "fn:IsInRect",
+      "target": "fn:GetMouse",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "GetMouse로 읽은 커서 좌표 (x, y)가 자극 버튼 rect 내부인지 IsInRect로 판정한다."
     },
     {
       "source": "fn:KbCheck",
@@ -9080,11 +9494,46 @@
       "note": "실험 종료 시 생성한 키보드 큐를 KbQueueRelease로 반드시 해제한다."
     },
     {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "MakeBeep으로 생성한 순음 파형을 PsychPortAudio('FillBuffer')에 적재해 저지연으로 재생한다."
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:SetRect",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "SetRect로 만든 사각형을 OffsetRect로 평행 이동하거나 다중 위치 사각형 배열로 복제한다."
+    },
+    {
       "source": "fn:Priority",
       "target": "fn:MaxPriority",
       "type": "paired_with",
       "origin": "curated",
-      "note": "MaxPriority(win)로 안전한 상한을 구해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다."
+      "note": "MaxPriority(win)로 상한을 조회해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다. 단, 아이트래커·EEG/fMRI 트리거·시리얼/USB·오디오 드라이버 등 외부 장치와 병용 시 드라이버/I/O 충돌이나 OS별 편차가 생길 수 있어 실기 검증이 필수다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:AssertOpenGL",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(0~2)은 스크립트 시작 시 AssertOpenGL을 포함해 기본 초기화를 일괄 수행한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:KbName",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(1) 이상은 KbName('UnifyKeyNames')를 자동 호출해 OS 간 키 이름을 통일한다."
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:PsychImaging",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "PsychDefaultSetup(2)의 0~1 정규화 색상 범위는 PsychImaging('OpenWindow', ...)와 함께 사용할 때 자동 적용된다."
     },
     {
       "source": "fn:PsychPortAudio:Open",
@@ -9099,6 +9548,13 @@
       "type": "paired_with",
       "origin": "curated",
       "note": "Start로 시작한 재생은 Stop으로 정지하거나 완료 타임스탬프를 수거한다."
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:Screen:OpenWindow",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "OpenWindow가 반환한 windowRect에서 화면 정중앙 좌표 [xCenter, yCenter]를 구하는 것이 표준 패턴이다."
     },
     {
       "source": "fn:Screen:DrawText",
@@ -9136,11 +9592,39 @@
       "note": "실험 종료 및 catch 블록에서 열린 창을 반드시 CloseAll(또는 sca)로 닫는다."
     },
     {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:sca",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "실험 종료 및 catch 블록에서 열린 창과 커서·CLUT 상태를 sca로 안전하게 정리한다."
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:BlackIndex",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "화면의 흰색·검은색 값을 함께 조회해 배경·자극 대비와 중간 회색 기준을 계산한다."
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:DrawFormattedText",
+      "type": "paired_with",
+      "origin": "curated",
+      "note": "긴 실험 지시문을 WrapString으로 사전 줄바꿈하거나 DrawFormattedText의 wrapat 인자와 함께 활용한다."
+    },
+    {
       "source": "fn:psychlasterror",
       "target": "fn:psychrethrow",
       "type": "paired_with",
       "origin": "curated",
       "note": "try-catch에서 화면을 닫은 뒤 psychrethrow(psychlasterror)로 원 오류를 재출력한다."
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "origin": "curated",
+      "note": "BlackIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
     },
     {
       "source": "fn:KbQueueCheck",
@@ -9234,6 +9718,49 @@
       "note": "창을 열기 전에 Screen('Screens')로 대상 화면 번호를 확인하는 것이 안전하다."
     },
     {
+      "source": "fn:WhiteIndex",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "origin": "curated",
+      "note": "WhiteIndex에 전달할 대상 화면 번호(또는 열린 온스크린 창 핸들)가 필요하다."
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:BlackIndex",
+      "target": "fn:WhiteIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:OffsetRect",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:CenterRectOnPointd",
+      "target": "fn:RectCenter",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:DrawFormattedText",
+      "target": "fn:WrapString",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:GetSecs",
       "target": "fn:WaitSecs",
       "type": "see_also",
@@ -9246,6 +9773,12 @@
       "origin": "docs"
     },
     {
+      "source": "fn:IsInRect",
+      "target": "fn:GetMouse",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:KbQueueCheck",
       "target": "fn:KbQueueCreate",
       "type": "see_also",
@@ -9314,6 +9847,24 @@
     {
       "source": "fn:KbQueueStart",
       "target": "fn:KbQueueRelease",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:PsychPortAudio:Open",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:MakeBeep",
+      "target": "fn:Snd",
       "type": "see_also",
       "origin": "docs"
     },
@@ -9326,6 +9877,42 @@
     {
       "source": "fn:MaxPriority",
       "target": "fn:Screen:Preference",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:OffsetRect",
+      "target": "fn:CenterRectOnPointd",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:AssertOpenGL",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:KbName",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:PsychImaging",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:PsychDefaultSetup",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:RectCenter",
+      "target": "fn:CenterRectOnPointd",
       "type": "see_also",
       "origin": "docs"
     },
@@ -9438,8 +10025,56 @@
       "origin": "docs"
     },
     {
+      "source": "fn:Snd",
+      "target": "fn:MakeBeep",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
       "source": "fn:WaitSecs",
       "target": "fn:GetSecs",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:BlackIndex",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:PsychDefaultSetup",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WhiteIndex",
+      "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:DrawFormattedText",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:WrapString",
+      "target": "fn:Screen:DrawText",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:sca",
+      "target": "fn:Screen:CloseAll",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:sca",
+      "target": "fn:ShowCursor",
       "type": "see_also",
       "origin": "docs"
     }

@@ -6,6 +6,7 @@
 - **폴더 구조 동일**: 공식 Psychtoolbox 배포판과 같은 `PsychDemos/` 경로 구조를 그대로 따릅니다.
 - **실행 코드 100% 무변경**: 주석과 빈 줄을 제외하면 원본 공식 데모 파일과 코드가 완전히 동일합니다.
 - **라이선스 준수**: 원본 Psychtoolbox-3의 [License.txt](License.txt)와 각 파일의 저작권·변경 이력 표기를 그대로 유지합니다. (`PsychContributed/` 등 비상업 전용 하위 폴더는 제외하고 오픈소스 `PsychDemos/`만 다룹니다.)
+- **투명한 출처 표기 · 검증 한계 공개**: 외부 참고 저장소·튜토리얼의 라이선스와 비복제 경계, 그리고 MATLAB/PTB-3 실기 실행 미검증 범위 및 공식 HTTP 404 요약 문서 현황은 [**`ATTRIBUTION.md`**](ATTRIBUTION.md)에 모두 정리해 두었습니다.
 
 ## 면책 조항 (Disclaimer)
 - **비영리 학술 목적**: 본 프로젝트는 국내 뇌과학·심리학 연구자 및 학생들의 학습과 실험 구현을 돕기 위한 비영리 오픈소스 프로젝트입니다.
@@ -207,15 +208,18 @@
 
 ## 공식 문서 한국어 요약 가이드 (`docs/`)
 
-공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. 현재 **10개 폴더, 총 1,420개** 문서가 수록되어 있습니다. (Issue #4)
+공식 `psychtoolbox.org` 함수 문서를 전문 복제하지 않고 핵심 동작·인자·주의사항 중심으로 재구성한 한국어 설명·요약 가이드입니다. 현재 **13개 폴더, 총 1,495개** 문서가 수록되어 있습니다. (Issue #4, #44 · 출처·검증 한계는 [`ATTRIBUTION.md`](ATTRIBUTION.md) 참고)
 
-### 폴더별 요약 (`docs/`, 총 1,420개)
+### 폴더별 요약 (`docs/`, 총 1,495개)
 
 | 폴더 | 문서 수 | 주요 수록 범위 |
 |---|---:|---|
 | [`docs/`](docs/) (루트) | 3 | 전체 개요·이미징 파이프라인·동기화 문제 해결 ([`Overview.md`](docs/Overview.md), [`PsychImaging.md`](docs/PsychImaging.md), [`SyncTrouble.md`](docs/SyncTrouble.md)) |
 | [`docs/PsychBasic/`](docs/PsychBasic/) | 72 | `GetSecs`·`WaitSecs`·`Priority`·키보드(`KbCheck`/`KbQueue`)·마우스 등 핵심 기본 함수 |
 | [`docs/Screen/`](docs/Screen/) | 109 | `Screen` 하위 명령 전체 (`OpenWindow`, `Flip`, 텍스처·도형·텍스트·OpenGL·비디오 등) |
+| [`docs/PsychRects/`](docs/PsychRects/) | 27 | `SetRect`·`RectCenter`·`CenterRectOnPointd`·`OffsetRect`·`IsInRect` 등 사각형 좌표 계산 유틸리티 |
+| [`docs/PsychProbability/`](docs/PsychProbability/) | 32 | `Shuffle`·`RandSample`·`Sample`·`BalanceTrials`·`CoinFlip` 등 시행 무작위화·확률 분포 함수 |
+| [`docs/PsychOneliners/`](docs/PsychOneliners/) | 16 | `PsychDefaultSetup`·`sca`·`WhiteIndex`·`BlackIndex`·`WrapString`·`MakeBeep` 등 핵심 입문 유틸리티 |
 | [`docs/PsychSound/`](docs/PsychSound/) | 113 | `PsychPortAudio` 저지연 오디오 API 및 OpenAL/MOAL 3D 공간 음향 함수 |
 | [`docs/PsychHardware/`](docs/PsychHardware/) | 846 | `IOPort`·`PsychHID`·Datapixx/VPixx·Eyelink·Cedrus/RTBox·VR/HMD 하위 명령 등 하드웨어 인터페이스 |
 | [`docs/PsychHardware/PsychGamepad/`](docs/PsychHardware/PsychGamepad/) | 8 | 게임패드 축(`Axis*`)·방향키(`Hat*`) 상수 가이드 |
@@ -223,7 +227,7 @@
 | [`docs/PsychDemos/`](docs/PsychDemos/) | 160 | 공식 `PsychDemos` 데모 스크립트별 한국어 문서 요약 |
 | [`docs/PsychTests/`](docs/PsychTests/) | 80 | 타이밍·색각·동기화·하드웨어 진단용 `PsychTests` 테스트 문서 요약 |
 | [`docs/PsychContributed/`](docs/PsychContributed/) | 21 | `PsychContributed` 관련 공식 웹 문서 요약 (`.m` 소스 미포함, 설명 요약만 수록) |
-| **합계** | **1,420** | |
+| **합계** | **1,495** | |
 
 ### 핵심 입문 가이드 바로가기
 
