@@ -1,39 +1,27 @@
-# Screen('GlobalRect')
+# Screen('GlobalRect') — 데스크톱 기준 전역 영역 좌표 조회
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-GlobalRect
-- **확인 날짜**: 2026-12-23
-- **번역 범위**: 공식 `Screen('GlobalRect')` 문서 전체 요약·재구성 (데스크톱 좌표계 원점 `(0,0)` 기준 전역 사각형 조회, 보조 디스플레이 오프셋·미러 모드 및 비전체화면 온스크린 창 동작). 단, 반환 벡터의 원소 순서·단위, 오프스크린 창·텍스처 전달 시 반환 기준, `See also` 목록은 원문 미기재(`미확인`).
+데스크톱 좌표계 원점 `(0, 0)`을 기준으로 창, 텍스처, 또는 화면이 실제로 차지하는 전역 사각형 영역(`global rect`)을 반환합니다.
 
-## 개요
-
-`Screen('GlobalRect')`는 창, **텍스처**, 또는 화면의 전역 사각형(`global rect`)을 반환합니다. 이는 데스크톱 좌표계의 원점 `(0,0)`을 기준으로 화면이나 **온스크린 창**이 실제로 차지하는 위치와 사각형 영역을 나타냅니다.
+## 자주 쓰는 예시
 
 ```matlab
-rect=Screen('GlobalRect', windowPointerOrScreenNumber);
+screenGlobalRect = Screen('GlobalRect', screenNumber);  % 보조 모니터 포함 데스크톱 기준 화면 위치 조회
+windowGlobalRect = Screen('GlobalRect', window);        % 비전체화면 창의 데스크톱 내 실제 위치 조회
 ```
 
-## 인자 및 반환값
+## 인자 한눈에 보기
 
-| 항목 | 기본값 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `windowPointerOrScreenNumber` | (필수) | 전역 사각형을 조회할 창 핸들, **텍스처** 핸들, 또는 화면 번호 |
-| `rect` | — | 데스크톱 좌표계 원점 `(0,0)` 기준의 실제 위치·사각형 영역 |
+| `windowPointerOrScreenNumber` | 전역 사각형을 조회할 창 핸들, 텍스처 핸들, 또는 화면 번호 | 생략 불가 |
 
-## 동작 특성
+반환값 `rect`는 데스크톱 좌표계 원점 `(0, 0)`을 기준으로 한 실제 위치와 사각형 영역입니다.
 
-- **보조 디스플레이 화면(secondary display screen)**: 원문 그대로 미러 모드(mirror mode)가 켜져 있는지 꺼져 있는지와 디스플레이 설정 대화상자에서 모니터를 어떻게 배치했는지에 따라(`"depending if mirror mode is on or off, and how your displays are arranged in the display settings dialog"`) 좌상단 모서리가 `(0,0)`이 아닌 적절한 오프셋 위치로 반환됩니다.
-  - **[역주]** 원문에 `"depending if"`로 전치사 `"on"`이 빠져 있습니다(문법상 `"depending on whether"`가 자연스럽습니다).
-- **전체화면이 아닌 온스크린 창**: 전체화면(fullscreen) 모드로 표시되지 않은 **온스크린 창**은 데스크톱 내 실제 위치에 맞게 좌상단(top-left)과 우하단(bottom-right) 모서리 좌표가 설정되어 반환됩니다.
-- **텍스처·오프스크린 창 관련 서술 범위**: 첫 문장에서는 창·**텍스처**·화면의 전역 사각형을 구한다고 명시하지만, 이어지는 본문 설명은 화면과 **온스크린 창**의 동작만 다루고 있습니다.
-  - **[역주]** 원문 첫 문장에 언급된 **텍스처**(및 오프스크린 창)를 입력했을 때 어떤 좌표계가 반환되는지는 본문에 설명되어 있지 않습니다.
+## 주의할 점
 
-## 원문 미확인 사항
+- 보조 디스플레이(secondary display)는 미러 모드 켜짐/꺼짐 여부와 OS 디스플레이 설정의 모니터 배치에 따라 좌상단 모서리가 `(0, 0)`이 아닌 오프셋 위치로 반환됩니다.
+- 전체화면(fullscreen)이 아닌 온스크린 창도 데스크톱 내 실제 위치에 맞춰 좌상단·우하단 모서리 좌표가 반환됩니다.
+- 데스크톱 오프셋 없이 창 자체의 지역 좌표계 크기를 조회할 때는 `Screen('Rect')`를 사용합니다.
 
-- 반환값 `rect`의 4원소 배열 순서(예: `[left top right bottom]`)와 좌표 단위(픽셀 여부): `미확인`
-- 오프스크린 창 또는 **텍스처** 핸들을 전달했을 때의 구체적 반환값 기준: `미확인`
-- HiDPI / Retina 디스플레이 환경에서 논리 좌표와 물리 좌표 중 어느 기준으로 반환되는지: `미확인`
-- 공식 문서 `See also` 관련 함수 목록(원문 공란): `미확인`
-
-## 관련 함수
-
-- `미확인` (공식 원문 `See also` 항목 공란)
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-GlobalRect](https://psychtoolbox.org/docs/Screen-GlobalRect) · 확인: 2026-12-23 · 관련: [Rect](Rect.md), [WindowSize](WindowSize.md)</sub>

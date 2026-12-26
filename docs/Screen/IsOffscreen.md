@@ -1,33 +1,25 @@
-# Screen('IsOffscreen')
+# Screen('IsOffscreen') — 오프스크린 창 여부 판별
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-IsOffscreen
-- **확인 날짜**: 2026-12-24
-- **번역 범위**: 공식 `Screen('IsOffscreen')` 문서 전체 요약·재구성 (오프스크린 창 여부 판별 및 반환값 `1`/`0`). 단, 현대 호출 순서 지원 여부·텍스처 등 비창 핸들 입력 시 동작·반환 자료형은 원문 미기재(`미확인`).
+지정한 창 핸들 `windowPtr`가 오프스크린 창인지 확인해 `1`(예) 또는 `0`(아니오)을 반환합니다.
 
-## 개요
-
-`Screen('IsOffscreen')`은 지정한 창 `windowPtr`가 오프스크린 창인지 여부를 확인합니다.
+## 자주 쓰는 예시
 
 ```matlab
-isOffscreen=Screen(windowPtr,'IsOffscreen');
+isOffscreenWindow = Screen(offscreenWindow, 'IsOffscreen');  % 오프스크린 창이면 1, 아니면 0
 ```
 
-- 원문 그대로: 시그니처가 `isOffscreen=Screen(windowPtr,'IsOffscreen');`로 기재되어 있으며, 설명 문장에 `"offscreen.  Responses: 1=yes; 0=no"`처럼 마침표 뒤 공백이 두 칸 들어가 있습니다.
-- **[역주]** 공식 원문 시그니처는 `windowPtr`를 첫 번째 인자로 두고 하위 명령 문자열 `'IsOffscreen'`을 두 번째 인자로 두는 구형 호출 순서로 표기되어 있으며 쉼표 뒤 공백이 없습니다. 다른 `Screen` 하위 명령처럼 명령 문자열을 먼저 쓰는 `Screen('IsOffscreen', windowPtr)` 형식의 지원 여부는 본 원문에 명시되어 있지 않습니다.
+## 인자 한눈에 보기
 
-## 반환값
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtr` | 오프스크린 창 여부를 확인할 창 핸들 (공식 시그니처상 첫 번째 인자) | 생략 불가 |
 
-| `isOffscreen` | 의미 |
-|---|---|
-| `1` | 예 (오프스크린 창임) |
-| `0` | 아니오 (오프스크린 창이 아님) |
+반환값 `isOffscreen`은 지정한 창이 오프스크린 창이면 `1`, 아니면 `0`입니다.
 
-## 원문 미확인 사항
+## 주의할 점
 
-- 하위 명령 문자열을 먼저 전달하는 `Screen('IsOffscreen', windowPtr)` 호출 형식의 지원 여부: `미확인`
-- **텍스처** 핸들, 프록시 핸들, 닫힌 핸들 또는 잘못된 핸들을 `windowPtr`로 전달했을 때의 반환값/오류 동작: `미확인`
-- 반환값 `isOffscreen`의 정확한 자료형(`double` vs `logical`): `미확인`
+- 공식 문서 시그니처는 `Screen(windowPtr, 'IsOffscreen')`처럼 창 핸들을 첫 번째 인자로 두는 구형 호출 순서로 정의되어 있습니다.
+- 온스크린 창·오프스크린 창·텍스처 등 창 유형을 세분화해 확인하려면 `Screen('WindowKind')`를 사용합니다.
 
-## 관련 함수
-
-- `WindowKind`
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-IsOffscreen](https://psychtoolbox.org/docs/Screen-IsOffscreen) · 확인: 2026-12-24 · 관련: [WindowKind](WindowKind.md), [OpenOffscreenWindow](OpenOffscreenWindow.md)</sub>
