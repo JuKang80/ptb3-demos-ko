@@ -1,0 +1,834 @@
+{
+  "schema_version": "1.0.0",
+  "description": "PTB-3 인지·행동 실험 입문자를 위한 큐레이션 온톨로지 레이어 (순수 PTB-3 전용)",
+  "goals": [
+    {
+      "id": "goal:window-setup",
+      "type": "goal",
+      "title": "실험 창 열기와 안전한 종료",
+      "summary": "OpenGL 환경을 확인하고 전체화면 실험 창을 연 뒤, 실험 종료나 오류 시 리소스를 안전하게 해제한다.",
+      "order": 1
+    },
+    {
+      "id": "goal:visual-stimuli",
+      "type": "goal",
+      "title": "시각 자극(도형·이미지·텍스트) 제시",
+      "summary": "기본 도형, 점 자극, GPU 텍스처 이미지, 한글·영문 지시문 텍스트를 화면에 정밀하게 그린다.",
+      "order": 2
+    },
+    {
+      "id": "goal:precise-timing",
+      "type": "goal",
+      "title": "밀리초 정밀 타이밍과 VBL 동기화",
+      "summary": "모니터 주사율(IFI)과 수직 귀선(VBL)에 맞춰 자극 제시 시점을 제어하고 밀리초 단위로 시각을 측정한다.",
+      "order": 3
+    },
+    {
+      "id": "goal:keyboard-mouse",
+      "type": "goal",
+      "title": "키보드·마우스 참가자 반응 수집",
+      "summary": "키보드 폴링(KbCheck)·이벤트 큐(KbQueue)와 마우스 입력으로 반응시간(RT)과 선택을 안정적으로 기록한다.",
+      "order": 4
+    },
+    {
+      "id": "goal:audio-stimuli",
+      "type": "goal",
+      "title": "저지연 청각 자극 재생과 제어",
+      "summary": "PsychPortAudio 드라이버로 오디오 장치를 열고 버퍼를 채워 저지연·고정밀 청각 자극을 재생한다.",
+      "order": 5
+    },
+    {
+      "id": "goal:diagnostics-hardware",
+      "type": "goal",
+      "title": "동기화 진단과 오류 복구",
+      "summary": "VBL 동기화 실패 원인을 진단하고 Screen 설정 및 try-catch 오류 복구로 실험 신뢰도를 확보한다.",
+      "order": 6
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept:double-buffering",
+      "type": "concept",
+      "title": "더블 버퍼링과 VBL Flip",
+      "summary": "백버퍼에 모든 자극을 그린 뒤 수직 귀선(VBL) 시점에 프론트버퍼와 한 번에 교체해 화면 찢어짐(tearing)을 막는 원리."
+    },
+    {
+      "id": "concept:coordinate-color",
+      "type": "concept",
+      "title": "화면 좌표계와 색 표현",
+      "summary": "좌상단을 원점 (0, 0)으로 쓰는 픽셀 좌표계와 [left top right bottom] 사각형 규약 및 RGB(A) 색 지정 방식."
+    },
+    {
+      "id": "concept:texture-pipeline",
+      "type": "concept",
+      "title": "텍스처 업로드와 GPU 렌더링",
+      "summary": "MATLAB 이미지 행렬을 GPU 텍스처로 미리 올려두고 시행 루프 안에서 빠르게 회전·크기 조절하며 그리는 구조."
+    },
+    {
+      "id": "concept:alpha-blending",
+      "type": "concept",
+      "title": "알파 블렌딩과 안티앨리어싱",
+      "summary": "투명도 채널 합성 규칙(BlendFunction)을 켜서 가우시안 마스크, 반투명 텍스처, 부드러운 점·선 그리기를 활성화하는 기법."
+    },
+    {
+      "id": "concept:text-rendering",
+      "type": "concept",
+      "title": "텍스트 렌더링과 지시문 배치",
+      "summary": "글꼴 크기 설정과 단일 줄(DrawText) 및 자동 줄바꿈·정렬(DrawFormattedText) 기반 실험 지시문 출력."
+    },
+    {
+      "id": "concept:imaging-pipeline",
+      "type": "concept",
+      "title": "PsychImaging GPU 파이프라인",
+      "summary": "PrepareConfiguration → AddTask → OpenWindow 순서로 Retina 해상도, 0~1 정규화 색 범위, 감마 보정 등을 일관되게 구성하는 파이프라인."
+    },
+    {
+      "id": "concept:frame-deadline",
+      "type": "concept",
+      "title": "프레임 간격(IFI)과 제시 마감(Deadline)",
+      "summary": "실측 주사 간격(ifi)을 기준으로 목표 시점보다 0.5 프레임 일찍 Flip을 예약(when = vbl + (n - 0.5)*ifi)해 프레임 드랍을 예방하는 전략."
+    },
+    {
+      "id": "concept:os-scheduling",
+      "type": "concept",
+      "title": "프로세스 우선순위와 실시간 스케줄링",
+      "summary": "실험 실행 중 Priority/MaxPriority로 운영체제 선점을 줄여 타이밍 지터(jitter)를 최소화하고 종료 시 원복하는 원칙."
+    },
+    {
+      "id": "concept:kb-polling-vs-queue",
+      "type": "concept",
+      "title": "키보드 폴링(KbCheck) vs 이벤트 큐(KbQueue)",
+      "summary": "루프에서 현재 눌림 상태를 조회하는 KbCheck와, 백그라운드에서 짧은 키 입력까지 놓치지 않고 타임스탬프를 기록하는 KbQueue의 차이."
+    },
+    {
+      "id": "concept:key-filtering",
+      "type": "concept",
+      "title": "키 매핑·제한과 입력 버퍼 제어",
+      "summary": "KbName으로 OS 독립적 키 이름을 통일하고 RestrictKeysForKbCheck·ListenChar로 불필요한 키와 MATLAB 명령 창 입력 유출을 차단하는 기법."
+    },
+    {
+      "id": "concept:low-latency-audio",
+      "type": "concept",
+      "title": "저지연 오디오 드라이버(PsychPortAudio)",
+      "summary": "운영체제 기본 사운드(Snd/MME) 대신 PortAudio 기반 드라이버와 사전 버퍼링으로 밀리초급 청각 자극 시작 시점을 확보하는 구조."
+    },
+    {
+      "id": "concept:sync-diagnostics",
+      "type": "concept",
+      "title": "수직 귀선 동기화 테스트와 오류 복구",
+      "summary": "OpenWindow 시작 시 수행되는 VBL 동기화 검사와 VBLSyncTest 진단, 그리고 try-catch 내 안전한 화면·커서 복구 패턴."
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pitfall:sync-failure",
+      "type": "pitfall",
+      "title": "Sync Failure (수직 귀선 동기화 테스트 실패)",
+      "summary": "외부 모니터 복제, macOS 컴포지터 간섭 등으로 OpenWindow 동기화 검사가 실패하는 현상. 본 실험에서는 SkipSyncTests=1 남용을 피하고 SyncTrouble과 VBLSyncTest로 원인을 해결해야 한다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:windowed-timing",
+      "type": "pitfall",
+      "title": "창 모드(rect 지정) 본 실험 실행으로 인한 타이밍 왜곡",
+      "summary": "디버깅용 작은 창(rect 지정)으로 본 실험을 실행하면 OS 창 관리자가 개입해 Flip 타임스탬프와 제시 시점이 크게 부정확해진다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:missing-blend-function",
+      "type": "pitfall",
+      "title": "BlendFunction 미설정으로 투명도·안티앨리어싱 미적용",
+      "summary": "Screen('BlendFunction', win, GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)를 호출하지 않으면 알파 채널 마스크나 부드러운 점·선 안티앨리어싱이 제대로 그려지지 않는다.",
+      "severity": "medium"
+    },
+    {
+      "id": "pitfall:texture-memory-leak",
+      "type": "pitfall",
+      "title": "시행 루프 내 텍스처 미해제로 GPU 메모리 누적",
+      "summary": "시행마다 Screen('MakeTexture')를 반복 호출하고 Screen('Close', tex)로 해제하지 않으면 비디오 메모리가 고갈되고 프레임 드랍이 발생한다.",
+      "severity": "medium"
+    },
+    {
+      "id": "pitfall:flip-deadline-miss",
+      "type": "pitfall",
+      "title": "Flip 마감 시점 초과로 인한 프레임 드랍",
+      "summary": "when 인자를 정확히 n*ifi로 주거나 Flip 직전에 무거운 계산을 넣으면 다음 VBL 마감을 놓쳐 자극 제시 시간이 1프레임 이상 밀린다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:kbcheck-stuck-key",
+      "type": "pitfall",
+      "title": "이전 시행 키 유지 또는 고정 키로 인한 즉시 오응답",
+      "summary": "이전 시행에서 누른 키가 아직 떼어지지 않았거나 노트북 특수 키가 눌린 상태로 감지되면 다음 시행이 시작하자마자 오응답으로 종료된다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:kbcheck-short-press",
+      "type": "pitfall",
+      "title": "짧은 키 입력 누락 및 폴링 지연",
+      "summary": "루프 간격이 길 때 KbCheck만 사용하면 50ms 이하의 짧은 키 입력이나 버튼 박스 펄스를 놓치거나 반응시간 오차가 커질 수 있다.",
+      "severity": "medium"
+    },
+    {
+      "id": "pitfall:matlab-char-leak",
+      "type": "pitfall",
+      "title": "참가자 키 입력이 MATLAB 명령 창으로 유출",
+      "summary": "ListenChar(2)를 켜지 않으면 참가자가 누른 키가 MATLAB 에디터·명령 창에 그대로 입력되고, 오류 시 ListenChar(0)으로 복구하지 않으면 키보드가 먹통처럼 보인다.",
+      "severity": "medium"
+    },
+    {
+      "id": "pitfall:audio-mme-latency",
+      "type": "pitfall",
+      "title": "Snd 또는 기본 오디오 드라이버 사용으로 청각 지연 급증",
+      "summary": "구식 Snd()나 Windows MME 드라이버를 쓰면 청각 자극 지연과 지터가 수십~수백 ms까지 커져 반응시간·시청각 동기 실험에 부적합하다.",
+      "severity": "high"
+    },
+    {
+      "id": "pitfall:unclosed-screen-crash",
+      "type": "pitfall",
+      "title": "오류 발생 시 창·커서·우선순위 미복구로 화면 잠김",
+      "summary": "try-catch 블록 없이 오류가 발생하면 전체화면 창이 닫히지 않거나 커서·Priority·ListenChar가 복구되지 않아 MATLAB 조작이 어려워진다.",
+      "severity": "high"
+    }
+  ],
+  "core_functions": [
+    {
+      "id": "fn:AssertOpenGL",
+      "doc_path": "docs/PsychBasic/AssertOpenGL.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "OpenGL 기반 PTB-3 환경 여부를 스크립트 시작 시 검증"
+    },
+    {
+      "id": "fn:Screen:Screens",
+      "doc_path": "docs/Screen/Screens.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "연결된 디스플레이 번호 목록 조회(보통 max로 보조 모니터 선택)"
+    },
+    {
+      "id": "fn:Screen:OpenWindow",
+      "doc_path": "docs/Screen/OpenWindow.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:double-buffering", "concept:coordinate-color"],
+      "beginner_role": "전체화면 또는 디버그용 온스크린 실험 창 열기"
+    },
+    {
+      "id": "fn:PsychImaging",
+      "doc_path": "docs/PsychImaging.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:imaging-pipeline", "concept:double-buffering"],
+      "beginner_role": "GPU 이미지 처리 파이프라인과 현대적 창 열기 구성"
+    },
+    {
+      "id": "fn:Screen:Close",
+      "doc_path": "docs/Screen/Close.md",
+      "goals": ["goal:window-setup", "goal:visual-stimuli"],
+      "concepts": ["concept:texture-pipeline"],
+      "beginner_role": "개별 텍스처·오프스크린 창을 닫아 GPU 메모리 해제"
+    },
+    {
+      "id": "fn:Screen:CloseAll",
+      "doc_path": "docs/Screen/CloseAll.md",
+      "goals": ["goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "열린 모든 창과 텍스처를 일괄 종료(sca의 내부 동작)"
+    },
+    {
+      "id": "fn:Screen:FillRect",
+      "doc_path": "docs/Screen/FillRect.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "배경 채우기 및 단색 사각형 자극 그리기"
+    },
+    {
+      "id": "fn:Screen:FillOval",
+      "doc_path": "docs/Screen/FillOval.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "원형·타원형 표적 자극 그리기"
+    },
+    {
+      "id": "fn:Screen:DrawLines",
+      "doc_path": "docs/Screen/DrawLines.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color", "concept:alpha-blending"],
+      "beginner_role": "응시점(+) 및 다중 선분 자극 일괄 그리기"
+    },
+    {
+      "id": "fn:Screen:DrawDots",
+      "doc_path": "docs/Screen/DrawDots.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:coordinate-color", "concept:alpha-blending"],
+      "beginner_role": "무작위 점 운동(RDK) 등 다수의 점 자극 고속 그리기"
+    },
+    {
+      "id": "fn:Screen:MakeTexture",
+      "doc_path": "docs/Screen/MakeTexture.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:texture-pipeline"],
+      "beginner_role": "이미지·가보 패치 행렬을 GPU 텍스처로 변환"
+    },
+    {
+      "id": "fn:Screen:DrawTexture",
+      "doc_path": "docs/Screen/DrawTexture.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:texture-pipeline", "concept:alpha-blending"],
+      "beginner_role": "GPU 텍스처를 위치·크기·회전·투명도를 지정해 화면에 그리기"
+    },
+    {
+      "id": "fn:Screen:BlendFunction",
+      "doc_path": "docs/Screen/BlendFunction.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:alpha-blending"],
+      "beginner_role": "투명도 합성(알파 블렌딩)과 안티앨리어싱 모드 활성화"
+    },
+    {
+      "id": "fn:Screen:TextSize",
+      "doc_path": "docs/Screen/TextSize.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:text-rendering"],
+      "beginner_role": "지시문·텍스트 자극의 글자 크기 설정"
+    },
+    {
+      "id": "fn:Screen:DrawText",
+      "doc_path": "docs/Screen/DrawText.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:text-rendering"],
+      "beginner_role": "지정 좌표 (x, y)에 단일 줄 텍스트 빠르게 그리기"
+    },
+    {
+      "id": "fn:DrawFormattedText",
+      "doc_path": "docs/PsychBasic/DrawFormattedText.md",
+      "goals": ["goal:visual-stimuli"],
+      "concepts": ["concept:text-rendering"],
+      "beginner_role": "중앙 정렬과 줄바꿈을 지원하는 다중 줄 실험 지시문 출력"
+    },
+    {
+      "id": "fn:Screen:Flip",
+      "doc_path": "docs/Screen/Flip.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:double-buffering", "concept:frame-deadline"],
+      "beginner_role": "백버퍼 자극을 VBL에 맞춰 화면에 표시하고 onset 타임스탬프 획득"
+    },
+    {
+      "id": "fn:Screen:GetFlipInterval",
+      "doc_path": "docs/Screen/GetFlipInterval.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:frame-deadline"],
+      "beginner_role": "모니터의 실측 프레임 간격(IFI) 측정"
+    },
+    {
+      "id": "fn:Screen:DrawingFinished",
+      "doc_path": "docs/Screen/DrawingFinished.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:double-buffering", "concept:frame-deadline"],
+      "beginner_role": "현재 프레임 그리기가 끝났음을 GPU에 알려 Flip 지연 감소"
+    },
+    {
+      "id": "fn:GetSecs",
+      "doc_path": "docs/PsychBasic/GetSecs.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:frame-deadline"],
+      "beginner_role": "고정밀 시스템 시계(초 단위)로 RT·경과 시간 측정"
+    },
+    {
+      "id": "fn:WaitSecs",
+      "doc_path": "docs/PsychBasic/WaitSecs.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:frame-deadline"],
+      "beginner_role": "지정 시간(또는 절대 시각)까지 정밀 대기(ITI·짧은 지연)"
+    },
+    {
+      "id": "fn:Priority",
+      "doc_path": "docs/PsychBasic/Priority.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:os-scheduling"],
+      "beginner_role": "실험 중 프로세스 실행 우선순위를 높여 타이밍 지터 완화"
+    },
+    {
+      "id": "fn:MaxPriority",
+      "doc_path": "docs/PsychBasic/MaxPriority.md",
+      "goals": ["goal:precise-timing"],
+      "concepts": ["concept:os-scheduling"],
+      "beginner_role": "현재 창과 환경에서 안전한 최대 우선순위 수준 조회"
+    },
+    {
+      "id": "fn:KbName",
+      "doc_path": "docs/PsychBasic/KbName.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:key-filtering"],
+      "beginner_role": "키 이름 문자열과 키 코드 번호를 OS 통일 규약으로 상호 변환"
+    },
+    {
+      "id": "fn:KbCheck",
+      "doc_path": "docs/PsychBasic/KbCheck.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "현재 눌려 있는 키와 시각을 즉시 폴링하여 반응 확인"
+    },
+    {
+      "id": "fn:KbWait",
+      "doc_path": "docs/PsychBasic/KbWait.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "아무 키나 눌릴 때까지 블로킹 대기"
+    },
+    {
+      "id": "fn:KbStrokeWait",
+      "doc_path": "docs/PsychBasic/KbStrokeWait.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "기존 키가 모두 떼어진 뒤 새 키가 눌리고 떼어질 때까지 안전 대기"
+    },
+    {
+      "id": "fn:KbReleaseWait",
+      "doc_path": "docs/PsychBasic/KbReleaseWait.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "눌린 키가 모두 해제될 때까지 대기해 시행 간 오응답 방지"
+    },
+    {
+      "id": "fn:RestrictKeysForKbCheck",
+      "doc_path": "docs/PsychBasic/RestrictKeysForKbCheck.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:key-filtering"],
+      "beginner_role": "실험에 사용하는 응답 키만 감시하도록 필터링"
+    },
+    {
+      "id": "fn:ListenChar",
+      "doc_path": "docs/PsychBasic/ListenChar.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:key-filtering"],
+      "beginner_role": "참가자 키 입력이 MATLAB 명령 창으로 전달되지 않도록 차단·복원"
+    },
+    {
+      "id": "fn:KbQueueCreate",
+      "doc_path": "docs/PsychBasic/KbQueueCreate.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "백그라운드 고정밀 키보드 이벤트 큐 생성"
+    },
+    {
+      "id": "fn:KbQueueStart",
+      "doc_path": "docs/PsychBasic/KbQueueStart.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "생성된 키보드 이벤트 큐의 기록 시작"
+    },
+    {
+      "id": "fn:KbQueueCheck",
+      "doc_path": "docs/PsychBasic/KbQueueCheck.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "큐에 누적된 키 누름·뗌 이벤트와 최초 시각 조회"
+    },
+    {
+      "id": "fn:KbQueueRelease",
+      "doc_path": "docs/PsychBasic/KbQueueRelease.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:kb-polling-vs-queue"],
+      "beginner_role": "실험 종료 시 키보드 이벤트 큐 리소스 해제"
+    },
+    {
+      "id": "fn:GetMouse",
+      "doc_path": "docs/PsychBasic/GetMouse.md",
+      "goals": ["goal:keyboard-mouse"],
+      "concepts": ["concept:coordinate-color"],
+      "beginner_role": "현재 마우스 커서 좌표와 버튼 클릭 상태 조회"
+    },
+    {
+      "id": "fn:HideCursor",
+      "doc_path": "docs/PsychBasic/HideCursor.md",
+      "goals": ["goal:keyboard-mouse", "goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "실험 진행 중 화면에서 마우스 커서 숨기기"
+    },
+    {
+      "id": "fn:ShowCursor",
+      "doc_path": "docs/PsychBasic/ShowCursor.md",
+      "goals": ["goal:keyboard-mouse", "goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "실험 종료·복구 시 마우스 커서 다시 표시"
+    },
+    {
+      "id": "fn:PsychPortAudio:Open",
+      "doc_path": "docs/PsychSound/PsychPortAudio-Open.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "InitializePsychSound 후 저지연 오디오 장치 열기"
+    },
+    {
+      "id": "fn:PsychPortAudio:FillBuffer",
+      "doc_path": "docs/PsychSound/PsychPortAudio-FillBuffer.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "오디오 파형 행렬을 재생 버퍼에 사전 적재"
+    },
+    {
+      "id": "fn:PsychPortAudio:Start",
+      "doc_path": "docs/PsychSound/PsychPortAudio-Start.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "즉시 또는 지정 시각(when)에 정밀 오디오 재생 시작"
+    },
+    {
+      "id": "fn:PsychPortAudio:Stop",
+      "doc_path": "docs/PsychSound/PsychPortAudio-Stop.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "진행 중인 오디오 재생을 정지하고 종료 타임스탬프 수집"
+    },
+    {
+      "id": "fn:PsychPortAudio:Close",
+      "doc_path": "docs/PsychSound/PsychPortAudio-Close.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "열려 있는 오디오 장치 핸들 닫기 및 해제"
+    },
+    {
+      "id": "fn:Snd",
+      "doc_path": "docs/PsychBasic/Snd.md",
+      "goals": ["goal:audio-stimuli"],
+      "concepts": ["concept:low-latency-audio"],
+      "beginner_role": "구식 간이 사운드 출력(정밀 실험에서는 PsychPortAudio로 대체 권장)"
+    },
+    {
+      "id": "fn:Screen:Preference",
+      "doc_path": "docs/Screen/Preference.md",
+      "goals": ["goal:diagnostics-hardware"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "동기화 테스트 옵션·로그 상세도 등 Screen 전역 설정 제어"
+    },
+    {
+      "id": "fn:SyncTrouble",
+      "doc_path": "docs/SyncTrouble.md",
+      "goals": ["goal:diagnostics-hardware"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "수직 귀선 동기화 실패(SYNCHRONIZATION FAILURE) 원인 분석과 해결 가이드"
+    },
+    {
+      "id": "fn:VBLSyncTest",
+      "doc_path": "docs/PsychTests/VBLSyncTest.md",
+      "goals": ["goal:diagnostics-hardware"],
+      "concepts": ["concept:sync-diagnostics", "concept:frame-deadline"],
+      "beginner_role": "모니터 VBL 동기화 정확도와 프레임 드랍을 실측 진단하는 공식 테스트"
+    },
+    {
+      "id": "fn:psychlasterror",
+      "doc_path": "docs/PsychBasic/psychlasterror.md",
+      "goals": ["goal:diagnostics-hardware", "goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "catch 블록에서 발생한 마지막 오류 정보를 수집"
+    },
+    {
+      "id": "fn:psychrethrow",
+      "doc_path": "docs/PsychBasic/psychrethrow.md",
+      "goals": ["goal:diagnostics-hardware", "goal:window-setup"],
+      "concepts": ["concept:sync-diagnostics"],
+      "beginner_role": "화면·커서 정리 후 원래 오류 스택을 깔끔하게 재출력"
+    }
+  ],
+  "edges": [
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "note": "창을 열기 전에 Screen('Screens')로 대상 화면 번호를 확인하는 것이 안전하다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:AssertOpenGL",
+      "type": "requires",
+      "note": "스크립트 시작 시 OpenGL 기반 PTB-3 설치를 먼저 확인한다."
+    },
+    {
+      "source": "fn:PsychImaging",
+      "target": "fn:Screen:Screens",
+      "type": "requires",
+      "note": "PsychImaging('OpenWindow', screenNumber, ...) 호출에 화면 번호가 필요하다."
+    },
+    {
+      "source": "fn:Screen:Flip",
+      "target": "fn:Screen:OpenWindow",
+      "type": "requires",
+      "note": "열린 온스크린 창 포인터(windowPtr)가 있어야 Flip할 수 있다."
+    },
+    {
+      "source": "fn:Screen:GetFlipInterval",
+      "target": "fn:Screen:OpenWindow",
+      "type": "requires",
+      "note": "온스크린 창을 연 직후 해당 창의 프레임 간격(IFI)을 측정한다."
+    },
+    {
+      "source": "fn:Screen:DrawingFinished",
+      "target": "fn:Screen:Flip",
+      "type": "paired_with",
+      "note": "그리기 직후 DrawingFinished를 호출하고 뒤이어 Flip을 호출하면 GPU 대기 시간을 줄인다."
+    },
+    {
+      "source": "fn:Screen:MakeTexture",
+      "target": "fn:Screen:OpenWindow",
+      "type": "requires",
+      "note": "텍스처를 생성하려면 먼저 온스크린 창이 열려 있어야 한다."
+    },
+    {
+      "source": "fn:Screen:DrawTexture",
+      "target": "fn:Screen:MakeTexture",
+      "type": "requires",
+      "note": "MakeTexture로 생성한 텍스처 핸들이 있어야 DrawTexture로 그릴 수 있다."
+    },
+    {
+      "source": "fn:Screen:DrawDots",
+      "target": "fn:Screen:BlendFunction",
+      "type": "requires",
+      "note": "안티앨리어싱된 둥근 점(dot_type >= 1)을 그리려면 BlendFunction 설정이 필요하다."
+    },
+    {
+      "source": "fn:Screen:DrawLines",
+      "target": "fn:Screen:BlendFunction",
+      "type": "requires",
+      "note": "부드러운 선(smooth >= 1)을 그리려면 알파 블렌딩 활성화가 필요하다."
+    },
+    {
+      "source": "fn:DrawFormattedText",
+      "target": "fn:Screen:TextSize",
+      "type": "paired_with",
+      "note": "지시문 출력 전 TextSize로 글자 크기를 맞추고 DrawFormattedText를 호출한다."
+    },
+    {
+      "source": "fn:Screen:DrawText",
+      "target": "fn:Screen:TextSize",
+      "type": "paired_with",
+      "note": "텍스트 그리기 전 TextSize로 글자 크기를 지정한다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:Screen:CloseAll",
+      "type": "paired_with",
+      "note": "실험 종료 및 catch 블록에서 열린 창을 반드시 CloseAll(또는 sca)로 닫는다."
+    },
+    {
+      "source": "fn:Screen:MakeTexture",
+      "target": "fn:Screen:Close",
+      "type": "paired_with",
+      "note": "더 이상 쓰지 않는 텍스처는 Screen('Close', tex)로 해제해 GPU 메모리 누수를 막는다."
+    },
+    {
+      "source": "fn:Screen:Flip",
+      "target": "fn:Screen:GetFlipInterval",
+      "type": "paired_with",
+      "note": "when = vbl + (waitframes - 0.5) * ifi 패턴으로 정확한 프레임 단위 제시를 구현한다."
+    },
+    {
+      "source": "fn:Priority",
+      "target": "fn:MaxPriority",
+      "type": "paired_with",
+      "note": "MaxPriority(win)로 안전한 상한을 구해 Priority로 적용하고 종료 시 Priority(0)으로 복원한다."
+    },
+    {
+      "source": "fn:HideCursor",
+      "target": "fn:ShowCursor",
+      "type": "paired_with",
+      "note": "실험 시작 시 숨긴 커서는 종료 및 오류 복구 시 반드시 ShowCursor로 복원한다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "fn:KbName",
+      "type": "paired_with",
+      "note": "KbName('UnifyKeyNames')와 KbName('ESCAPE') 등으로 keyCode를 해석한다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "fn:KbReleaseWait",
+      "type": "paired_with",
+      "note": "시행 시작 전 KbReleaseWait로 이전 눌림을 비워 연쇄 오응답을 막는다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "fn:RestrictKeysForKbCheck",
+      "type": "paired_with",
+      "note": "허용 응답 키만 제한해 고정 키 오작동과 불필요한 스캔 비용을 줄인다."
+    },
+    {
+      "source": "fn:KbQueueStart",
+      "target": "fn:KbQueueCreate",
+      "type": "requires",
+      "note": "KbQueueCreate로 큐를 먼저 만든 뒤 KbQueueStart로 기록을 시작한다."
+    },
+    {
+      "source": "fn:KbQueueCheck",
+      "target": "fn:KbQueueStart",
+      "type": "requires",
+      "note": "기록이 시작된 큐에서만 KbQueueCheck로 누적 이벤트를 읽을 수 있다."
+    },
+    {
+      "source": "fn:KbQueueCreate",
+      "target": "fn:KbQueueRelease",
+      "type": "paired_with",
+      "note": "실험 종료 시 생성한 키보드 큐를 KbQueueRelease로 반드시 해제한다."
+    },
+    {
+      "source": "fn:PsychPortAudio:FillBuffer",
+      "target": "fn:PsychPortAudio:Open",
+      "type": "requires",
+      "note": "PsychPortAudio('Open')으로 얻은 pahandle에 오디오 버퍼를 적재한다."
+    },
+    {
+      "source": "fn:PsychPortAudio:Start",
+      "target": "fn:PsychPortAudio:FillBuffer",
+      "type": "requires",
+      "note": "재생 시작 전 FillBuffer로 파형 데이터를 미리 채워 두어야 한다."
+    },
+    {
+      "source": "fn:PsychPortAudio:Start",
+      "target": "fn:PsychPortAudio:Stop",
+      "type": "paired_with",
+      "note": "Start로 시작한 재생은 Stop으로 정지하거나 완료 타임스탬프를 수거한다."
+    },
+    {
+      "source": "fn:PsychPortAudio:Open",
+      "target": "fn:PsychPortAudio:Close",
+      "type": "paired_with",
+      "note": "열어 둔 오디오 장치는 실험 종료 시 Close로 해제해 다른 앱이나 다음 실행 충돌을 막는다."
+    },
+    {
+      "source": "fn:psychlasterror",
+      "target": "fn:psychrethrow",
+      "type": "paired_with",
+      "note": "try-catch에서 화면을 닫은 뒤 psychrethrow(psychlasterror)로 원 오류를 재출력한다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "fn:PsychImaging",
+      "type": "alternative_to",
+      "note": "Retina 해상도·0~1 색 범위·감마 보정이 필요하면 PsychImaging('OpenWindow', ...) 사용이 권장된다."
+    },
+    {
+      "source": "fn:Screen:DrawText",
+      "target": "fn:DrawFormattedText",
+      "type": "alternative_to",
+      "note": "다중 줄·중앙 정렬 지시문에는 DrawText 대신 DrawFormattedText가 훨씬 편리하다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "fn:KbQueueCheck",
+      "type": "alternative_to",
+      "note": "짧은 키 입력이나 버튼 박스 펄스를 놓치지 않으려면 폴링(KbCheck) 대신 KbQueueCheck를 사용한다."
+    },
+    {
+      "source": "fn:KbWait",
+      "target": "fn:KbStrokeWait",
+      "type": "alternative_to",
+      "note": "이전 키가 눌려 있을 때 즉시 통과하는 문제를 피하려면 KbWait 대신 KbStrokeWait가 안전하다."
+    },
+    {
+      "source": "fn:Snd",
+      "target": "fn:PsychPortAudio:Open",
+      "type": "alternative_to",
+      "note": "정밀 타이밍 청각 실험에서는 구식 Snd 대신 PsychPortAudio를 사용해야 한다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "pitfall:sync-failure",
+      "type": "causes_pitfall",
+      "note": "창을 열 때 실행되는 VBL 동기화 검사에서 환경 문제로 Sync Failure가 가장 흔히 발생한다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "pitfall:windowed-timing",
+      "type": "causes_pitfall",
+      "note": "rect 인자로 작은 창 모드를 연 채 본 실험을 진행하면 타이밍 정확도가 훼손된다."
+    },
+    {
+      "source": "fn:Screen:OpenWindow",
+      "target": "pitfall:unclosed-screen-crash",
+      "type": "causes_pitfall",
+      "note": "try-catch 없이 실행 중 오류가 나면 전체화면 창이 닫히지 않고 남을 수 있다."
+    },
+    {
+      "source": "fn:Screen:Preference",
+      "target": "pitfall:sync-failure",
+      "type": "causes_pitfall",
+      "note": "SkipSyncTests=1을 본 실험에 남겨 두면 동기화 결함을 숨긴 채 부정확한 타이밍으로 데이터가 수집된다."
+    },
+    {
+      "source": "fn:Screen:BlendFunction",
+      "target": "pitfall:missing-blend-function",
+      "type": "causes_pitfall",
+      "note": "적절한 소스/대상 블렌딩 인자를 설정하지 않으면 투명 마스크와 안티앨리어싱이 적용되지 않는다."
+    },
+    {
+      "source": "fn:Screen:DrawDots",
+      "target": "pitfall:missing-blend-function",
+      "type": "causes_pitfall",
+      "note": "BlendFunction 없이 안티앨리어싱 점 모드를 쓰면 사각형 점이 그려지거나 경고가 발생한다."
+    },
+    {
+      "source": "fn:Screen:MakeTexture",
+      "target": "pitfall:texture-memory-leak",
+      "type": "causes_pitfall",
+      "note": "매 시행 텍스처를 새로 만들고 닫지 않으면 VRAM이 누적 소비된다."
+    },
+    {
+      "source": "fn:Screen:Flip",
+      "target": "pitfall:flip-deadline-miss",
+      "type": "causes_pitfall",
+      "note": "0.5 프레임 여유 없이 when을 지정하거나 무거운 연산을 섞으면 Missed > 0 프레임 드랍이 생긴다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "pitfall:kbcheck-stuck-key",
+      "type": "causes_pitfall",
+      "note": "KbReleaseWait나 RestrictKeysForKbCheck 없이 쓰면 잔존 키·고정 키가 오응답을 유발한다."
+    },
+    {
+      "source": "fn:KbWait",
+      "target": "pitfall:kbcheck-stuck-key",
+      "type": "causes_pitfall",
+      "note": "이전 시행 키가 아직 눌려 있으면 대기하지 않고 즉시 반환한다."
+    },
+    {
+      "source": "fn:KbCheck",
+      "target": "pitfall:kbcheck-short-press",
+      "type": "causes_pitfall",
+      "note": "루프 주기가 느리면 짧은 키 누름을 놓치거나 최대 50ms 수준의 불확실성이 생길 수 있다."
+    },
+    {
+      "source": "fn:ListenChar",
+      "target": "pitfall:matlab-char-leak",
+      "type": "causes_pitfall",
+      "note": "ListenChar(2) 미사용 시 키 입력이 명령 창에 누적되고, 오류 시 ListenChar(0) 미복구 시 입력이 막힌다."
+    },
+    {
+      "source": "fn:Snd",
+      "target": "pitfall:audio-mme-latency",
+      "type": "causes_pitfall",
+      "note": "Snd는 지연이 크고 변동이 심해 정밀 청각 자극 실험에 부적합하다."
+    },
+    {
+      "source": "fn:PsychPortAudio:Open",
+      "target": "pitfall:audio-mme-latency",
+      "type": "causes_pitfall",
+      "note": "InitializePsychSound(1)과 적절한 reqlatencyclass를 생략하면 Windows에서 고지연 MME 경로로 떨어질 수 있다."
+    },
+    {
+      "source": "fn:HideCursor",
+      "target": "pitfall:unclosed-screen-crash",
+      "type": "causes_pitfall",
+      "note": "오류 복구 경로에서 ShowCursor를 호출하지 않으면 실험 중단 후 커서가 사라진 채 남는다."
+    },
+    {
+      "source": "fn:SyncTrouble",
+      "target": "pitfall:sync-failure",
+      "type": "causes_pitfall",
+      "note": "Sync Failure 오류 발생 시 가장 먼저 참조해야 하는 공식 진단·해결 가이드다."
+    },
+    {
+      "source": "fn:VBLSyncTest",
+      "target": "pitfall:sync-failure",
+      "type": "causes_pitfall",
+      "note": "동기화 실패 또는 프레임 지터가 의심될 때 하드웨어 타이밍을 정량 진단한다."
+    }
+  ]
+}
