@@ -17,11 +17,11 @@ OpenHMD 장치 `openhmdPtr`의 머리 위치와 방향 추적 현재 상태를 �
 
 [역주] 원문은 `+4 = Camera pose tracked +32`로 적어 +4 항목 뒤에 쉼표나 마침표가 없어요.
 
-- `HeadPose` = 머리 위치 [x, y, z](미터)와 쿼터니언 [rx, ry, rz, rw]로 나타낸 회전이에요. 모두 벡터 [x,y,z,rx,ry,rz,rw] 형태예요.
-- `HeadLinearSpeed` = 선형 속도 [vx,vy,vz](미터/초)예요.
-- `HeadAngularSpeed` = 각속도 [rx,ry,rz](라디안/초)예요.
-- `HeadLinearAcceleration` = 선형 가속도 [ax,ay,az](미터/초^2)예요.
-- `HeadAngularAcceleration` = 각가속도 [rax,ray,raz](라디안/초^2)예요.
+- `HeadPose` = 머리 위치 `[x, y, z]` (미터)와 쿼터니언 `[rx, ry, rz, rw]`로 나타낸 회전이에요. 모두 벡터 `[x,y,z,rx,ry,rz,rw]` 형태예요.
+- `HeadLinearSpeed` = 선형 속도 `[vx,vy,vz]` (미터/초)예요.
+- `HeadAngularSpeed` = 각속도 `[rx,ry,rz]` (라디안/초)예요.
+- `HeadLinearAcceleration` = 선형 가속도 `[ax,ay,az]` (미터/초^2)예요.
+- `HeadAngularAcceleration` = 각가속도 `[rax,ray,raz]` (라디안/초^2)예요.
 
 ### 터치 컨트롤러 위치와 방향
 
@@ -32,9 +32,9 @@ OpenHMD 장치 `openhmdPtr`의 머리 위치와 방향 추적 현재 상태를 �
 - `Time` = 반환된 손/컨트롤러 추적 상태의 시각(초)이에요.
 - `Status` = 추적 상태 플래그예요. 0 = 손/컨트롤러 추적 정보 없음, 즉 터치 센서가 연결되지 않았어요. +1 = 손 방향 추적됨, +2 = 손 위치 추적됨이에요.
 - `HandPose` = 손의 위치와 방향이에요. `HeadPose`와 같은 일반적인 [x,y,z,rx,ry,rz,rw] 벡터 형태예요.
-- `HandLinearSpeed` = 손 선형 속도 [vx,vy,vz](미터/초)예요.
-- `HandAngularSpeed` = 손 각속도 [rx,ry,rz](라디안/초)예요.
-- `HandLinearAcceleration` = 손 선형 가속도 [ax,ay,az](미터/초^2)예요.
-- `HandAngularAcceleration` = 손 각가속도 [rax,ray,raz](라디안/초^2)예요.
+- `HandLinearSpeed` = 손 선형 속도 `[vx,vy,vz]` (미터/초)예요.
+- `HandAngularSpeed` = 손 각속도 `[rx,ry,rz]` (라디안/초)예요.
+- `HandLinearAcceleration` = 손 선형 가속도 `[ax,ay,az]` (미터/초^2)예요.
+- `HandAngularAcceleration` = 손 각가속도 `[rax,ray,raz]` (라디안/초^2)예요.
 
 같이 보기: `Start`, `Stop`, `GetInputState`

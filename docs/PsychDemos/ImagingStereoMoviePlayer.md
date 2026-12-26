@@ -22,4 +22,4 @@ stereoMode 4나 5는 Linux/X11에서만 가능한 이중 디스플레이 HDR 재
 
 파일 위치는 `Psychtoolbox/PsychDemos/ImagingStereoMoviePlayer.m`이에요.
 
-[역주] 원문의 "accordignly" 오타와 "[GStreamer](GStreamer)" 링크 표기, "right images position" 표기는 원문 표기로 보여요.
+[역주] 원문의 "accordignly" 오타와 `[GStreamer](GStreamer)` 링크 표기, "right images position" 표기는 원문 표기로 보여요.

@@ -14,11 +14,11 @@ Oculus 장치 `oculusPtr`의 머리 위치와 방향 추적의 현재 상태를 
 
 - `Time` — 예측된 추적 상태의 시간(초)이에요.
 - `Status` — 추적 상태 플래그예요. +1은 머리 방향 추적 중, +2는 머리 위치 추적 중, +4는 카메라 포즈 추적 중, +32는 위치 추적 하드웨어 연결됨, +128은 HMD 디스플레이가 연결돼 사용 가능함을 뜻해요.
-- `HeadPose` — 머리 위치 [x, y, z](미터)와 쿼터니언 [rx, ry, rz, rw] 회전을 벡터 [x,y,z,rx,ry,rz,rw]로 담아요.
-- `HeadLinearSpeed` — 선형 속도 [vx,vy,vz](미터/초)예요.
-- `HeadAngularSpeed` — 각속도 [rx,ry,rz](라디안/초)예요.
-- `HeadLinearAcceleration` — 선형 가속도 [ax,ay,az](미터/초^2)예요.
-- `HeadAngularAcceleration` — 각가속도 [rax,ray,raz](라디안/초^2)예요.
+- `HeadPose` — 머리 위치 `[x, y, z]` (미터)와 쿼터니언 `[rx, ry, rz, rw]` 회전을 벡터 `[x,y,z,rx,ry,rz,rw]`로 담아요.
+- `HeadLinearSpeed` — 선형 속도 `[vx,vy,vz]` (미터/초)예요.
+- `HeadAngularSpeed` — 각속도 `[rx,ry,rz]` (라디안/초)예요.
+- `HeadLinearAcceleration` — 선형 가속도 `[ax,ay,az]` (미터/초^2)예요.
+- `HeadAngularAcceleration` — 각가속도 `[rax,ray,raz]` (라디안/초^2)예요.
 - `CameraPose` — `HeadPose`처럼 위치와 방향 쿼터니언을 담은 벡터예요.
 - `LeveledCameraPose` — `CameraPose`와 같지만 세계의 중력 벡터에 정렬돼 있어요.
 - `CameraFrustumHVFov` — 추적 카메라의 수평·수직 시야각(라디안)이에요.
