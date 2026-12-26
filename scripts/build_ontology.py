@@ -49,7 +49,7 @@ SEE_ALSO_H2_RE = re.compile(
     re.IGNORECASE,
 )
 INLINE_SEE_ALSO_RE = re.compile(
-    r"(?:같이\s*보기|관련\s*함수|See\s*also)\s*(?::|는|로)\s*(.+)$",
+    r"(?:같이\s*보기|관련\s*함수|·\s*관련|See\s*also)\s*(?::|는|로)\s*(.+?)(?:</sub>)?$",
     re.IGNORECASE,
 )
 SKIP_SEE_ALSO_LINE_RE = re.compile(
@@ -179,6 +179,7 @@ def extract_summary(lines: list[str], h1_subtitle: str) -> str:
             continue
         if idx < 10 and (
             not s
+            or s.startswith(">")
             or s.startswith("- 원문")
             or s.startswith("- **원문")
             or s.startswith("- 확인")
@@ -226,7 +227,7 @@ def _first_paragraph_after(
             if collected or stop_at_heading:
                 break
             continue
-        if s.startswith("|") or s.startswith("---"):
+        if s.startswith("|") or s.startswith("---") or s.startswith(">"):
             if collected:
                 break
             continue

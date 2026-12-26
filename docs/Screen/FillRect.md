@@ -1,5 +1,7 @@
 # Screen('FillRect')
 
+> 📘 원문 번역본: [Screen('FillRect') — 원문 충실 번역](../../docs-full-ko/Screen/FillRect.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/Screen-FillRect
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `Screen('FillRect')` 문서 전체 요약·재구성 (단일 사각형 채우기, 전체 화면 지우기 및 `Flip` 배경색 갱신 효과, 다중 사각형 일괄 채우기 행렬 형식). 단, `color`의 수치 범위(`0~255` vs `0~1`)와 1행 그레이스케일 다중 색상 지원 여부는 원문 미명시(`미확인`).

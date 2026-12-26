@@ -1,5 +1,7 @@
 # GetSecs
 
+> 📘 원문 번역본: [GetSecs — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetSecs.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/GetSecs
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `GetSecs` 문서 전체 요약·재구성 (기본 호출, 보조 하위 함수, 타이밍 조언, OS별 구현 및 정밀도). 단, `GetSecs AllClocks?`의 상세 반환 형식과 `GetSecsTest` 내부 동작은 원문 본문에 미기재(`미확인`).

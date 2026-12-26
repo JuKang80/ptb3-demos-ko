@@ -1,5 +1,7 @@
 # Screen('DrawLines')
 
+> 📘 원문 번역본: [Screen('DrawLines') — 원문 충실 번역](../../docs-full-ko/Screen/DrawLines.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/Screen-DrawLines
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `Screen('DrawLines')` 문서 전체 요약·재구성 (선분 좌표 쌍 형식, 선 두께·색상 및 선형 보간 그라데이션, `smooth` 0~2 모드, `lenient` 플래그, 하드웨어 선 두께 한계 조회). 단, `lenient` 생략 시 기본값과 `smooth` 사용 시 권장 블렌딩 상수명은 원문 미기재(`미확인`).

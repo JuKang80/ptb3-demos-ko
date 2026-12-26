@@ -1,5 +1,7 @@
 # Priority
 
+> 📘 원문 번역본: [Priority — 원문 충실 번역](../../docs-full-ko/PsychBasic/Priority.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/Priority
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `Priority` 문서 전체 요약·재구성 (호출 문법, 실시간 스케줄링 개념, OS X·Windows·Linux별 우선순위 단계·제약·주의사항). 참고: 원문 하단 경로는 `Psychtoolbox/PsychPriority/Priority.m`이며, OS X의 `newPriority` 최대 허용값과 최신 OS 변경 사항은 원문 미기재(`미확인`).

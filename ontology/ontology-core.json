@@ -2,14 +2,14 @@
   "meta": {
     "schema_version": "1.0.0",
     "generator": "scripts/build_ontology.py",
-    "docs_parsed": 1495,
+    "docs_parsed": 1578,
     "demos_parsed": 160,
     "cooccurrence_min_count": 5,
     "variant": "core"
   },
   "stats": {
     "node_count": 90,
-    "edge_count": 753,
+    "edge_count": 757,
     "nodes_by_type": {
       "concept": 13,
       "function": 60,
@@ -37,7 +37,7 @@
       "illustrates_concept": 70,
       "paired_with": 27,
       "requires": 15,
-      "see_also": 59
+      "see_also": 63
     }
   },
   "nodes": [
@@ -710,7 +710,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('BlendFunction')은 지정한 창 windowIndex의 현재 알파 블렌딩(alpha-blending) 모드와 색상 버퍼 쓰기 마스크(color buffer writemask)를 조회하거나 새로 설정합니다.",
+      "summary": "지정한 창의 알파 블렌딩 모드와 색상 채널별 쓰기 마스크를 조회하거나 변경하고, 이전 설정을 반환합니다.",
       "doc_path": "docs/Screen/BlendFunction.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-BlendFunction",
       "demo_count": 36,
@@ -724,7 +724,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('Close')는 지정한 온스크린 창, 오프스크린 창, 또는 텍스처를 닫고 해제합니다.",
+      "summary": "지정한 온스크린 창, 오프스크린 창 또는 텍스처를 닫고 메모리를 해제합니다.",
       "doc_path": "docs/Screen/Close.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-Close",
       "demo_count": 39,
@@ -738,7 +738,7 @@
       "category": "Screen",
       "subdir": "Screen",
       "doc_kind": "api",
-      "summary": "Screen('CloseAll')은 현재 열려 있는 모든 온스크린 창, 오프스크린 창, 텍스처, 동영상(movies), 비디오 소스(video sources)를 한꺼번에 닫고 리소스를 해제합니다.",
+      "summary": "열려 있는 모든 온스크린 창, 오프스크린 창, 텍스처, 동영상, 비디오 소스를 한꺼번에 닫고 거의 모든 리소스를 해제합니다.",
       "doc_path": "docs/Screen/CloseAll.md",
       "official_url": "https://psychtoolbox.org/docs/Screen-CloseAll",
       "demo_count": 4,
@@ -9954,13 +9954,37 @@
     },
     {
       "source": "fn:Screen:Close",
+      "target": "fn:Screen:CloseAll",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Close",
+      "target": "fn:Screen:MakeTexture",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:Close",
       "target": "fn:Screen:OpenWindow",
       "type": "see_also",
       "origin": "docs"
     },
     {
       "source": "fn:Screen:CloseAll",
+      "target": "fn:Screen:Close",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseAll",
       "target": "fn:Screen:OpenWindow",
+      "type": "see_also",
+      "origin": "docs"
+    },
+    {
+      "source": "fn:Screen:CloseAll",
+      "target": "fn:sca",
       "type": "see_also",
       "origin": "docs"
     },

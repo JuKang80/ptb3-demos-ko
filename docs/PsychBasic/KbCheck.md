@@ -1,5 +1,7 @@
 # KbCheck — 지금 눌린 키 상태 확인하기
 
+> 📘 원문 번역본: [KbCheck — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbCheck.md)
+
 - 원문: https://psychtoolbox.org/docs/KbCheck
 - 확인 날짜: 2026-12-22
 - 번역 범위: 핵심 발췌·설명 재구성

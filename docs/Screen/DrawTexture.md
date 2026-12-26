@@ -1,5 +1,7 @@
 # Screen('DrawTexture')
 
+> 📘 원문 번역본: [Screen('DrawTexture') — 원문 충실 번역](../../docs-full-ko/Screen/DrawTexture.md)
+
 - **원문 URL**: https://psychtoolbox.org/docs/Screen-DrawTexture
 - **확인 날짜**: 2026-12-22
 - **번역 범위**: 공식 `Screen('DrawTexture')` 문서 전체 요약·재구성 (영역·회전·필터링·밉맵 블러·전역 알파·색상 변조·셰이더·특수 플래그·보조 파라미터·`DrawTextures` 안내). 단, `sourceRect`/`destinationRect` 좌표 형식과 `rotationAngle` 회전 방향은 원문 미명시(`미확인`).
