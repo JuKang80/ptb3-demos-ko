@@ -5,7 +5,6 @@
 > 확인 날짜: 2026-12-26
 > 번역 범위: 전문 (원문 요약·생략 없음)
 > 저작권·출처: Psychtoolbox-3 공식 문서 원문 기반 (MIT/GPL 원저작자 귀속)
-> 실기 검증: 미검증 (문서 번역 기준)
 > 요약본: [Screen('OpenWindow') — 온스크린 창 열기](../../docs/Screen/OpenWindow.md)
 
 ---
