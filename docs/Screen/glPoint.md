@@ -1,46 +1,28 @@
-# Screen('glPoint')
+# Screen('glPoint') — 지정 위치에 단일 점 그리기
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-glPoint
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 `Screen('glPoint')` 문서 전체 요약·재구성 (호출 시그니처, 위치·색상·선택 지름 인자 설명, 다수의 점 그리기 시 `Screen('DrawDots')` 사용 권장 안내, 관련 함수). 단, `windowPtr` 허용 대상 창 유형, `color` 형식 및 값 범위, `x`·`y` 좌표계 기준, `size` 기본값·단위·허용 범위, 점 형태 및 안티앨리어싱 여부는 원문 미기재(`미확인`).
+지정한 창 `windowPtr`의 `(x, y)` 위치에 `color` 색상과 선택 지름 `size`를 갖는 점 하나를 그립니다.
 
-## 개요
-
-`Screen('glPoint')`는 지정한 위치 `x`, `y`에 원하는 색상(`color`)과 선택 지름(`size`)으로 점 하나를 그리는 `Screen` 하위 명령입니다. 랜덤 도트 필드(random dot fields)처럼 많은 점을 그려야 하는 경우에는 `Screen('glPoint')` 대신 `Screen('DrawDots')`를 사용하도록 권장합니다.
+## 자주 쓰는 예시
 
 ```matlab
-Screen('glPoint', windowPtr, color, x, y [,size]);
+dotColor = [255, 255, 255];
+Screen('glPoint', window, dotColor, centerX, centerY);       % 기본 지름으로 단일 점 그리기
+Screen('glPoint', window, dotColor, centerX, centerY, 10);   % 지름 10인 단일 점 그리기
 ```
 
-## 인자
+## 인자 한눈에 보기
 
-| 인자 | 구분 | 기본값 | 설명 |
-|---|---|---|---|
-| `windowPtr` | 필수 | — | 점을 그릴 대상 창 핸들 (원문 본문에 상세 설명 미기재, `미확인`) |
-| `color` | 필수 | — | 점에 적용할 색상 |
-| `x` | 필수 | — | 점을 그릴 위치의 `x` 좌표 |
-| `y` | 필수 | — | 점을 그릴 위치의 `y` 좌표 |
-| `size` | 선택 | `미확인` | 점의 지름(diameter) |
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtr` | 점을 그릴 대상 창 핸들 | 생략 불가 |
+| `color` | 점의 색상 | 생략 불가 |
+| `x`, `y` | 점을 그릴 위치 좌표 | 생략 불가 |
+| `size` | 점의 지름(diameter) | 기본 점 크기 사용 |
 
-- **[역주]** 원문에 다음과 같은 표기·구성 특이점이 있습니다:
-  1. 본문에서 인자 이름을 `'x'`, `'y'`, `'size'`, `'color'`처럼 작은따옴표로 감싸 표기했으며, 시그니처의 첫 번째 인자 `windowPtr`에 대한 설명은 본문에 별도로 적혀 있지 않습니다.
-  2. 문서 하단 `See also` 제목이 `###See also:`로 공백 없이 작성되어 공식 웹 페이지에서도 마크다운 제목으로 파싱되지 않고 문자열 그대로 표시됩니다.
-  3. `See also` 목록에는 `FrameRect`만 연결되어 있으며, 본문에서 대량 점 그리기 대안으로 언급한 `Screen('DrawDots')`는 `See also`에 포함되어 있지 않습니다.
+## 주의할 점
 
-## 사용 시 주의
+- 랜덤 도트 필드(random dot fields)처럼 많은 점을 그려야 할 때는 `Screen('glPoint')`를 반복 호출하지 말고 `Screen('DrawDots')`를 사용합니다.
+- `size`는 반지름이 아니라 **지름(diameter)**입니다(반면 `Screen('gluDisk')`의 크기는 반지름으로 지정합니다).
 
-- **다수의 점 그리기**: 랜덤 도트 필드 등 많은 점을 한꺼번에 그려야 할 때는 `Screen('glPoint')`를 반복 호출하지 말고 `Screen('DrawDots')`를 사용하는 것이 권장됩니다.
-- **`size` 인자의 의미**: 이 함수의 `size`는 반지름이 아니라 **지름(diameter)**입니다(반면 `Screen('gluDisk')`의 `size`는 반지름으로 정의됩니다).
-
-## 원문 미확인 사항
-
-- `windowPtr`에 허용되는 창 유형(**온스크린 창**·오프스크린 창·텍스처 등): `미확인`
-- `color` 인자의 허용 형식(스칼라·RGB·RGBA 벡터 여부 및 값 범위): `미확인`
-- `x`, `y` 좌표계의 원점·단위 및 부동소수점 좌표 허용 여부: `미확인`
-- `size` 생략 시 기본 지름 값, 단위(픽셀 여부) 및 하드웨어/드라이버별 허용 최솟값·최댓값: `미확인`
-- 그려지는 점의 형태(원형·사각형 여부) 및 안티앨리어싱(anti-aliasing) 적용 여부: `미확인`
-
-## 관련 함수
-
-- `FrameRect` (원문 `See also`)
-- `DrawDots` (본문에서 다수의 점 그리기 대안으로 언급)
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-glPoint](https://psychtoolbox.org/docs/Screen-glPoint) · 확인: 2026-12-26 · 관련: [DrawDots](DrawDots.md), [FrameRect](FrameRect.md), [gluDisk](gluDisk.md)</sub>

@@ -1,61 +1,27 @@
-# Screen('TextStyle')
+# Screen('TextStyle') — 텍스트 글꼴 스타일 조회 및 설정
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-TextStyle
-- **확인 날짜**: 2026-12-23
-- **번역 범위**: 공식 `Screen('TextStyle')` 문서 전체 요약·재구성 (창의 텍스트 스타일 조회·설정, 비트 OR 조합 가능한 스타일 플래그 표, 렌더러·운영체제별 지원 범위, 새 창 기본 스타일 설정 및 글꼴별 미지원 스타일 처리). 단, 비트 값 `16`의 정의 여부, OS별 초기 기본값 수치, `style` 생략 시 세부 동작, `See also` 항목은 원문 미기재(`미확인`).
+지정한 창 `windowPtr`에서 이후 텍스트를 그릴 때 적용할 글꼴 스타일(굵게·기울임·밑줄 등)을 조회하거나 설정하고, 이전 스타일 값 `oldStyle`을 반환합니다.
 
-## 개요
-
-`Screen('TextStyle')`는 지정한 창 `windowPtr`에서 이후 텍스트를 그릴 때 적용할 글꼴 스타일(font style)을 조회하거나 설정합니다.
+## 자주 쓰는 예시
 
 ```matlab
-oldStyle=Screen('TextStyle', windowPtr [,style]);
+oldStyle = Screen('TextStyle', window);            % 현재 텍스트 스타일 조회
+Screen('TextStyle', window, 1);                    % 굵게(bold) 설정
+Screen('TextStyle', window, bitor(1, 2));          % 굵게 + 기울임꼴(italic) 조합
 ```
 
-## 인자 및 반환값
+## 인자 한눈에 보기
 
-| 인자 / 반환값 | 기본값 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `windowPtr` | (필수) | 텍스트 스타일을 조회하거나 설정할 대상 창 핸들 |
-| `style` | 생략 시 조회 전용 | 적용할 스타일 비트 플래그 값(여러 플래그를 비트 OR로 조합 가능) |
-| `oldStyle` | — | 이전(또는 현재) 텍스트 스타일 반환값 |
+| `windowPtr` | 텍스트 스타일을 조회·설정할 대상 창 핸들 | 생략 불가 |
+| `style` | 적용할 스타일 비트 플래그 (`0`=일반, `1`=굵게, `2`=기울임, `4`=밑줄, `8`=외곽선, `32`=좁게, `64`=넓게; 비트 OR로 조합 가능) | 현재 텍스트 스타일만 조회 |
 
-## 스타일 플래그 값 (`style`)
+## 주의할 점
 
-아래 값들은 비트 OR(`bitor` 또는 합산)로 조합해 사용할 수 있습니다. 모든 운영체제에서 모든 설정값이 오류 없이 수용되지만, 운영체제·텍스트 렌더러·글꼴에 따라 일부 플래그만 반영되고 미지원 플래그는 조용히 무시됩니다.
+- 기본 플러그인 텍스트 렌더러는 모든 운영체제에서 전체 스타일을 지원하지만, OS 전용 텍스트 렌더러는 일부만 지원합니다(`normal`·`bold`·`italic`은 공통, `underline`은 macOS·Windows, `outline`은 Linux, `condense`·`extend`는 Linux·macOS).
+- 현재 선택된 글꼴이나 렌더러가 지원하지 않는 스타일 플래그는 오류 없이 조용히 무시됩니다.
+- 초기 기본 스타일은 운영체제마다 다르며, 새 창에 일괄 적용할 기본 스타일은 `Screen('Preference', 'DefaultFontStyle')`로 지정합니다.
 
-| 값 | 스타일 | 설명 |
-|---|---|---|
-| `0` | `normal` | 일반(기본) |
-| `1` | `bold` | 굵게 |
-| `2` | `italic` | 기울임꼴 |
-| `4` | `underline` | 밑줄 |
-| `8` | `outline` | 외곽선 |
-| `32` | `condense` | 자간/자폭 축소(좁게) |
-| `64` | `extend` | 자간/자폭 확장(넓게) |
-
-## 렌더러 및 운영체제별 지원 범위
-
-- **기본 플러그인 텍스트 렌더러**: 모든 운영체제에서 위 스타일을 전부 지원합니다.
-- **OS 전용(시스템별) 텍스트 렌더러**:
-  - `normal`, `bold`, `italic`: 모든 시스템별 렌더러에서 지원
-  - `underline`: OSX(현 macOS)와 Windows에서 지원
-  - `outline`: Linux에서 지원
-  - `condense`, `extend`: Linux와 OSX(현 macOS)에서 지원
-- **글꼴별 제약**: 모든 글꼴이 모든 스타일 설정을 지원하는 것은 아니며, 현재 선택된 글꼴이 지원하지 않는 스타일은 조용히 무시됩니다.
-
-## 새 창 기본 스타일 설정
-
-- `Screen('Preference', 'DefaultFontStyle')`를 호출해 새로 열리는 창에 적용할 기본 글꼴 스타일을 지정할 수 있습니다.
-- 별도로 지정하지 않았을 때의 초기 기본 글꼴 스타일은 운영체제에 따라 다릅니다(`operating system dependent`).
-
-## 원문 미확인 사항
-
-- 비트 값 `16`에 해당하는 스타일 플래그의 존재 여부 및 의미(원문 목록에 `8` 다음 바로 `32`가 기재됨): `미확인`
-- 운영체제(Windows, macOS, Linux)별 초기 기본 글꼴 스타일(`DefaultFontStyle`) 수치: `미확인`
-- `style`을 생략하고 호출할 때 `oldStyle`이 현재 설정된 스타일 비트마스크를 반환한다는 명시적 세부 문구: `미확인`
-- 공식 문서 `See also` 관련 함수 목록(원문 공란): `미확인`
-
-## 관련 함수
-
-- `미확인` (공식 원문 `See also` 항목 공란; 본문에 `Screen('Preference', 'DefaultFontStyle')` 언급)
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-TextStyle](https://psychtoolbox.org/docs/Screen-TextStyle) · 확인: 2026-12-23 · 관련: [DrawText](DrawText.md), [TextFont](TextFont.md), [TextSize](TextSize.md), [Preference](Preference.md)</sub>

@@ -1,39 +1,26 @@
-# Screen('glPopMatrix')
+# Screen('glPopMatrix') — 행렬 스택에서 OpenGL 행렬 복원
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-glPopMatrix
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 `Screen('glPopMatrix')` 문서 전체 요약·재구성 (호출 시그니처, 행렬 스택에서 OpenGL 행렬을 꺼내 복원하는 동작, OpenGL Red Book 1.0 Chapter 4 참고 안내). 단, 대상 OpenGL 행렬 스택 종류, 빈 스택 호출(언더플로) 시 오류 동작, `windowPtr` 허용 대상 범위 및 반환값 유무는 원문 미기재(`미확인`).
+지정한 창 `windowPtr`의 행렬 스택(matrix stack)에 보관해 둔 OpenGL 행렬을 꺼내 현재 행렬 상태로 복원합니다.
 
-## 개요
-
-`Screen('glPopMatrix')`는 행렬 스택(matrix stack)에서 이전에 저장해 둔 OpenGL 행렬을 꺼내와 현재 OpenGL 행렬을 복원하는 `Screen` 하위 명령입니다.
+## 자주 쓰는 예시
 
 ```matlab
-Screen('glPopMatrix', windowPtr);
+Screen('glPushMatrix', window);
+Screen('glTranslate', window, centerX, centerY);
+Screen('glRotate', window, 45);
+Screen('glPopMatrix', window);                 % 직전 Push 시점의 행렬 상태로 복원
 ```
 
-## 인자
+## 인자 한눈에 보기
 
-| 인자 | 구분 | 기본값 | 설명 |
-|---|---|---|---|
-| `windowPtr` | 필수 | — | OpenGL 행렬 스택을 복원할 대상 창 핸들 |
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtr` | OpenGL 행렬 스택을 복원할 대상 창 핸들 | 생략 불가 |
 
-## 동작 요약 및 참고
+## 주의할 점
 
-- **행렬 복원**: 행렬 스택에서 OpenGL 행렬을 가져와(fetch) 현재 행렬 상태를 복원합니다.
-- **추가 참고**: 자세한 내용은 OpenGL Red Book 1.0 Chapter 4 문서를 참고하도록 안내합니다.
+- 반드시 앞서 호출한 `Screen('glPushMatrix')`와 짝을 맞춰 호출해 행렬 스택 균형을 유지합니다.
+- OpenGL 행렬 스택 동작의 자세한 원리는 OpenGL Red Book 1.0 Chapter 4를 참고합니다.
 
-- **[역주]** 원문에 다음과 같은 표기·렌더링 특이점이 있습니다:
-  1. 참고 URL이 `http://www.opengl.org/documentation/red\_book\_1.0/\`처럼 밑줄 앞과 경로 끝에 이스케이프 역슬래시(`\`)가 그대로 들어간 깨진 링크로 렌더링되어 있습니다(의도된 대상은 OpenGL Red Book 1.0 Chapter 4).
-  2. 문서 하단 `See also` 제목이 `###See also:`로 `###` 뒤 공백 없이 작성되어 공식 웹 페이지에서도 마크다운 제목으로 파싱되지 않으며 목록도 비어 있습니다.
-
-## 원문 미확인 사항
-
-- 복원 대상이 되는 구체적인 OpenGL 행렬 스택 종류(예: `GL_MODELVIEW`, `GL_PROJECTION`, `GL_TEXTURE` 중 어느 스택인지): `미확인`
-- 대응하는 `Screen('glPushMatrix')` 호출 없이 빈 스택에서 호출(스택 언더플로)했을 때의 구체적 오류 처리 방식: `미확인`
-- `windowPtr`로 **온스크린 창** 외에 오프스크린 창이나 **텍스처** 핸들을 전달할 수 있는지 여부 및 반환값 유무: `미확인`
-
-## 관련 함수
-
-- 원문 `See also` 목록 비어 있음
-  - **[역주]** 공식 페이지의 `###See also:` 섹션에 나열된 항목이 없습니다. 짝을 이루는 명령으로 `Screen('glPushMatrix')`가 있으며, 같은 행렬 변환 계열 하위 명령으로 `Screen('glLoadIdentity')`, `Screen('glTranslate')`, `Screen('glRotate')`, `Screen('glScale')`가 있습니다.
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-glPopMatrix](https://psychtoolbox.org/docs/Screen-glPopMatrix) · 확인: 2026-12-26 · 관련: [glPushMatrix](glPushMatrix.md), [glLoadIdentity](glLoadIdentity.md), [glTranslate](glTranslate.md), [glRotate](glRotate.md), [glScale](glScale.md)</sub>
