@@ -1,39 +1,23 @@
-# Screen('Windows')
+# Screen('Windows') — 열려 있는 모든 창 핸들 목록 조회
 
-- **원문 URL**: https://psychtoolbox.org/docs/Screen-Windows
-- **확인 날짜**: 2026-12-23
-- **번역 범위**: 공식 `Screen('Windows')` 문서 전체 요약·재구성 (열려 있는 온스크린·오프스크린 창 핸들 벡터 반환 및 `length`를 이용한 개수 확인 패턴). 단, 텍스처 핸들 포함 여부, 열린 창이 없을 때의 반환값, 벡터 방향·정렬 순서, `See also` 목록은 원문 미기재(`미확인`).
+현재 열려 있는 모든 온스크린 창과 오프스크린 창의 핸들 벡터 `windowPtrs`를 반환합니다.
 
-## 개요
-
-`Screen('Windows')`는 현재 열려 있는 **온스크린 창**과 오프스크린 창을 포함한 모든 창 핸들(`windowPtrs`)의 벡터를 반환합니다.
+## 자주 쓰는 예시
 
 ```matlab
-windowPtrs=Screen('Windows');
+openWindows = Screen('Windows');               % 열려 있는 모든 창 핸들 조회
+windowCount = length(openWindows);             % 열려 있는 창 총개수 확인
 ```
 
-## 인자 및 반환값
+## 인자 한눈에 보기
 
-| 항목 | 기본값 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| *(입력 인자 없음)* | — | 추가 인자 없이 호출 |
-| `windowPtrs` | — | **온스크린 창**과 오프스크린 창을 모두 포함하는 창 핸들 벡터 |
+| *(입력 인자 없음)* | 추가 인자 없이 호출해 열린 온스크린·오프스크린 창 핸들 벡터 반환 | — |
 
-## 활용 예시
+## 주의할 점
 
-- 열려 있는 창의 총개수를 간편하게 세려면 다음과 같이 `length` 함수를 함께 사용할 수 있습니다.
+- 반환 벡터에는 온스크린 창과 오프스크린 창이 함께 포함되므로, 온스크린 창만 골라내려면 `Screen(openWindows, 'WindowKind') == 1`과 조합해 필터링합니다.
 
-```matlab
-n = length(Screen('Windows'));
-```
-
-## 원문 미확인 사항
-
-- 반환 벡터에 **텍스처** 핸들이 포함되는지 여부(원문은 **온스크린 창**과 오프스크린 창만 명시): `미확인`
-- 열려 있는 창이 하나도 없을 때의 반환값(예: 빈 배열 `[]` 여부) 및 반환 벡터의 형태(행 벡터/열 벡터): `미확인`
-- `windowPtrs` 배열의 정렬 순서(생성 순서, 핸들 번호 순서 등): `미확인`
-- 공식 문서 `See also` 관련 함수 목록(원문 공란): `미확인`
-
-## 관련 함수
-
-- `미확인` (공식 원문 `See also` 항목 공란)
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-Windows](https://psychtoolbox.org/docs/Screen-Windows) · 확인: 2026-12-23 · 관련: [WindowKind](WindowKind.md), [OpenWindow](OpenWindow.md), [OpenOffscreenWindow](OpenOffscreenWindow.md), [CloseAll](CloseAll.md)</sub>
