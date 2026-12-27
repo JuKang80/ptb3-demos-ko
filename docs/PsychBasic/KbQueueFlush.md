@@ -1,22 +1,28 @@
 # KbQueueFlush — 키보드 큐 비우기
 
-- 원문: https://psychtoolbox.org/docs/KbQueueFlush
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+키보드 큐의 미처리 이벤트를 모두 제거하고 이미 채점된 이벤트를 `0`으로 초기화합니다. `flushType`으로 비울 버퍼 범위를 고르거나 남은 이벤트 수만 조회할 수 있습니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-nflushed = KbQueueFlush([deviceIndex][flushType=1])
+KbQueueFlush;                                   % 기본 큐의 KbQueueCheck용 이벤트 비우기
+numFlushed = KbQueueFlush([], 3);               % KbQueueCheck와 KbEventGet 버퍼 모두 비우기
+pendingEvents = KbQueueFlush([], 0);            % 비우지 않고 현재 큐의 이벤트 수만 조회
 ```
 
-KbQueue와/또는 KbQueue 이벤트 버퍼를 비워요. 기본적으로 `flushType`을 생략하면 KbQueue 이벤트만 삭제돼요. 다른 `flushType`은 KbQueue 이벤트 버퍼에 영향을 주지만, 그 용도에는 KbEventFlush() 함수를 쓰는 편이 나아요.
+## 인자 한눈에 보기
 
-- `flushType`이 0이면 현재 큐에 있는 이벤트 수만 반환해요.
-- `flushType`이 1이면 KbQueueCheck로 반환되는 이벤트만 비워요. 기본값이에요.
-- `flushType`이 2이면 KbEventGet으로 반환되는 이벤트만 비워요.
-- `flushType`이 3이면 KbQueueCheck와 KbEventGet 양쪽으로 반환되는 이벤트를 모두 비워요.
-- `flushType`이 4이면 유효하게 매핑된 ASCII `CookedKey` 필드가 있는 키 누름 이벤트 수만 반환해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 비울 키보드 큐의 장치 인덱스 | 기본 키보드 큐 |
+| `flushType` | `0`: 이벤트 수만 반환, `1`: `KbQueueCheck`용 이벤트 비우기, `2`: `KbEventGet`용 이벤트 비우기, `3`: 양쪽 모두 비우기, `4`: 유효 ASCII `CookedKey`가 있는 키 누름 이벤트 수만 반환 | `1` |
 
-큐에서 처리되지 않은 이벤트를 모두 제거하고 이미 채점된 이벤트를 0으로 만들어요.
+반환값 `nflushed`는 비워진 이벤트 수(또는 `flushType`이 `0`·`4`일 때 조회된 이벤트 수)입니다.
 
-## 같이 보기
-KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueWait, KbQueueFlush, KbQueueRelease
+## 주의할 점
+
+- `KbEventGet`용 이벤트 버퍼만 비울 때는 `flushType`을 지정하는 대신 전용 함수 `KbEventFlush()`를 사용하는 편이 좋습니다.
+- `KbQueueWait` 바로 직전에 호출하면 진입 시점의 눌림 상태를 잃어 `forWhat` 판정이 어긋날 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbQueueFlush](https://psychtoolbox.org/docs/KbQueueFlush) · 확인: 2026-12-22 · 관련: [KbEventFlush](KbEventFlush.md), [KbQueueCreate](KbQueueCreate.md), [KbQueueStart](KbQueueStart.md), [KbQueueStop](KbQueueStop.md), [KbQueueCheck](KbQueueCheck.md), [KbQueueWait](KbQueueWait.md), [KbQueueRelease](KbQueueRelease.md)</sub>

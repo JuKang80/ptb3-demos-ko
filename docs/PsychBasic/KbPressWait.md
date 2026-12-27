@@ -1,16 +1,29 @@
-# KbPressWait — 키 눌림 기다리기 (뗌은 안 기다림)
+# KbPressWait — 키 눌림 기다리기 (뗌은 대기 안 함)
 
-- 원문: https://psychtoolbox.org/docs/KbPressWait
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+모든 키가 떼어진 뒤 참가자가 키를 한 번 누를 때까지 기다려 눌림 시각과 키보드 상태를 반환합니다. 키를 떼길 기다리지 않고 눌림 직후 바로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[secs, keyCode, deltaSecs] = KbPressWait([deviceNumber][, untilTime=inf][, more optional args for KbWait]);
+maxWaitTime = GetSecs + 3.0;                    % 최대 3초 뒤 마감 시각 설정
+[pressTime, keyCode, deltaSecs] = KbPressWait([], maxWaitTime);
+reactionTime = pressTime - stimOnsetTime;       % 자극 제시 기준 반응시간 계산
 ```
 
-참가자의 단일 키 눌림을 기다려요. 먼저 모든 키가 떼어지길 기다리고, 그다음 키 눌림을 기다린 뒤, 키를 떼길 기다리지 않고 바로 키보드 상태와 눌림 타임스탬프를 돌려줘요. 선택 인자 마감 시각 `untilTime`에 도달해도 반환해요.
+## 인자 한눈에 보기
 
-`KbWait(deviceNumber, 2, ...)`와 같은 일을 하는 편의 래퍼라, 자세한 내용은 KbWait 문서를 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceNumber` | 입력을 기다릴 키보드 장치 번호 | 기본 키보드 장치 |
+| `untilTime` | 대기를 중단할 마감 시각 (`GetSecs` 기준; 입력이 없어도 반환) | `inf` |
+| 추가 선택 인자 | 내부 `KbWait` 호출로 전달되는 선택 인자 | 생략 |
 
-## 쓰임새
-참가자 반응을 받고, 참가자가 키를 계속 누르고 있어도 지연 없이 스크립트를 바로 이어 가고 싶을 때 써요. 예를 들어 반응 직후 자극을 바꾸거나 화면을 비우는 경우예요.
+반환값 `[secs, keyCode, deltaSecs]`는 `KbWait(deviceNumber, 2, ...)`와 동일하게 동작하는 편의 래퍼입니다.
+
+## 주의할 점
+
+- 참가자가 키를 계속 누르고 있어도 지연 없이 반응 직후 자극을 바꾸거나 화면을 비우고 싶을 때 사용합니다.
+- 내부적으로 `KbWait`의 `forWhat = 2` 모드를 호출하므로 5ms 폴링 간격과 장치 선택 규칙은 `KbWait`와 같습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbPressWait](https://psychtoolbox.org/docs/KbPressWait) · 확인: 2026-12-22 · 관련: [KbWait](KbWait.md), [KbReleaseWait](KbReleaseWait.md), [KbStrokeWait](KbStrokeWait.md), [KbCheck](KbCheck.md)</sub>

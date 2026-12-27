@@ -1,28 +1,28 @@
 # KbQueueWait — 키보드 큐에서 키 입력 기다리기
 
-- 원문: https://psychtoolbox.org/docs/KbQueueWait
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+키보드 큐에서 키 눌림이나 키 뗌 이벤트가 발생할 때까지 기다리고, 해당 시각을 초 단위로 반환합니다. `forWhat`으로 대기 조건을, `untilTime`으로 마감 시각을 지정합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-secs = KbQueueWait([deviceIndex][, forWhat=0][, untilTime=inf])
+KbQueueCreate;                                  % 기본 키보드 큐 생성
+KbQueueStart;                                   % 키보드 이벤트 수집 시작
+maxWaitTime = GetSecs + 5.0;                    % 최대 5초 마감 시각 설정
+pressTime = KbQueueWait([], 2, maxWaitTime);    % 기존 눌린 키 무시 후 새 키 누름 대기
 ```
 
-아무 키나 눌릴 때까지 기다리고 그 눌린 시각을 반환해요. `forWhat`이 기다릴 이벤트 종류를 정해요(KbWait와 비슷해요).
+## 인자 한눈에 보기
 
-- 0: 키가 눌리는 즉시 반환
-- 1: 눌린 키가 하나도 없어지는 즉시 반환
-- 2: 키 누름을 기다림. 진입 시 이미 눌린 키는 무시해요(모든 키 떼기 대기 → 키 누름 대기).
-- 3: 2와 같지만 누른 뒤 키를 뗄 때까지 기다려요(모든 키 떼기 → 키 누름 → 모든 키 떼기).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 대기할 키보드 큐의 장치 인덱스 | 기본 키보드 큐 |
+| `forWhat` | 대기 조건 (`0`: 키 누름 즉시, `1`: 모든 키 뗌 즉시, `2`: 모든 키 뗌 → 키 누름, `3`: 모든 키 뗌 → 키 누름 → 모든 키 뗌) | `0` |
+| `untilTime` | 대기를 종료할 마감 시각 (`GetSecs` 기준; 이벤트가 없어도 반환) | `inf` |
 
-`untilTime`을 주면 그 시각까지만 기다리고, 키보드에서 무슨 일이 있었든 없든 반환해요.
+## 주의할 점
 
-[역주] 원문은 이 대목에서 "KbWait will only wait"라고 적지만, 이 페이지의 함수는 KbQueueWait예요.
+- **직전 `KbQueueFlush` 호출 금지**: 바로 앞에서 `KbQueueFlush`를 호출하면 진입 시점에 이미 눌린 키를 판별할 수 없어 4가지 `forWhat` 모드 모두에 영향을 줍니다(예: `forWhat=1`일 때 이전부터 눌려 있던 키가 계속 눌려 있어도 즉시 반환). 과거 관행에 따라 작성된 정상 동작 기존 코드에서 `KbQueueFlush`를 제거할 때는 반드시 충분히 테스트합니다.
+- **비활성 키 제외**: `KbQueueCreate`의 `keyList`로 비활성화한 키와 `DisableKeysForKbCheck`의 전역 변수 `ptb_kbcheck_disabledKeys`에 등록된 키에는 반응하지 않습니다.
 
-## KbQueueFlush 주의
-- 바로 직전에 KbQueueFlush를 호출하지 마세요. 이전 이벤트를 지우면 진입 시 키가 눌려 있는지 판단할 수 없어서, 네 가지 forWhat 모드 모두에 영향을 줘요. 눌린 키가 없다고 가정하므로, 예를 들어 forWhat=1이면 flush 전부터 눌려 있던 키가 계속 눌려 있어도 즉시 반환해요.
-- 예전에는 이 함수 전에 KbQueueFlush를 쓰는 것이 권장됐고 현재 함수는 그 사용법과 하위 호환을 유지해요. 그래도 기존 코드에서 앞선 KbQueueFlush 호출을 빼는 변경은 신중히 검토하고 테스트하세요(잘 되는 건 바꾸지 마세요).
-- KbQueueCreate의 keyList 인자로 비활성화한 키에는 반응하지 않아요. KbQueueCheck를 반복 호출하는 구현이라, 전역 변수 ptb_kbcheck_disabledKeys에 든 키 코드에도 반응하지 않아요(DisableKeysForKbCheck 도움말 참고).
-
-## 같이 보기
-KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueWait, KbQueueFlush, KbQueueRelease
+---
+<sub>출처: [psychtoolbox.org/docs/KbQueueWait](https://psychtoolbox.org/docs/KbQueueWait) · 확인: 2026-12-23 · 관련: [KbQueueCreate](KbQueueCreate.md), [KbQueueStart](KbQueueStart.md), [KbQueueStop](KbQueueStop.md), [KbQueueCheck](KbQueueCheck.md), [KbQueueFlush](KbQueueFlush.md), [KbQueueRelease](KbQueueRelease.md), [KbWait](KbWait.md), [DisableKeysForKbCheck](DisableKeysForKbCheck.md)</sub>

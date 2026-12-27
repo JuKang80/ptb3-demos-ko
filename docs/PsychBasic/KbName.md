@@ -1,26 +1,27 @@
 # KbName — 키코드와 키 이름 서로 바꾸기
 
-- 원문: https://psychtoolbox.org/docs/KbName
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+`KbCheck` 방식의 키코드와 키 이름을 서로 변환합니다. 운영체제마다 다른 키 이름 체계를 통일하거나 플랫폼별 키코드 대응표를 조회할 때도 사용합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-kbNameResult = KbName(arg)
+KbName('UnifyKeyNames');                        % 모든 OS에서 macOS 기준 키 이름으로 통일
+escKey = KbName('ESCAPE');                      % 키 이름을 키코드로 변환
+spaceKey = KbName('space');                     % 스페이스바 키코드 조회
+pressedKeyName = KbName(keyCode);               % 키코드(또는 논리 벡터)를 키 이름으로 변환
 ```
 
-KbCheck 방식의 키코드와 키 이름을 서로 변환해요.
+## 인자 한눈에 보기
 
-- 인자가 키 이름을 담은 문자열이면 그 키의 키코드를 돌려줘요. 운영체제와 키보드에 따라 같은 이름에 키가 여럿 배정될 수 있어, 반환값이 단일 코드가 아니라 벡터일 수 있어요.
-- 인자가 키코드이면 그 키의 이름을 돌려줘요.
-- 인자가 없으면 1초 기다린 뒤 KbCheck를 호출해, 그 시점에 눌려 있던 모든 키의 이름을 셀 배열로 돌려줘요. 1초 지연은 KbName을 실행하려고 누른 Return 키를 잡지 않기 위한 거예요.
-- `KbName('UnifyKeyNames')`는 내부 이름 체계를 운영체제별 체계에서 macOS 이름 체계로 바꿔, 모든 운영체제에서 공통 이름을 쓰게 해요. 새 실험 스크립트 맨 앞에서 호출하길 원문이 권해요.
-- `KbName('KeyNames')`와 `'KeyNamesOSX'`·`'KeyNamesOS9'`·`'KeyNamesWindows'`·`'KeyNamesLinux'`는 각 체계의 키코드→키 이름 표를 출력해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `arg` | 키 이름 문자열(키코드 반환), 키코드(키 이름 반환), 또는 특수 명령(`'UnifyKeyNames'`, `'KeyNames'`, `'KeyNamesOSX'`, `'KeyNamesOS9'`, `'KeyNamesWindows'`, `'KeyNamesLinux'`) | 1초 대기 후 `KbCheck`로 현재 눌린 모든 키 이름을 셀 배열로 반환 (실행용 Return 키 감지 방지) |
 
-## 주의점
-- KbName은 문자가 아니라 키를 다뤄요. 키·문자·키코드의 구분은 KbCheck 문서를 보세요.
-- 항상 US 키보드 배열을 가정해요. 운영체제 배열 설정을 바꿔도 효과가 없어요. 예를 들어 독일 배열에서는 Y와 Z 위치가 US 배열과 바뀌어 있어 서로 반대로 보고될 수 있어요.
-- 키 이름은 키에 인쇄된 기본 라벨을 따르는 게 관례예요. 예를 들어 `]}` 키는 `]`, 스페이스바는 `space`예요. 숫자패드의 `5`와 QWERTY의 `5%`처럼 같은 숫자가 두 키에 있으면 이렇게 구분해요.
-- 왼쪽·오른쪽 Shift처럼 위치로만 구분되는 키는 `left_shift`처럼 `left_`·`right_` 접두사를 붙여요. 다만 구분 가능 여부는 운영체제에 따라 달라요.
-- 운영체제마다 키코드가 달라서, 숫자 코드를 직접 박아 넣기보다 KbName으로 이름을 코드로 바꿔 쓰는 편이 읽기 쉽고 이식성도 좋아요. 다만 모든 키 이름이 운영체제 간에 공유되는 건 아니에요.
+## 주의할 점
 
-[역주] 원문에 "the the", "For a lists" 같은 오타가 있어요. 의미에는 영향이 없어 위 번역에서는 바로잡아 옮겼어요.
+- **OS 간 이식성**: 새 실험 스크립트 맨 앞에서 `KbName('UnifyKeyNames')`를 호출하고, 숫자 키코드를 직접 적지 않고 `KbName`으로 변환해 사용합니다. OS와 키보드에 따라 같은 이름에 여러 키가 배정되면 키코드가 단일 값이 아니라 벡터로 반환될 수 있습니다.
+- **US 배열 고정 및 키 기준 동작**: `KbName`은 문자가 아니라 물리적 키를 다루며, OS 키보드 배열 설정과 무관하게 항상 US 키보드 배열을 가정합니다(예: 독일 배열에서는 `Y`와 `Z`가 서로 반대로 보고될 수 있음).
+- **라벨 표기 규칙**: 키에 인쇄된 기본 라벨을 따릅니다(`]}` 키는 `]`, 스페이스바는 `space`, 숫자패드 `5`와 QWERTY `5%` 구분). 위치로만 구분되는 키는 `left_shift`처럼 `left_`·`right_` 접두사를 붙이며, 좌우 구분 가능 여부는 OS마다 다릅니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbName](https://psychtoolbox.org/docs/KbName) · 확인: 2026-12-22 · 관련: [KbCheck](KbCheck.md), [KbWait](KbWait.md), [KbQueueCreate](KbQueueCreate.md)</sub>
