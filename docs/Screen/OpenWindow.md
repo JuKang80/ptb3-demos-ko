@@ -2,29 +2,38 @@
 
 > 📘 원문 번역본: [Screen('OpenWindow') — 원문 충실 번역](../../docs-full-ko/Screen/OpenWindow.md)
 
-- 원문: https://psychtoolbox.org/docs/Screen-OpenWindow
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성 (스테레오 모드 세부 목록은 요지만)
+지정한 화면에 시각 자극을 제시할 온스크린 창을 열고 창 핸들 `windowPtr`과 로컬 좌표 사각형 `rect`를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[windowPtr, rect] = Screen('OpenWindow', windowPtrOrScreenNumber [, color] [, rect] ...);
+screenNumber = max(Screen('Screens'));
+[window, windowRect] = Screen('OpenWindow', screenNumber, [128 128 128]);       % 회색 전체 화면 창 열기
+[window, windowRect] = Screen('OpenWindow', screenNumber, 0, [0 0 800 600]);    % 디버깅용 800x600 창 모드
 ```
 
-## 기본 동작
-온스크린 창을 열어요. 화면은 창 포인터나 화면 번호로 지정하고, 0번이 메뉴바가 있는 메인 화면이에요. `color`는 각 픽셀에 넣을 색으로, 기본값은 흰색이에요.
+## 인자 한눈에 보기
 
-`rect`를 주면 그 영역만 여는 창 모드가 돼요. 디버깅에는 편하지만 그리기 성능, 자극 시작 시점 타이밍, 시작 타임스탬프가 나빠질 수 있으니 본 실험에서는 전체화면을 쓰세요. 좌표 원점은 왼쪽 위예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtrOrScreenNumber` | 창을 열 화면 번호 또는 기존 창 포인터 (`0`은 메뉴 막대가 있는 메인 화면) | 생략 불가 |
+| `color` | 창을 채울 초기 배경색 (스칼라, `[r g b]` 또는 `[r g b a]`) | 흰색 (`white`) |
+| `rect` | 화면 좌표계 기준 창 영역 `[left top right bottom]` (최소 1픽셀 이상) | 전체 화면 |
+| `pixelSize` | 픽셀당 색 깊이(비트 단위, 직접 지정 비권장) | 현재 시스템 깊이 유지 |
+| `numberOfBuffers` | 버퍼 개수 (`2` 외 값은 PTB 개발·디버깅 전용) | `2` |
+| `stereomode` | 스테레오 표시 모드 (`0`: 단안, `1`: 쿼드 버퍼, `2`~`3`: 프레임 더블링, `4`~`5`: 분할 화면, `6`~`9`: 애너글리프, `10`: 다중 창, `11`: 프레임 순차, `12`: 분리 스트림/VR) | `0` (단안) |
+| `multisample` | `0`보다 크면 하드웨어 안티앨리어싱 활성화 (하드웨어 최대치 초과 시 자동 제한) | `0` (꺼짐) |
+| `imagingmode` | 내부 영상 처리 파이프라인 활성화 플래그 (`PsychImaging` 사용 권장) | 꺼짐 |
+| `specialFlags` | 특수 창 동작 플래그 합 (`kPsychGUIWindow`, `kPsychGUIWindowWMPositioned`, `kPsychExternalDisplayMethod`, `kPsychDontUseFlipperThread`) | `0` |
+| `clientRect` | 실제 프레임버퍼와 다른 가상 그리기 영역 크기 지정 (패널 피팅 활성화) | 실제 창 크기와 동일 |
+| `fbOverrideRect` | 이미징 파이프라인 내부 처리용 프레임버퍼 크기 재정의 (VR 등 특수 출력용) | 실제 프레임버퍼 크기 |
+| `vrrParams` | 가변 주사율(VRR) 세밀 타이밍 설정 (`0`: 고정 주사율, `1`~`3` 또는 `[mode, styleHint, minDuration, maxDuration]`) | `[]` (고정 주사율) |
 
-## 알아 둘 인자
-- `pixelSize`: 픽셀 깊이(비트). 기본은 그대로 두는 것이고, 보통 지정하지 않는 게 좋아요. 시스템이 알아서 해요.
-- `numberOfBuffers`: 2가 아닌 값은 Psychtoolbox 자체 개발·디버깅용이고 실제 실험을 망가뜨려요.
-- `stereomode`: 기본값 0은 단안(monoscopic)이에요. 쿼드 버퍼, 프레임 더블링, 분할 화면, 애너글리프, 다중 창, 프레임 순차 등 여러 방식이 있어요.
-- `multisample`: 0보다 크면 하드웨어 안티앨리어싱을 켜요. 숫자가 클수록 품질은 좋아지지만 비디오 메모리와 연산 부담이 늘어요. 하드웨어 최대치를 넘기면 조용히 그 최대치로 잘려요.
-- `imagingmode`: 내부 이미지 처리 파이프라인을 켜는 인자예요. 기본은 꺼져 있고, 보통은 PsychImaging으로 설정해요.
-- `clientRect`: 그리기 영역 크기를 실제 프레임버퍼 크기와 다르게 잡아요. 가상 프레임버퍼에 그린 뒤 표시할 때 실제 창 크기로 스케일링해요(패널 스케일링/패널 피팅). 해상도가 다른 장비에서 같은 코드를 돌릴 때 유용해요.
-- `vrrParams`: 기본값(생략 또는 0)은 고정 주사율(refresh rate) 제시예요. 타이밍이 주사 간격의 배수로 양자화돼요. 0이 아닌 모드는 가변 주사율(VRR)로 더 세밀한 시작 시점 예약을 시도하는데, 현재는 일부 Linux 하드웨어에서만 지원돼요. 맞지 않는 환경에서 켜면 OpenWindow가 중단돼요.
+## 주의할 점
 
-## 시간 감각
-창을 열고 닫는 데 보통 1~3초 걸려요. 타이밍이 불안정하거나 드라이버가 불안하면 최대 15초까지 걸릴 수 있어요. 시행마다 창을 여닫지 말고 실험 시작에 한 번 여는 이유예요.
+- `rect`로 일반 창을 여는 모드는 디버깅에 편리하지만 그리기 성능, 자극 시작 시점 타이밍, 타임스탬프 정확도가 떨어지므로 본 실험에서는 전체 화면을 사용합니다.
+- 창을 열고 닫는 데 보통 1~3초(드라이버가 불안정하면 최대 15초)가 걸립니다. 시행마다 여닫지 말고 실험 시작 시 한 번만 엽니다.
+- `pixelSize`는 시스템에 맡기고 `numberOfBuffers`는 `2` 외의 값을 쓰지 않습니다. `vrrParams`의 `0`이 아닌 모드는 일부 Linux 하드웨어에서만 지원하며 미지원 환경에서는 즉시 중단됩니다.
 
-[역주] 원문 끝의 OS-9 호환 모드(`EmulateOldPTB`)는 옛 코드용이에요. 새 실험 코드는 옛 방식으로 쓰지 말라고 원문이 명시해요.
+---
+<sub>출처: [psychtoolbox.org/docs/Screen-OpenWindow](https://psychtoolbox.org/docs/Screen-OpenWindow) · 확인: 2026-12-22 · 관련: [OpenOffscreenWindow](OpenOffscreenWindow.md), [SelectStereoDrawBuffer](SelectStereoDrawBuffer.md), [PanelFitter](PanelFitter.md), [Flip](Flip.md), [Close](Close.md), [CloseAll](CloseAll.md)</sub>
