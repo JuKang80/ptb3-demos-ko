@@ -1,26 +1,32 @@
-# GetClicks — 마우스 클릭 기다리고 횟수 세기
+# GetClicks — 마우스 클릭 대기 및 횟수 세기
 
-- 원문: https://psychtoolbox.org/docs/GetClicks
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+사용자가 마우스를 클릭할 때까지 기다린 뒤 허용 간격 안에 이어지는 클릭 횟수, 첫 클릭 좌표, 눌린 버튼, 클릭 시각을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[clicks,x,y,whichButton,clickSecs] = GetClicks([windowPtrOrScreenNumber][, interclickSecs][, mouseDev][, untilTime=inf])
+[numClicks, clickX, clickY, buttonIndex] = GetClicks(window);                   % 창 기준 다중 클릭 대기
+[numClicks, clickX, clickY] = GetClicks(window, 0);                             % 다중 클릭 감지 끄고 첫 클릭 즉시 반환
+[numClicks, clickX, clickY, buttonIndex, clickSecs] = ...
+    GetClicks(window, 0.2, [], GetSecs + 5);                                    % 첫 클릭 최대 5초, 후속 클릭 0.2초 대기
 ```
 
-사용자가 마우스를 클릭할 때까지 기다린 뒤, 클릭 간 간격 안에 이어지는 클릭 횟수를 세요. 클릭 수 `clicks`, 마우스 위치 `x`·`y`, 눌린 버튼 인덱스 벡터 `whichButton`, 각 클릭이 감지된 타임스탬프 벡터 `clickSecs`를 반환해요.
+## 인자 한눈에 보기
 
-- (x,y)는 첫 마우스 클릭을 누르는 순간의 위치예요. 창이나 화면을 주면 그 원점 기준 로컬 좌표, 안 주면 데스크톱 원점 기준 전역 좌표예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtrOrScreenNumber` | 좌표를 계산할 기준 온스크린 창 핸들 또는 화면 번호 | 데스크톱 원점 기준 전역 좌표 |
+| `interclickSecs` | 연속 클릭으로 인정할 클릭 간 최대 대기 시간(초). `0`이면 다중 클릭 감지를 끄고 첫 클릭 즉시 반환 | 전역 변수 `ptb_mouseclick_timeout` (기본 `0.5`초) |
+| `mouseDev` | 특정 마우스·포인터 장치 인덱스 (Linux 전용, 다른 OS에서는 무시) | 기본 마우스 장치 |
+| `untilTime` | 첫 클릭을 기다릴 최대 시스템 시각(초, `GetSecs` 기준) | `inf` (무제한 대기) |
 
-## 클릭 간 간격
-- MATLAB 전역 변수 `ptb_mouseclick_timeout`를 초 단위 값으로 설정해 허용 간격을 바꿀 수 있어요. 예를 들어 1로 두면 간격이 1초예요. 기본값은 500ms예요.
-- 선택 인자 `interClickSecs`로 이번 호출만 간격을 덮어쓸 수 있어요. 0으로 두면 다중 클릭 감지를 끄고 첫 클릭이나 누름만 기다린 뒤 즉시 반환해요.
+반환값 `[clicks, x, y, whichButton, clickSecs]`는 총 클릭 수, 첫 클릭 순간의 좌표(`x`, `y`), 눌린 버튼 인덱스 벡터, 각 클릭이 감지된 타임스탬프 벡터입니다.
 
-[역주] 원문 시그니처는 `interclickSecs`, 본문은 `interClickSecs`로 표기가 갈려요.
+## 주의할 점
 
-## untilTime과 mouseDev
-- `untilTime`을 주면 첫 클릭을 그 시각까지만 기다리고, 첫 클릭이 있었든 없든 반환해요. 이렇게 타임아웃되면 모든 반환 인자가 0이에요. 예를 들어 `GetClicks(window, 0.2, [], GetSecs + 5)`는 첫 클릭을 최대 5초 기다리고, 그 뒤 두 번째 클릭을 0.2초, 세 번째 클릭을 또 0.2초 기다려요.
-- `mouseDev`로 특정 마우스·포인터 장치를 고를 수 있지만 현재는 Linux에서만 되고, 다른 운영체제에서는 조용히 무시돼요.
+- `untilTime`까지 첫 클릭이 발생하지 않아 타임아웃되면 모든 반환 인자가 `0`으로 반환됩니다.
+- 기본 클릭 간 간격(500ms)은 전역 변수 `ptb_mouseclick_timeout`(초 단위)으로 바꿀 수 있고, `interclickSecs`를 넘기면 해당 호출에만 덮어씁니다.
+- `mouseDev`를 이용한 개별 포인터 장치 선택은 Linux에서만 동작하며 macOS·Windows에서는 조용히 무시됩니다.
 
-## 같이 보기
-GetMouse, SetMouse, GetMouseIndices
+---
+<sub>출처: [psychtoolbox.org/docs/GetClicks](https://psychtoolbox.org/docs/GetClicks) · 확인: 2026-12-23 · 관련: [GetMouse](GetMouse.md), [SetMouse](SetMouse.md), [GetMouseIndices](../PsychHardware/GetMouseIndices.md)</sub>

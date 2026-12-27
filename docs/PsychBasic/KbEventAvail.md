@@ -1,15 +1,24 @@
-# KbEventAvail — 키보드 큐 이벤트 버퍼에 쌓인 이벤트 수
+# KbEventAvail — 키보드 큐 이벤트 버퍼의 대기 이벤트 수 조회
 
-- 원문: https://psychtoolbox.org/docs/KbEventAvail
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+키보드 큐의 이벤트 버퍼에 현재 기록되어 대기 중인 이벤트 개수를 반환합니다.
 
-`navail = KbEventAvail([deviceIndex])`
+## 자주 쓰는 예시
 
-키보드 큐의 이벤트 버퍼에 기록된 이벤트의 현재 개수를 반환 인자 `navail`로 돌려줘요. 기본으로는 기본 키보드 큐의 이벤트 버퍼를 확인하지만, `deviceIndex`를 지정하면 그 인덱스에 연결된 큐의 버퍼를 확인해요.
+```matlab
+KbQueueCreate;                                  % 기본 키보드 큐 생성
+KbQueueStart;                                   % 키 이벤트 백그라운드 기록 시작
+numEvents = KbEventAvail;                       % 이벤트 버퍼에 쌓인 이벤트 수 확인
+```
 
-키보드 이벤트 버퍼는 키보드 큐가 모은 정보에 접근하는 또 다른 방식이에요. 이벤트 버퍼를 쓰려면 항상 먼저 KbQueueCreate()로 그 "부모 키보드 큐"를 만들고 KbQueueStart()를 호출해 키 이벤트 기록을 켜야 해요. 방법은 `help KbQueueCreate` 등을 보라고 안내해요.
+## 인자 한눈에 보기
 
-같이 보기: KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueWait, KbQueueFlush, KbQueueRelease.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 이벤트 버퍼를 조회할 키보드 큐의 장치 인덱스 | 기본 키보드 큐의 이벤트 버퍼 조회 |
 
-파일 위치는 `Psychtoolbox/PsychBasic/KbEventAvail.m`예요.
+## 주의할 점
+
+- 이벤트 버퍼는 키보드 큐가 수집한 데이터에 접근하는 인터페이스이므로, 호출 전 반드시 `KbQueueCreate`로 부모 키보드 큐를 만들고 `KbQueueStart`로 키 이벤트 기록을 시작해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbEventAvail](https://psychtoolbox.org/docs/KbEventAvail) · 확인: 2026-12-25 · 관련: [KbEventGet](KbEventGet.md), [KbEventFlush](KbEventFlush.md), [KbQueueCreate](KbQueueCreate.md), [KbQueueStart](KbQueueStart.md), [KbQueueStop](KbQueueStop.md), [KbQueueCheck](KbQueueCheck.md), [KbQueueWait](KbQueueWait.md), [KbQueueFlush](KbQueueFlush.md), [KbQueueRelease](KbQueueRelease.md)</sub>

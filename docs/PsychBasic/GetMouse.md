@@ -1,28 +1,30 @@
-# GetMouse — 마우스 위치와 버튼 상태 읽기
+# GetMouse — 마우스 위치와 버튼 상태 조회
 
-- 원문: https://psychtoolbox.org/docs/GetMouse
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+현재 커서의 `(x, y)` 좌표와 마우스 버튼의 눌림 상태를 반환합니다. 온스크린 창 핸들을 넘기면 창 원점 기준 로컬 좌표와 입력 포커스 여부도 함께 얻을 수 있습니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[x,y,buttons,focus,valuators,valinfo] = GetMouse([windowPtrOrScreenNumber][, mouseDev])
+[mouseX, mouseY, buttons, hasFocus] = GetMouse(window);         % 창 기준 좌표·버튼·포커스 상태 조회
+if any(buttons)
+    clickedButtons = find(buttons);                             % 현재 눌려 있는 버튼 인덱스 확인
+end
 ```
 
-커서의 현재 (x,y) 위치와 마우스 버튼의 눌림/떼어짐 상태를 반환해요. `buttons`는 1×N 행렬로 N은 버튼 수이고, 각 원소가 1이면 눌린 상태, 0이면 아닌 상태예요.
+## 인자 한눈에 보기
 
-- 온스크린 창의 windowPtr을 주면 네 번째 반환값 `focus`로 그 창의 입력 포커스 상태(1이면 포커스 있음)를 받을 수 있어요.
-- `mouseDev`로 특정 마우스·포인터 장치를 고를 수 있지만 현재는 Linux에서만 되고, 다른 운영체제에서는 조용히 무시돼요.
-- 위치 (x,y)는 창이나 화면을 주면 그 원점 기준의 로컬 좌표, 안 주면 메뉴바가 있는 메인 화면 원점 기준의 전역 좌표예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `windowPtrOrScreenNumber` | 좌표 계산 기준이 되는 온스크린 창 핸들 또는 화면 번호 (온스크린 창이면 `focus` 반환 가능) | 메뉴바가 있는 메인 화면 원점 기준 전역 좌표 |
+| `mouseDev` | 조회할 특정 마우스·포인터 장치 인덱스 (Linux 전용, 다른 OS에서는 무시) | 기본 마우스 장치 |
 
-## valuators·valinfo
-- Linux에서는 `valuators`에 다축 장치의 모든 축 값이 들어와요. 디지타이저 태블릿의 펜 회전·기울기·압력, 터치패드의 접촉 면적·압력, 조이스틱의 슬라이더·휠 같은 값이에요.
-- macOS에서는 처음 두 원소가 지난 조회 이후의 상대 이동(deltaX, deltaY)인데, 신뢰도와 단위가 불명확해(아마 픽셀) 주의해서 쓰라고 원문은 말해요.
-- Windows에서는 처음 두 원소가 Win32 API GetPhysicalCursorPos가 보고하는 물리 커서 위치인데, 역시 신뢰도와 단위가 불명확해요.
-- `valinfo`는 valuator마다 최소·최대·해상도·라벨 같은 정보를 담은 구조체 배열이에요. 완전 지원은 Linux뿐이고, Windows·macOS에서는 라벨 정도만 쓸 만해요.
+반환값 `[x, y, buttons, focus, valuators, valinfo]`에서 `buttons`는 버튼 수만큼의 `1×N` 벡터(눌림 `1`, 뗌 `0`), `focus`는 창 입력 포커스 여부(`1`이면 포커스 있음), `valuators`·`valinfo`는 다축 입력 장치의 축 값과 메타데이터 구조체 배열입니다.
 
-## 실무 메모
-- 클릭을 기다릴 때는 다음 눌림을 기다리기 전에 버튼이 떼어지는 것까지 기다려야 해요. 클릭 대기와 첫 클릭 위치·클릭 수 반환이 필요하면 GetClicks를 보세요.
-- `xy = GetMouse(...)`로 1×2 벡터를 받는 옛 사용법은 더 이상 지원하지 않아요.
-- macOS: 버튼이 셋보다 많아도 그 수만큼 반환해요. 다만 마우스 여러 대를 구분하지 못하고 합쳐진 상태를 반환해요.
-- Linux: 마우스류 장치 여럿을 구분할 수 있고, 펜 태블릿·터치패드·터치스크린·조이스틱/게임패드 상태도 반환해요. 조이스틱/게임패드는 보통 GamePad 함수를 써요.
-- Windows: 항상 3버튼 마우스를 가정해 버튼 상태 세 개를 반환하고, 마우스 여러 대를 구분하지 못해요.
+## 주의할 점
+
+- 클릭을 직접 감지할 때는 다음 눌림을 기다리기 전에 버튼이 떼어질 때까지 먼저 기다려야 합니다. 클릭 대기와 첫 클릭 위치·횟수가 필요하면 `GetClicks`를 사용합니다.
+- `xy = GetMouse(...)`처럼 1×2 좌표 벡터로 받는 구형 호출 방식은 더 이상 지원하지 않습니다.
+- **OS별 차이**: Linux만 다중 장치 구분과 펜 태블릿·터치패드 등의 `valuators`/`valinfo`를 완전 지원합니다(조이스틱·게임패드는 보통 `Gamepad` 함수 사용). macOS는 여러 마우스를 합쳐 보고하고 Windows는 항상 3버튼 단일 마우스로 가정하며, 두 OS의 `valuators` 첫 두 값(상대 이동량 또는 물리 커서 위치)은 신뢰도와 단위가 불명확해 주의가 필요합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GetMouse](https://psychtoolbox.org/docs/GetMouse) · 확인: 2026-12-22 · 관련: [GetClicks](GetClicks.md), [SetMouse](SetMouse.md), [GetMouseIndices](../PsychHardware/GetMouseIndices.md), [Gamepad](../PsychHardware/Gamepad.md)</sub>

@@ -1,15 +1,24 @@
 # KbEventFlush — 키보드 큐 이벤트 버퍼 비우기
 
-- 원문: https://psychtoolbox.org/docs/KbEventFlush
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+키보드 큐의 이벤트 버퍼에 저장된 모든 이벤트를 제거하고, 지워진 이벤트 수를 반환합니다.
 
-`nflushed = KbEventFlush([deviceIndex])`
+## 자주 쓰는 예시
 
-키보드 큐의 이벤트 버퍼를 비워요. 지정한 키보드 큐의 키보드 이벤트 버퍼에서 저장된 이벤트를 모두 제거하고, 제거한 이벤트 수를 선택 반환 인자 `nflushed`로 돌려줘요. 기본으로는 기본 키보드 큐의 이벤트 버퍼를 비우지만, `deviceIndex`를 지정하면 그 인덱스에 연결된 큐의 버퍼를 비워요.
+```matlab
+KbQueueCreate;                                  % 기본 키보드 큐 생성
+KbQueueStart;                                   % 키 이벤트 백그라운드 기록 시작
+numFlushed = KbEventFlush;                      % 버퍼의 기존 이벤트를 모두 비우고 개수 반환
+```
 
-키보드 이벤트 버퍼는 키보드 큐가 모은 정보에 접근하는 또 다른 방식이에요. 이벤트 버퍼를 쓰려면 항상 먼저 KbQueueCreate()로 그 "부모 키보드 큐"를 만들고 KbQueueStart()를 호출해 키 이벤트 기록을 켜야 해요. 방법은 `help KbQueueCreate` 등을 보라고 안내해요.
+## 인자 한눈에 보기
 
-같이 보기: KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueWait, KbQueueFlush, KbQueueRelease.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 이벤트 버퍼를 비울 키보드 큐의 장치 인덱스 | 기본 키보드 큐의 이벤트 버퍼 비움 |
 
-파일 위치는 `Psychtoolbox/PsychBasic/KbEventFlush.m`예요.
+## 주의할 점
+
+- 이벤트 버퍼를 사용하려면 호출 전 반드시 `KbQueueCreate`로 부모 키보드 큐를 만들고 `KbQueueStart`로 키 이벤트 기록을 시작해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbEventFlush](https://psychtoolbox.org/docs/KbEventFlush) · 확인: 2026-12-25 · 관련: [KbEventAvail](KbEventAvail.md), [KbEventGet](KbEventGet.md), [KbQueueCreate](KbQueueCreate.md), [KbQueueStart](KbQueueStart.md), [KbQueueStop](KbQueueStop.md), [KbQueueCheck](KbQueueCheck.md), [KbQueueWait](KbQueueWait.md), [KbQueueFlush](KbQueueFlush.md), [KbQueueRelease](KbQueueRelease.md)</sub>

@@ -1,36 +1,35 @@
 # KbEventGet — 키보드 큐에서 가장 오래된 이벤트 꺼내기
 
-- 원문: https://psychtoolbox.org/docs/KbEventGet
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+키보드 큐의 이벤트 버퍼에서 대기 중인 가장 오래된 이벤트 구조체와 버퍼에 남은 이벤트 수를 반환합니다.
 
-`[event, nremaining] = KbEventGet([deviceIndex][, maxWaitTimeSecs=0])`
+## 자주 쓰는 예시
 
-대기 중인 가장 오래된 이벤트가 있으면 반환 인자 `event`로 돌려주고, 키보드 큐 이벤트 버퍼에 남은 기록 이벤트 수를 `nremaining`으로 돌려줘요. 기본으로는 기본 키보드 큐의 이벤트 버퍼를 확인하지만, `deviceIndex`를 지정하면 그 인덱스에 연결된 큐의 버퍼를 확인해요.
+```matlab
+[keyEvent, numRemaining] = KbEventGet([], 2.0); % 기본 큐에서 최대 2초간 이벤트 대기
+if ~isempty(keyEvent) && keyEvent.Pressed == 1
+    pressedKeyCode = keyEvent.Keycode;          % 눌린 키의 KbName 호환 키코드 추출
+    reactionTime = keyEvent.Time - stimOnsetTime;
+end
+```
 
-KbEventGet()은 이벤트가 최소 하나 나타날 때까지 최대 `maxWaitTimeSecs`초 기다렸다가 포기해요. 기본으로는 기다리지 않고, 호출 시점에 큐에 이벤트가 없으면 그냥 포기해요.
+## 인자 한눈에 보기
 
-`event`는 사용 가능한 이벤트가 없으면 비어 있고, 있으면 키보드 이벤트 정보를 담은 구조체예요. 현재 반환되는 이벤트 구조체에는 다음 필드가 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 이벤트를 꺼낼 키보드 큐의 장치 인덱스 | 기본 키보드 큐 조회 |
+| `maxWaitTimeSecs` | 이벤트가 최소 하나 나타날 때까지 기다릴 최대 시간(초) | `0` (기다리지 않고 즉시 반환) |
 
-- `Keycode`: 이 이벤트를 일으킨 키나 버튼의 KbCheck / KbName 방식 키코드예요.
-- `Time`: 이벤트를 받은 GetSecs 시각이에요.
-- `Pressed`: 키 눌림 이벤트면 1, 키 놓음 이벤트면 0이에요.
-- `CookedKey`: 키코드를 GetChar() 방식 유니코드 문자 코드로 바꾼 값이에요. 키에 대응하는 문자가 없으면 0, 해당 이벤트의 매핑을 지원하지 않으면 -1이에요.
+대기 이벤트가 없으면 `event`는 빈 값(`[]`)으로 반환됩니다. 이벤트가 있으면 `event` 구조체에 다음 필드가 담깁니다:
+- `Keycode`: 이벤트를 일으킨 키·버튼의 `KbCheck`/`KbName` 방식 키코드
+- `Time`: 이벤트를 수신한 `GetSecs` 기준 시각
+- `Pressed`: 키 눌림이면 `1`, 키 놓음이면 `0`
+- `CookedKey`: `GetChar` 방식 유니코드 문자 코드(`double`형, 대응 문자 없음 `0`, 매핑 미지원 `-1`)
 
-국제 키보드에 대한 참고: 독일 키보드처럼 배치가 다른 미국식 아닌 키보드에는 ö, ä, ü, ß 같은 독일 움라우트처럼 미국 키보드에 없는 키가 있을 수 있어요. 원문은 이 대목을 "german keyboards", "german umlauts"라고 적어요.
+## 주의할 점
 
-[역주] German의 소문자 표기예요.
+- 호출 전 반드시 `KbQueueCreate`로 부모 키보드 큐를 만들고 `KbQueueStart`로 키 이벤트 기록을 시작해야 합니다.
+- **국제 키보드 배치 주의**: 비-ASCII 문자(예: 독일어 움라우트)의 `CookedKey` 변환은 OS 키보드 로케일에 의존하며, 배치가 잘못 감지되면 엉뚱한 문자로 매핑됩니다. OS 설정에서 올바른 배치를 선택한 뒤 `clear all`로 다시 시도하고, Linux/X11(KDE·GNOME)에서 GUI 설정이 반영되지 않으면 `system('setxkbmap -layout de')`처럼 `setxkbmap`으로 배치를 강제합니다.
+- **GNU/Octave 유니코드 제약**: `CookedKey`는 Windows에서 UTF-16, Linux·macOS에서 UTF-32 코드로 반환됩니다. GNU/Octave(v5.1 기준)는 `double` 값 조작은 가능하지만 UTF-32 문자를 문자열 함수나 `disp`/`fprintf`로 출력하면 오동작할 수 있습니다.
 
-이런 비ASCII 문자를 제대로 된 `CookedKey` 키코드로 바꾸는 방식은 키보드에 대한 운영체제의 언어 로케일 설정에 달려 있어요. 혼란이 생길 수 있고, Psychtoolbox가 선택된 키보드 배치를 잘못 감지하면 이런 키를 잘못된 문자 코드로 반환할 수도 있어요. 예를 들어 독일 키보드의 ö 키가 독일 배치를 미국 배치로 잘못 감지하면 ; 키로 매핑될 수 있어요. 원문은 이 대목도 "german layout", "US layout"이라고 적어요.
-
-[역주] German의 소문자 표기예요.
-
-이런 일이 생기면 운영체제 GUI 설정 도구에서 올바른 키보드 배치를 선택하고, `clear all`한 뒤 다시 시도하라고 해요. Linux/X11에서는 KDE와 GNOME 데스크톱 환경 등에서 GUI 도구로 선택한 설정이 항상 지켜지지 않는 것이 관찰됐고, 이 경우 터미널 명령줄 도구 `setxkbmap`을 쓰면 키에서 문자로의 변환에 올바른 키보드 배치를 강제할 수 있었다고 해요. 예를 들어 독일 키보드 배치를 고르려면 `setxkbmap -layout de`를 쓰고, 스크립트 안에서는 `system('setxkbmap -layout de');`로 호출할 수 있어요.
-
-Psychtoolbox는 매핑된 키를 `CookedKey`에 double() 값으로 반환하는데, MS-Windows에서는 UTF-16, Linux와 macOS에서는 UTF-32 인코딩과 코드 범위로 유니코드 문자 코드를 인코딩해요. 이는 현재 MATLAB에서는 아주 잘 동작하지만, 버전 5.1 기준 현재 GNU/Octave는 유니코드를 제대로 다루지 못하고 UTF-8 인코딩 문자열만 제한적으로 다룰 수 있어요. 그래서 Octave를 쓰면 국제 키보드에서 제대로 된 `CookedKey` UTF-32 유니코드 문자를 받고 스크립트에서 double() 값을 조작할 수는 있지만, Octave 문자열 처리 함수를 쓰거나 disp()나 fprintf()로 이런 문자를 Octave 명령 창에 출력하면 잘못 동작할 가능성이 크다고 해요. 이는 현재 Octave의 설계 한계라 우회해야 해요.
-
-키보드 이벤트 버퍼는 키보드 큐가 모은 정보에 접근하는 또 다른 방식이에요. 이벤트 버퍼를 쓰려면 항상 먼저 KbQueueCreate()로 그 "부모 키보드 큐"를 만들고 KbQueueStart()를 호출해 키 이벤트 기록을 켜야 해요. 방법은 `help KbQueueCreate` 등을 보라고 안내해요.
-
-같이 보기: KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueWait, KbQueueFlush, KbQueueRelease.
-
-파일 위치는 `Psychtoolbox/PsychBasic/KbEventGet.m`예요.
+---
+<sub>출처: [psychtoolbox.org/docs/KbEventGet](https://psychtoolbox.org/docs/KbEventGet) · 확인: 2026-12-25 · 관련: [KbEventAvail](KbEventAvail.md), [KbEventFlush](KbEventFlush.md), [KbQueueCreate](KbQueueCreate.md), [KbQueueStart](KbQueueStart.md), [KbQueueStop](KbQueueStop.md), [KbQueueCheck](KbQueueCheck.md), [KbQueueWait](KbQueueWait.md), [KbQueueFlush](KbQueueFlush.md), [KbQueueRelease](KbQueueRelease.md)</sub>
