@@ -1,5 +1,7 @@
 # Screen('ConstrainCursor') — 마우스 커서를 창 내부 영역으로 제한
 
+> 📘 원문 번역본: [Screen('ConstrainCursor') — 원문 충실 번역](../../docs-full-ko/Screen/ConstrainCursor.md)
+
 지정한 온스크린 창 내부의 특정 사각형 영역이나 창 전체로 마우스 커서 이동을 제한하거나, 설정된 제한을 해제합니다.
 
 ## 자주 쓰는 예시

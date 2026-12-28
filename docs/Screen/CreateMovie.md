@@ -1,5 +1,7 @@
 # Screen('CreateMovie') — 새 동영상 파일 생성
 
+> 📘 원문 번역본: [Screen('CreateMovie') — 원문 충실 번역](../../docs-full-ko/Screen/CreateMovie.md)
+
 지정한 파일명과 인코딩 옵션으로 새 동영상 파일을 생성하고 동영상 핸들 `moviePtr`을 반환합니다. `CreateMovie` → `AddFrameToMovie` → `FinalizeMovie` 순서로 동영상을 녹화합니다.
 
 ## 자주 쓰는 예시

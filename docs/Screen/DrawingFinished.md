@@ -1,5 +1,7 @@
 # Screen('DrawingFinished') — 프레임 그리기 완료 힌트 전달
 
+> 📘 원문 번역본: [Screen('DrawingFinished') — 원문 충실 번역](../../docs-full-ko/Screen/DrawingFinished.md)
+
 다음 `Screen('Flip')` 또는 `Screen('AsyncFlipBegin')` 전까지 추가 그리기 명령이 없음을 Psychtoolbox에 미리 알려 렌더링 성능을 최적화합니다.
 
 ## 자주 쓰는 예시

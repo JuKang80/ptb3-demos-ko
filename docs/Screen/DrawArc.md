@@ -1,5 +1,7 @@
 # Screen('DrawArc') — 사각형에 내접하는 호 그리기
 
+> 📘 원문 번역본: [Screen('DrawArc') — 원문 충실 번역](../../docs-full-ko/Screen/DrawArc.md)
+
 지정한 사각형 영역 `rect` 안에 내접하는 호(arc)를 그립니다.
 
 ## 자주 쓰는 예시

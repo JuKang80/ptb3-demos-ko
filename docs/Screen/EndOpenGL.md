@@ -1,5 +1,7 @@
 # Screen('EndOpenGL') — 외부 OpenGL 직접 렌더링 종료
 
+> 📘 원문 번역본: [Screen('EndOpenGL') — 원문 충실 번역](../../docs-full-ko/Screen/EndOpenGL.md)
+
 `Screen('BeginOpenGL')`로 시작한 외부 OpenGL 렌더링을 종료하고, 창이 다시 Psychtoolbox의 2D `Screen` 그리기 명령을 받을 수 있도록 복귀시킵니다.
 
 ## 자주 쓰는 예시

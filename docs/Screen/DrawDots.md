@@ -1,5 +1,7 @@
 # Screen('DrawDots') — 여러 점을 한 번에 빠르게 그리기
 
+> 📘 원문 번역본: [Screen('DrawDots') — 원문 충실 번역](../../docs-full-ko/Screen/DrawDots.md)
+
 좌표 배열 `xy`로 지정한 여러 점을 한 번의 호출로 빠르게 그립니다. `xy`를 생략하고 `windowPtr`만 넘기면 점을 그리지 않고 그래픽 하드웨어의 점 크기 한계만 조회합니다.
 
 ## 자주 쓰는 예시

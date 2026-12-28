@@ -1,5 +1,7 @@
 # Screen('DisplaySize') — 디스플레이 물리 크기(mm) 조회
 
+> 📘 원문 번역본: [Screen('DisplaySize') — 원문 충실 번역](../../docs-full-ko/Screen/DisplaySize.md)
+
 지정한 화면 번호에 연결된 디스플레이의 물리적 너비와 높이를 밀리미터(mm) 단위로 반환합니다.
 
 ## 자주 쓰는 예시

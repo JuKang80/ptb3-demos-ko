@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **22개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **34개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -253,8 +253,20 @@
 | [`docs-full-ko/Screen/CloseVideoCapture.md`](docs-full-ko/Screen/CloseVideoCapture.md) | [`docs/Screen/CloseVideoCapture.md`](docs/Screen/CloseVideoCapture.md) | `Screen('CloseVideoCapture')` |
 | [`docs-full-ko/Screen/ColorRange.md`](docs-full-ko/Screen/ColorRange.md) | [`docs/Screen/ColorRange.md`](docs/Screen/ColorRange.md) | `Screen('ColorRange')` |
 | [`docs-full-ko/Screen/Computer.md`](docs-full-ko/Screen/Computer.md) | [`docs/Screen/Computer.md`](docs/Screen/Computer.md) | `Screen('Computer')` |
+| [`docs-full-ko/Screen/ConfigureDisplay.md`](docs-full-ko/Screen/ConfigureDisplay.md) | [`docs/Screen/ConfigureDisplay.md`](docs/Screen/ConfigureDisplay.md) | `Screen('ConfigureDisplay')` |
+| [`docs-full-ko/Screen/ConstrainCursor.md`](docs-full-ko/Screen/ConstrainCursor.md) | [`docs/Screen/ConstrainCursor.md`](docs/Screen/ConstrainCursor.md) | `Screen('ConstrainCursor')` |
+| [`docs-full-ko/Screen/CopyWindow.md`](docs-full-ko/Screen/CopyWindow.md) | [`docs/Screen/CopyWindow.md`](docs/Screen/CopyWindow.md) | `Screen('CopyWindow')` |
+| [`docs-full-ko/Screen/CreateMovie.md`](docs-full-ko/Screen/CreateMovie.md) | [`docs/Screen/CreateMovie.md`](docs/Screen/CreateMovie.md) | `Screen('CreateMovie')` |
+| [`docs-full-ko/Screen/DisplaySize.md`](docs-full-ko/Screen/DisplaySize.md) | [`docs/Screen/DisplaySize.md`](docs/Screen/DisplaySize.md) | `Screen('DisplaySize')` |
+| [`docs-full-ko/Screen/DrawArc.md`](docs-full-ko/Screen/DrawArc.md) | [`docs/Screen/DrawArc.md`](docs/Screen/DrawArc.md) | `Screen('DrawArc')` |
+| [`docs-full-ko/Screen/DrawDots.md`](docs-full-ko/Screen/DrawDots.md) | [`docs/Screen/DrawDots.md`](docs/Screen/DrawDots.md) | `Screen('DrawDots')` |
+| [`docs-full-ko/Screen/DrawLine.md`](docs-full-ko/Screen/DrawLine.md) | [`docs/Screen/DrawLine.md`](docs/Screen/DrawLine.md) | `Screen('DrawLine')` |
 | [`docs-full-ko/Screen/DrawLines.md`](docs-full-ko/Screen/DrawLines.md) | [`docs/Screen/DrawLines.md`](docs/Screen/DrawLines.md) | `Screen('DrawLines')` |
+| [`docs-full-ko/Screen/DrawText.md`](docs-full-ko/Screen/DrawText.md) | [`docs/Screen/DrawText.md`](docs/Screen/DrawText.md) | `Screen('DrawText')` |
 | [`docs-full-ko/Screen/DrawTexture.md`](docs-full-ko/Screen/DrawTexture.md) | [`docs/Screen/DrawTexture.md`](docs/Screen/DrawTexture.md) | `Screen('DrawTexture')` |
+| [`docs-full-ko/Screen/DrawTextures.md`](docs-full-ko/Screen/DrawTextures.md) | [`docs/Screen/DrawTextures.md`](docs/Screen/DrawTextures.md) | `Screen('DrawTextures')` |
+| [`docs-full-ko/Screen/DrawingFinished.md`](docs-full-ko/Screen/DrawingFinished.md) | [`docs/Screen/DrawingFinished.md`](docs/Screen/DrawingFinished.md) | `Screen('DrawingFinished')` |
+| [`docs-full-ko/Screen/EndOpenGL.md`](docs-full-ko/Screen/EndOpenGL.md) | [`docs/Screen/EndOpenGL.md`](docs/Screen/EndOpenGL.md) | `Screen('EndOpenGL')` |
 | [`docs-full-ko/Screen/FillRect.md`](docs-full-ko/Screen/FillRect.md) | [`docs/Screen/FillRect.md`](docs/Screen/FillRect.md) | `Screen('FillRect')` |
 | [`docs-full-ko/Screen/Flip.md`](docs-full-ko/Screen/Flip.md) | [`docs/Screen/Flip.md`](docs/Screen/Flip.md) | `Screen('Flip')` |
 | [`docs-full-ko/Screen/MakeTexture.md`](docs-full-ko/Screen/MakeTexture.md) | [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` |

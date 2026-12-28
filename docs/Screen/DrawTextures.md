@@ -1,5 +1,7 @@
 # Screen('DrawTextures') — 여러 텍스처를 한 번에 일괄 그리기
 
+> 📘 원문 번역본: [Screen('DrawTextures') — 원문 충실 번역](../../docs-full-ko/Screen/DrawTextures.md)
+
 하나의 텍스처를 여러 위치에 그리거나 서로 다른 여러 텍스처를 한 번의 호출로 빠르게 그립니다. 모든 인자 체계는 `Screen('DrawTexture')`와 동일합니다.
 
 ## 자주 쓰는 예시
