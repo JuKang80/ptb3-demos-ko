@@ -1,28 +1,26 @@
-# ClipRect
+# ClipRect — 두 사각형의 겹치는 영역(교집합) 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/ClipRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 두 사각형의 교집합 반환 및 겹치지 않을 때의 결과)
+두 사각형 `a`와 `b`가 겹치는 교집합 영역을 사각형으로 반환합니다. 두 사각형이 서로 겹치지 않으면 빈 사각형 `[0, 0, 0, 0]`을 반환합니다.
 
-## 개요
-
-`ClipRect`는 두 사각형 `a`와 `b`가 겹치는 영역(교집합, intersection)을 사각형으로 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/ClipRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-newRect = ClipRect(a, b)
+stimRect = [-50, 100, 150, 300];
+visibleRect = ClipRect(stimRect, windowRect);        % 화면 밖으로 나간 부분을 잘라냄
+hasOverlap = ~IsEmptyRect(visibleRect);              % 실제로 겹치는 영역이 있는지 판별
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `a`, `b` | 입력 | 교집합을 구할 두 사각형 |
-| `newRect` | 반환 | 두 사각형이 겹치는 영역의 사각형. 서로 떨어져 있어 겹치지 않으면 빈 사각형 `[0 0 0 0]`을 반환합니다. |
+| `a` | 교집합을 구할 첫 번째 사각형 `[left, top, right, bottom]` | 필수 |
+| `b` | 교집합을 구할 두 번째 사각형 `[left, top, right, bottom]` | 필수 |
 
-## 활용 참고
+## 주의할 점
 
-- 자극 사각형이 화면 영역(`windowRect`) 밖으로 삐져나가지 않도록 잘라내거나, 두 관심 영역(ROI)의 중첩 여부를 `IsEmptyRect(ClipRect(a, b))` 형태로 판별할 때 유용합니다.
+- 두 관심 영역(ROI)이나 자극이 실제로 겹쳤는지 확인할 때는 `~IsEmptyRect(ClipRect(firstRect, secondRect))` 조합을 자주 사용합니다.
+- 반대로 두 사각형을 모두 포함하는 최소 외접 사각형(합집합 경계)이 필요하면 `UnionRect`를 사용합니다.
 
-## 관련 함수
-
-- `UnionRect`, `IsEmptyRect`, `IsInRect`
+---
+<sub>출처: [psychtoolbox.org/docs/ClipRect](https://psychtoolbox.org/docs/ClipRect) · 확인: 2026-12-26 · 관련: [UnionRect](UnionRect.md), [IsEmptyRect](IsEmptyRect.md), [IsInRect](IsInRect.md)</sub>

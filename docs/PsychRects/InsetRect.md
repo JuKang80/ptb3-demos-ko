@@ -1,31 +1,28 @@
-# InsetRect
+# InsetRect — 사각형의 네 변을 지정 픽셀만큼 안쪽으로 축소
 
-- **원문 URL**: https://psychtoolbox.org/docs/InsetRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 가산 방식의 사각형 축소·확장 동작)
+사각형의 좌우 변을 `dh`, 상하 변을 `dv`만큼 안쪽으로 밀어 넣어 크기를 줄입니다. 음수를 전달하면 반대로 바깥쪽으로 확장합니다.
 
-## 개요
-
-`InsetRect`는 사각형의 좌우 변을 `dh`만큼, 상하 변을 `dv`만큼 안쪽으로 밀어 넣어 사각형을 축소(음수 전달 시 확장)하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/InsetRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-r = InsetRect(r, dh, dv)
+outerRect = [100, 100, 400, 300];
+innerRect = InsetRect(outerRect, 20, 15);            % 좌우 20px, 상하 15px 안쪽 여백 적용
+expandedRect = InsetRect(outerRect, -10, -10);       % 음수로 사방 10px 바깥 확장
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `r` | 입력 / 반환 | 크기를 조절할 사각형. 반환값은 좌우·상하 여백이 반영된 사각형입니다. |
-| `dh` | 입력 | 좌우 변을 안쪽으로 밀어 넣는 양(양수면 축소, 음수면 확장) |
-| `dv` | 입력 | 상하 변을 안쪽으로 밀어 넣는 양(양수면 축소, 음수면 확장) |
+| `r` | 크기를 조절할 사각형 `[left, top, right, bottom]` | 필수 |
+| `dh` | 좌우 변을 안쪽으로 밀어 넣는 픽셀 수 (양수: 축소, 음수: 확장) | 필수 |
+| `dv` | 상하 변을 안쪽으로 밀어 넣는 픽셀 수 (양수: 축소, 음수: 확장) | 필수 |
 
-## 동작 및 참고
+## 주의할 점
 
-- 양수 `dh`, `dv`를 주면 좌·우 변이 각각 `dh`만큼, 상·하 변이 각각 `dv`만큼 안쪽으로 줄어듭니다.
-- 음수 `dh`, `dv`를 주면 바깥쪽으로 확장됩니다(양수 방향이 확장인 `GrowRect`와 부호가 반대입니다).
-- 배율(곱셈)로 크기를 조절하려면 `ScaleRect`를 사용합니다.
+- 양수 방향이 확장인 `GrowRect`와 부호가 정반대입니다.
+- 좌우·상하 양쪽에서 각각 줄어들므로 너비는 `2 * dh`, 높이는 `2 * dv`만큼 감소하며, 사각형 크기보다 크게 줄이면 역전된 빈 사각형이 될 수 있습니다.
+- 픽셀 가산이 아니라 배율(곱셈)로 크기를 바꾸려면 `ScaleRect`를 사용합니다.
 
-## 관련 함수
-
-- `GrowRect`, `ScaleRect`, `IsEmptyRect`
+---
+<sub>출처: [psychtoolbox.org/docs/InsetRect](https://psychtoolbox.org/docs/InsetRect) · 확인: 2026-12-26 · 관련: [GrowRect](GrowRect.md), [ScaleRect](ScaleRect.md), [IsEmptyRect](IsEmptyRect.md)</sub>

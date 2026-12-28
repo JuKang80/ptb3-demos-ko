@@ -1,35 +1,28 @@
-# AlignRect
+# AlignRect — 기준 사각형의 변이나 중심에 정렬
 
-- **원문 URL**: https://psychtoolbox.org/docs/AlignRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 정렬 기준 문자열 및 숫자 호환 인자, 사용 예시)
+대상 사각형의 특정 변이나 중심을 기준 사각형의 대응 위치에 맞춰 평행 이동합니다. 정렬 기준을 두 개 넘기면 첫 번째 기준을 적용한 뒤 두 번째 기준을 순서대로 적용합니다.
 
-## 개요
-
-`AlignRect`는 한 사각형(`rect`)의 중심 또는 특정 변을 기준 사각형(`fixedRect`)의 대응하는 중심·변에 맞도록 이동하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/AlignRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-rect = AlignRect(rect, fixedRect, side1, [side2])
+stimRect = [0, 0, 200, 100];
+topCenterRect = AlignRect(stimRect, windowRect, 'center', 'top');     % 화면 가로 중앙·상단 정렬
+bottomRightRect = AlignRect(stimRect, windowRect, 'right', 'bottom'); % 화면 우측 하단 정렬
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `rect` | 입력 / 반환 | 정렬 대상 사각형. 반환값은 정렬이 적용된 사각형입니다. |
-| `fixedRect` | 입력 | 정렬 기준이 되는 사각형(예: 온스크린 창의 `screenRect`) |
-| `side1` | 입력 | 먼저 적용할 정렬 기준. 허용 문자열은 `'center'`, `'left'`, `'right'`, `'top'`, `'bottom'`입니다. |
-| `side2` | 선택 입력 | `side1` 적용 후 추가로 적용할 두 번째 정렬 기준(허용 문자열은 `side1`과 동일) |
+| `rect` | 정렬할 대상 사각형 `[left, top, right, bottom]` | 필수 |
+| `fixedRect` | 정렬 기준 사각형 (예: `windowRect`) | 필수 |
+| `side1` | 먼저 적용할 정렬 기준 (`'center'`, `'left'`, `'right'`, `'top'`, `'bottom'`) | 필수 |
+| `side2` | `side1` 적용 후 추가로 적용할 두 번째 정렬 기준 (`side1`과 동일한 문자열) | 첫 번째 정렬만 수행 |
 
-## 사용 예시 및 주의사항
+## 주의할 점
 
-```matlab
-r = AlignRect(r, screenRect, 'center', 'top');
-```
+- `'center'`는 가로·세로 모두 중앙으로 맞춘 뒤 다음 기준을 덮어쓰므로, 가로 중앙·상단 정렬을 하려면 `side1`에 `'center'`, `side2`에 `'top'` 순서로 넣습니다.
+- 하위 호환성을 위해 숫자 `1`~`5` 및 `RectLeft`, `RectRight`, `RectTop`, `RectBottom` 상수도 허용하지만, `'center'`에 해당하는 이름 상수는 없습니다.
 
-- `side1` 정렬을 먼저 수행한 뒤 `side2` 정렬을 순서대로 적용합니다. 위 예시는 사각형 `r`을 화면(`screenRect`)의 가로 중앙·상단에 맞춥니다.
-- 하위 호환성을 위해 숫자 `1`, `2`, `3`, `4`, `5`도 허용하며, 미리 정의된 상수 `RectLeft`, `RectRight`, `RectTop`, `RectBottom`을 사용할 수 있습니다. 다만 중앙 정렬(`'center'`)에 해당하는 이름 상수는 없습니다.
-
-## 관련 함수
-
-- `AdjoinRect`, `CenterRect`, `RectLeft`, `RectRight`, `RectTop`, `RectBottom`
+---
+<sub>출처: [psychtoolbox.org/docs/AlignRect](https://psychtoolbox.org/docs/AlignRect) · 확인: 2026-12-26 · 관련: [AdjoinRect](AdjoinRect.md), [CenterRect](CenterRect.md), [RectLeft](RectLeft.md), [RectRight](RectRight.md), [RectTop](RectTop.md), [RectBottom](RectBottom.md)</sub>
