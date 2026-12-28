@@ -1,23 +1,27 @@
-# RemapMouse — 마우스 위치를 자극 위치로 매핑하기
+# RemapMouse — 기하 보정 창의 마우스 좌표를 자극 좌표로 변환
 
-- 원문: https://psychtoolbox.org/docs/RemapMouse
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (전체 내용을 설명으로 재구성)
+`PsychImaging`의 기하 표시 보정(`GeometryCorrection` 등)으로 화면과 자극 픽셀의 1:1 대응이 깨진 창에서, 마우스 커서 위치 `(xm, ym)`에 대응하는 원본 자극 픽셀 좌표 `(xo, yo)`를 계산합니다.
 
-`[xo, yo] = RemapMouse(win, viewId, xm, ym);`
+## 자주 쓰는 예시
 
-PsychImaging('AddTask', …, 'GeometryCorrection', …) 같은 기하 표시 보정 작업은 자극 픽셀 위치 (xo, yo)와 마우스 커서 위치 사이의 1:1 대응을 깨뜨려요. 즉 표시 위치 (xm, ym)에 있는 마우스 커서가 더 이상 자극 픽셀 (xm, ym)을 가리키지 않아요. 원래 자극 이미지의 어느 픽셀이 특정 물리 표시 픽셀(또는 마우스 커서 위치)에 대응하는지 알고 싶으면 이 함수로 필요한 좌표 변환을 수행해요.
+```matlab
+[mouseX, mouseY] = GetMouse(window);            % 창 기준 마우스 좌표 조회
+[stimX, stimY] = RemapMouse(window, 'AllViews', mouseX, mouseY);
+```
 
-- `win`: 다시 매핑할 온스크린 창의 창 핸들이에요.
-- `viewId`: 다시 매핑할 뷰 id로, PsychImaging()에서 기하 보정을 설정할 때 지정한 이름과 같아요. 예를 들어 'AllViews'예요.
-- `(xm, ym)`: 표시 장치 공간의 2차원 위치로, 예를 들어 마우스 커서 위치 조회로 GetMouse()가 반환한 값이에요. GetMouse에도 `win` 창 핸들을 넘겨 GetMouse(win) 형태로 호출해야, GetMouse()가 특정 표시 배치와 온스크린 창 위치에 맞게 반환 마우스 위치를 보정할 수 있어요.
+## 인자 한눈에 보기
 
-이 함수는 온스크린 창 `win` 내부, 즉 그 원점을 기준으로 한 왜곡만 보정해요. 반환값 (xo, yo)는 위치 (xm, ym)의 마우스 커서가 현재 가리키고 있는, 다시 매핑된 자극 픽셀 위치예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `win` | 좌표를 다시 매핑할 온스크린 창 핸들 | 필수 |
+| `viewId` | 보정 대상 뷰 이름 (`PsychImaging`에서 기하 보정 설정 시 지정한 이름, 예: `'AllViews'`) | 필수 |
+| `xm`, `ym` | 표시 장치 공간의 2D 마우스 좌표 (`GetMouse(window)` 반환값) | 필수 |
 
-대응하는 자극 픽셀 위치가 존재하지 않는 (xm, ym) 위치를 넘기면 창 경계 밖의 값, 예를 들어 창 너비나 높이보다 크거나 음수인 값이 반환돼요.
+## 주의할 점
 
-기하 조작이 활성화되지 않은 창이나 뷰에 이 함수를 호출하면 아무 일도 하지 않고 넘긴 (xm, ym) 위치를 그대로 반환하므로, 항상 사용해도 안전해요.
+- `GetMouse` 호출 시 반드시 `GetMouse(window)` 형태로 창 핸들을 전달해야 특정 표시 배치와 온스크린 창 위치가 보정된 좌표를 얻을 수 있습니다.
+- 대응하는 자극 픽셀이 없는 위치는 창 경계 밖(음수 또는 창 너비·높이 초과) 값을 반환합니다. 기하 보정이 비활성화된 창·뷰에서는 입력 좌표를 그대로 돌려주므로 항상 안전하게 호출할 수 있습니다.
+- `PsychImaging` 이미지 처리 파이프라인 태스크가 만든 창 내부 왜곡만 보정하며, 미러링이나 특수 다중 디스플레이 배치로 인한 변환은 직접 추가 보정해야 합니다.
 
-제한 사항: 현재 이 함수는 PsychImaging() 함수로 쓸 수 있는 일부 함수가 구현한 Psychtoolbox 이미지 처리 파이프라인의 태스크가 만든 왜곡만 보정해요. 미러링이나 다중 표시 설정을 특이하게 배치하는 것 같은 다른 변환은 고려하지 않으므로, 그런 변환은 직접 코드를 추가해 반영해야 할 수 있어요.
-
-파일 위치는 `Psychtoolbox/PsychBasic/RemapMouse.m`예요.
+---
+<sub>출처: [psychtoolbox.org/docs/RemapMouse](https://psychtoolbox.org/docs/RemapMouse) · 확인: 2026-12-25 · 관련: [GetMouse](GetMouse.md), [SetMouse](SetMouse.md), [PsychImaging](../PsychImaging.md)</sub>
