@@ -1,5 +1,7 @@
 # Screen('Computer') — 현재 컴퓨터와 OS 환경 정보 조회
 
+> 📘 원문 번역본: [Screen('Computer') — 원문 충실 번역](../../docs-full-ko/Screen/Computer.md)
+
 현재 실행 중인 컴퓨터와 운영체제 환경 정보를 구조체 `comp`로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -236,17 +236,29 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 입문 핵심 **10개** 문서 1차 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **22개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
-| [`docs-full-ko/Screen/OpenWindow.md`](docs-full-ko/Screen/OpenWindow.md) | [`docs/Screen/OpenWindow.md`](docs/Screen/OpenWindow.md) | `Screen('OpenWindow')` |
-| [`docs-full-ko/Screen/Flip.md`](docs-full-ko/Screen/Flip.md) | [`docs/Screen/Flip.md`](docs/Screen/Flip.md) | `Screen('Flip')` |
+| [`docs-full-ko/Screen/AddAudioBufferToMovie.md`](docs-full-ko/Screen/AddAudioBufferToMovie.md) | [`docs/Screen/AddAudioBufferToMovie.md`](docs/Screen/AddAudioBufferToMovie.md) | `Screen('AddAudioBufferToMovie')` |
+| [`docs-full-ko/Screen/AddFrameToMovie.md`](docs-full-ko/Screen/AddFrameToMovie.md) | [`docs/Screen/AddFrameToMovie.md`](docs/Screen/AddFrameToMovie.md) | `Screen('AddFrameToMovie')` |
+| [`docs-full-ko/Screen/AsyncFlipBegin.md`](docs-full-ko/Screen/AsyncFlipBegin.md) | [`docs/Screen/AsyncFlipBegin.md`](docs/Screen/AsyncFlipBegin.md) | `Screen('AsyncFlipBegin')` |
+| [`docs-full-ko/Screen/AsyncFlipCheckEnd.md`](docs-full-ko/Screen/AsyncFlipCheckEnd.md) | [`docs/Screen/AsyncFlipCheckEnd.md`](docs/Screen/AsyncFlipCheckEnd.md) | `Screen('AsyncFlipCheckEnd')` |
+| [`docs-full-ko/Screen/AsyncFlipEnd.md`](docs-full-ko/Screen/AsyncFlipEnd.md) | [`docs/Screen/AsyncFlipEnd.md`](docs/Screen/AsyncFlipEnd.md) | `Screen('AsyncFlipEnd')` |
+| [`docs-full-ko/Screen/BeginOpenGL.md`](docs-full-ko/Screen/BeginOpenGL.md) | [`docs/Screen/BeginOpenGL.md`](docs/Screen/BeginOpenGL.md) | `Screen('BeginOpenGL')` |
+| [`docs-full-ko/Screen/BlendFunction.md`](docs-full-ko/Screen/BlendFunction.md) | [`docs/Screen/BlendFunction.md`](docs/Screen/BlendFunction.md) | `Screen('BlendFunction')` |
+| [`docs-full-ko/Screen/Close.md`](docs-full-ko/Screen/Close.md) | [`docs/Screen/Close.md`](docs/Screen/Close.md) | `Screen('Close')` |
 | [`docs-full-ko/Screen/CloseAll.md`](docs-full-ko/Screen/CloseAll.md) | [`docs/Screen/CloseAll.md`](docs/Screen/CloseAll.md) | `Screen('CloseAll')` |
-| [`docs-full-ko/Screen/FillRect.md`](docs-full-ko/Screen/FillRect.md) | [`docs/Screen/FillRect.md`](docs/Screen/FillRect.md) | `Screen('FillRect')` |
+| [`docs-full-ko/Screen/CloseMovie.md`](docs-full-ko/Screen/CloseMovie.md) | [`docs/Screen/CloseMovie.md`](docs/Screen/CloseMovie.md) | `Screen('CloseMovie')` |
+| [`docs-full-ko/Screen/CloseVideoCapture.md`](docs-full-ko/Screen/CloseVideoCapture.md) | [`docs/Screen/CloseVideoCapture.md`](docs/Screen/CloseVideoCapture.md) | `Screen('CloseVideoCapture')` |
+| [`docs-full-ko/Screen/ColorRange.md`](docs-full-ko/Screen/ColorRange.md) | [`docs/Screen/ColorRange.md`](docs/Screen/ColorRange.md) | `Screen('ColorRange')` |
+| [`docs-full-ko/Screen/Computer.md`](docs-full-ko/Screen/Computer.md) | [`docs/Screen/Computer.md`](docs/Screen/Computer.md) | `Screen('Computer')` |
 | [`docs-full-ko/Screen/DrawLines.md`](docs-full-ko/Screen/DrawLines.md) | [`docs/Screen/DrawLines.md`](docs/Screen/DrawLines.md) | `Screen('DrawLines')` |
-| [`docs-full-ko/Screen/MakeTexture.md`](docs-full-ko/Screen/MakeTexture.md) | [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` |
 | [`docs-full-ko/Screen/DrawTexture.md`](docs-full-ko/Screen/DrawTexture.md) | [`docs/Screen/DrawTexture.md`](docs/Screen/DrawTexture.md) | `Screen('DrawTexture')` |
+| [`docs-full-ko/Screen/FillRect.md`](docs-full-ko/Screen/FillRect.md) | [`docs/Screen/FillRect.md`](docs/Screen/FillRect.md) | `Screen('FillRect')` |
+| [`docs-full-ko/Screen/Flip.md`](docs-full-ko/Screen/Flip.md) | [`docs/Screen/Flip.md`](docs/Screen/Flip.md) | `Screen('Flip')` |
+| [`docs-full-ko/Screen/MakeTexture.md`](docs-full-ko/Screen/MakeTexture.md) | [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` |
+| [`docs-full-ko/Screen/OpenWindow.md`](docs-full-ko/Screen/OpenWindow.md) | [`docs/Screen/OpenWindow.md`](docs/Screen/OpenWindow.md) | `Screen('OpenWindow')` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |

@@ -1,5 +1,7 @@
 # Screen('ColorRange') — 색상 값 범위와 클램핑 방식 설정
 
+> 📘 원문 번역본: [Screen('ColorRange') — 원문 충실 번역](../../docs-full-ko/Screen/ColorRange.md)
+
 지정한 창과 연결된 오프스크린 창에서 허용하는 색상 최대값(`maximumvalue`), 클램핑 동작, `MakeTexture`의 `double` 입력 처리 방식을 조회하거나 변경합니다.
 
 ## 자주 쓰는 예시

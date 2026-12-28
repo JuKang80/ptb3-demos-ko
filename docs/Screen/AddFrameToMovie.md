@@ -1,5 +1,7 @@
 # Screen('AddFrameToMovie') — 창·텍스처 화면을 동영상 프레임으로 추가
 
+> 📘 원문 번역본: [Screen('AddFrameToMovie') — 원문 충실 번역](../../docs-full-ko/Screen/AddFrameToMovie.md)
+
 온스크린 창, 오프스크린 창 또는 텍스처에서 이미지를 읽어 동영상의 새 비디오 프레임으로 추가합니다.
 
 ## 자주 쓰는 예시

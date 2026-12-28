@@ -1,5 +1,7 @@
 # Screen('AsyncFlipCheckEnd') — 비동기 Flip 완료 여부 즉시 확인
 
+> 📘 원문 번역본: [Screen('AsyncFlipCheckEnd') — 원문 충실 번역](../../docs-full-ko/Screen/AsyncFlipCheckEnd.md)
+
 `Screen('AsyncFlipBegin')`으로 예약한 비동기 `Flip`이 끝났는지 실행을 멈추지 않고(non-blocking) 확인합니다. 완료되었으면 타임스탬프와 진단 정보를 반환합니다.
 
 ## 자주 쓰는 예시
