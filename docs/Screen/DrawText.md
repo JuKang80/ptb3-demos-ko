@@ -1,5 +1,7 @@
 # Screen('DrawText') — 창에 단일 줄 텍스트 그리기
 
+> 📘 원문 번역본: [Screen('DrawText') — 원문 충실 번역](../../docs-full-ko/Screen/DrawText.md)
+
 지정한 창 위치에 문자열(유니코드 포함)을 그립니다. 줄바꿈·가운데 정렬 같은 레이아웃 기능은 없으므로 기본 텍스트 배치에는 `DrawFormattedText`를 사용합니다.
 
 ## 자주 쓰는 예시

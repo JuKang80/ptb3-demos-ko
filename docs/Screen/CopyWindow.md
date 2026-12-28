@@ -1,5 +1,7 @@
 # Screen('CopyWindow') — 창 간 이미지 복사
 
+> 📘 원문 번역본: [Screen('CopyWindow') — 원문 충실 번역](../../docs-full-ko/Screen/CopyWindow.md)
+
 두 창(온스크린 창 또는 오프스크린 창) 사이에서 이미지를 빠르게 복사합니다.
 
 ## 자주 쓰는 예시

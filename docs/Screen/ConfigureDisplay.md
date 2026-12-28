@@ -1,5 +1,7 @@
 # Screen('ConfigureDisplay') — 개별 디스플레이 출력 설정 조회·변경
 
+> 📘 원문 번역본: [Screen('ConfigureDisplay') — 원문 충실 번역](../../docs-full-ko/Screen/ConfigureDisplay.md)
+
 가상 화면 `screenNumber`에 연결된 개별 디스플레이 출력 `outputId`의 밝기, 디더링, 주사율, 스캔아웃 등의 설정을 조회하거나 변경합니다.
 
 ## 자주 쓰는 예시

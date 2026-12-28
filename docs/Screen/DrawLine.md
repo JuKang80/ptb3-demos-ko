@@ -1,5 +1,7 @@
 # Screen('DrawLine') — 두 점을 잇는 직선 하나 그리기
 
+> 📘 원문 번역본: [Screen('DrawLine') — 원문 충실 번역](../../docs-full-ko/Screen/DrawLine.md)
+
 지정한 창에 시작점 `(fromH, fromV)`부터 끝점 `(toH, toV)`까지 직선 하나를 그립니다.
 
 ## 자주 쓰는 예시
