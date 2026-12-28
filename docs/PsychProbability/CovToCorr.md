@@ -1,29 +1,24 @@
-# CovToCorr
+# CovToCorr — 공분산 행렬을 상관 행렬로 변환
 
-- **원문 URL**: https://psychtoolbox.org/docs/CovToCorr
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 공분산 행렬에서 상관 행렬 계산 역할, 공식 소스 경로). 단, 대각 성분이 0이거나 비대칭·비양정치 행렬이 입력될 때의 처리는 원문 미기재(`미확인`).
+공분산 행렬(covariance matrix) `K`로부터 상관 행렬(correlation matrix)을 계산해 반환합니다.
 
-## 개요
-
-`CovToCorr`는 공분산 행렬(covariance matrix) `K`로부터 **상관 행렬(correlation matrix)** `corr`을 계산해 반환하는 함수입니다. (공식 경로: `Psychtoolbox/PsychProbability/CovToCorr.m`)
+## 자주 쓰는 예시
 
 ```matlab
-corr = CovToCorr(K)
+covMatrix = BuildMarkovK(4, 0.8, 2.0);
+corrMatrix = CovToCorr(covMatrix);
 ```
 
-## 입력 인자 및 반환값
+## 인자 한눈에 보기
 
-| 구분 | 이름 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| 입력 | `K` | 공분산 행렬 |
-| 출력 | `corr` | `K`로부터 계산된 상관 행렬 |
+| `K` | 상관 행렬로 변환할 공분산 행렬 | 필수 |
 
-## 원문 미확인 사항
+## 주의할 점
 
-- 대각 성분(분산)이 `0`이거나 음수인 경우, 또는 정사각·대칭 행렬이 아닌 입력에 대한 오류·`NaN` 처리 방식: `미확인`
-- 수치적 반올림으로 대각 성분이 정확히 `1`이 아닐 때의 보정 여부: `미확인`
+- 입력 `K`는 각 변수의 분산과 공분산을 담은 공분산 행렬이어야 합니다.
+- 마르코프 과정의 공분산 행렬을 먼저 생성하려면 `BuildMarkovK`를 사용합니다.
 
-## 관련 함수
-
-- 별도 `See also` 섹션 없음
+---
+<sub>출처: [psychtoolbox.org/docs/CovToCorr](https://psychtoolbox.org/docs/CovToCorr) · 확인: 2026-12-26 · 관련: [BuildMarkovK](BuildMarkovK.md), [FindNeighborCorr](FindNeighborCorr.md)</sub>
