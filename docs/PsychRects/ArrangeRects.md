@@ -1,32 +1,28 @@
-# ArrangeRects
+# ArrangeRects — 여러 사각형을 창 안에 격자로 자동 배치
 
-- **원문 URL**: https://psychtoolbox.org/docs/ArrangeRects
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 반환 형식, 배열 방향 옵션 및 크기 독립성)
+지정한 창 영역 안에 주어진 종횡비의 객체 `n`개가 균형 있게 들어가도록 연속된 `n`개의 사각형 배열을 계산합니다. 반환 행렬의 각 행이 하나의 사각형(`[left, top, right, bottom]`)입니다.
 
-## 개요
-
-`ArrangeRects`는 `windowRect` 크기 영역 안에 `objectRect` 비율을 가진 `n`개의 객체를 시각적으로 균형 있게 배치할 수 있도록 연속된 `n`개의 사각형 배열을 계산하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/ArrangeRects.m`)
+## 자주 쓰는 예시
 
 ```matlab
-cellRects = ArrangeRects(n, objectRect, windowRect, [rightToLeft])
+cardRatioRect = [0, 0, 120, 160];                                 % 카드 종횡비(3:4) 지정
+cellRects = ArrangeRects(6, cardRatioRect, windowRect);           % 6개 셀을 좌→우로 배치
+firstCellRect = cellRects(1, :);                                  % 첫 번째 셀 사각형 추출
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `n` | 입력 | 배치할 객체(셀)의 개수 |
-| `objectRect` | 입력 | 각 객체의 종횡비(비율)를 나타내는 사각형 |
-| `windowRect` | 입력 | 전체 배치가 들어갈 창 영역의 사각형 |
-| `rightToLeft` | 선택 입력 | 0이 아닌 값을 전달하면 셀 순서를 오른쪽에서 왼쪽(히브리어 표기 방향)으로 배치합니다. 생략하거나 0이면 왼쪽에서 오른쪽(영어 표기 방향)으로 배치합니다. |
-| `cellRects` | 반환 | `n`개의 연속된 사각형이 담긴 행렬. 각 행(row)이 하나의 사각형(`[left, top, right, bottom]`)에 해당합니다. |
+| `n` | 배치할 객체(셀)의 개수 | 필수 |
+| `objectRect` | 각 객체의 가로·세로 비율을 나타낼 기준 사각형 | 필수 |
+| `windowRect` | 전체 격자가 들어갈 대상 창 사각형 | 필수 |
+| `rightToLeft` | `0`이 아니면 오른쪽에서 왼쪽 순서로 셀 배치 | `0` (왼쪽에서 오른쪽 순서) |
 
-## 동작 특징
+## 주의할 점
 
-- 배치 결과는 `objectRect`의 **가로·세로 비율(proportions)**에만 의존하며, `objectRect`의 절대 크기나 현재 위치와는 무관합니다.
-- 여러 개의 선택지·시각 탐색 자극·격자형 카드 자극을 온스크린 창 전체에 보기 좋게 나누어 배치할 때 편리합니다.
+- 계산 결과는 `objectRect`의 **가로·세로 비율**에만 의존하며, `objectRect`의 절대 크기나 위치에는 영향을 받지 않습니다.
+- 반환되는 `cellRects`는 `n×4` 행렬이므로 `Screen('FillRect', window, color, cellRects')`처럼 전치(`'`)해 넘겨야 여러 사각형을 한 번에 그릴 수 있습니다.
 
-## 관련 함수
-
-- `CenterRect`, `AlignRect`, `SetRect`
+---
+<sub>출처: [psychtoolbox.org/docs/ArrangeRects](https://psychtoolbox.org/docs/ArrangeRects) · 확인: 2026-12-26 · 관련: [CenterRect](CenterRect.md), [AlignRect](AlignRect.md), [SetRect](SetRect.md)</sub>

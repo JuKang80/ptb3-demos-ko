@@ -1,31 +1,28 @@
-# GrowRect
+# GrowRect — 사각형의 네 변을 지정 픽셀만큼 바깥으로 확장
 
-- **원문 URL**: https://psychtoolbox.org/docs/GrowRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 픽셀 단위 확장·축소 방식, 다중 사각형 입력 및 유효성 미검사 주의사항)
+사각형의 좌우 변을 `horizontalPixels`, 상하 변을 `verticalPixels`만큼 바깥쪽으로 넓힙니다. `M×4` 행렬을 넘기면 여러 사각형을 한 번에 확장할 수 있습니다.
 
-## 개요
-
-`GrowRect`는 사각형의 네 변을 지정한 픽셀 수만큼 바깥쪽으로 넓혀 사각형을 키우는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/GrowRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-r = GrowRect(r, horizontalPixels, verticalPixels)
+stimRect = [100, 100, 300, 200];
+paddedRect = GrowRect(stimRect, 20, 10);             % 좌우 20px, 상하 10px 확장 (너비 +40, 높이 +20)
+shrunkRect = GrowRect(stimRect, -10, -10);           % 음수 전달로 사방 10px 축소
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `r` | 입력 / 반환 | 크기를 조정할 사각형. 여러 사각형을 `M×4` 행렬로 묶어 한 번에 전달할 수 있습니다. |
-| `horizontalPixels` | 입력 | 좌우로 넓힐 픽셀 수(`left`에서 빼고 `right`에 더함) |
-| `verticalPixels` | 입력 | 상하로 넓힐 픽셀 수(`top`에서 빼고 `bottom`에 더함) |
+| `r` | 크기를 바꿀 사각형 (`1×4` 또는 여러 사각형을 쌓은 `M×4` 행렬) | 필수 |
+| `horizontalPixels` | 좌우로 넓힐 픽셀 수 (`left`에서 빼고 `right`에 더함) | 필수 |
+| `verticalPixels` | 상하로 넓힐 픽셀 수 (`top`에서 빼고 `bottom`에 더함) | 필수 |
 
-## 동작 및 주의사항
+## 주의할 점
 
-- `left`와 `top` 좌표에서 각각 `horizontalPixels`, `verticalPixels`를 빼고, `right`와 `bottom` 좌표에 각각 더해 사각형을 확장합니다(즉 전체 너비는 `2 * horizontalPixels`, 전체 높이는 `2 * verticalPixels`만큼 증가).
-- 음수 값을 넣으면 사각형이 축소됩니다. 단, **결과 사각형이 유효한지(`left < right`, `top < bottom`) 검사하지 않으므로** 과도하게 축소하지 않도록 주의해야 합니다.
-- **[역주]** 원문 본문에 `"Mx4 matrix Using"`(마침표 누락) 및 `"a negate number os pixels"`(`"a negative number of pixels"`의 오타) 표기가 포함되어 있습니다. 부호가 반대인 축소 중심 함수로는 `InsetRect`가 있습니다.
+- 양쪽 변에 각각 더해지므로 전체 너비는 `2 * horizontalPixels`, 전체 높이는 `2 * verticalPixels`만큼 늘어납니다.
+- 음수 값을 넣어 축소할 때 결과 사각형이 유효한지(`left < right`, `top < bottom`) 검사하지 않으므로, 과도하게 줄인 뒤에는 `IsEmptyRect`로 확인하는 편이 안전합니다.
+- 축소가 주 목적이라면 부호가 반대인 `InsetRect`를, 배율 확대·축소는 `ScaleRect`를 사용합니다.
 
-## 관련 함수
-
-- `InsetRect`, `ScaleRect`, `IsEmptyRect`
+---
+<sub>출처: [psychtoolbox.org/docs/GrowRect](https://psychtoolbox.org/docs/GrowRect) · 확인: 2026-12-26 · 관련: [InsetRect](InsetRect.md), [ScaleRect](ScaleRect.md), [IsEmptyRect](IsEmptyRect.md)</sub>

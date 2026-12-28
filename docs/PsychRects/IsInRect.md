@@ -1,30 +1,26 @@
-# IsInRect
+# IsInRect — 좌표 (x, y)가 사각형 안에 있는지 판별
 
-- **원문 URL**: https://psychtoolbox.org/docs/IsInRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 점의 사각형 내부 포함 여부 판별)
+지정한 점 `(x, y)`가 사각형 영역 내부에 포함되는지 검사해 안쪽이면 `1`, 바깥이면 `0`을 반환합니다. 마우스 클릭 버튼 판정이나 시선 추적 관심 영역(ROI) 검사에 자주 사용합니다.
 
-## 개요
-
-`IsInRect`는 좌표 `(x, y)`가 지정한 사각형 `rect` 내부에 위치하는지 판별하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/IsInRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-inside = IsInRect(x, y, rect)
+[mouseX, mouseY] = GetMouse(window);
+buttonRect = [400, 300, 600, 380];
+isInside = IsInRect(mouseX, mouseY, buttonRect);     % 커서가 버튼 영역 안에 있으면 1
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `x`, `y` | 입력 | 포함 여부를 확인할 점의 가로·세로 좌표(예: `GetMouse`로 얻은 마우스 커서 좌표나 시선 추적 좌표) |
-| `rect` | 입력 | 기준 영역 사각형(`[left, top, right, bottom]`) |
-| `inside` | 반환 | 점 `(x, y)`가 `rect` 안에 있으면 참(1), 밖에 있으면 거짓(0) |
+| `x`, `y` | 포함 여부를 확인할 점의 가로·세로 픽셀 좌표 | 필수 |
+| `rect` | 기준 영역 사각형 `[left, top, right, bottom]` | 필수 |
 
-## 활용 참고
+## 주의할 점
 
-- 마우스 클릭·터치 반응 실험에서 참가자가 특정 버튼이나 자극 영역을 눌렀는지 검사하거나, 시선 추적 실험에서 응시점이 관심 영역(ROI) 안에 들어왔는지 판정할 때 핵심적으로 사용합니다.
-- **[역주]** 경계선 포함 여부(엄격 부등호 `<` vs 이하 `<=`)의 세부 규칙은 공식 온라인 문서 본문에 별도로 명시되어 있지 않으므로, 경계 픽셀 처리가 민감한 경우에는 설치된 `IsInRect.m` 구현을 확인하는 것이 안전합니다.
+- 사각형 네 변의 경계선 좌표(`x == left` 또는 `right`, `y == top` 또는 `bottom`)도 내부(`1`)로 포함해 판정합니다.
+- 마우스 좌표를 비교할 때는 `GetMouse(window)`처럼 사각형과 같은 창·화면 좌표계에서 좌표를 읽어야 어긋나지 않습니다.
 
-## 관련 함수
-
-- `IsEmptyRect`, `ClipRect`, `GetMouse`
+---
+<sub>출처: [psychtoolbox.org/docs/IsInRect](https://psychtoolbox.org/docs/IsInRect) · 확인: 2026-12-26 · 관련: [IsEmptyRect](IsEmptyRect.md), [ClipRect](ClipRect.md), [GetMouse](../PsychBasic/GetMouse.md)</sub>

@@ -1,33 +1,27 @@
-# OffsetRect
+# OffsetRect — 사각형을 지정한 (x, y)만큼 평행 이동
 
-- **원문 URL**: https://psychtoolbox.org/docs/OffsetRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 단일·다중 이동량 및 다중 사각형 행렬 벡터화 지원)
+사각형을 가로 `x`, 세로 `y` 픽셀만큼 평행 이동한 새 사각형을 반환합니다. 여러 사각형을 한 번에 같은 거리만큼 옮기거나, 한 사각형을 여러 위치로 복제 이동하는 벡터화 연산도 지원합니다.
 
-## 개요
-
-`OffsetRect`는 사각형(`oldRect`)을 지정한 가로 이동량 `x`와 세로 이동량 `y`만큼 평행 이동하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/OffsetRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-newRect = OffsetRect(oldRect, x, y)
+baseRect = [0, 0, 100, 100];
+shiftedRect = OffsetRect(baseRect, 200, 150);        % 오른쪽 200px, 아래쪽 150px 이동
+multiRects = OffsetRect(baseRect, [0; 150; 300], [0; 0; 0]);  % 열 벡터로 3개 위치에 복제 이동
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `oldRect` | 입력 | 이동할 단일 사각형 또는 여러 사각형이 담긴 행렬 |
-| `x` | 입력 | 가로(수평) 이동량(스칼라 또는 `n`개의 이동량을 담은 열 벡터) |
-| `y` | 입력 | 세로(수직) 이동량(스칼라 또는 `n`개의 이동량을 담은 열 벡터) |
-| `newRect` | 반환 | 이동이 적용된 사각형(또는 사각형 행렬) |
+| `oldRect` | 이동할 단일 사각형 또는 여러 사각형이 담긴 행렬 | 필수 |
+| `x` | 가로 이동량 (스칼라 또는 `n×1` 열 벡터) | 필수 |
+| `y` | 세로 이동량 (스칼라 또는 `n×1` 열 벡터) | 필수 |
 
-## 벡터화 동작 모드
+## 주의할 점
 
-`OffsetRect`는 단일 사각형 이동 외에도 두 가지 벡터화 사용 방식을 지원합니다.
+- 하나의 사각형을 `n`개 위치로 복제 이동할 때 `x`와 `y`는 길이가 같은 **열 벡터**(`n×1`)여야 하며, 행 벡터를 넘기면 오류가 발생합니다.
+- 여러 사각형 행렬(`oldRect`)에 스칼라 `(x, y)`를 넘기면 모든 사각형에 동일한 오프셋이 한 번에 적용됩니다.
 
-1. **하나의 사각형을 여러 위치로 복제 이동**: `x`와 `y`에 길이 `n`인 열 벡터(column vector)를 전달하면 `oldRect`의 복사본 `n`개를 각각 대응하는 `(x, y)`만큼 이동해 반환합니다.
-2. **여러 사각형을 동일한 이동량으로 동시 이동**: `oldRect`에 사각형 행렬을 넣고 `x`, `y`에 단일 스칼라 값을 전달하면 모든 사각형에 공통 오프셋을 한 번에 적용합니다.
-
-## 관련 함수
-
-- `CenterRect`, `CenterRectOnPoint`, `CenterRectOnPointd`, `CenterRectArrayOnPoint`, `AdjoinRect`
+---
+<sub>출처: [psychtoolbox.org/docs/OffsetRect](https://psychtoolbox.org/docs/OffsetRect) · 확인: 2026-12-26 · 관련: [CenterRect](CenterRect.md), [CenterRectOnPoint](CenterRectOnPoint.md), [CenterRectOnPointd](CenterRectOnPointd.md), [CenterRectArrayOnPoint](CenterRectArrayOnPoint.md), [AdjoinRect](AdjoinRect.md)</sub>
