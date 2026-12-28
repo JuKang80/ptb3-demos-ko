@@ -1,5 +1,7 @@
 # Screen('AsyncFlipBegin') — 비동기 화면 전환(Flip) 예약
 
+> 📘 원문 번역본: [Screen('AsyncFlipBegin') — 원문 충실 번역](../../docs-full-ko/Screen/AsyncFlipBegin.md)
+
 온스크린 창의 화면 전환(`Flip`)을 예약하고 완료를 기다리지 않고 즉시 제어권을 돌려줍니다. `Flip`이 진행되는 동안 키보드 확인·오디오·I/O 같은 비그래픽 작업을 병행할 수 있습니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('AsyncFlipEnd') — 비동기 Flip 완료 대기 후 결과 받기
 
+> 📘 원문 번역본: [Screen('AsyncFlipEnd') — 원문 충실 번역](../../docs-full-ko/Screen/AsyncFlipEnd.md)
+
 `Screen('AsyncFlipBegin')`으로 예약한 비동기 `Flip`이 끝날 때까지 기다린 뒤 타임스탬프와 진단 정보를 반환합니다.
 
 ## 자주 쓰는 예시

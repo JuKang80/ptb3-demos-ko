@@ -1,5 +1,7 @@
 # Screen('CloseVideoCapture') — 비디오 캡처 장치 닫기
 
+> 📘 원문 번역본: [Screen('CloseVideoCapture') — 원문 충실 번역](../../docs-full-ko/Screen/CloseVideoCapture.md)
+
 `capturePtr`로 지정한 비디오 캡처 장치를 닫고 연결된 모든 리소스를 해제합니다.
 
 ## 자주 쓰는 예시

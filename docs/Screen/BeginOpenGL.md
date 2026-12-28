@@ -1,5 +1,7 @@
 # Screen('BeginOpenGL') — 외부 OpenGL 직접 렌더링 시작
 
+> 📘 원문 번역본: [Screen('BeginOpenGL') — 원문 충실 번역](../../docs-full-ko/Screen/BeginOpenGL.md)
+
 `mogl`, `Eyelink-Toolbox`, 서드파티 MEX 파일 같은 외부 OpenGL 코드가 Psychtoolbox 창에 직접 그릴 수 있도록 렌더링 상태를 전환합니다.
 
 ## 자주 쓰는 예시

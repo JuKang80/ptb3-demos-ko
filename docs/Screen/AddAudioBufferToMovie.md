@@ -1,5 +1,7 @@
 # Screen('AddAudioBufferToMovie') — 동영상에 오디오 샘플 추가
 
+> 📘 원문 번역본: [Screen('AddAudioBufferToMovie') — 원문 충실 번역](../../docs-full-ko/Screen/AddAudioBufferToMovie.md)
+
 오디오 샘플 행렬을 동영상 `moviePtr`의 오디오 트랙에 이어 붙입니다. 전달한 버퍼는 동영상의 사운드 형식으로 변환된 뒤 기존 오디오 샘플 뒤에 추가합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('BlendFunction') — 알파 블렌딩과 색상 쓰기 마스크 설정
 
+> 📘 원문 번역본: [Screen('BlendFunction') — 원문 충실 번역](../../docs-full-ko/Screen/BlendFunction.md)
+
 지정한 창의 알파 블렌딩 모드와 색상 채널별 쓰기 마스크를 조회하거나 변경하고, 이전 설정을 반환합니다.
 
 ## 자주 쓰는 예시
