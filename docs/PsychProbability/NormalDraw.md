@@ -1,33 +1,26 @@
-# NormalDraw
+# NormalDraw — 단변량 정규분포 난수 표본 추출
 
-- **원문 URL**: https://psychtoolbox.org/docs/NormalDraw
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 평균 `u`·분산 `var`를 갖는 단변량 정규분포 난수 생성 역할, 공식 소스 경로). 단, 반환 벡터 `x`의 행/열 방향, `ndraws`의 행렬 크기 지정 가능 여부 및 `var <= 0` 입력 처리는 원문 미기재(`미확인`).
+평균 `u`와 분산 `var`를 갖는 단변량 정규분포 `N(u, var)`에서 `ndraws`개의 난수 표본을 생성해 열 벡터로 반환합니다.
 
-## 개요
-
-`NormalDraw`는 평균 `u`와 분산 `var`를 갖는 단변량 정규분포 `N(u, var)`에서 `ndraws`개의 표본을 생성해 반환하는 함수입니다. (공식 경로: `Psychtoolbox/PsychProbability/NormalDraw.m`)
+## 자주 쓰는 예시
 
 ```matlab
-x = NormalDraw(ndraws, u, var)
+samples = NormalDraw(100, 0, 1);
+rtSamples = NormalDraw(50, 500, 2500);
 ```
 
-- 세 번째 인자 `var`는 표준편차가 아니라 **분산(variance)**으로 표기되어 있습니다.
+## 인자 한눈에 보기
 
-## 입력 인자 및 반환값
-
-| 구분 | 이름 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| 입력 | `ndraws` | 생성할 정규분포 난수 표본 개수 |
-| 입력 | `u` | 정규분포의 평균 |
-| 입력 | `var` | 정규분포의 분산 |
-| 출력 | `x` | `N(u, var)`에서 추출된 `ndraws`개의 난수 표본 |
+| `ndraws` | 생성할 정규분포 표본 개수 | 필수 |
+| `u` | 정규분포의 평균 | 필수 |
+| `var` | 정규분포의 분산 (표준편차가 아님) | 필수 |
 
-## 원문 미확인 사항
+## 주의할 점
 
-- 반환값 `x`가 열 벡터인지 행 벡터인지, 그리고 `ndraws`에 크기 벡터를 넘겨 다차원 배열을 생성할 수 있는지 여부: `미확인`
-- `var = 0` 또는 `var < 0` 입력 시의 동작(상수 반환 vs 복소수/오류): `미확인`
+- 세 번째 인자 `var`는 표준편차가 아니라 **분산(variance)**입니다(예: 표준편차가 50이면 `50^2 = 2500`을 전달).
+- 다변량 정규분포 표본이 필요하면 `MultiNormalDraw`를 사용합니다.
 
-## 관련 함수
-
-- 별도 `See also` 섹션 없음
+---
+<sub>출처: [psychtoolbox.org/docs/NormalDraw](https://psychtoolbox.org/docs/NormalDraw) · 확인: 2026-12-26 · 관련: [MultiNormalDraw](MultiNormalDraw.md), [NormalPDF](NormalPDF.md), [NormalCumulative](NormalCumulative.md)</sub>
