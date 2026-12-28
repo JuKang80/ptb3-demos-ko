@@ -1,29 +1,24 @@
-# RectSize
+# RectSize — 사각형의 너비와 높이를 함께 반환
 
-- **원문 URL**: https://psychtoolbox.org/docs/RectSize
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법 및 너비·높이 반환 동작)
+사각형 `[left, top, right, bottom]`의 가로 너비(`width`)와 세로 높이(`height`)를 두 출력 인자로 한 번에 반환합니다.
 
-## 개요
-
-`RectSize`는 사각형(`rect`)의 가로 너비(`width`)와 세로 높이(`height`)를 함께 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/RectSize.m`)
+## 자주 쓰는 예시
 
 ```matlab
-[width, height] = RectSize(rect)
+[screenWidth, screenHeight] = RectSize(windowRect);
+[stimWidth, stimHeight] = RectSize(stimRect);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `rect` | 입력 | 크기를 구할 사각형(`[left, top, right, bottom]`) |
-| `width` | 반환 | 사각형의 가로 너비 |
-| `height` | 반환 | 사각형의 세로 높이 |
+| `rect` | 크기를 구할 사각형 `[left, top, right, bottom]` | 필수 |
 
-## 활용 참고
+## 주의할 점
 
-- 반환 순서가 `[width, height]`(가로 먼저, 세로 나중)이므로, MATLAB 이미지 행렬의 `[rows, columns]`(세로 먼저, 가로 나중) 순서를 반환하는 `SizeOfRect`와 혼동하지 않도록 주의하세요.
+- 반환 순서가 `[width, height]`(가로 먼저, 세로 나중)이므로 MATLAB 배열 순서 `[rows, columns]`(세로 먼저, 가로 나중)를 반환하는 `SizeOfRect`와 혼동하지 않도록 주의합니다.
+- 너비나 높이 중 하나만 필요하면 `RectWidth` 또는 `RectHeight`를 사용합니다.
 
-## 관련 함수
-
-- `SizeOfRect`, `RectWidth`, `RectHeight`, `RectCenter`
+---
+<sub>출처: [psychtoolbox.org/docs/RectSize](https://psychtoolbox.org/docs/RectSize) · 확인: 2026-12-26 · 관련: [SizeOfRect](SizeOfRect.md), [RectWidth](RectWidth.md), [RectHeight](RectHeight.md), [RectCenter](RectCenter.md)</sub>

@@ -1,30 +1,24 @@
-# RectCenter
+# RectCenter — 사각형의 정수 중심 좌표 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/RectCenter
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 정수 중심 좌표 반환 및 벡터화 지원)
+사각형의 중심에 가장 가까운 정수 좌표 `[x, y]`를 반환합니다. 온스크린 창의 정중앙 좌표를 구할 때 가장 자주 쓰며, 여러 사각형 행렬에 대한 벡터화 입력도 지원합니다.
 
-## 개요
-
-`RectCenter`는 사각형(`rect`)의 중심에 가장 가까운 정수 좌표 `[x, y]`를 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/RectCenter.m`)
+## 자주 쓰는 예시
 
 ```matlab
-[x, y] = RectCenter(rect);
+[centerX, centerY] = RectCenter(windowRect);
+[stimX, stimY] = RectCenter(stimRect);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `rect` | 입력 | 중심을 구할 사각형(또는 사각형 행렬) |
-| `x`, `y` | 반환 | 사각형 중심에 가장 가까운 정수 가로·세로 좌표 |
+| `rect` | 중심을 구할 단일 사각형 `[left, top, right, bottom]` 또는 `4×n`·`n×4` 사각형 행렬 | 필수 |
 
-## 동작 및 참고
+## 주의할 점
 
-- `PsychRects` 색인에 따르면 벡터화(vectorized) 입력을 지원합니다.
-- 온스크린 창을 연 뒤 `[xCenter, yCenter] = RectCenter(windowRect);` 형태로 화면 정중앙 좌표를 구하는 패턴이 PTB-3 실험 스크립트에서 매우 널리 쓰입니다.
-- 정수 반올림 없이 정확한 부동소수점 중심 좌표가 필요하면 `RectCenterd`를 사용합니다.
+- 반드시 `[centerX, centerY]` 두 출력 인자로 받아야 하며, 출력 인자 개수가 2개가 아니면 오류가 발생합니다.
+- 결과를 정수 좌표로 반올림(`round`)하므로 정확한 부동소수점 중심 좌표가 필요하면 `RectCenterd`를 사용합니다.
 
-## 관련 함수
-
-- `RectCenterd`, `CenterRectOnPoint`, `CenterRectOnPointd`, `RectSize`
+---
+<sub>출처: [psychtoolbox.org/docs/RectCenter](https://psychtoolbox.org/docs/RectCenter) · 확인: 2026-12-26 · 관련: [RectCenterd](RectCenterd.md), [CenterRectOnPoint](CenterRectOnPoint.md), [CenterRectOnPointd](CenterRectOnPointd.md), [RectSize](RectSize.md)</sub>

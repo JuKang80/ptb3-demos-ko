@@ -1,30 +1,24 @@
-# RectCenterd
+# RectCenterd — 사각형의 부동소수점 중심 좌표 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/RectCenterd
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 부동소수점 중심 좌표 반환 및 `RectCenter`와의 차이)
+사각형의 중심 좌표 `[x, y]`를 정수 반올림 없이 부동소수점 값 그대로 반환합니다. 서브픽셀 단위의 정밀한 자극 배치가 필요할 때 `CenterRectOnPointd`와 함께 사용합니다.
 
-## 개요
-
-`RectCenterd`는 사각형(`rect`)의 정확한 중심 좌표 `[x, y]`를 정수 반올림 없이 부동소수점 값 그대로 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/RectCenterd.m`)
+## 자주 쓰는 예시
 
 ```matlab
-[x, y] = RectCenterd(rect);
+[centerX, centerY] = RectCenterd(windowRect);
+targetRect = CenterRectOnPointd([0, 0, 100, 100], centerX, centerY);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `rect` | 입력 | 중심을 구할 사각형(또는 사각형 행렬) |
-| `x`, `y` | 반환 | 반올림되지 않은 정확한 사각형 중심 가로·세로 좌표 |
+| `rect` | 중심을 구할 단일 사각형 `[left, top, right, bottom]` 또는 `4×n`·`n×4` 사각형 행렬 | 필수 |
 
-## `RectCenter`와의 차이
+## 주의할 점
 
-- 동작은 `RectCenter`와 동일하지만 결과를 정수 좌표로 반올림하지 않습니다.
-- `PsychRects` 색인에 따르면 벡터화(vectorized) 입력을 지원합니다.
-- `CenterRectOnPointd`와 짝을 이루어 서브픽셀 단위의 정밀한 자극 배치에 사용됩니다.
+- `RectCenter`와 동작은 같지만 반올림을 생략하므로 짝수·홀수 픽셀 경계에서도 정확한 중심을 유지합니다.
+- 반드시 두 출력 인자 `[centerX, centerY]`로 받아야 하며, `4×n` 또는 `n×4` 행렬로 여러 사각형의 중심을 한 번에 계산할 수 있습니다.
 
-## 관련 함수
-
-- `RectCenter`, `CenterRectOnPoint`, `CenterRectOnPointd`
+---
+<sub>출처: [psychtoolbox.org/docs/RectCenterd](https://psychtoolbox.org/docs/RectCenterd) · 확인: 2026-12-26 · 관련: [RectCenter](RectCenter.md), [CenterRectOnPoint](CenterRectOnPoint.md), [CenterRectOnPointd](CenterRectOnPointd.md)</sub>
