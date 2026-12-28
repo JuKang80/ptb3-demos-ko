@@ -1,32 +1,27 @@
-# SetRect
+# SetRect — 네 경계 좌표로 사각형 벡터 생성
 
-- **원문 URL**: https://psychtoolbox.org/docs/SetRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 좌표 순서 및 동등한 MATLAB 벡터 표현)
+왼쪽·위쪽·오른쪽·아래쪽 좌표 네 개를 받아 `[left, top, right, bottom]` 형태의 4요소 행 벡터를 생성합니다. 벡터 리터럴 `[left, top, right, bottom]`과 완전히 동일하며 생성 의도를 코드에서 명확히 드러낼 때 사용합니다.
 
-## 개요
-
-`SetRect`는 지정한 네 경계 좌표(`left`, `top`, `right`, `bottom`)로 Psychtoolbox 사각형 벡터를 생성하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/SetRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-newRect = SetRect(left, top, right, bottom);
+baseRect = SetRect(0, 0, 200, 150);                  % [0, 0, 200, 150]과 동일
+stimRect = SetRect(100, 80, 300, 230);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `left` | 입력 | 왼쪽 경계의 x 좌표 |
-| `top` | 입력 | 위쪽 경계의 y 좌표 |
-| `right` | 입력 | 오른쪽 경계의 x 좌표 |
-| `bottom` | 입력 | 아래쪽 경계의 y 좌표 |
-| `newRect` | 반환 | `[left, top, right, bottom]` 형태의 4요소 행 벡터 |
+| `left` | 왼쪽 경계의 x 좌표 | 필수 |
+| `top` | 위쪽 경계의 y 좌표 | 필수 |
+| `right` | 오른쪽 경계의 x 좌표 | 필수 |
+| `bottom` | 아래쪽 경계의 y 좌표 | 필수 |
 
-## 동작 및 참고
+## 주의할 점
 
-- 내부적으로 `newRect = [left, top, right, bottom];`과 완전히 동일합니다.
-- 사각형 생성 의도를 코드에서 명시적으로 드러내고 싶을 때 `[0, 0, width, height]` 대신 `SetRect(0, 0, width, height)`처럼 사용합니다.
+- 네 좌표 인자를 모두 전달해야 하며 `left < right`·`top < bottom` 조건은 자동 검사하지 않으므로 좌표 순서에 주의합니다.
+- 이미지 행렬 크기에 맞는 사각형을 바로 만들려면 `RectOfMatrix`를 사용합니다.
 
-## 관련 함수
-
-- `RectOfMatrix`, `RectLeft`, `RectTop`, `RectRight`, `RectBottom`
+---
+<sub>출처: [psychtoolbox.org/docs/SetRect](https://psychtoolbox.org/docs/SetRect) · 확인: 2026-12-26 · 관련: [RectOfMatrix](RectOfMatrix.md), [RectLeft](RectLeft.md), [RectTop](RectTop.md), [RectRight](RectRight.md), [RectBottom](RectBottom.md)</sub>

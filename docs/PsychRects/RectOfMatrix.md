@@ -1,29 +1,25 @@
-# RectOfMatrix
+# RectOfMatrix — 이미지 행렬 크기에 맞는 사각형 생성
 
-- **원문 URL**: https://psychtoolbox.org/docs/RectOfMatrix
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 이미지 행렬의 경계 사각형 반환)
+MATLAB 이미지 행렬의 크기를 읽어 `[0, 0, columns, rows]` 형태의 Psychtoolbox 사각형을 반환합니다. `imread`로 불러온 이미지의 원본 경계 사각형을 만들 때 유용합니다.
 
-## 개요
-
-`RectOfMatrix`는 이미지로 표현된 MATLAB 행렬(`mat`)을 입력받아 그 경계를 나타내는 Psychtoolbox 사각형(`rect`)을 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/RectOfMatrix.m`)
+## 자주 쓰는 예시
 
 ```matlab
-rect = RectOfMatrix(mat)
+imageMatrix = imread('stimulus.png');
+imageRect = RectOfMatrix(imageMatrix);               % [0, 0, 너비, 높이]
+centeredRect = CenterRectOnPointd(imageRect, centerX, centerY);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `mat` | 입력 | 크기를 측정할 이미지 행렬 |
-| `rect` | 반환 | 해당 이미지의 경계를 나타내는 Psychtoolbox 사각형(`[0, 0, columns, rows]` 형태) |
+| `mat` | 경계 사각형을 구할 2D 또는 3D(RGB 등) 이미지 행렬 | 필수 |
 
-## 활용 참고
+## 주의할 점
 
-- `imread` 등으로 불러온 이미지 행렬의 크기에 맞는 원본 사각형을 바로 생성할 때 유용하며, 역방향 변환(사각형에서 MATLAB 배열 크기 `[rows, columns]` 추출)은 `SizeOfRect`가 담당합니다.
-- **[역주]** MATLAB 행렬은 `(행, 열) = (높이, 너비)` 순서이지만 Psychtoolbox 사각형은 `[left, top, right, bottom]` 순서이므로, 행·열을 직접 뒤바꾸는 실수를 줄이기 위해 `RectOfMatrix` 사용이 권장됩니다.
+- MATLAB 행렬은 `(행, 열) = (높이, 너비)` 순서이고 사각형은 `[left, top, right, bottom]` 순서이므로 직접 변환하다 축이 뒤바뀌는 실수를 예방합니다.
+- 반대로 사각형에서 MATLAB 배열 크기 `[rows, columns]`를 얻으려면 `SizeOfRect`를 사용합니다.
 
-## 관련 함수
-
-- `SetRect`, `SizeOfRect`, `RectSize`
+---
+<sub>출처: [psychtoolbox.org/docs/RectOfMatrix](https://psychtoolbox.org/docs/RectOfMatrix) · 확인: 2026-12-26 · 관련: [SetRect](SetRect.md), [SizeOfRect](SizeOfRect.md), [RectSize](RectSize.md), [CenterRectOnPointd](CenterRectOnPointd.md)</sub>

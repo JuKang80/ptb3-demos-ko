@@ -1,28 +1,24 @@
-# SizeOfRect
+# SizeOfRect — 사각형에 대응하는 MATLAB 이미지 배열 크기 반환
 
-- **원문 URL**: https://psychtoolbox.org/docs/SizeOfRect
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 사각형에서 MATLAB 이미지 배열 크기 `[rows, columns]` 반환)
+Psychtoolbox 사각형 `[left, top, right, bottom]`의 모든 픽셀을 담을 수 있는 MATLAB 배열 크기 `[rows, columns]`(즉 `[높이, 너비]`)를 1×2 벡터로 반환합니다.
 
-## 개요
-
-`SizeOfRect`는 Psychtoolbox 사각형(`[left, top, right, bottom]`)을 입력받아 해당 영역의 모든 픽셀을 담을 수 있는 최소 MATLAB 배열(이미지) 크기 `[rows, columns]`를 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychRects/SizeOfRect.m`)
+## 자주 쓰는 예시
 
 ```matlab
-s = SizeOfRect(rect);
+imageSize = SizeOfRect(stimRect);                    % [height, width] 반환
+blankImage = zeros(imageSize, 'uint8');              % 사각형 크기의 빈 이미지 할당
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `rect` | 입력 | 대상 사각형(`[left, top, right, bottom]`) |
-| `s` | 반환 | 해당 사각형의 모든 픽셀을 담는 MATLAB 배열의 크기 `[rows, columns]`(즉 `[높이, 너비]`) |
+| `rect` | 배열 크기를 구할 사각형 `[left, top, right, bottom]` | 필수 |
 
-## 주의사항
+## 주의할 점
 
-- `RectSize`는 `[width, height]`(가로, 세로) 순서로 두 출력 인자를 반환하지만, `SizeOfRect`는 MATLAB `size()` 규칙에 맞춰 `[rows, columns]`(세로, 가로) 순서의 벡터를 반환합니다. `zeros(SizeOfRect(rect))`처럼 이미지 행렬을 미리 할당할 때 편리합니다.
+- MATLAB `size()` 규칙에 맞춰 `[rows, columns]`(세로, 가로) 순서의 1×2 벡터를 반환하므로, `[width, height]` 두 출력 인자를 반환하는 `RectSize`와 순서가 반대입니다.
+- 반대로 이미지 행렬에서 Psychtoolbox 사각형을 얻으려면 `RectOfMatrix`를 사용합니다.
 
-## 관련 함수
-
-- `RectOfMatrix`, `RectHeight`, `RectWidth`, `RectSize`
+---
+<sub>출처: [psychtoolbox.org/docs/SizeOfRect](https://psychtoolbox.org/docs/SizeOfRect) · 확인: 2026-12-26 · 관련: [RectOfMatrix](RectOfMatrix.md), [RectSize](RectSize.md), [RectHeight](RectHeight.md), [RectWidth](RectWidth.md)</sub>
