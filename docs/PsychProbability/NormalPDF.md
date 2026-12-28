@@ -1,34 +1,27 @@
-# NormalPDF
+# NormalPDF — 단변량 정규 확률밀도함수(PDF) 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/NormalPDF
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 단변량 정규분포 확률밀도함수 `p(x)` 평가 역할, 공식 소스 경로). 단, `x`가 2차원 이상 행렬일 때 및 `u`·`theVar`가 벡터이거나 `theVar <= 0`일 때의 처리는 원문 미기재(`미확인`).
+평균 `u`와 분산 `theVar`를 갖는 단변량 정규분포의 확률밀도함수 값 `p(x)`를 `x`의 각 원소에 대해 계산합니다.
 
-## 개요
-
-`NormalPDF`는 평균 `u`와 분산 `theVar`를 갖는 **단변량 정규분포의 확률밀도함수(PDF)** 값 `p(x)`를 목록 `x`의 각 원소에 대해 계산해 반환하는 함수입니다. (공식 경로: `Psychtoolbox/PsychProbability/NormalPDF.m`)
+## 자주 쓰는 예시
 
 ```matlab
-prob = NormalPDF(x, u, theVar)
+density = NormalPDF(0, 0, 1);
+densities = NormalPDF(-2:0.5:2, 0, 1);
 ```
 
-- 세 번째 인자 `theVar`는 표준편차가 아니라 **분산(variance)**을 의미하는 이름으로 표기되어 있습니다.
-- **[역주]** 원문은 반환 결과를 `"a list of probabilities"`라고 표현하지만, 연속분포인 정규분포의 `PDF`는 구간 확률이 아니라 확률밀도(probability density) 값입니다(따라서 분산이 작을 경우 `1`을 초과할 수 있습니다).
+## 인자 한눈에 보기
 
-## 입력 인자 및 반환값
-
-| 구분 | 이름 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| 입력 | `x` | 확률밀도를 평가할 값들의 목록(스칼라 또는 벡터) |
-| 입력 | `u` | 단변량 정규분포의 평균 |
-| 입력 | `theVar` | 단변량 정규분포의 분산 |
-| 출력 | `prob` | `x`의 각 원소에 대응하는 정규분포 확률밀도 `p(x)` 목록 |
+| `x` | 확률밀도를 평가할 값 (스칼라 또는 배열) | 필수 |
+| `u` | 정규분포의 평균 | 필수 |
+| `theVar` | 정규분포의 분산 (표준편차가 아님) | 필수 |
 
-## 원문 미확인 사항
+## 주의할 점
 
-- `x`가 2차원 이상 행렬일 때 출력 형태 보존 여부 및 `u`·`theVar`에 벡터 입력 지원 여부: `미확인`
-- `theVar <= 0` 입력 시의 반환값 및 오류 처리: `미확인`
+- 세 번째 인자 `theVar`는 표준편차가 아니라 **분산(variance)**입니다.
+- 반환값은 구간 확률이 아니라 연속분포의 확률밀도(PDF)이므로 분산이 작을 때는 `1`보다 큰 값이 나올 수 있습니다.
+- 누적 확률(CDF)은 `NormalCumulative`, 구간 확률은 `NormalProb`, 다변량 밀도는 `MultiNormalPDF`를 사용합니다.
 
-## 관련 함수
-
-- 별도 `See also` 섹션 없음
+---
+<sub>출처: [psychtoolbox.org/docs/NormalPDF](https://psychtoolbox.org/docs/NormalPDF) · 확인: 2026-12-26 · 관련: [NormalCumulative](NormalCumulative.md), [NormalProb](NormalProb.md), [MultiNormalPDF](MultiNormalPDF.md)</sub>
