@@ -1,5 +1,7 @@
 # Screen('FillOval') — 사각형에 내접하는 타원·원 채우기
 
+> 📘 원문 번역본: [Screen('FillOval') — 원문 충실 번역](../../docs-full-ko/Screen/FillOval.md)
+
 지정한 사각형 영역 `rect`에 내접하는 타원(정사각형이면 원) 내부를 `color`로 채워 그립니다. `rect`를 `4행 × n열` 행렬로 넘기면 여러 타원을 한 번에 빠르게 그립니다.
 
 ## 자주 쓰는 예시
