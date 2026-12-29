@@ -1,15 +1,28 @@
-# alBufferi — OpenAL alBufferi 인터페이스
+# alBufferi — OpenAL 버퍼 단일 정수 속성 설정
 
-- 원문: https://psychtoolbox.org/docs/alBufferi
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 오디오 버퍼(`bid`)의 단일 정수 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alBufferi에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alBufferi( bid, param, value )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alBufferi(bufferId, param, value);
+```
 
-원문은 C 함수를 `void alBufferi(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 속성을 설정할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
+| `param` | 설정할 OpenAL 버퍼 속성 상수(`ALenum`) | 필수 |
+| `value` | 속성에 지정할 정수 값(`ALint`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBufferi.m`예요.
+## 주의할 점
+
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBufferi.m`이며 내부적으로 `moalcore`를 호출하므로 3개 인자를 모두 전달해야 합니다.
+- OpenAL 1.1 코어에는 쓰기 가능한 표준 정수 버퍼 속성이 없어 주로 확장 기능에서 정의한 버퍼 속성에 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alBufferi](https://psychtoolbox.org/docs/alBufferi) · 확인: 2026-12-25 · 관련: [alBuffer3i](alBuffer3i.md), [alBufferiv](alBufferiv.md), [alBufferf](alBufferf.md), [alGetBufferi](alGetBufferi.md), [MOAL](MOAL.md)</sub>

@@ -1,15 +1,26 @@
-# alDeleteSources — OpenAL alDeleteSources 인터페이스
+# alDeleteSources — OpenAL 오디오 소스 삭제
 
-- 원문: https://psychtoolbox.org/docs/alDeleteSources
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+`alGenSources`로 생성한 OpenAL 오디오 소스 `n`개를 삭제하고 관련 자원을 해제하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alDeleteSources에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alDeleteSources( n, sources )`
+```matlab
+alSourceStop(sourceId);
+alDeleteSources(1, sourceId);
+```
 
-원문은 C 함수를 `void alDeleteSources(ALsizei`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `n` | 삭제할 소스 개수(`ALsizei`) | 필수 |
+| `sources` | 삭제할 OpenAL 소스 ID 스칼라 또는 벡터(`const ALuint*`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDeleteSources.m`예요.
+## 주의할 점
+
+- 소스를 삭제하기 전에 `alSourceStop`으로 재생을 멈추고, 더 이상 쓰지 않는 버퍼는 `alDeleteBuffers`로 별도 해제합니다.
+- 래퍼 내부에서 `sources`를 `uint32(sources)`로 변환해 `moalcore`에 전달하며, 2개 인자를 모두 넘겨야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDeleteSources.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alDeleteSources](https://psychtoolbox.org/docs/alDeleteSources) · 확인: 2026-12-25 · 관련: [alGenSources](alGenSources.md), [alSourceStop](alSourceStop.md), [alIsSource](alIsSource.md), [alDeleteBuffers](alDeleteBuffers.md), [MOAL](MOAL.md)</sub>

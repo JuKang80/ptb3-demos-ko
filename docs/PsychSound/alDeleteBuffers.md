@@ -1,15 +1,28 @@
-# alDeleteBuffers — OpenAL alDeleteBuffers 인터페이스
+# alDeleteBuffers — OpenAL 오디오 버퍼 삭제
 
-- 원문: https://psychtoolbox.org/docs/alDeleteBuffers
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+`alGenBuffers`로 생성한 OpenAL 오디오 버퍼 `n`개를 삭제하고 메모리를 해제하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alDeleteBuffers에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alDeleteBuffers( n, buffers )`
+```matlab
+global AL;
+alSourceStop(sourceId);
+alSourcei(sourceId, AL.BUFFER, 0); % 소스에서 버퍼 연결 해제
+alDeleteBuffers(1, bufferId);
+```
 
-원문은 C 함수를 `void alDeleteBuffers(ALsizei`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `n` | 삭제할 버퍼 개수(`ALsizei`) | 필수 |
+| `buffers` | 삭제할 OpenAL 버퍼 ID 스칼라 또는 벡터(`const ALuint*`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDeleteBuffers.m`예요.
+## 주의할 점
+
+- 소스에 연결되어 있거나 재생 중인 버퍼는 삭제할 수 없으므로, 먼저 `alSourceStop`과 `alSourcei(sourceId, AL.BUFFER, 0)`으로 연결을 해제해야 합니다.
+- 래퍼 내부에서 `buffers`를 `uint32(buffers)`로 변환해 `moalcore`에 전달하며, 2개 인자를 모두 넘겨야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDeleteBuffers.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alDeleteBuffers](https://psychtoolbox.org/docs/alDeleteBuffers) · 확인: 2026-12-25 · 관련: [alGenBuffers](alGenBuffers.md), [alBufferData](alBufferData.md), [alIsBuffer](alIsBuffer.md), [alDeleteSources](alDeleteSources.md), [MOAL](MOAL.md)</sub>

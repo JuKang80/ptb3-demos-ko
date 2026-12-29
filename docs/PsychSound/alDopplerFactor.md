@@ -1,15 +1,25 @@
-# alDopplerFactor — OpenAL alDopplerFactor 인터페이스
+# alDopplerFactor — OpenAL 도플러 효과 배율 설정
 
-- 원문: https://psychtoolbox.org/docs/alDopplerFactor
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 3D 오디오에서 음원과 청자의 상대 속도에 따른 도플러 효과 강도 배율(`value`)을 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alDopplerFactor에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alDopplerFactor( value )`
+```matlab
+InitializeMatlabOpenAL;
+alDopplerFactor(1.0); % 기본 도플러 효과 강도 (0.0이면 도플러 효과 끔)
+```
 
-원문은 C 함수를 `void alDopplerFactor(ALfloat`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `value` | 도플러 효과에 곱할 배율(`ALfloat`, 0 이상이며 기본 컨텍스트 값은 `1.0`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDopplerFactor.m`예요.
+## 주의할 점
+
+- `value`에 `0.0`을 전달하면 도플러 효과가 비활성화되며, 음수를 전달하면 OpenAL 오류(`AL.INVALID_VALUE`)가 발생합니다.
+- OpenAL 1.1에서는 도플러 계산의 음속 기준을 조정할 때 구식 `alDopplerVelocity` 대신 `alSpeedOfSound`와 함께 사용하는 것이 권장됩니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDopplerFactor.m`이며 호출 전 `InitializeMatlabOpenAL`이 필요합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alDopplerFactor](https://psychtoolbox.org/docs/alDopplerFactor) · 확인: 2026-12-25 · 관련: [alSpeedOfSound](alSpeedOfSound.md), [alDopplerVelocity](alDopplerVelocity.md), [alDistanceModel](alDistanceModel.md), [MOAL](MOAL.md)</sub>

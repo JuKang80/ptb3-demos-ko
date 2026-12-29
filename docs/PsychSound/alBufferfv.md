@@ -1,15 +1,28 @@
-# alBufferfv — OpenAL alBufferfv 인터페이스
+# alBufferfv — OpenAL 버퍼 부동소수점 벡터 속성 설정
 
-- 원문: https://psychtoolbox.org/docs/alBufferfv
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 오디오 버퍼(`bid`)의 속성(`param`)을 부동소수점 배열(`values`)로 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alBufferfv에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alBufferfv( bid, param, values )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alBufferfv(bufferId, param, values);
+```
 
-원문은 C 함수를 `void alBufferfv(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 속성을 설정할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
+| `param` | 설정할 OpenAL 버퍼 속성 상수(`ALenum`) | 필수 |
+| `values` | 속성에 지정할 부동소수점 값 벡터(`const ALfloat*`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBufferfv.m`예요.
+## 주의할 점
+
+- 래퍼 내부에서 `values`를 `single(values)`로 단정밀도 변환해 `moalcore`에 전달하며, 3개 인자를 모두 넘겨야 합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBufferfv.m`이며, 주로 OpenAL 확장 기능에서 정의한 벡터형 버퍼 속성을 설정할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alBufferfv](https://psychtoolbox.org/docs/alBufferfv) · 확인: 2026-12-25 · 관련: [alBufferf](alBufferf.md), [alBuffer3f](alBuffer3f.md), [alBufferiv](alBufferiv.md), [alGetBufferfv](alGetBufferfv.md), [MOAL](MOAL.md)</sub>

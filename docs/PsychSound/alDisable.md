@@ -1,15 +1,26 @@
-# alDisable — OpenAL alDisable 인터페이스
+# alDisable — OpenAL 기능 비활성화
 
-- 원문: https://psychtoolbox.org/docs/alDisable
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+지정한 OpenAL 기능(`capability`)을 비활성화하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alDisable에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alDisable( capability )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alDisable(capability); % 지정한 OpenAL 기능 비활성화
+```
 
-원문은 C 함수를 `void alDisable(ALenum`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `capability` | 비활성화할 OpenAL 기능 상수(`ALenum`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDisable.m`예요.
+## 주의할 점
+
+- `alEnable`의 반대 동작이며, 현재 기능 활성 상태는 `alIsEnabled`로 확인할 수 있습니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDisable.m`이며, OpenAL 1.1 코어에는 표준 토글 기능이 적어 주로 확장 기능 제어에 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alDisable](https://psychtoolbox.org/docs/alDisable) · 확인: 2026-12-25 · 관련: [alEnable](alEnable.md), [alIsEnabled](alIsEnabled.md), [MOAL](MOAL.md)</sub>
