@@ -1,31 +1,25 @@
-# sca
+# sca — 모든 화면 닫고 디스플레이 상태 복구
 
-- **원문 URL**: https://psychtoolbox.org/docs/sca
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (역할, `Screen('CloseAll')` 외 추가 복구 동작 및 MATLAB GUI 우회 처리)
+열려 있는 모든 Psychtoolbox 온스크린 창을 닫고 마우스 커서와 그래픽 카드 감마 테이블(CLUT)을 원래 상태로 되돌립니다. `Screen('CloseAll')`을 짧게 줄여 호출하면서 디스플레이와 GUI 복구까지 함께 처리합니다.
 
-## 개요
-
-`sca`는 자주 쓰이는 `Screen('CloseAll');` 명령을 짧게 줄여 호출하는 편의 래퍼(wrapper) 함수로, 열려 있는 모든 온스크린 창을 닫고 디스플레이·커서 상태를 정리합니다. (공식 소스 경로: `Psychtoolbox/PsychOneliners/sca.m`)
+## 자주 쓰는 예시
 
 ```matlab
-sca
+Screen('Flip', window);
+WaitSecs(1);
+sca;
 ```
 
-## 수행하는 동작
+## 인자 한눈에 보기
 
-단순히 `Screen('CloseAll')`만 실행하는 것이 아니라 다음 정리 작업도 함께 수행합니다.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(입력 인자 없음)* | 추가 인자 없이 호출해 모든 창을 닫고 커서·CLUT·디스플레이 상태 복구 | — |
 
-- 숨겨져 있던 마우스 커서를 다시 표시(`ShowCursor`에 해당)
-- 실험 중 변경된 그래픽 카드 감마 테이블(CLUT)을 원래 상태로 복원
-- 다중 X-Screen Linux 환경에서 마우스 커서를 `screen 0` 중앙으로 되돌리는 등 저수준 디스플레이 시스템 상태 복구
-- MATLAB 환경에서 해상도 전환 및 전체화면 모드 진입·이탈 시 발생할 수 있는 MATLAB Java GUI 버그에 대한 우회 처리 수행
+## 주의할 점
 
-## 활용 참고
+- 단순 `Screen('CloseAll')` 외에 숨겨진 마우스 커서 표시(`ShowCursor`), 감마 테이블(CLUT) 복원, 다중 X-Screen Linux 커서 위치 초기화, 전체화면 전환 시 MATLAB Java GUI 버그 우회 처리까지 함께 수행합니다.
+- 실험 종료 직전과 `try ... catch` 오류 복구 블록에 넣어 두면, 스크립트가 중간에 중단되어도 전체화면 창에 갇히지 않고 안전하게 바탕화면으로 복귀합니다.
 
-- 실험 종료 직전이나 `try ... catch` 오류 복구 블록에 넣어 두면, 스크립트가 중단되더라도 전체화면 창에 갇히지 않고 안전하게 바탕화면과 커서를 복구할 수 있습니다.
-- **[역주]** `PsychOneliners` 색인 한 줄 요약에는 `"Using this is a good way to make your code obscure."`라는 농담 섞인 주석이 남아 있지만, 실제 공식 데모(`PsychDemos`) 전반에서는 `sca`가 표준 종료 명령으로 널리 사용됩니다.
-
-## 관련 함수
-
-- `Screen('CloseAll')`, `ShowCursor`, `RestoreCluts`
+---
+<sub>출처: [psychtoolbox.org/docs/sca](https://psychtoolbox.org/docs/sca) · 확인: 2026-12-26 · 관련: [CloseAll](../Screen/CloseAll.md), [ShowCursor](../PsychBasic/ShowCursor.md), [OpenWindow](../Screen/OpenWindow.md)</sub>

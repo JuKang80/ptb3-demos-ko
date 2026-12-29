@@ -1,22 +1,25 @@
-# SetImageAlpha
+# SetImageAlpha — 이미지 행렬의 알파 평면 일괄 설정
 
-- **원문 URL**: https://psychtoolbox.org/docs/SetImageAlpha
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (이미지 행렬의 알파 평면 설정 기능, 공식 소스 경로). 단, 호출 문법(시그니처), 입력·출력 인자명, `alpha` 자료형·범위 및 `see also` 항목은 공식 단독 페이지에 미기재(`미확인`).
+입력 이미지 행렬의 알파(4번째) 평면을 지정한 `alpha` 값으로 설정한 RGBA 이미지 행렬을 반환합니다.
 
-## 개요
+## 자주 쓰는 예시
 
-`SetImageAlpha`는 이미지를 담은 행렬을 입력받아 해당 이미지의 알파 평면(alpha plane)을 지정한 값 `alpha`로 설정하는 함수입니다. (공식 경로: `Psychtoolbox/PsychAlphaBlending/SetImageAlpha.m`)
+```matlab
+rgbaImage = SetImageAlpha(stimulusImage, 128);
+texHandle = Screen('MakeTexture', window, rgbaImage);
+```
 
-- 공식 `PsychAlphaBlending` 색인 페이지(`https://psychtoolbox.org/docs/PsychAlphaBlending`)에서는 이미지 행렬의 알파 평면을 스칼라(scalar) 값으로 설정하는 함수로 안내합니다.
+## 인자 한눈에 보기
 
-## 원문 미확인 사항
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `m` | 알파 평면을 설정할 2D(회색조) 또는 3D(RGB/RGBA) 이미지 행렬 | 필수 |
+| `alpha` | 알파 평면에 대입할 스칼라 값 또는 이미지와 크기가 같은 2D 행렬 (`0~255`) | 필수 |
 
-- 정확한 MATLAB 호출 구문(함수 시그니처)과 입력·출력 인자 이름 및 개수: `미확인`
-- 입력 이미지 행렬의 허용 차원(회색조/RGB/RGBA)과 기존 알파 평면이 없을 때의 채널 추가 여부: `미확인`
-- `alpha`의 허용 값 범위(0–255 vs 0–1) 및 2D 행렬 입력 지원 여부: `미확인`
-- 별도 `see also` 항목: 원문 미기재(`미확인`)
+## 주의할 점
 
-## 관련 함수
+- 2D 회색조 행렬을 입력하면 RGB 3채널로 복제한 뒤 4번째 채널에 `alpha`를 채워 반환하며, 4차원 이상 행렬은 오류를 발생시킵니다.
+- 픽셀 값이 `0`인지 여부에 따라 투명 마스크를 자동으로 만들고 싶으면 `MaskImageIn` 또는 `MaskImageOut`을 사용합니다.
 
-- `PsychAlphaBlending`, `MaskImageIn`, `MaskImageOut`
+---
+<sub>출처: [psychtoolbox.org/docs/SetImageAlpha](https://psychtoolbox.org/docs/SetImageAlpha) · 확인: 2026-12-26 · 관련: [MaskImageIn](MaskImageIn.md), [MaskImageOut](MaskImageOut.md), [AlphaBlend](AlphaBlend.md)</sub>

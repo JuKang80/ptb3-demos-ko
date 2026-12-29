@@ -1,31 +1,24 @@
-# QuestMean
+# QuestMean — 사후 PDF 평균으로 QUEST 역치 추정치 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/QuestMean
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 사후 PDF 평균 역치 추정치 반환, 벡터 입력 처리, `See`, 공식 소스 경로). 단, PDF 합이 0이거나 정규화되지 않은 경우의 내부 처리 및 다차원 배열 입력 지원 여부는 원문 미기재(`미확인`).
+QUEST 구조체의 사후 확률밀도함수(posterior PDF) 평균을 계산해 현재 역치 추정치를 반환합니다.
 
-## 개요
-
-`QuestMean`은 QUEST 사후 확률밀도함수(posterior PDF)의 평균(mean)으로 계산한 역치 추정치를 반환하는 함수입니다. (공식 경로: `Psychtoolbox/Quest/QuestMean.m`)
+## 자주 쓰는 예시
 
 ```matlab
-t = QuestMean(q)
+threshold = QuestMean(q);
+thresholdSd = QuestSd(q);
 ```
 
-- 공식 `Quest` 색인 페이지(`https://psychtoolbox.org/docs/Quest`)에서는 Pelli(1987)와 King-Smith et al.(1994)이 권장하는 최종 역치 추정 방식으로 안내합니다.
-- 입력 `q`가 QUEST 구조체 벡터이면, 반환값 `t` 역시 같은 크기의 벡터로 반환됩니다.
+## 인자 한눈에 보기
 
-## 입력 인자 및 반환값
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `q` | 시행 데이터가 반영된 QUEST 구조체 또는 QUEST 구조체 벡터 | 필수 |
 
-| 구분 | 이름 | 필수 여부 | 설명 |
-|---|---|---|---|
-| 입력 | `q` | 필수 | QUEST 구조체 또는 QUEST 구조체 벡터 |
-| 출력 | `t` | - | 사후 PDF의 평균 역치 추정치 (`q`가 벡터이면 같은 크기의 벡터) |
+## 주의할 점
 
-## 원문 미확인 사항
+- Pelli(1987)와 King-Smith et al.(1994)이 권장하는 최종 역치 추정 방식으로, 매 시행 강도는 `QuestQuantile` 또는 `QuestMean`으로 선택하고 실험 종료 후 `QuestMean`과 `QuestSd`로 최종 결과를 산출합니다.
+- 입력 `q`가 QUEST 구조체 벡터이면 반환값 역시 같은 크기의 역치 추정치 벡터로 돌려줍니다.
 
-- `q.updatePdf`가 꺼져 `q.pdf`가 최신 상태가 아닐 때의 동작 및 2차원 이상 구조체 배열 지원 여부: `미확인`
-
-## 관련 함수
-
-- `Quest`, `QuestMode`, `QuestQuantile`, `QuestSd`
+---
+<sub>출처: [psychtoolbox.org/docs/QuestMean](https://psychtoolbox.org/docs/QuestMean) · 확인: 2026-12-26 · 관련: [QuestMode](QuestMode.md), [QuestQuantile](QuestQuantile.md), [QuestSd](QuestSd.md), [QuestCreate](QuestCreate.md)</sub>
