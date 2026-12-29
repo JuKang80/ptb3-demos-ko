@@ -12,11 +12,15 @@ Checks:
 
 from __future__ import annotations
 
+import argparse
+import os
 import pathlib
 import re
 import sys
 
-PTB_ROOT = pathlib.Path("/Users/user/Documents/MATLAB/Psychtoolbox")
+DEFAULT_PTB_ROOT = pathlib.Path(
+    os.environ.get("PTB_ROOT") or "/Users/user/Documents/MATLAB/Psychtoolbox"
+)
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGET_DIRS = ["PsychDemos", "PsychDocumentation", "PsychBasic"]
 README_PATH = REPO_ROOT / "README.md"
@@ -92,16 +96,44 @@ def parse_matlab(path: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
     return exec_lines, pragmas, comments
 
 
-def main() -> int:
-    if not PTB_ROOT.is_dir():
-        print(f"ERROR: Official Psychtoolbox not found at {PTB_ROOT}")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Mechanical verifier for ptb3-demos-ko translations."
+    )
+    parser.add_argument(
+        "--ptb-root",
+        type=pathlib.Path,
+        default=DEFAULT_PTB_ROOT,
+        help="Path to official Psychtoolbox directory (default: $PTB_ROOT or macOS local path).",
+    )
+    parser.add_argument(
+        "--allow-missing-ptb",
+        action="store_true",
+        help=(
+            "When official Psychtoolbox is not installed (e.g. GitHub Actions runner), "
+            "skip upstream executable-line/pragma parity checks and run self-contained checks only."
+        ),
+    )
+    args = parser.parse_args(argv)
+    ptb_root = args.ptb_root
+    has_ptb = ptb_root.is_dir()
+
+    if not has_ptb and not args.allow_missing_ptb:
+        print(f"ERROR: Official Psychtoolbox not found at {ptb_root}")
         return 1
+
+    if not has_ptb:
+        print(
+            f"INFO: Official Psychtoolbox not found at {ptb_root}; "
+            "running self-contained checks (UTF-8, MATLAB parse, README.md listing) "
+            "and skipping upstream executable-line parity."
+        )
 
     readme_text = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
     file_pairs: list[tuple[str, pathlib.Path, pathlib.Path]] = []
     for folder in TARGET_DIRS:
         tran_dir = REPO_ROOT / folder
-        orig_dir = PTB_ROOT / folder
+        orig_dir = ptb_root / folder
         if not tran_dir.is_dir():
             continue
         for tran in sorted(tran_dir.rglob("*.m")):
@@ -116,7 +148,6 @@ def main() -> int:
     warnings = 0
 
     for rel_repo, orig, tran in file_pairs:
-
         raw_bytes = tran.read_bytes()
         try:
             decoded = raw_bytes.decode("utf-8")
@@ -130,27 +161,30 @@ def main() -> int:
             failures += 1
             continue
 
-        if not orig.is_file():
-            print(f"FAIL [{rel_repo}]: original file not found at {orig}")
-            failures += 1
-            continue
-
-        orig_exec, orig_pragmas, _ = parse_matlab(orig)
         tran_exec, tran_pragmas, tran_comments = parse_matlab(tran)
+        orig_exec: list[str] | None = None
 
-        if orig_exec != tran_exec:
-            print(f"FAIL [{rel_repo}]: executable code mismatch (orig={len(orig_exec)}, tran={len(tran_exec)})")
-            for idx, (a, b) in enumerate(zip(orig_exec, tran_exec), start=1):
-                if a != b:
-                    print(f"  first diff at exec line {idx}:\n    orig: {a!r}\n    tran: {b!r}")
-                    break
-            failures += 1
-            continue
+        if has_ptb:
+            if not orig.is_file():
+                print(f"FAIL [{rel_repo}]: original file not found at {orig}")
+                failures += 1
+                continue
 
-        if orig_pragmas != tran_pragmas:
-            print(f"FAIL [{rel_repo}]: MATLAB %#ok pragmas changed ({orig_pragmas} -> {tran_pragmas})")
-            failures += 1
-            continue
+            orig_exec, orig_pragmas, _ = parse_matlab(orig)
+
+            if orig_exec != tran_exec:
+                print(f"FAIL [{rel_repo}]: executable code mismatch (orig={len(orig_exec)}, tran={len(tran_exec)})")
+                for idx, (a, b) in enumerate(zip(orig_exec, tran_exec), start=1):
+                    if a != b:
+                        print(f"  first diff at exec line {idx}:\n    orig: {a!r}\n    tran: {b!r}")
+                        break
+                failures += 1
+                continue
+
+            if orig_pragmas != tran_pragmas:
+                print(f"FAIL [{rel_repo}]: MATLAB %#ok pragmas changed ({orig_pragmas} -> {tran_pragmas})")
+                failures += 1
+                continue
 
         if rel_repo not in readme_text:
             print(f"FAIL [{rel_repo}]: missing from README.md")
@@ -165,9 +199,16 @@ def main() -> int:
             warnings += len(untranslated)
             print(f"WARN [{rel_repo}]: {len(untranslated)} potentially untranslated English comment line(s), e.g. {untranslated[0][:80]!r}")
 
-        print(f"OK   [{rel_repo}]: {len(orig_exec)}/{len(tran_exec)} executable lines identical, pragmas={len(tran_pragmas)}")
+        if orig_exec is not None:
+            print(f"OK   [{rel_repo}]: {len(orig_exec)}/{len(tran_exec)} executable lines identical, pragmas={len(tran_pragmas)}")
+        else:
+            print(
+                f"OK   [{rel_repo}]: UTF-8 valid, {len(tran_exec)} executable line(s) parsed, "
+                f"pragmas={len(tran_pragmas)}, listed in README.md (upstream parity skipped)"
+            )
 
-    print(f"\nSummary: {len(file_pairs)} file(s) checked, {failures} failure(s), {warnings} warning(s).")
+    mode_note = "" if has_ptb else " (self-contained mode; upstream PTB parity skipped)"
+    print(f"\nSummary: {len(file_pairs)} file(s) checked{mode_note}, {failures} failure(s), {warnings} warning(s).")
     return 1 if failures else 0
 
 
