@@ -1,23 +1,29 @@
 # PsychPortAudio('RescheduleStart') — 예약된 시작 시각 바꾸기
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-RescheduleStart
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+`Start`로 미래 시각에 예약해 둔 오디오 장치 `pahandle`이 실제 재생을 시작하기 전에 새 시작 시각 `when`으로 다시 예약합니다. `waitForStart`를 켜면 첫 샘플이 스피커에 닿은 시각 추정치 `startTime`을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-startTime = PsychPortAudio('RescheduleStart', pahandle, when [, waitForStart=0] [, repetitions] [, stopTime]);
+PsychPortAudio('RescheduleStart', pahandle, targetTime);       % 예약 시작 시각을 targetTime으로 변경
+startTime = PsychPortAudio('RescheduleStart', pahandle, 0, 1); % 즉시 시작하고 실제 시작 시각 대기·반환
 ```
 
-이미 시작한 PortAudio 오디오 장치의 요청 시작 시각 `when`을 바꿔요. `Start` 하위 함수로 장치를 시작했지만, `Start`에 준 `when` 시각이 아직 한참 미래라 장치가 실제로 재생을 시작하지 않은 상태에서는, 이 함수로 시작을 다른 `when` 시각으로 다시 예약할 수 있어요. 0을 주면 즉시 시작해요.
+## 인자 한눈에 보기
 
-`pahandle`은 시작할 장치의 핸들이에요. 장치를 시작한다는 것은 출력 장치는 재생을, 캡처 장치는 녹음을, 전이중 장치는 둘 다 시작한다는 뜻이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 시작 시각을 다시 예약할 오디오 장치 핸들 | 필수 |
+| `when` | 새로 요청할 시작 시스템 시각(초; `0`이면 즉시 시작) | 필수 (`0`은 즉시 시작) |
+| `waitForStart` | `0`: 시작만 예약하고 즉시 반환, `1`: 실제 시작할 때까지 대기 후 `startTime` 반환 | `0` |
+| `repetitions` | 새로 적용할 재생 반복 횟수 (`Start`와 동일한 의미) | 기존 `Start` 설정 유지 |
+| `stopTime` | 새로 적용할 자동 종료 시스템 시각 (`Start`와 동일한 의미) | 기존 `Start` 설정 유지 |
 
-- `waitForStart`를 1로 두면 장치가 실제로 시작할 때까지 기다려요. 기본값은 즉시 계속 진행하는 것, 즉 장치 시작만 예약하는 거예요.
-- `when`은 장치가 시작해야 하는 요청 시각이에요. 기본값은 0, 즉 즉시 시작이에요. 0이 아닌 시스템 시간을 주면 PTB가 요청 시각에 장치를 시작하려고 최선을 다하지만, 시작 정확도는 운영체제, 오디오 하드웨어, 시스템 부하에 달려 있어요.
-- `waitForStart`가 0이 아닌 값이면, 즉 PTB가 소리 시작을 기다려야 하면, 선택 반환값 `startTime`에 첫 오디오 샘플이 스피커에 닿은 시각의 추정치, 즉 실제 시작 시각이 담겨요.
-- `when` 값은 항상 재생을 가리켜 재생 시작 시각을 정해요. 전이중 모드에서 캡처 시작 시각은 재생 시작 시각과 관련되지만 같지는 않아요. 순수 캡처 모드(재생 없음)에서는 `when`이 무시되고 캡처는 항상 즉시 시작해요. 여러 타임스탬프의 의미는 `GetStatus` 하위 함수 도움말을 보세요.
-- `repetitions` 파라미터를 주면 재생 반복 횟수를 바꿔요. 생략하면 `PsychPortAudio('Start')` 함수의 `repetitions` 값을 써요. 의미는 `Start` 함수 설명을 보세요.
-- `stopTime`은 `Start` 함수의 `stopTime` 파라미터를 덮어쓰는 선택값이에요. 설명은 그쪽을 보세요.
+## 주의할 점
 
-## 같이 보기
-Open
+- `when`은 항상 재생 시작 시각을 가리키며 시작 정확도는 운영체제·오디오 하드웨어·시스템 부하에 따라 달라집니다.
+- 전이중 모드에서 캡처 시작 시각은 재생 시작 시각과 관련되지만 동일하지 않으며, 순수 캡처 모드에서는 `when`이 무시되고 항상 즉시 녹음을 시작합니다.
+- `RunMode`를 `1`(핫 스탠바이)로 두면 재생 종료 후에도 `RescheduleStart`로 매우 낮은 지연으로 다음 소리를 다시 시작할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-RescheduleStart](https://psychtoolbox.org/docs/PsychPortAudio-RescheduleStart) · 확인: 2026-12-23 · 관련: [Open](PsychPortAudio-Open.md), [Start](PsychPortAudio-Start.md), [RunMode](PsychPortAudio-RunMode.md), [GetStatus](PsychPortAudio-GetStatus.md)</sub>

@@ -1,22 +1,25 @@
 # PsychPortAudio('SetOpMode') — 장치 동작 모드 재정의·조회
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-SetOpMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+열려 있는 오디오 장치 `pahandle`의 기본 동작 모드를 `opModeOverride`로 재정의하고 이전·현재 모드 `oldOpMode`를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-oldOpMode = PsychPortAudio('SetOpMode', pahandle [, opModeOverride]);
+oldOpMode = PsychPortAudio('SetOpMode', pahandle);    % 현재 동작 모드 조회
+PsychPortAudio('SetOpMode', pahandle, 3 + 4);         % 전이중(3)에 실시간 모니터링(+4) 플래그 추가
 ```
 
-열려 있는 오디오 장치 `pahandle`의 기본 동작 모드를 재정의(override)하고, 이전·현재 모드를 반환해요.
+## 인자 한눈에 보기
 
-이 설정이 적용되려면 장치가 열려 있어야 하고 동작이 멈춰 있어야 해요. 멈춰 있지 않으면 강제로 멈춰요. 현재·이전 opMode는 선택 반환값 `oldOpMode`로 반환돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 동작 모드를 변경·조회할 오디오 장치 핸들 | 필수 |
+| `opModeOverride` | 재정의할 새 동작 모드 플래그 (예: 전이중 장치에서 `+4`로 소프트웨어 저지연 모니터링 켜기·끄기) | 현재 값만 조회 (`Open`의 `mode` 초기값 유지) |
 
-`opModeOverride`는 선택적인 새 opMode예요. 장치를 열 때 초기 opMode는 PsychPortAudio('Open', ...)의 `mode` 파라미터로 정해지고, 생략하면 오디오 재생이 기본값이에요.
+## 주의할 점
 
-모드는 일정한 제약 안에서만 바꿀 수 있어요. 장치를 연 뒤에는 재생 모드에서 캡처 모드로, 또는 단방향(simplex)에서 전이중(full-duplex) 모드로 바꿀 수 없어요. 다른 특수 opMode 플래그는 바꿀 수 있어요. 예를 들어 opMode 값에 4를 더하거나 더하지 않는 것으로 전이중 장치의 실시간(소프트웨어 기반) 저지연 모니터링 모드를 켜고 끌 수 있어요.
+- 장치가 열려 있어야 적용되며, 동작 중인 상태에서 호출하면 장치를 강제로 멈춘 뒤 모드를 변경합니다.
+- 장치를 연 뒤에는 재생↔캡처 또는 단방향↔전이중 같은 기본 방향은 바꿀 수 없으며, 열린 상태에서 변경할 수 없는 플래그는 무시됩니다.
 
-장치가 열려 있는 동안 바꿀 수 없는 설정은 이 함수가 무시해요.
-
-## 같이 보기
-Start, Stop, RescheduleStart, Open, Close
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-SetOpMode](https://psychtoolbox.org/docs/PsychPortAudio-SetOpMode) · 확인: 2026-12-23 · 관련: [Open](PsychPortAudio-Open.md), [Close](PsychPortAudio-Close.md), [Start](PsychPortAudio-Start.md), [Stop](PsychPortAudio-Stop.md), [RescheduleStart](PsychPortAudio-RescheduleStart.md)</sub>

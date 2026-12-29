@@ -1,20 +1,27 @@
-# PsychPortAudio('SetLoop') — 재생 구간 제한
+# PsychPortAudio('SetLoop') — 버퍼 재생 구간 제한
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-SetLoop
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+오디오 장치 `pahandle`의 현재 재생 버퍼에서 실제로 재생할 시작·끝 구간을 지정합니다. `pahandle`만 넘기면 재생 구간을 버퍼 전체로 초기화합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychPortAudio('SetLoop', pahandle[, startSample=0][, endSample=max][, UnitIsSeconds=0]);
+PsychPortAudio('SetLoop', pahandle, 0.5, 2.0, 1); % 버퍼의 0.5초~2.0초 구간만 재생
+PsychPortAudio('SetLoop', pahandle);              % 재생 구간을 버퍼 전체로 초기화
 ```
 
-오디오 장치 `pahandle`의 현재 재생 버퍼에서 실제로 재생할 샘플 구간을 제한해요. 장치가 열려 있고 `FillBuffer`로 사운드 버퍼가 만들어져 있어야 이 설정이 적용돼요. 스트리밍이 아닌 `FillBuffer`를 호출할 때마다 이 설정은 초기화돼요.
+## 인자 한눈에 보기
 
-`startSample`은 처음 재생할 샘플로 기본값은 0, 즉 버퍼의 맨 처음이에요. `endSample`은 마지막으로 재생할 샘플로 기본값은 버퍼 끝이에요. 그래서 `pahandle`만 넘기고 호출하면 재생 구간이 버퍼 전체로 초기화돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 재생 구간을 설정할 오디오 장치 핸들 | 필수 |
+| `startSample` | 처음 재생할 위치 (`UnitIsSeconds`에 따라 샘플 또는 초) | `0` (버퍼 처음) |
+| `endSample` | 마지막으로 재생할 위치 (`UnitIsSeconds`에 따라 샘플 또는 초) | `max` (버퍼 끝) |
+| `UnitIsSeconds` | 구간 단위 (`0`: 샘플 단위, `0`이 아닌 값: 초 단위) | `0` |
 
-재생이 진행 중일 때 구간을 바꾸는 것도 가능하긴 하지만, 소리에 끊김이나 잡음이 생길 수 있어 권장하지 않아요.
+## 주의할 점
 
-기본적으로 `startSample`과 `endSample`은 샘플 단위예요. 선택 플래그 `UnitIsSeconds`를 0이 아닌 값으로 설정하면 구간을 초 단위로 해석해요.
+- 장치가 열려 있고 `FillBuffer`로 사운드 버퍼가 채워져 있어야 적용됩니다. 스트리밍이 아닌 일반 `FillBuffer`를 호출할 때마다 구간 설정은 초기화됩니다.
+- 재생 중에도 구간을 바꿀 수 있지만 소리에 끊김이나 잡음이 생길 수 있으므로 정지 상태에서 설정하는 것을 권장합니다.
 
-## 같이 보기
-FillBuffer, Start, Stop, RescheduleStart
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-SetLoop](https://psychtoolbox.org/docs/PsychPortAudio-SetLoop) · 확인: 2026-12-23 · 관련: [FillBuffer](PsychPortAudio-FillBuffer.md), [Start](PsychPortAudio-Start.md), [Stop](PsychPortAudio-Stop.md), [RescheduleStart](PsychPortAudio-RescheduleStart.md)</sub>
