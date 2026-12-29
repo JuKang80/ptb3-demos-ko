@@ -1,5 +1,7 @@
 # Screen('Preference') — 전역 환경설정 조회 및 변경
 
+> 📘 원문 번역본: [Screen('Preference') — 원문 충실 번역](../../docs-full-ko/Screen/Preference.md)
+
 Psychtoolbox의 전역 환경설정(preference)을 조회하거나 새 값으로 변경하고, 이전 설정값 `oldPreferenceValue`를 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('NominalFrameRate') — 명목 주사율(Hz) 조회 및 전환
 
+> 📘 원문 번역본: [Screen('NominalFrameRate') — 원문 충실 번역](../../docs-full-ko/Screen/NominalFrameRate.md)
+
 비디오 드라이버가 보고하는 명목(nominal) 비디오 주사율(Hz)을 조회하거나, GNU/Linux X11 환경에서 목표 주사율로 전환을 시도합니다. `Screen('FrameRate')`는 이 명령의 별칭입니다.
 
 ## 자주 쓰는 예시

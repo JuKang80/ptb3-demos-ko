@@ -1,5 +1,7 @@
 # Screen('OpenMovie') — 동영상 파일 열기
 
+> 📘 원문 번역본: [Screen('OpenMovie') — 원문 충실 번역](../../docs-full-ko/Screen/OpenMovie.md)
+
 온스크린 창 `windowPtr`에서 재생할 멀티미디어 파일을 GStreamer로 열고 동영상 핸들 `moviePtr`과 길이·프레임률·해상도·HDR 메타데이터를 반환합니다.
 
 ## 자주 쓰는 예시
