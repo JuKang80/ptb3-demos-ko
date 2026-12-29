@@ -1,5 +1,7 @@
 # Screen('WaitBlanking') — 모니터 화면 갱신 주기 대기 (구버전 호환용)
 
+> 📘 원문 번역본: [Screen('WaitBlanking') — 원문 충실 번역](../../docs-full-ko/Screen/WaitBlanking.md)
+
 지정한 온스크린 창 `windowPtr`에서 모니터 화면 갱신 주기(`waitFrames`)만큼 실행을 멈추고 대기한 뒤, 직전 대기 이후 경과한 프레임 수 `framesSinceLastWait`를 반환합니다.
 
 ## 자주 쓰는 예시

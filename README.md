@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **94개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **106개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -331,6 +331,18 @@
 | [`docs-full-ko/Screen/TextModes.md`](docs-full-ko/Screen/TextModes.md) | [`docs/Screen/TextModes.md`](docs/Screen/TextModes.md) | `Screen('TextModes')` |
 | [`docs-full-ko/Screen/TextSize.md`](docs-full-ko/Screen/TextSize.md) | [`docs/Screen/TextSize.md`](docs/Screen/TextSize.md) | `Screen('TextSize')` |
 | [`docs-full-ko/Screen/TextStyle.md`](docs-full-ko/Screen/TextStyle.md) | [`docs/Screen/TextStyle.md`](docs/Screen/TextStyle.md) | `Screen('TextStyle')` |
+| [`docs-full-ko/Screen/TextTransform.md`](docs-full-ko/Screen/TextTransform.md) | [`docs/Screen/TextTransform.md`](docs/Screen/TextTransform.md) | `Screen('TextTransform')` |
+| [`docs-full-ko/Screen/TransformTexture.md`](docs-full-ko/Screen/TransformTexture.md) | [`docs/Screen/TransformTexture.md`](docs/Screen/TransformTexture.md) | `Screen('TransformTexture')` |
+| [`docs-full-ko/Screen/Version.md`](docs-full-ko/Screen/Version.md) | [`docs/Screen/Version.md`](docs/Screen/Version.md) | `Screen('Version')` |
+| [`docs-full-ko/Screen/VideoCaptureDevices.md`](docs-full-ko/Screen/VideoCaptureDevices.md) | [`docs/Screen/VideoCaptureDevices.md`](docs/Screen/VideoCaptureDevices.md) | `Screen('VideoCaptureDevices')` |
+| [`docs-full-ko/Screen/WaitBlanking.md`](docs-full-ko/Screen/WaitBlanking.md) | [`docs/Screen/WaitBlanking.md`](docs/Screen/WaitBlanking.md) | `Screen('WaitBlanking')` |
+| [`docs-full-ko/Screen/WaitUntilAsyncFlipCertain.md`](docs-full-ko/Screen/WaitUntilAsyncFlipCertain.md) | [`docs/Screen/WaitUntilAsyncFlipCertain.md`](docs/Screen/WaitUntilAsyncFlipCertain.md) | `Screen('WaitUntilAsyncFlipCertain')` |
+| [`docs-full-ko/Screen/WindowKind.md`](docs-full-ko/Screen/WindowKind.md) | [`docs/Screen/WindowKind.md`](docs/Screen/WindowKind.md) | `Screen('WindowKind')` |
+| [`docs-full-ko/Screen/WindowScreenNumber.md`](docs-full-ko/Screen/WindowScreenNumber.md) | [`docs/Screen/WindowScreenNumber.md`](docs/Screen/WindowScreenNumber.md) | `Screen('WindowScreenNumber')` |
+| [`docs-full-ko/Screen/WindowSize.md`](docs-full-ko/Screen/WindowSize.md) | [`docs/Screen/WindowSize.md`](docs/Screen/WindowSize.md) | `Screen('WindowSize')` |
+| [`docs-full-ko/Screen/Windows.md`](docs-full-ko/Screen/Windows.md) | [`docs/Screen/Windows.md`](docs/Screen/Windows.md) | `Screen('Windows')` |
+| [`docs-full-ko/Screen/glLoadIdentity.md`](docs-full-ko/Screen/glLoadIdentity.md) | [`docs/Screen/glLoadIdentity.md`](docs/Screen/glLoadIdentity.md) | `Screen('glLoadIdentity')` |
+| [`docs-full-ko/Screen/glPoint.md`](docs-full-ko/Screen/glPoint.md) | [`docs/Screen/glPoint.md`](docs/Screen/glPoint.md) | `Screen('glPoint')` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |

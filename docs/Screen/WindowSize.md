@@ -1,5 +1,7 @@
 # Screen('WindowSize') — 창 또는 화면의 픽셀 크기 조회
 
+> 📘 원문 번역본: [Screen('WindowSize') — 원문 충실 번역](../../docs-full-ko/Screen/WindowSize.md)
+
 지정한 창 핸들 또는 화면 번호의 너비 `width`와 높이 `height`를 픽셀(pixel) 단위로 반환합니다.
 
 ## 자주 쓰는 예시

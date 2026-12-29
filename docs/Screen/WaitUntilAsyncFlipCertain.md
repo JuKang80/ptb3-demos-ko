@@ -1,5 +1,7 @@
 # Screen('WaitUntilAsyncFlipCertain') — 비동기 Flip 실행 확정 시점 대기
 
+> 📘 원문 번역본: [Screen('WaitUntilAsyncFlipCertain') — 원문 충실 번역](../../docs-full-ko/Screen/WaitUntilAsyncFlipCertain.md)
+
 앞서 `Screen('AsyncFlipBegin')`으로 예약한 비동기 `Flip`이 다음 수직 귀선(vertical retrace)에서 지연 없이 실행될 것이 확정되거나 이미 완료될 때까지 대기하고, 예상·완료 시각과 확정 감지 시각을 반환합니다.
 
 ## 자주 쓰는 예시

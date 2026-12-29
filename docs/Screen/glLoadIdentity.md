@@ -1,5 +1,7 @@
 # Screen('glLoadIdentity') — OpenGL 변환 행렬을 단위 행렬로 초기화
 
+> 📘 원문 번역본: [Screen('glLoadIdentity') — 원문 충실 번역](../../docs-full-ko/Screen/glLoadIdentity.md)
+
 지정한 창 `windowPtr`의 현재 OpenGL 행렬에 누적된 변환을 지우고 기본 단위 행렬(identity matrix) 상태로 초기화합니다.
 
 ## 자주 쓰는 예시

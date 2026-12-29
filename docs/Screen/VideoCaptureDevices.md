@@ -1,5 +1,7 @@
 # Screen('VideoCaptureDevices') — 비디오 캡처 장치 목록 조회
 
+> 📘 원문 번역본: [Screen('VideoCaptureDevices') — 원문 충실 번역](../../docs-full-ko/Screen/VideoCaptureDevices.md)
+
 지정한 비디오 캡처 엔진(또는 시스템 기본 엔진)에서 사용할 수 있는 모든 비디오 캡처 장치를 구조체 배열 `devices`로 반환합니다.
 
 ## 자주 쓰는 예시

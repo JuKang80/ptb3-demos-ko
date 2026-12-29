@@ -1,5 +1,7 @@
 # Screen('Windows') — 열려 있는 모든 창 핸들 목록 조회
 
+> 📘 원문 번역본: [Screen('Windows') — 원문 충실 번역](../../docs-full-ko/Screen/Windows.md)
+
 현재 열려 있는 모든 온스크린 창과 오프스크린 창의 핸들 벡터 `windowPtrs`를 반환합니다.
 
 ## 자주 쓰는 예시

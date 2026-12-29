@@ -1,5 +1,7 @@
 # Screen('Version') — Screen 버전 정보 구조체 조회
 
+> 📘 원문 번역본: [Screen('Version') — 원문 충실 번역](../../docs-full-ko/Screen/Version.md)
+
 현재 설치된 `Screen`의 버전 정보를 MATLAB 구조체(`struct`)로 반환합니다.
 
 ## 자주 쓰는 예시
