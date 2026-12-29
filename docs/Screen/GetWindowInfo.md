@@ -1,5 +1,7 @@
 # Screen('GetWindowInfo') — 창 상태·타이밍·GPU 정보 조회
 
+> 📘 원문 번역본: [Screen('GetWindowInfo') — 원문 충실 번역](../../docs-full-ko/Screen/GetWindowInfo.md)
+
 온스크린 창 `windowPtr`의 내부 상태, `Flip`·수직 귀선 타이밍, OpenGL·GPU 사양, VRR 설정을 담은 구조체나 단일 상태 값을 반환합니다.
 
 ## 자주 쓰는 예시

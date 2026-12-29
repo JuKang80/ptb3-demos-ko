@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **46개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **58개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -281,6 +281,18 @@
 | [`docs-full-ko/Screen/GetCapturedImage.md`](docs-full-ko/Screen/GetCapturedImage.md) | [`docs/Screen/GetCapturedImage.md`](docs/Screen/GetCapturedImage.md) | `Screen('GetCapturedImage')` |
 | [`docs-full-ko/Screen/GetFlipInfo.md`](docs-full-ko/Screen/GetFlipInfo.md) | [`docs/Screen/GetFlipInfo.md`](docs/Screen/GetFlipInfo.md) | `Screen('GetFlipInfo')` |
 | [`docs-full-ko/Screen/GetFlipInterval.md`](docs-full-ko/Screen/GetFlipInterval.md) | [`docs/Screen/GetFlipInterval.md`](docs/Screen/GetFlipInterval.md) | `Screen('GetFlipInterval')` |
+| [`docs-full-ko/Screen/GetImage.md`](docs-full-ko/Screen/GetImage.md) | [`docs/Screen/GetImage.md`](docs/Screen/GetImage.md) | `Screen('GetImage')` |
+| [`docs-full-ko/Screen/GetMouseHelper.md`](docs-full-ko/Screen/GetMouseHelper.md) | [`docs/Screen/GetMouseHelper.md`](docs/Screen/GetMouseHelper.md) | `Screen('GetMouseHelper')` |
+| [`docs-full-ko/Screen/GetMovieImage.md`](docs-full-ko/Screen/GetMovieImage.md) | [`docs/Screen/GetMovieImage.md`](docs/Screen/GetMovieImage.md) | `Screen('GetMovieImage')` |
+| [`docs-full-ko/Screen/GetMovieTimeIndex.md`](docs-full-ko/Screen/GetMovieTimeIndex.md) | [`docs/Screen/GetMovieTimeIndex.md`](docs/Screen/GetMovieTimeIndex.md) | `Screen('GetMovieTimeIndex')` |
+| [`docs-full-ko/Screen/GetOpenGLDrawMode.md`](docs-full-ko/Screen/GetOpenGLDrawMode.md) | [`docs/Screen/GetOpenGLDrawMode.md`](docs/Screen/GetOpenGLDrawMode.md) | `Screen('GetOpenGLDrawMode')` |
+| [`docs-full-ko/Screen/GetOpenGLTexture.md`](docs-full-ko/Screen/GetOpenGLTexture.md) | [`docs/Screen/GetOpenGLTexture.md`](docs/Screen/GetOpenGLTexture.md) | `Screen('GetOpenGLTexture')` |
+| [`docs-full-ko/Screen/GetWindowInfo.md`](docs-full-ko/Screen/GetWindowInfo.md) | [`docs/Screen/GetWindowInfo.md`](docs/Screen/GetWindowInfo.md) | `Screen('GetWindowInfo')` |
+| [`docs-full-ko/Screen/GlobalRect.md`](docs-full-ko/Screen/GlobalRect.md) | [`docs/Screen/GlobalRect.md`](docs/Screen/GlobalRect.md) | `Screen('GlobalRect')` |
+| [`docs-full-ko/Screen/HideCursorHelper.md`](docs-full-ko/Screen/HideCursorHelper.md) | [`docs/Screen/HideCursorHelper.md`](docs/Screen/HideCursorHelper.md) | `Screen('HideCursorHelper')` |
+| [`docs-full-ko/Screen/HookFunction.md`](docs-full-ko/Screen/HookFunction.md) | [`docs/Screen/HookFunction.md`](docs/Screen/HookFunction.md) | `Screen('HookFunction')` |
+| [`docs-full-ko/Screen/IsOffscreen.md`](docs-full-ko/Screen/IsOffscreen.md) | [`docs/Screen/IsOffscreen.md`](docs/Screen/IsOffscreen.md) | `Screen('IsOffscreen')` |
+| [`docs-full-ko/Screen/LoadCLUT.md`](docs-full-ko/Screen/LoadCLUT.md) | [`docs/Screen/LoadCLUT.md`](docs/Screen/LoadCLUT.md) | `Screen('LoadCLUT')` |
 | [`docs-full-ko/Screen/MakeTexture.md`](docs-full-ko/Screen/MakeTexture.md) | [`docs/Screen/MakeTexture.md`](docs/Screen/MakeTexture.md) | `Screen('MakeTexture')` |
 | [`docs-full-ko/Screen/OpenWindow.md`](docs-full-ko/Screen/OpenWindow.md) | [`docs/Screen/OpenWindow.md`](docs/Screen/OpenWindow.md) | `Screen('OpenWindow')` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |

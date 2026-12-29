@@ -1,5 +1,7 @@
 # Screen('LoadCLUT') — 하드웨어 CLUT 감마 테이블 로드 (구형 호환용)
 
+> 📘 원문 번역본: [Screen('LoadCLUT') — 원문 충실 번역](../../docs-full-ko/Screen/LoadCLUT.md)
+
 지정한 화면의 하드웨어 감마 테이블(CLUT)을 로드하거나 현재 CLUT을 조회합니다. 구형 OS-9·Windows 코드 호환용 래퍼이므로 새 코드에서는 `Screen('LoadNormalizedGammaTable')`을 사용합니다.
 
 ## 자주 쓰는 예시

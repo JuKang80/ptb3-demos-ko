@@ -1,5 +1,7 @@
 # Screen('GetOpenGLDrawMode') — 현재 OpenGL 렌더링 모드 조회
 
+> 📘 원문 번역본: [Screen('GetOpenGLDrawMode') — 원문 충실 번역](../../docs-full-ko/Screen/GetOpenGLDrawMode.md)
+
 현재 그리기가 활성화된 대상 창 핸들과 일반 2D `Screen` 그리기 상태인지 직접 OpenGL 렌더링 상태인지 반환합니다.
 
 ## 자주 쓰는 예시

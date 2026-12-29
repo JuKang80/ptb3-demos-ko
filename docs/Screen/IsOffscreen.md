@@ -1,5 +1,7 @@
 # Screen('IsOffscreen') — 오프스크린 창 여부 판별
 
+> 📘 원문 번역본: [Screen('IsOffscreen') — 원문 충실 번역](../../docs-full-ko/Screen/IsOffscreen.md)
+
 지정한 창 핸들 `windowPtr`가 오프스크린 창인지 확인해 `1`(예) 또는 `0`(아니오)을 반환합니다.
 
 ## 자주 쓰는 예시

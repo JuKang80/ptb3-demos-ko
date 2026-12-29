@@ -1,5 +1,7 @@
 # Screen('GetMouseHelper') — GetMouse 내부 마우스 상태 조회 보조 함수
 
+> 📘 원문 번역본: [Screen('GetMouseHelper') — 원문 충실 번역](../../docs-full-ko/Screen/GetMouseHelper.md)
+
 `GetMouse`가 내부적으로 호출하는 저수준 보조 명령으로, 커서 위치·버튼 상태·창 키보드 포커스·다축 장치(valuator) 값을 반환합니다. 일반 실험 스크립트에서는 직접 호출하지 않고 `GetMouse`를 사용합니다.
 
 ## 자주 쓰는 예시
