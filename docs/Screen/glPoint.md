@@ -1,5 +1,7 @@
 # Screen('glPoint') — 지정 위치에 단일 점 그리기
 
+> 📘 원문 번역본: [Screen('glPoint') — 원문 충실 번역](../../docs-full-ko/Screen/glPoint.md)
+
 지정한 창 `windowPtr`의 `(x, y)` 위치에 `color` 색상과 선택 지름 `size`를 갖는 점 하나를 그립니다.
 
 ## 자주 쓰는 예시

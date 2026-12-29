@@ -1,5 +1,7 @@
 # Screen('WindowScreenNumber') — 창이 표시되는 화면 번호 조회
 
+> 📘 원문 번역본: [Screen('WindowScreenNumber') — 원문 충실 번역](../../docs-full-ko/Screen/WindowScreenNumber.md)
+
 지정한 창 `windowPtr`가 표시되는 디스플레이의 화면 번호 `screenNumber`를 반환하며, 오프스크린 창이면 `-1`을 반환합니다.
 
 ## 자주 쓰는 예시

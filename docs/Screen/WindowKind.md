@@ -1,5 +1,7 @@
 # Screen('WindowKind') — 창 핸들의 종류 코드 판별
 
+> 📘 원문 번역본: [Screen('WindowKind') — 원문 충실 번역](../../docs-full-ko/Screen/WindowKind.md)
+
 지정한 창 핸들(또는 창 핸들 배열) `windowPtr`가 온스크린 창인지, 오프스크린 창·텍스처인지, 유효하지 않은 핸들인지 정수 코드 `kind`로 판별해 반환합니다.
 
 ## 자주 쓰는 예시

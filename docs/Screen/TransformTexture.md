@@ -1,5 +1,7 @@
 # Screen('TransformTexture') — 텍스처 영상 처리 변환 적용
 
+> 📘 원문 번역본: [Screen('TransformTexture') — 원문 충실 번역](../../docs-full-ko/Screen/TransformTexture.md)
+
 입력 텍스처 `sourceTexture`에 `transformProxyPtr`로 정의한 영상 처리 연산을 적용해 결과를 텍스처에 저장하고, 처리된 텍스처 핸들 `transtexid`를 반환합니다.
 
 ## 자주 쓰는 예시

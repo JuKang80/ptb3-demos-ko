@@ -1,5 +1,7 @@
 # Screen('TextTransform') — 텍스트 2D 아핀 변환 행렬 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextTransform') — 원문 충실 번역](../../docs-full-ko/Screen/TextTransform.md)
+
 지정한 창 `windowPtr`에 그려지는 텍스트에 적용할 `2×3` 2D 아핀 변환(affine transformation) 행렬을 조회하거나 설정하고, 이전 행렬 `oldMatrix`를 반환합니다.
 
 ## 자주 쓰는 예시
