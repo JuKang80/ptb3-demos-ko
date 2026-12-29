@@ -1,9 +1,25 @@
-# OpenAL — PsychSound 기반 오디오 라이브러리(언급 기준)
+# OpenAL — PsychSound 기반 크로스플랫폼 3D 오디오 라이브러리
 
-- 원문: https://psychtoolbox.org/docs/PsychSound (PsychSound 개요 설명 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (개요 설명 재구성)
+`PsychPortAudio`와 함께 `PsychSound`를 구성하는 무료 크로스플랫폼 오디오 라이브러리입니다. 3D 공간화 사운드, 다채널 출력, 스트리밍, 오디오 캡처, 에코·리버브·감쇠·도플러 같은 음향 특수 효과를 지원합니다.
 
-PsychSound는 OpenAL과 PsychPortAudio를 기반으로 해요. OpenAL은 무료(자유 소프트웨어) 크로스플랫폼 오디오 라이브러리로, 3D 공간화 소리, 다채널 지원, 스트리밍, 오디오 캡처, 에코·리버브·감쇠·도플러 같은 특수 효과를 제공한다고 개요는 설명해요. Matlab에서 OpenAL 명령을 직접 호출하는 통로는 MOAL(Matlab OpenAL toolbox)이에요.
+## 자주 쓰는 예시
 
-[역주] 개요 원문은 immediatels, Lot's 같은 오타를 포함해요. OpenAL 자체의 함수별 설명은 이 개요에 없어 미확인이에요.
+```matlab
+% MATLAB에서 OpenAL 함수를 호출하기 전 MOAL 초기화
+InitializeMatlabOpenAL;
+moaldemo;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(함수 아님)* | 오디오 라이브러리 명칭이며 MATLAB에서는 `MOAL` 래퍼를 통해 개별 `al*`·`alc*` 함수를 호출 | — |
+
+## 주의할 점
+
+- MATLAB에서 OpenAL 명령을 직접 호출하려면 `MOAL` 툴박스를 사용해야 하며, 호출 전 `InitializeMatlabOpenAL`을 먼저 실행해야 합니다.
+- 개별 OpenAL 함수 사용법은 `docs/PsychSound/`의 `al*`·`alc*` 문서와 `MOAL` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychSound](https://psychtoolbox.org/docs/PsychSound) (OpenAL 단독 404) · 확인: 2026-12-26 · 관련: [PsychSound](PsychSound.md), [MOAL](MOAL.md), [InitializeMatlabOpenAL](InitializeMatlabOpenAL.md), [OpenAL-Soft](OpenAL-Soft.md)</sub>

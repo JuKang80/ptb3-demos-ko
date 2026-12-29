@@ -1,28 +1,26 @@
-# PsychPortAudio('GetDevices') — 사용 가능한 오디오 장치 목록
+# PsychPortAudio('GetDevices') — 사용 가능한 오디오 장치 목록 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-GetDevices
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+시스템에서 사용 가능한 PortAudio 오디오 장치 정보를 구조체 배열 `devices`로 반환합니다. 특정 오디오 API 종류나 장치 인덱스만 골라 조회할 수도 있습니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-devices = PsychPortAudio('GetDevices' [, devicetype] [, deviceIndex]);
+devices = PsychPortAudio('GetDevices');           % 사용 가능한 모든 오디오 장치 조회
+wasapiDevices = PsychPortAudio('GetDevices', 13); % Windows WASAPI 장치만 조회
+deviceInfo = PsychPortAudio('GetDevices', [], 2); % 장치 인덱스 2의 정보 구조체만 조회
 ```
 
-사용 가능한 PortAudio 장치마다 구조체 하나씩 담은 구조체 배열 `devices`를 반환해요. 선택 파라미터 `deviceIndex`를 주고 `devicetype`을 []로 두면, 인덱스가 `deviceIndex`인 장치 정보 구조체 하나만 반환해요.
+## 인자 한눈에 보기
 
-각 구조체에는 해당 PortAudio 장치 정보가 들어 있어요. 선택 파라미터 `devicetype`으로 특정 클래스의 장치만 열거할 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `devicetype` | 열거할 오디오 서브시스템 코드 (`1`: DirectSound, `2`: MME, `5`: macOS CoreAudio, `7`: Linux OSS, `8`: Linux ALSA, `11`: WDMKS, `12`: Linux JACK, `13`: WASAPI, `16`: Linux PulseAudio) | 모든 장치 열거 |
+| `deviceIndex` | 정보를 조회할 단일 장치 인덱스 (`devicetype`은 `[]`로 지정) | 조건에 맞는 모든 장치 반환 |
 
-- 1 = Windows/DirectSound
-- 2 = Windows/MME
-- 11 = Windows/WDMKS
-- 13 = Windows/WASAPI
-- 8 = Linux/ALSA
-- 7 = Linux/OSS
-- 12 = Linux/JACK
-- 16 = Linux/PulseAudio
-- 5 = macOS/CoreAudio
+## 주의할 점
 
-macOS에서는 보통 일급 오디오 서브시스템인 CoreAudio API 장치만 보여요. Linux에서는 ALSA, JACK, PulseAudio, OSS 중 고를 수 있어요. ALSA나 JACK은 매우 낮은 지연과 아주 좋은 타이밍을 제공하고, OSS는 오래된 시스템이라 성능이 떨어지고 널리 쓰이지 않아요. MS-Windows에서는 여러 오디오 서브시스템 중 고를 수 있어요. WASAPI(Windows-Vista 이후)나 WDMKS(Windows-2000/XP)가 괜찮은 지연을 제공해요. DirectSound는 하드웨어 지원이 있으면 그다음으로 나쁜 선택이에요. 다른 방법이 다 안 되면 MME만 남는데, 정확한 타이밍이나 낮은 지연에는 전혀 쓸 수 없는 API예요. 현재 PsychPortAudio는 WASAPI에서만 합리적으로 정확한 타이밍을 제공해요.
+- **Windows**: 현재 `PsychPortAudio`에서 합리적으로 정확한 타이밍을 제공하는 API는 **WASAPI(`13`)** 뿐입니다. `WDMKS(11)`는 구형 Windows에서 저지연을 제공하지만, `DirectSound(1)`는 품질이 낮고 `MME(2)`는 저지연·정밀 타이밍 용도로 사용할 수 없습니다.
+- **Linux / macOS**: macOS는 CoreAudio(`5`) 장치가 기본 표시됩니다. Linux에서는 ALSA(`8`)나 JACK(`12`)이 매우 낮은 지연과 우수한 타이밍을 제공하며, 오래된 OSS(`7`)는 성능이 떨어집니다.
 
-## 같이 보기
-Open, GetDeviceSettings
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-GetDevices](https://psychtoolbox.org/docs/PsychPortAudio-GetDevices) · 확인: 2026-12-23 · 관련: [Open](PsychPortAudio-Open.md), [GetDeviceSettings](PsychPortAudio-GetDeviceSettings.md), [GetOpenDeviceCount](PsychPortAudio-GetOpenDeviceCount.md)</sub>

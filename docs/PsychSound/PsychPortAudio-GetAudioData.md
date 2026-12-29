@@ -1,30 +1,32 @@
 # PsychPortAudio('GetAudioData') — 캡처한 오디오 데이터 가져오기
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-GetAudioData
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+오디오 장치 `pahandle`에서 녹음 중인 오디오 데이터를 가져오거나, 캡처 시작 전에 내부 녹음 버퍼를 미리 할당합니다. 오디오 행렬과 절대 샘플 위치, 오버플로 여부, 캡처 시작 시각 추정치를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[audiodata absrecposition overflow cstarttime] = PsychPortAudio('GetAudioData', pahandle [, amountToAllocateSecs][, minimumAmountToReturnSecs][, maximumAmountToReturnSecs][, singleType=0]);
+PsychPortAudio('GetAudioData', pahandle, 10);                                             % 캡처 시작 전 10초 분량 내부 버퍼 할당
+[audioData, absPos, overflow, captureStart] = PsychPortAudio('GetAudioData', pahandle);   % 누적된 녹음 데이터 가져오기
+[fixedChunk, absPos, overflow] = PsychPortAudio('GetAudioData', pahandle, [], 0.5, 0.5, 1); % 0.5초 고정 크기 single 청크 수신
 ```
 
-오디오 장치에서 캡처한 오디오 데이터를 가져와요. `pahandle`은 데이터를 가져올 장치의 핸들이에요.
+## 인자 한눈에 보기
 
-`audiodata`는 부동소수점 형식 오디오 데이터 행렬로, 각 행이 사운드 채널 하나, 각 열이 채널별 샘플 하나예요. 반환 샘플은 -1.0에서 +1.0 범위이고 0.0은 무음이에요. 재생 쪽과 마찬가지로, 변환·범위 검사 비용을 아끼도록 최적 형식·샘플레이트 그대로 받게 한 제한적 인터페이스예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 캡처 데이터를 가져올 오디오 장치 핸들 | 필수 |
+| `amountToAllocateSecs` | 캡처 시작 전 할당할 내부 녹음 버퍼 크기(초) | 기존 할당 버퍼 사용 |
+| `minimumAmountToReturnSecs` | 반환 전까지 모을 최소 녹음 길이(초, 미달 시 대기) | 있는 만큼 즉시 반환 (없으면 빈 행렬) |
+| `maximumAmountToReturnSecs` | 한 번의 호출에서 반환할 최대 녹음 길이(초) | 버퍼에 쌓인 데이터 전부 반환 |
+| `singleType` | 반환 행렬 정밀도 (`0`: `double`, `1`: `single` — 메모리 절반, 24비트 ADC까지 손실 없음) | `0` (`double`) |
 
-캡처를 시작하기 전에 이 함수를 한 번 불러, 주기적 호출 사이에 캡처 데이터를 담을 내부 버퍼를 할당해야 해요. 요청 버퍼 크기를 초 단위 `amountToAllocateSecs`로 줘요. 캡처 시작 뒤에는 내부 버퍼를 `audiodata` 행렬로 비우기 위해 최소 `amountToAllocateSecs`초마다 주기적으로 불러야 하며, 충분히 자주 부르지 않으면 사운드 데이터를 잃어요.
+반환값 `[audiodata, absrecposition, overflow, cstarttime]`에서 `audiodata`는 `-1.0`~`+1.0` 범위의 행(채널)×열(샘플) 행렬입니다. `absrecposition`은 현재 세션 시작(`Start`) 이후 첫 열의 절대 샘플 위치이며, `overflow`는 버퍼 초과로 데이터가 유실되었는지(`1`), `cstarttime`은 첫 샘플의 하드웨어 캡처 시각 추정치(초)를 뜻합니다.
 
-- `minimumAmountToReturnSecs`: 호출마다 반환할 녹음 데이터의 선택적 최소량이에요. 드라이버는 그만큼 모을 때까지, 또는 캡처 엔진이 멈출 때까지 스크립트로 제어를 돌려주지 않아요. 설정하지 않으면 있는 만큼(없으면 빈 행렬) 즉시 반환해요.
-- `maximumAmountToReturnSecs`: 반환할 사운드 데이터 양을 특정 초 단위 길이로 제한하는 선택 인자예요. 기본값은 있는 만큼 다 받아요.
-- 둘을 같은 값으로 주면(단, `amountToAllocateSecs` 버퍼 크기보다 훨씬 작게) 항상 고정 크기 `audiodata` 행렬을 받아요. 후처리에 편하고 메모리 단편화를 줄이거나 피할 수 있어요.
-- `singleType`을 1로 두면 `double()` 대신 `single()` 행렬을 반환해요. 기본값은 `double()`예요. `single()`은 메모리를 절반만 쓰면서 최대 24비트 ADC 하드웨어까지 오디오 정밀도 손실이 없어요.
+## 주의할 점
 
-## 선택 반환값
-- `absrecposition`: 반환 행렬 첫 열의 절대 위치(샘플 단위)예요. 샘플 0이 이 세션에서 처음 녹음된 샘플이라고 가정해요. `PsychPortAudio('Start')`로 새 캡처 세션을 시작할 때마다 카운트가 초기화돼요. 호출마다 새 청크를 받으므로, 이 값으로 모든 호출 결과를 하나의 끊김 없는 녹음으로 이어 붙일 수 있어요.
-- `overflow`: 0이면 정상이에요. 1이면 충분히 자주 부르지 못해 내부 녹음 버퍼 용량을 넘겼고 캡처 데이터를 잃어 녹음에 빈틈이 생긴 거예요. 내부 버퍼는 호출 사이에 녹음 데이터를 넉넉히 담을 만큼 크게 할당하세요. 예를 들어 시행 루프에서 1초에 한 번 부를 예정이면 최소 2초 버퍼를 할당해 여유를 두는 식이에요. 각 녹음 시간의 상한을 안다면 충분한 크기로 할당하고 녹음 끝에 한 번에 가져올 수도 있어요.
-- `cstarttime`: 이 녹음의 첫 샘플이 하드웨어 사운드 입력에 캡처된 시스템 시간(초) 추정치예요. 설정을 미리 꼼꼼히 보정한 뒤에야 밀리초 수준까지 믿을 수 있어요.
+- 캡처를 시작하기 전에 `amountToAllocateSecs`로 내부 버퍼를 반드시 할당해야 하며, 녹음 중에는 `amountToAllocateSecs`보다 짧은 주기로 호출해 `overflow = 1`(데이터 유실)을 막아야 합니다(예: 1초마다 호출 시 최소 2초 버퍼 할당).
+- `minimumAmountToReturnSecs`와 `maximumAmountToReturnSecs`에 같은 값(할당 버퍼보다 훨씬 작은 값)을 주면 항상 고정 크기 행렬을 받아 후처리와 메모리 단편화 방지에 유리합니다.
+- `cstarttime`은 전체 녹음 설정을 미리 정밀 보정한 환경에서만 밀리초 수준 정확도로 신뢰할 수 있습니다.
 
-[역주] 원문에 "from a audio device", "inbetween", "call this function frequent enough" 같은 문법·철자 오류가 있어요. 의미는 각각 "오디오 장치에서", "사이에", "충분히 자주"로 읽혀요.
-
-## 같이 보기
-Open, GetDeviceSettings
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-GetAudioData](https://psychtoolbox.org/docs/PsychPortAudio-GetAudioData) · 확인: 2026-12-22 · 관련: [Open](PsychPortAudio-Open.md), [Start](PsychPortAudio-Start.md), [Stop](PsychPortAudio-Stop.md), [GetDeviceSettings](PsychPortAudio-GetDeviceSettings.md)</sub>
