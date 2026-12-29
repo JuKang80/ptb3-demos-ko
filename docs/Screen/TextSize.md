@@ -1,5 +1,7 @@
 # Screen('TextSize') — 텍스트 글꼴 크기 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextSize') — 원문 충실 번역](../../docs-full-ko/Screen/TextSize.md)
+
 지정한 창 `windowPtr`에서 이후 텍스트를 그릴 때 사용할 글꼴 크기를 조회하거나 설정하고, 이전 크기 `oldTextSize`를 반환합니다.
 
 ## 자주 쓰는 예시

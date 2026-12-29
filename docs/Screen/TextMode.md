@@ -1,5 +1,7 @@
 # Screen('TextMode') — 텍스트 그리기 모드 조회 및 설정 (macOS CoreText 전용)
 
+> 📘 원문 번역본: [Screen('TextMode') — 원문 충실 번역](../../docs-full-ko/Screen/TextMode.md)
+
 지정한 창 `windowPtr`의 텍스트 모드를 설정하거나 조회하고 이전 모드 `oldCopyMode`를 반환합니다.
 
 ## 자주 쓰는 예시

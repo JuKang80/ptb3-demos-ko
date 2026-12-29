@@ -1,5 +1,7 @@
 # Screen('TextColor') — 텍스트 색상 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextColor') — 원문 충실 번역](../../docs-full-ko/Screen/TextColor.md)
+
 지정한 창 `windowPtr`의 텍스트 색상을 조회하거나 설정하고, 이전 텍스트 색상 `oldTextColor`를 반환합니다.
 
 ## 자주 쓰는 예시

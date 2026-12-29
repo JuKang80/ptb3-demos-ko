@@ -1,5 +1,7 @@
 # Screen('TextStyle') — 텍스트 글꼴 스타일 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextStyle') — 원문 충실 번역](../../docs-full-ko/Screen/TextStyle.md)
+
 지정한 창 `windowPtr`에서 이후 텍스트를 그릴 때 적용할 글꼴 스타일(굵게·기울임·밑줄 등)을 조회하거나 설정하고, 이전 스타일 값 `oldStyle`을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **82개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **94개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -319,6 +319,18 @@
 | [`docs-full-ko/Screen/SetMovieTimeIndex.md`](docs-full-ko/Screen/SetMovieTimeIndex.md) | [`docs/Screen/SetMovieTimeIndex.md`](docs/Screen/SetMovieTimeIndex.md) | `Screen('SetMovieTimeIndex')` |
 | [`docs-full-ko/Screen/SetOpenGLTexture.md`](docs-full-ko/Screen/SetOpenGLTexture.md) | [`docs/Screen/SetOpenGLTexture.md`](docs/Screen/SetOpenGLTexture.md) | `Screen('SetOpenGLTexture')` |
 | [`docs-full-ko/Screen/SetOpenGLTextureFromMemPointer.md`](docs-full-ko/Screen/SetOpenGLTextureFromMemPointer.md) | [`docs/Screen/SetOpenGLTextureFromMemPointer.md`](docs/Screen/SetOpenGLTextureFromMemPointer.md) | `Screen('SetOpenGLTextureFromMemPointer')` |
+| [`docs-full-ko/Screen/SetVideoCaptureParameter.md`](docs-full-ko/Screen/SetVideoCaptureParameter.md) | [`docs/Screen/SetVideoCaptureParameter.md`](docs/Screen/SetVideoCaptureParameter.md) | `Screen('SetVideoCaptureParameter')` |
+| [`docs-full-ko/Screen/ShowCursorHelper.md`](docs-full-ko/Screen/ShowCursorHelper.md) | [`docs/Screen/ShowCursorHelper.md`](docs/Screen/ShowCursorHelper.md) | `Screen('ShowCursorHelper')` |
+| [`docs-full-ko/Screen/StartVideoCapture.md`](docs-full-ko/Screen/StartVideoCapture.md) | [`docs/Screen/StartVideoCapture.md`](docs/Screen/StartVideoCapture.md) | `Screen('StartVideoCapture')` |
+| [`docs-full-ko/Screen/StopVideoCapture.md`](docs-full-ko/Screen/StopVideoCapture.md) | [`docs/Screen/StopVideoCapture.md`](docs/Screen/StopVideoCapture.md) | `Screen('StopVideoCapture')` |
+| [`docs-full-ko/Screen/TextBackgroundColor.md`](docs-full-ko/Screen/TextBackgroundColor.md) | [`docs/Screen/TextBackgroundColor.md`](docs/Screen/TextBackgroundColor.md) | `Screen('TextBackgroundColor')` |
+| [`docs-full-ko/Screen/TextBounds.md`](docs-full-ko/Screen/TextBounds.md) | [`docs/Screen/TextBounds.md`](docs/Screen/TextBounds.md) | `Screen('TextBounds')` |
+| [`docs-full-ko/Screen/TextColor.md`](docs-full-ko/Screen/TextColor.md) | [`docs/Screen/TextColor.md`](docs/Screen/TextColor.md) | `Screen('TextColor')` |
+| [`docs-full-ko/Screen/TextFont.md`](docs-full-ko/Screen/TextFont.md) | [`docs/Screen/TextFont.md`](docs/Screen/TextFont.md) | `Screen('TextFont')` |
+| [`docs-full-ko/Screen/TextMode.md`](docs-full-ko/Screen/TextMode.md) | [`docs/Screen/TextMode.md`](docs/Screen/TextMode.md) | `Screen('TextMode')` |
+| [`docs-full-ko/Screen/TextModes.md`](docs-full-ko/Screen/TextModes.md) | [`docs/Screen/TextModes.md`](docs/Screen/TextModes.md) | `Screen('TextModes')` |
+| [`docs-full-ko/Screen/TextSize.md`](docs-full-ko/Screen/TextSize.md) | [`docs/Screen/TextSize.md`](docs/Screen/TextSize.md) | `Screen('TextSize')` |
+| [`docs-full-ko/Screen/TextStyle.md`](docs-full-ko/Screen/TextStyle.md) | [`docs/Screen/TextStyle.md`](docs/Screen/TextStyle.md) | `Screen('TextStyle')` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
