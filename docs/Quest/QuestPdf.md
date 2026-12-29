@@ -1,33 +1,25 @@
-# QuestPdf
+# QuestPdf — 후보 역치에서의 QUEST 확률밀도 조회
 
-- **원문 URL**: https://psychtoolbox.org/docs/QuestPdf
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 후보 역치 `t`에서의 비정규화 가능 확률밀도 반환, `q`와 `t`의 동일 크기 벡터 입력 지원, `See`, 공식 소스 경로). 단, `t`가 테이블 격자 사이에 있을 때의 보간 방식과 정규화 필요 조건은 원문 미기재(`미확인`).
+QUEST 구조체 `q`에서 지정한 후보 역치 `t`에 해당하는 확률밀도(PDF) 값을 반환합니다.
 
-## 개요
-
-`QuestPdf`는 QUEST 구조체 `q`에서 후보 역치 `t`에 해당하는 확률밀도(정규화되지 않았을 수 있음)를 반환하는 저수준 함수입니다. (공식 경로: `Psychtoolbox/Quest/QuestPdf.m`)
+## 자주 쓰는 예시
 
 ```matlab
-p = QuestPdf(q, t)
+threshold = QuestMean(q);
+pdfVal = QuestPdf(q, threshold);
 ```
 
-- `q`와 `t`는 같은 크기의 벡터로 전달할 수 있으며, 이 경우 반환값 `p`도 동일한 크기의 벡터가 됩니다.
-- 공식 `Quest` 색인 페이지(`https://psychtoolbox.org/docs/Quest`)에서도 반환된 PDF는 필요에 따라 정규화(normalize)해야 할 수 있음을 함께 안내합니다.
+## 인자 한눈에 보기
 
-## 입력 인자 및 반환값
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `q` | 사후 PDF가 저장된 QUEST 구조체 또는 구조체 벡터 | 필수 |
+| `t` | 확률밀도를 조회할 후보 역치 값 또는 `q`와 같은 크기의 벡터 | 필수 |
 
-| 구분 | 이름 | 필수 여부 | 설명 |
-|---|---|---|---|
-| 입력 | `q` | 필수 | QUEST 구조체 (또는 `t`와 같은 크기의 구조체 벡터) |
-| 입력 | `t` | 필수 | 확률밀도를 조회할 후보 역치 값 (또는 `q`와 같은 크기의 벡터) |
-| 출력 | `p` | - | 후보 역치 `t`에서의 (비정규화일 수 있는) 확률밀도 값 |
+## 주의할 점
 
-## 원문 미확인 사항
+- 반환되는 확률밀도 값은 정규화되지 않았을 수 있으므로, 확률 분포로 해석하거나 비교할 때는 필요에 따라 정규화합니다.
+- `q`와 `t`에 같은 크기의 벡터를 함께 전달하면 같은 크기의 확률밀도 벡터를 한 번에 반환합니다.
 
-- `t`가 내부 격자점 사이에 위치할 때의 보간 방법(최근접/선형 보간) 및 테이블 범위 밖 `t`에 대한 반환값(`0` vs `NaN`): `미확인`
-- 스칼라 `q`와 벡터 `t`를 함께 전달할 수 있는지 여부: `미확인`
-
-## 관련 함수
-
-- `Quest`, `QuestP`, `QuestMode`, `QuestRecompute`
+---
+<sub>출처: [psychtoolbox.org/docs/QuestPdf](https://psychtoolbox.org/docs/QuestPdf) · 확인: 2026-12-26 · 관련: [QuestP](QuestP.md), [QuestMode](QuestMode.md), [QuestMean](QuestMean.md), [QuestRecompute](QuestRecompute.md)</sub>
