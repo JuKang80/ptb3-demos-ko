@@ -1,5 +1,7 @@
 # Screen('GetMovieTimeIndex') — 동영상 현재 재생 시점 조회
 
+> 📘 원문 번역본: [Screen('GetMovieTimeIndex') — 원문 충실 번역](../../docs-full-ko/Screen/GetMovieTimeIndex.md)
+
 동영상 객체 `moviePtr`의 현재 시간 인덱스(`timeindex`)를 반환합니다.
 
 ## 자주 쓰는 예시

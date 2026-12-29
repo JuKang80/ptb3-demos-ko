@@ -1,5 +1,7 @@
 # Screen('HookFunction') — 영상 처리 훅 체인 관리 및 출력 재정의
 
+> 📘 원문 번역본: [Screen('HookFunction') — 원문 충실 번역](../../docs-full-ko/Screen/HookFunction.md)
+
 온스크린 창과 프록시 창에 연결된 영상 처리 파이프라인 훅 체인(hook chain)을 조회·편집·제어하고, 출력 버퍼 텍스처·`Flip` 결과·HDR 스케일링·창 색역을 재정의하는 고급 함수입니다.
 
 ## 자주 쓰는 예시

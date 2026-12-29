@@ -1,5 +1,7 @@
 # Screen('GlobalRect') — 데스크톱 기준 전역 영역 좌표 조회
 
+> 📘 원문 번역본: [Screen('GlobalRect') — 원문 충실 번역](../../docs-full-ko/Screen/GlobalRect.md)
+
 데스크톱 좌표계 원점 `(0, 0)`을 기준으로 창, 텍스처, 또는 화면이 실제로 차지하는 전역 사각형 영역(`global rect`)을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('GetImage') — 창·텍스처 화면을 이미지 행렬로 캡처
 
+> 📘 원문 번역본: [Screen('GetImage') — 원문 충실 번역](../../docs-full-ko/Screen/GetImage.md)
+
 온스크린 창, 오프스크린 창, 또는 텍스처의 픽셀을 MATLAB/Octave 이미지 행렬로 복사해 반환합니다. 기본값은 3채널 RGB 형식의 `uint8` 배열입니다.
 
 ## 자주 쓰는 예시

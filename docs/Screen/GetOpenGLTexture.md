@@ -1,5 +1,7 @@
 # Screen('GetOpenGLTexture') — PTB 텍스처의 OpenGL 텍스처 정보 조회
 
+> 📘 원문 번역본: [Screen('GetOpenGLTexture') — 원문 충실 번역](../../docs-full-ko/Screen/GetOpenGLTexture.md)
+
 Psychtoolbox 텍스처(`textureHandle`)에 대응하는 OpenGL 텍스처 ID와 타깃을 반환합니다. 선택적으로 PTB 텍스처 좌표 `(x, y)`에 대응하는 OpenGL 텍스처 좌표 `(texcoord_u, texcoord_v)`도 함께 매핑합니다.
 
 ## 자주 쓰는 예시

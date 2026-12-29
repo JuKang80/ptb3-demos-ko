@@ -1,5 +1,7 @@
 # Screen('HideCursorHelper') — HideCursor 내부 마우스 커서 숨김 보조 함수
 
+> 📘 원문 번역본: [Screen('HideCursorHelper') — 원문 충실 번역](../../docs-full-ko/Screen/HideCursorHelper.md)
+
 `HideCursor`가 내부적으로 호출해 마우스 포인터를 숨기는 저수준 보조 명령입니다. 일반 실험 스크립트에서는 직접 호출하지 않고 상위 함수 `HideCursor`를 사용합니다.
 
 ## 자주 쓰는 예시

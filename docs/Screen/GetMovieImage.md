@@ -1,5 +1,7 @@
 # Screen('GetMovieImage') — 동영상 프레임을 텍스처로 가져오기
 
+> 📘 원문 번역본: [Screen('GetMovieImage') — 원문 충실 번역](../../docs-full-ko/Screen/GetMovieImage.md)
+
 동영상 객체 `moviePtr`에서 다음(또는 지정 시각의) 비디오 프레임을 가져와 온스크린 창 `windowPtr`에 표시할 텍스처 핸들 `texturePtr`을 반환합니다.
 
 ## 자주 쓰는 예시
