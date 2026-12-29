@@ -1,5 +1,7 @@
 # Screen('Resolution') — 화면 해상도·주사율 조회 및 변경
 
+> 📘 원문 번역본: [Screen('Resolution') — 원문 충실 번역](../../docs-full-ko/Screen/Resolution.md)
+
 지정한 화면 `screenNumber`의 현재 해상도, 주사율(refresh rate), 색 깊이를 담은 구조체 `oldResolution`을 반환하고, 선택 인자를 주면 새 디스플레이 설정을 적용합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('ReadHDRImage') — HDR 이미지 파일 읽기
 
+> 📘 원문 번역본: [Screen('ReadHDRImage') — 원문 충실 번역](../../docs-full-ko/Screen/ReadHDRImage.md)
+
 파일시스템에서 고동적범위(HDR, High Dynamic Range) 이미지 파일을 읽어 픽셀 데이터 `double` 행렬과 포맷·메타정보를 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('SetMouseHelper') — SetMouse 내부 마우스 포인터 이동 보조 함수
 
+> 📘 원문 번역본: [Screen('SetMouseHelper') — 원문 충실 번역](../../docs-full-ko/Screen/SetMouseHelper.md)
+
 `SetMouse`가 내부적으로 호출해 마우스 포인터를 지정 좌표로 옮기는 저수준 보조 명령입니다. 지원하는 시스템(macOS)에서는 포인터를 마우스 입력으로부터 분리(detach)할 수도 있으며, 일반 실험 스크립트에서는 직접 호출하지 않고 상위 함수 `SetMouse`를 사용합니다.
 
 ## 자주 쓰는 예시
