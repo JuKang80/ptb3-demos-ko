@@ -1,5 +1,7 @@
 # Screen('StartVideoCapture') — 비디오 캡처 시작
 
+> 📘 원문 번역본: [Screen('StartVideoCapture') — 원문 충실 번역](../../docs-full-ko/Screen/StartVideoCapture.md)
+
 비디오 캡처 장치 `capturePtr`의 캡처를 시작하고, 실제 동작 프레임 속도 `fps`와 캡처 시작 추정 시각 `starttime`을 반환합니다.
 
 ## 자주 쓰는 예시

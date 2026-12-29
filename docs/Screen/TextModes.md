@@ -1,5 +1,7 @@
 # Screen('TextModes') — 허용되는 텍스트 모드 이름 목록 조회
 
+> 📘 원문 번역본: [Screen('TextModes') — 원문 충실 번역](../../docs-full-ko/Screen/TextModes.md)
+
 `Screen('TextMode')`에서 사용할 수 있는 텍스트 모드 이름 목록을 문자열 셀 배열 `textModes`로 반환합니다.
 
 ## 자주 쓰는 예시

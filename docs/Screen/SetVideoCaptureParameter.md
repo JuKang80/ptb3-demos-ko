@@ -1,5 +1,7 @@
 # Screen('SetVideoCaptureParameter') — 비디오 캡처 장치 파라미터 조회·제어
 
+> 📘 원문 번역본: [Screen('SetVideoCaptureParameter') — 원문 충실 번역](../../docs-full-ko/Screen/SetVideoCaptureParameter.md)
+
 비디오 캡처 장치 `capturePtr`의 카메라·버스·동기화 파라미터를 조회하거나 변경하고 이전 값 `oldvalue`를 반환합니다.
 
 ## 자주 쓰는 예시

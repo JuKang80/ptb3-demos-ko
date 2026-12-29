@@ -1,5 +1,7 @@
 # Screen('StopVideoCapture') — 비디오 캡처 중지
 
+> 📘 원문 번역본: [Screen('StopVideoCapture') — 원문 충실 번역](../../docs-full-ko/Screen/StopVideoCapture.md)
+
 비디오 캡처 장치 `capturePtr`의 캡처를 중지하고, 실시간 동기화 유지나 내부 버퍼 부족으로 버려진 프레임 수 `droppedframes`를 반환합니다.
 
 ## 자주 쓰는 예시

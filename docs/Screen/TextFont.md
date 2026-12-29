@@ -1,5 +1,7 @@
 # Screen('TextFont') — 텍스트 글꼴 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextFont') — 원문 충실 번역](../../docs-full-ko/Screen/TextFont.md)
+
 지정한 창 `windowPtr`에서 이후 텍스트를 그릴 때 사용할 글꼴을 조회하거나 설정하고, 이전 글꼴 정보 `[oldFontName, oldFontNumber, oldTextStyle]`을 반환합니다.
 
 ## 자주 쓰는 예시

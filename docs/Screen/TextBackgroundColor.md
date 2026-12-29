@@ -1,5 +1,7 @@
 # Screen('TextBackgroundColor') — 텍스트 배경색 조회 및 설정
 
+> 📘 원문 번역본: [Screen('TextBackgroundColor') — 원문 충실 번역](../../docs-full-ko/Screen/TextBackgroundColor.md)
+
 지정한 창 `windowPtr`에 텍스트를 그릴 때 사용하는 배경색을 조회하거나 설정하고, 이전 배경색 `oldTextBackgroundColor`를 반환합니다.
 
 ## 자주 쓰는 예시

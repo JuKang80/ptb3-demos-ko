@@ -1,5 +1,7 @@
 # Screen('TextBounds') — 텍스트 픽셀 경계 사각형 및 치수 계산
 
+> 📘 원문 번역본: [Screen('TextBounds') — 원문 충실 번역](../../docs-full-ko/Screen/TextBounds.md)
+
 지정한 창 `windowPtr`에 `text` 문자열을 그릴 때 차지하는 픽셀 단위 경계 사각형과 높이·수평 전진 폭을 계산해 반환합니다.
 
 ## 자주 쓰는 예시

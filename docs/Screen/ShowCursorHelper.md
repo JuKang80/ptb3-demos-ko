@@ -1,5 +1,7 @@
 # Screen('ShowCursorHelper') — ShowCursor 내부 마우스 커서 표시 보조 함수
 
+> 📘 원문 번역본: [Screen('ShowCursorHelper') — 원문 충실 번역](../../docs-full-ko/Screen/ShowCursorHelper.md)
+
 `ShowCursor`가 내부적으로 호출해 숨겨진 마우스 포인터를 다시 표시하는 저수준 보조 명령입니다. 일반 실험 스크립트에서는 직접 호출하지 않고 상위 함수 `ShowCursor`를 사용합니다.
 
 ## 자주 쓰는 예시
