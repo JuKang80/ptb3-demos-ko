@@ -1,36 +1,34 @@
-# PsychPortAudio('AddToSchedule') — 스케줄에 항목 추가
+# PsychPortAudio('AddToSchedule') — 오디오 재생 스케줄에 항목 추가
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-AddToSchedule
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+`UseSchedule`로 생성해 활성화한 오디오 장치 `pahandle`의 재생 스케줄에 새 버퍼 슬롯이나 타이밍 제어 명령 슬롯을 추가합니다. 추가 성공 여부 `success`와 남은 빈 슬롯 수 `freeslots`를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[success, freeslots] = PsychPortAudio('AddToSchedule', pahandle [, bufferHandle=0][, repetitions=1][, startSample=0][, endSample=max][, UnitIsSeconds=0][, specialFlags=0]);
+[success, freeSlots] = PsychPortAudio('AddToSchedule', pahandle, bufferHandle, 1);
+[success, freeSlots] = PsychPortAudio('AddToSchedule', pahandle, bufferHandle, 1, 0, 0.5, 1); % 0~0.5초 구간 재생
+[success, freeSlots] = PsychPortAudio('AddToSchedule', pahandle, -5, targetTime);             % 절대 시각 targetTime에 재개(명령 1+4)
 ```
 
-오디오 장치 `pahandle`의 기존 스케줄에 새 항목을 추가해요. 스케줄은 먼저 `UseSchedule`로 만들어 켜 둔 상태여야 해요. 반환값 `success`는 추가 성공 여부(1=성공, 0=실패), `freeslots`는 남은 빈 슬롯 수예요.
+## 인자 한눈에 보기
 
-> [역주] 원문은 "successfull", "paramters"로 표기돼 있어요. 각각 successful, parameters의 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 스케줄을 수정할 오디오 장치 핸들 | 필수 |
+| `bufferHandle` | 재생할 오디오 버퍼 핸들 (음수이면 명령 슬롯으로 동작) | `0` (`FillBuffer` 표준 버퍼) |
+| `repetitions` | 슬롯 반복 횟수(양의 소수 허용, `0` 무한 반복 불가) 또는 명령 슬롯의 초 단위 `tWhen` | `1` |
+| `startSample` | 재생 루프 시작 위치 (`UnitIsSeconds`에 따라 샘플 프레임 또는 초) | `0` |
+| `endSample` | 재생 루프 종료 위치 (`UnitIsSeconds`에 따라 샘플 프레임 또는 초) | `max` (버퍼 끝) |
+| `UnitIsSeconds` | 구간 단위 (`0`: 샘플 프레임, `1`: 초 단위 실시간) | `0` |
+| `specialFlags` | 특수 처리 플래그 (`1`을 설정·합산하면 소비 후에도 슬롯을 유지해 스케줄 자동 반복 시 재사용) | `0` |
 
-추가에 실패하는 경우는 스케줄이 가득 찬 때예요. 재생 중이면 잠시 뒤 다시 시도하면 돼요. 재생이 슬롯을 소비해 빈자리가 생기기 때문이에요. 재생이 멈춘 상태에서 실패하면 `UseSchedule`로 더 큰 스케줄을 다시 할당해야 해요. 스케줄 재생이 저절로 끝나거나 `Stop`으로 멈춘 뒤에는 스케줄을 비우거나 다시 활성화해 다시 써야 해요. 그러지 않으면 다음 `Start` 결과가 정해지지 않을 수 있어요. 크기를 바꾸지 않고 비우거나 재활성화하려면 `UseSchedule`의 enableFlag를 2나 3으로 호출하면 돼요.
+음수 `bufferHandle`은 명령 코드를 합산해 지정합니다(`1`: 일시정지 후 `tWhen`에 재개, `2`: `tWhen`으로 종료 재예약; 시간 기준 `+4`: `GetSecs()` 절대 시각, `+8`: 마지막 요청 시작 시각 기준 차, `+16`: 마지막 실제 시작 시각 기준 차). 예를 들어 절대 시각 재개는 `-(1+4) = -5`를 넘깁니다.
 
-## 선택 파라미터
-- `bufferHandle`: 이 슬롯에서 재생할 오디오 버퍼 핸들이에요. 기본값 0은 `FillBuffer`로 만든 표준 오디오 버퍼를 재생해요.
-- `repetitions`: 이 슬롯을 몇 번 반복 재생할지예요. 양의 소수 값도 되지만, 0(무한 반복)은 이 드라이버 릴리스에서 허용되지 않아요.
-- `startSample`·`endSample`: 재생 구간(버퍼의 일부 구간으로 제한하는 재생 루프)을 정해요. `UnitIsSeconds`는 구간 경계가 오디오 샘플 프레임 단위인지 초 단위 실시간인지 알려 줘요. 자세한 설명은 `SetLoop` 도움말을 보세요.
-- `specialFlags`: 슬롯 처리 방식을 바꾸는 특수 모드 플래그예요. 기본값은 0이에요. 1을 쓰거나 더하면 슬롯이 다 쓰인 뒤에도 자동으로 비활성화되지 않고, 스케줄을 반복 실행할 때 재사용돼요. 수동 초기화 없이 스케줄이 자동 반복되게 하려면 모든 슬롯에 이 플래그를 설정해야 해요.
+## 주의할 점
 
-## 명령 슬롯
-`bufferHandle`에 음수를 주면 일반 재생 슬롯이 아니라 명령 슬롯이 돼요. 그 숫자가 수행할 동작을 정하는 명령 코드예요. 타이밍 관련 동작에서는 `repetitions` 파라미터를 초 단위 `tWhen` 시간 지정으로 전용해요.
+- 스케줄이 가득 차 `success`가 `0`이면 재생 중에는 빈 슬롯이 생길 때까지 잠시 뒤 재시도하고, 정지 상태에서는 `UseSchedule`로 더 큰 스케줄을 다시 할당해야 합니다.
+- 스케줄 재생이 자연 종료되거나 `Stop`으로 멈춘 뒤에는 `UseSchedule`의 `enableFlag`를 `2`나 `3`으로 호출해 비우거나 재활성화해야 다음 `Start` 동작이 정상 보장됩니다(자동 반복하려면 모든 슬롯에 `specialFlags = 1` 설정).
+- 명령 슬롯의 시간 기준 중 `+32`(마지막 요청 종료 시각 기준)와 `+64`(마지막 실제 종료 시각 기준)는 결함이 있어 사용할 수 없으며, `repetitions = 0`(무한 반복)도 지원하지 않습니다.
 
-현재 정의된 명령 코드는 다음과 같아요(숫자를 더해 조합해요).
-
-- 1: 오디오 재생(과 캡처)을 즉시 일시정지하고, 주어진 `tWhen` 목표 시각에 재개해요.
-- 2: 재생 종료를 주어진 `tWhen` 목표 시각으로 (다시) 예약해요.
-- 명령 코드 1이나 2를 쓸 때는 `tWhen`의 종류를 함께 지정해야 해요. +4는 `tWhen`이 `GetSecs()` 방식의 절대 시스템 시간, +8은 마지막으로 요청한 재생 시작 시각으로부터의 시간 차, +16은 마지막 실제 재생 시작 시각으로부터의 시간 차예요.
-- +32(마지막으로 요청한 재생 종료 시각으로부터의 시간 차)와 +64(마지막 실제 재생 종료 시각으로부터의 시간 차)는 원문이 "Broken & Defective!!"라고 명시해요. 즉 고장 나 있어 쓸 수 없어요.
-
-예를 들어 특정 시각에 재생을 (다시) 시작하려면 명령 코드가 1+4=5이므로 `bufferHandle`을 -5로 두고, `repetitions` 파라미터에 요청 시각을 초 단위 절대 시간으로 지정해요.
-
-## 같이 보기
-FillBuffer, Start, Stop, RescheduleStart, UseSchedule
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-AddToSchedule](https://psychtoolbox.org/docs/PsychPortAudio-AddToSchedule) · 확인: 2026-12-23 · 관련: [FillBuffer](PsychPortAudio-FillBuffer.md), [Start](PsychPortAudio-Start.md), [Stop](PsychPortAudio-Stop.md), [RescheduleStart](PsychPortAudio-RescheduleStart.md), [UseSchedule](PsychPortAudio-UseSchedule.md)</sub>
