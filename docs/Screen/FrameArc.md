@@ -1,5 +1,7 @@
 # Screen('FrameArc') — 사각형에 내접하는 호 외곽선 그리기
 
+> 📘 원문 번역본: [Screen('FrameArc') — 원문 충실 번역](../../docs-full-ko/Screen/FrameArc.md)
+
 지정한 사각형 영역 `rect`에 내접하는 호(arc)의 외곽선을 그립니다.
 
 ## 자주 쓰는 예시

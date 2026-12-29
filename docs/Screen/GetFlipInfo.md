@@ -1,5 +1,7 @@
 # Screen('GetFlipInfo') — 완료된 Flip 로그·상태 조회 (Linux 전용)
 
+> 📘 원문 번역본: [Screen('GetFlipInfo') — 원문 충실 번역](../../docs-full-ko/Screen/GetFlipInfo.md)
+
 Linux X11/GLX(오픈소스 드라이버) 및 Wayland(`presentation_feedback` 확장 지원) 환경에서 완료된 `Flip` 작업의 타임스탬프와 스왑 전략 정보를 기록·조회합니다.
 
 ## 자주 쓰는 예시

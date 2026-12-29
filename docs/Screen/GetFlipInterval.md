@@ -1,5 +1,7 @@
 # Screen('GetFlipInterval') — 모니터 실측 Flip 간격(초) 조회
 
+> 📘 원문 번역본: [Screen('GetFlipInterval') — 원문 충실 번역](../../docs-full-ko/Screen/GetFlipInterval.md)
+
 지정한 온스크린 창의 모니터 `Flip` 간격 추정치를 초(second) 단위로 반환합니다. 인자를 생략하면 `OpenWindow` 초기 보정 값을 즉시 반환하고, `nrSamples`를 양수로 지정하면 새로 측정합니다.
 
 ## 자주 쓰는 예시

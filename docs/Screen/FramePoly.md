@@ -1,5 +1,7 @@
 # Screen('FramePoly') — 꼭짓점 목록으로 다각형 테두리 그리기
 
+> 📘 원문 번역본: [Screen('FramePoly') — 원문 충실 번역](../../docs-full-ko/Screen/FramePoly.md)
+
 꼭짓점 좌표 행렬 `pointList`로 정의한 다각형의 외곽선을 `color`로 그립니다.
 
 ## 자주 쓰는 예시

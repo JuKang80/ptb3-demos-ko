@@ -1,5 +1,7 @@
 # Screen('FrameRect') — 사각형 테두리 그리기
 
+> 📘 원문 번역본: [Screen('FrameRect') — 원문 충실 번역](../../docs-full-ko/Screen/FrameRect.md)
+
 지정한 사각형 영역 `rect`의 외곽선을 `color`와 선 두께 `penWidth`로 그립니다. `rect`를 `4행 × n열` 행렬로 넘기면 여러 사각형 테두리를 한 번에 빠르게 그립니다.
 
 ## 자주 쓰는 예시

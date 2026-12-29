@@ -1,5 +1,7 @@
 # Screen('FinalizeMovie') — 동영상 파일 녹화 마무리 및 저장
 
+> 📘 원문 번역본: [Screen('FinalizeMovie') — 원문 충실 번역](../../docs-full-ko/Screen/FinalizeMovie.md)
+
 `Screen('CreateMovie')`로 생성하고 프레임을 추가한 동영상 파일 작성을 마무리해 파일시스템에 저장합니다.
 
 ## 자주 쓰는 예시

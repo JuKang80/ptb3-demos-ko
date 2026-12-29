@@ -1,5 +1,7 @@
 # Screen('FillPoly') — 꼭짓점 목록으로 다각형 내부 채우기
 
+> 📘 원문 번역본: [Screen('FillPoly') — 원문 충실 번역](../../docs-full-ko/Screen/FillPoly.md)
+
 꼭짓점 좌표 행렬 `pointList`로 정의한 다각형의 내부를 `color`로 채워 그립니다.
 
 ## 자주 쓰는 예시

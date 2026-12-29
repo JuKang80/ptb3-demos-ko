@@ -1,5 +1,7 @@
 # Screen('GetCapturedImage') — 비디오 캡처 프레임 가져오기
 
+> 📘 원문 번역본: [Screen('GetCapturedImage') — 원문 충실 번역](../../docs-full-ko/Screen/GetCapturedImage.md)
+
 비디오 캡처 장치 `capturePtr`에서 새 프레임을 가져와 창 `windowPtr`에 표시할 텍스처 핸들 `texturePtr`을 반환합니다.
 
 ## 자주 쓰는 예시
