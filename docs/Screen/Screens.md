@@ -1,5 +1,7 @@
 # Screen('Screens') — 사용 가능한 화면 번호 목록 조회
 
+> 📘 원문 번역본: [Screen('Screens') — 원문 충실 번역](../../docs-full-ko/Screen/Screens.md)
+
 현재 사용 가능한 논리 또는 물리 디스플레이에 대응하는 화면 번호 배열 `screenNumbers`를 반환합니다.
 
 ## 자주 쓰는 예시

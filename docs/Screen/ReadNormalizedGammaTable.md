@@ -1,5 +1,7 @@
 # Screen('ReadNormalizedGammaTable') — 정규화 감마 테이블 조회
 
+> 📘 원문 번역본: [Screen('ReadNormalizedGammaTable') — 원문 충실 번역](../../docs-full-ko/Screen/ReadNormalizedGammaTable.md)
+
 지정한 화면 또는 창의 현재 감마 테이블 `gammatable`을 읽어 반환하고, 선택적으로 비디오 DAC 비트 해상도 `dacbits`와 실제 하드웨어 LUT 슬롯 수 `reallutsize`를 조회합니다.
 
 ## 자주 쓰는 예시

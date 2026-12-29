@@ -1,5 +1,7 @@
 # Screen('Resolutions') — 지원되는 디스플레이 설정 목록 조회
 
+> 📘 원문 번역본: [Screen('Resolutions') — 원문 충실 번역](../../docs-full-ko/Screen/Resolutions.md)
+
 지정한 화면 `screenNumber`(및 Linux의 선택적 출력 `outputId`)에서 지원하는 모든 해상도·색 깊이·주사율(refresh rate) 조합 목록을 구조체 배열 `resolutions`로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Screen('SetOpenGLTextureFromMemPointer') — C 메모리 포인터로 PTB 텍스처 직접 생성
 
+> 📘 원문 번역본: [Screen('SetOpenGLTextureFromMemPointer') — 원문 충실 번역](../../docs-full-ko/Screen/SetOpenGLTextureFromMemPointer.md)
+
 외부 C 코드(MEX 또는 Oct 파일)가 시스템 메모리 버퍼에 준비한 원시(raw) 이미지 데이터를 포인터로 직접 받아 Psychtoolbox 텍스처로 등록하거나 갱신합니다. 반환값 `[textureHandle, rect]`는 생성·갱신된 PTB 텍스처 핸들과 정의 사각형입니다.
 
 ## 자주 쓰는 예시

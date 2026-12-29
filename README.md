@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **70개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **82개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -307,6 +307,18 @@
 | [`docs-full-ko/Screen/PlayMovie.md`](docs-full-ko/Screen/PlayMovie.md) | [`docs/Screen/PlayMovie.md`](docs/Screen/PlayMovie.md) | `Screen('PlayMovie')` |
 | [`docs-full-ko/Screen/Preference.md`](docs-full-ko/Screen/Preference.md) | [`docs/Screen/Preference.md`](docs/Screen/Preference.md) | `Screen('Preference')` |
 | [`docs-full-ko/Screen/PreloadTextures.md`](docs-full-ko/Screen/PreloadTextures.md) | [`docs/Screen/PreloadTextures.md`](docs/Screen/PreloadTextures.md) | `Screen('PreloadTextures')` |
+| [`docs-full-ko/Screen/PutImage.md`](docs-full-ko/Screen/PutImage.md) | [`docs/Screen/PutImage.md`](docs/Screen/PutImage.md) | `Screen('PutImage')` |
+| [`docs-full-ko/Screen/ReadHDRImage.md`](docs-full-ko/Screen/ReadHDRImage.md) | [`docs/Screen/ReadHDRImage.md`](docs/Screen/ReadHDRImage.md) | `Screen('ReadHDRImage')` |
+| [`docs-full-ko/Screen/ReadNormalizedGammaTable.md`](docs-full-ko/Screen/ReadNormalizedGammaTable.md) | [`docs/Screen/ReadNormalizedGammaTable.md`](docs/Screen/ReadNormalizedGammaTable.md) | `Screen('ReadNormalizedGammaTable')` |
+| [`docs-full-ko/Screen/Rect.md`](docs-full-ko/Screen/Rect.md) | [`docs/Screen/Rect.md`](docs/Screen/Rect.md) | `Screen('Rect')` |
+| [`docs-full-ko/Screen/Resolution.md`](docs-full-ko/Screen/Resolution.md) | [`docs/Screen/Resolution.md`](docs/Screen/Resolution.md) | `Screen('Resolution')` |
+| [`docs-full-ko/Screen/Resolutions.md`](docs-full-ko/Screen/Resolutions.md) | [`docs/Screen/Resolutions.md`](docs/Screen/Resolutions.md) | `Screen('Resolutions')` |
+| [`docs-full-ko/Screen/Screens.md`](docs-full-ko/Screen/Screens.md) | [`docs/Screen/Screens.md`](docs/Screen/Screens.md) | `Screen('Screens')` |
+| [`docs-full-ko/Screen/SelectStereoDrawBuffer.md`](docs-full-ko/Screen/SelectStereoDrawBuffer.md) | [`docs/Screen/SelectStereoDrawBuffer.md`](docs/Screen/SelectStereoDrawBuffer.md) | `Screen('SelectStereoDrawBuffer')` |
+| [`docs-full-ko/Screen/SetMouseHelper.md`](docs-full-ko/Screen/SetMouseHelper.md) | [`docs/Screen/SetMouseHelper.md`](docs/Screen/SetMouseHelper.md) | `Screen('SetMouseHelper')` |
+| [`docs-full-ko/Screen/SetMovieTimeIndex.md`](docs-full-ko/Screen/SetMovieTimeIndex.md) | [`docs/Screen/SetMovieTimeIndex.md`](docs/Screen/SetMovieTimeIndex.md) | `Screen('SetMovieTimeIndex')` |
+| [`docs-full-ko/Screen/SetOpenGLTexture.md`](docs-full-ko/Screen/SetOpenGLTexture.md) | [`docs/Screen/SetOpenGLTexture.md`](docs/Screen/SetOpenGLTexture.md) | `Screen('SetOpenGLTexture')` |
+| [`docs-full-ko/Screen/SetOpenGLTextureFromMemPointer.md`](docs-full-ko/Screen/SetOpenGLTextureFromMemPointer.md) | [`docs/Screen/SetOpenGLTextureFromMemPointer.md`](docs/Screen/SetOpenGLTextureFromMemPointer.md) | `Screen('SetOpenGLTextureFromMemPointer')` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |

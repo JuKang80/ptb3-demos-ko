@@ -1,5 +1,7 @@
 # Screen('SetMovieTimeIndex') — 동영상 재생 위치(시간·프레임) 이동
 
+> 📘 원문 번역본: [Screen('SetMovieTimeIndex') — 원문 충실 번역](../../docs-full-ko/Screen/SetMovieTimeIndex.md)
+
 동영상 객체 `moviePtr`의 현재 재생 위치를 초 또는 프레임 단위로 변경하고, 변경 전 위치 `oldtimeindex`를 초 단위로 반환합니다.
 
 ## 자주 쓰는 예시

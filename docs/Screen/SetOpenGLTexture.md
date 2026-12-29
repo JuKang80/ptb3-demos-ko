@@ -1,5 +1,7 @@
 # Screen('SetOpenGLTexture') — 외부 OpenGL 텍스처를 PTB 텍스처로 등록·갱신
 
+> 📘 원문 번역본: [Screen('SetOpenGLTexture') — 원문 충실 번역](../../docs-full-ko/Screen/SetOpenGLTexture.md)
+
 외부 OpenGL 코드에서 만든 OpenGL 텍스처를 Psychtoolbox 텍스처로 등록하거나 갱신해 `Screen('DrawTexture')` 등으로 그릴 수 있게 만듭니다. 선택적으로 PTB 텍스처 핸들 `textureHandle`과 정의 사각형 `rect`를 반환합니다.
 
 ## 자주 쓰는 예시

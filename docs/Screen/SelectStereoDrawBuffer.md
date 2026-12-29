@@ -1,5 +1,7 @@
 # Screen('SelectStereoDrawBuffer') — 스테레오 좌·우안 그리기 버퍼 선택
 
+> 📘 원문 번역본: [Screen('SelectStereoDrawBuffer') — 원문 충실 번역](../../docs-full-ko/Screen/SelectStereoDrawBuffer.md)
+
 스테레오 표시 모드에서 이후 그리기 명령이 출력될 좌안 또는 우안 버퍼를 선택하고, 현재 또는 이전 버퍼 선택 상태 `currentbuffer`를 반환합니다.
 
 ## 자주 쓰는 예시

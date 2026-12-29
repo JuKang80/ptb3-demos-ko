@@ -1,5 +1,7 @@
 # Screen('PutImage') — 이미지 행렬을 창에 직접 복사
 
+> 📘 원문 번역본: [Screen('PutImage') — 원문 충실 번역](../../docs-full-ko/Screen/PutImage.md)
+
 이미지 행렬 `imageArray`를 지정한 창 `windowPtr`에 직접 복사해 그립니다.
 
 ## 자주 쓰는 예시
