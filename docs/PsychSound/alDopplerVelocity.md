@@ -1,15 +1,25 @@
-# alDopplerVelocity — OpenAL alDopplerVelocity 인터페이스
+# alDopplerVelocity — OpenAL 도플러 전파 속도 설정
 
-- 원문: https://psychtoolbox.org/docs/alDopplerVelocity
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 도플러 효과 계산에 사용하는 전파 속도(`value`)를 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alDopplerVelocity에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alDopplerVelocity( value )`
+```matlab
+InitializeMatlabOpenAL;
+alDopplerVelocity(1.0); % 도플러 전파 속도 설정 (OpenAL 1.1 이전 호환용)
+```
 
-원문은 C 함수를 `void alDopplerVelocity(ALfloat`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `value` | 도플러 계산에 적용할 전파 속도 배율(`ALfloat`, 양수) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDopplerVelocity.m`예요.
+## 주의할 점
+
+- OpenAL 1.1부터는 `alDopplerVelocity`가 더 이상 권장되지 않으므로(deprecated), 새 코드에서는 음속 지정에 `alSpeedOfSound`를, 강도 배율 조정에 `alDopplerFactor`를 사용합니다.
+- `value`는 0보다 큰 양수여야 하며, 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alDopplerVelocity.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alDopplerVelocity](https://psychtoolbox.org/docs/alDopplerVelocity) · 확인: 2026-12-25 · 관련: [alSpeedOfSound](alSpeedOfSound.md), [alDopplerFactor](alDopplerFactor.md), [alDistanceModel](alDistanceModel.md), [MOAL](MOAL.md)</sub>

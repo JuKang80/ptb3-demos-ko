@@ -1,15 +1,30 @@
-# alBuffer3i — OpenAL alBuffer3i 인터페이스
+# alBuffer3i — OpenAL 버퍼 정수 3성분 속성 설정
 
-- 원문: https://psychtoolbox.org/docs/alBuffer3i
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 오디오 버퍼(`bid`)에 정수 3개 값으로 구성된 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alBuffer3i에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alBuffer3i( bid, param, value1, value2, value3 )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alBuffer3i(bufferId, param, value1, value2, value3);
+```
 
-원문은 C 함수를 `void alBuffer3i(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 속성을 설정할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
+| `param` | 설정할 OpenAL 버퍼 속성 상수(`ALenum`) | 필수 |
+| `value1` | 속성의 첫 번째 정수 값(`ALint`) | 필수 |
+| `value2` | 속성의 두 번째 정수 값(`ALint`) | 필수 |
+| `value3` | 속성의 세 번째 정수 값(`ALint`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBuffer3i.m`예요.
+## 주의할 점
+
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alBuffer3i.m`이며 내부적으로 `moalcore`를 호출하므로 5개 인자를 모두 전달해야 합니다.
+- OpenAL 1.1 코어에는 표준 3성분 정수 버퍼 속성이 없어 주로 확장 기능에서 정의한 버퍼 속성을 설정할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alBuffer3i](https://psychtoolbox.org/docs/alBuffer3i) · 확인: 2026-12-25 · 관련: [alBufferi](alBufferi.md), [alBufferiv](alBufferiv.md), [alBuffer3f](alBuffer3f.md), [alGetBuffer3i](alGetBuffer3i.md), [MOAL](MOAL.md)</sub>
