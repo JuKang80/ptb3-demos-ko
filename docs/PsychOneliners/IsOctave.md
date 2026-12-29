@@ -1,22 +1,24 @@
-# IsOctave
+# IsOctave — 현재 실행 환경이 GNU/Octave인지 확인
 
-- **원문 URL**: https://psychtoolbox.org/docs/IsOctave
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법 및 GNU/Octave 실행 환경 판별 역할)
+현재 스크립트가 MATLAB이 아니라 GNU/Octave에서 실행 중이면 `true`, MATLAB이면 `false`를 반환합니다.
 
-## 개요
-
-`IsOctave`는 현재 스크립트가 MathWorks MATLAB이 아닌 GNU/Octave 환경에서 실행 중인지 판별해 논리값(`true`/`false`)을 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychOneliners/IsOctave.m`)
+## 자주 쓰는 예시
 
 ```matlab
-resultFlag = IsOctave
+if IsOctave
+    disp('GNU/Octave 환경에서 실행 중입니다.');
+end
 ```
 
-## 반환값 및 활용
+## 인자 한눈에 보기
 
-- GNU/Octave 환경이면 `true`, MATLAB 환경이면 `false`를 반환합니다.
-- MATLAB과 GNU/Octave 사이에 함수 문법이나 패키지 동작 차이가 있을 때(예: 난수 초기화, 파일 입출력, GUI/오디오 호환 분기) 호환 코드를 분기하는 데 사용합니다.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(입력 인자 없음)* | 추가 인자 없이 호출해 GNU/Octave 여부 논리값 반환 | — |
 
-## 관련 함수
+## 주의할 점
 
-- `IsOSX`, `IsWin`, `IsLinux`
+- 난수 초기화, 파일 입출력, 오디오·GUI 패키지 등 MATLAB과 GNU/Octave 간 문법·동작 차이를 분기할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/IsOctave](https://psychtoolbox.org/docs/IsOctave) · 확인: 2026-12-26 · 관련: [IsOSX](IsOSX.md), [IsWin](IsWin.md), [IsLinux](IsLinux.md)</sub>

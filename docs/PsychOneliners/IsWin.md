@@ -1,28 +1,25 @@
-# IsWin
+# IsWin — 현재 운영체제가 Windows인지 확인
 
-- **원문 URL**: https://psychtoolbox.org/docs/IsWin
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, Windows 판별 및 64비트 런타임 선택 옵션)
+현재 실행 환경의 운영체제가 Windows이면 `true`, 아니면 `false`를 반환합니다.
 
-## 개요
-
-`IsWin`은 현재 운영체제가 Windows인지 판별해 논리값(`true`/`false`)을 반환하는 함수입니다. (공식 소스 경로: `Psychtoolbox/PsychOneliners/IsWin.m`)
+## 자주 쓰는 예시
 
 ```matlab
-resultFlag = IsWin([is64=0])
+if IsWin
+    disp('Windows 환경에서 실행 중입니다.');
+end
+isWin64 = IsWin(1);
 ```
 
-## 매개변수 및 반환값
+## 인자 한눈에 보기
 
-| 이름 | 구분 | 설명 |
+| 인자 | 뜻 | 생략 시 |
 |---|---|---|
-| `is64` | 선택 입력 (기본값 `0`) | `1`로 지정하면 운영체제가 Windows이면서 동시에 64비트 런타임 환경일 때만 `true`를 반환합니다. |
-| `resultFlag` | 반환 | 조건을 만족하면 `true`, 그렇지 않으면 `false` |
+| `is64` | `1`로 지정하면 Windows이면서 64비트 런타임일 때만 `true` 반환 | `0` |
 
-## 참고
+## 주의할 점
 
-- **[역주]** 원문 첫 문장은 `"Return true if the operating system is Windows."`로 기재되어 있으며(`IsOSX`/`IsLinux`의 `"Returns true..."`와 동사 수 일치 차이), 실제 의미는 동일합니다.
+- Windows 전용 장치 드라이버, 우선순위 설정, 경로·글꼴 분기를 작성할 때 `IsOSX`, `IsLinux`와 함께 사용합니다.
 
-## 관련 함수
-
-- `IsOSX`, `IsLinux`, `IsOctave`
+---
+<sub>출처: [psychtoolbox.org/docs/IsWin](https://psychtoolbox.org/docs/IsWin) · 확인: 2026-12-26 · 관련: [IsOSX](IsOSX.md), [IsLinux](IsLinux.md), [IsOctave](IsOctave.md)</sub>
