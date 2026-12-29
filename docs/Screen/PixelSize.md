@@ -1,5 +1,7 @@
 # Screen('PixelSize') — 현재 픽셀 색 깊이 조회
 
+> 📘 원문 번역본: [Screen('PixelSize') — 원문 충실 번역](../../docs-full-ko/Screen/PixelSize.md)
+
 지정한 화면 또는 창 `windowPtrOrScreenNumber`의 현재 픽셀당 색 깊이(`pixelSize`, 비트 단위)를 반환합니다.
 
 ## 자주 쓰는 예시

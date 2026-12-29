@@ -1,5 +1,7 @@
 # Screen('PreloadTextures') — 텍스처를 VRAM에 미리 올리기
 
+> 📘 원문 번역본: [Screen('PreloadTextures') — 원문 충실 번역](../../docs-full-ko/Screen/PreloadTextures.md)
+
 빠른 그리기를 위해 텍스처를 그래픽 하드웨어의 고속 VRAM에 미리 업로드하고, 전체 성공 여부 `resident`와 개별 결과 `texidresident`를 반환합니다.
 
 ## 자주 쓰는 예시

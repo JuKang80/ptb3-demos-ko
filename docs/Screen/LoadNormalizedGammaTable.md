@@ -1,5 +1,7 @@
 # Screen('LoadNormalizedGammaTable') — 정규화 하드웨어 감마 테이블 로드
 
+> 📘 원문 번역본: [Screen('LoadNormalizedGammaTable') — 원문 충실 번역](../../docs-full-ko/Screen/LoadNormalizedGammaTable.md)
+
 지정한 화면이나 온스크린 창에 `0.0`~`1.0` 정규화 값으로 구성된 하드웨어 감마 테이블(`nrows × 3`, RGB)을 로드해 디스플레이 휘도를 선형화·보정합니다.
 
 ## 자주 쓰는 예시

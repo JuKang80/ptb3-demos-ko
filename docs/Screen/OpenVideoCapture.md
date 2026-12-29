@@ -1,5 +1,7 @@
 # Screen('OpenVideoCapture') — 비디오 캡처 장치 열기
 
+> 📘 원문 번역본: [Screen('OpenVideoCapture') — 원문 충실 번역](../../docs-full-ko/Screen/OpenVideoCapture.md)
+
 카메라 등 비디오 캡처 장치 `deviceIndex`를 온스크린 창 `windowPtr`에서 캡처·녹화할 수 있도록 열고 캡처 핸들 `videoPtr`을 반환합니다.
 
 ## 자주 쓰는 예시

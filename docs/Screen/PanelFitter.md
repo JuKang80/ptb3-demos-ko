@@ -1,5 +1,7 @@
 # Screen('PanelFitter') — 내장 패널 피터 영역·회전 설정
 
+> 📘 원문 번역본: [Screen('PanelFitter') — 원문 충실 번역](../../docs-full-ko/Screen/PanelFitter.md)
+
 내장 패널 피터(panel fitter)의 소스·목적지 사각형과 출력 회전 파라미터를 조회하거나 변경하고, 이전 파라미터 벡터 `oldParams`를 반환합니다.
 
 ## 자주 쓰는 예시

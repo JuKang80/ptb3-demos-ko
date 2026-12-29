@@ -1,5 +1,7 @@
 # Screen('PlayMovie') — 동영상 재생 시작·중지 및 음량 조절
 
+> 📘 원문 번역본: [Screen('PlayMovie') — 원문 충실 번역](../../docs-full-ko/Screen/PlayMovie.md)
+
 동영상 객체 `moviePtr`의 재생을 시작하거나 중지하고, 중지 시 드롭된 비디오 프레임 수 `droppedframes`를 반환합니다.
 
 ## 자주 쓰는 예시

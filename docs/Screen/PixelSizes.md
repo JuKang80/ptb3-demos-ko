@@ -1,5 +1,7 @@
 # Screen('PixelSizes') — 지원 가능한 픽셀 색 깊이 목록 조회
 
+> 📘 원문 번역본: [Screen('PixelSizes') — 원문 충실 번역](../../docs-full-ko/Screen/PixelSizes.md)
+
 지정한 화면의 현재 가로·세로 해상도에서 사용할 수 있는 모든 픽셀 색 깊이(`pixelSizes`, 비트 단위) 목록을 반환합니다.
 
 ## 자주 쓰는 예시

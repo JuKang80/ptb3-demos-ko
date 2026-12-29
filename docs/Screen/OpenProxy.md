@@ -1,5 +1,7 @@
 # Screen('OpenProxy') — 이미징 파이프라인용 프록시 객체 생성
 
+> 📘 원문 번역본: [Screen('OpenProxy') — 원문 충실 번역](../../docs-full-ko/Screen/OpenProxy.md)
+
 자체 이미지 데이터 없이 영상 처리 파이프라인용 사용자 정의 훅 체인(hook chain)과 설정만 담는 프록시 객체(`proxyPtr`)를 생성합니다.
 
 ## 자주 쓰는 예시

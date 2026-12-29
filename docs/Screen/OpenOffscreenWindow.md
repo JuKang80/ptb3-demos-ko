@@ -1,5 +1,7 @@
 # Screen('OpenOffscreenWindow') — 오프스크린 그리기 창 생성
 
+> 📘 원문 번역본: [Screen('OpenOffscreenWindow') — 원문 충실 번역](../../docs-full-ko/Screen/OpenOffscreenWindow.md)
+
 화면에 보이지 않는 캔버스처럼 `Screen` 명령으로 그린 뒤 텍스처로 활용할 수 있는 오프스크린 창을 생성합니다.
 
 ## 자주 쓰는 예시
