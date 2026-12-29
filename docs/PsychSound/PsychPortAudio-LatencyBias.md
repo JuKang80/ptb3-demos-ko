@@ -1,20 +1,25 @@
 # PsychPortAudio('LatencyBias') — 오디오 지연 바이어스 설정·조회
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-LatencyBias
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성
+오디오 장치 `pahandle`의 지연 바이어스를 초 단위 `biasSecs`로 설정하고 이전 바이어스 값 `oldBias`를 반환합니다. 내부 예상 지연 계산이 실측과 어긋날 때 타이밍을 보정합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-oldbias = PsychPortAudio('LatencyBias', pahandle [,biasSecs]);
+oldBias = PsychPortAudio('LatencyBias', pahandle, 0.005); % 지연 바이어스를 5ms로 보정
+currentBias = PsychPortAudio('LatencyBias', pahandle);    % 현재 설정된 바이어스 조회
 ```
 
-장치 `pahandle`의 오디오 출력 지연 바이어스를 초 단위 `biasSecs`로 설정하고/하거나 이전 바이어스를 반환해요. 설정이 적용되려면 장치가 열려 있어야 하고, 장치를 다시 열 때마다 0으로 초기화돼요.
+## 인자 한눈에 보기
 
-PsychPortAudio는 타이밍을 맞추려고 오디오 출력 장치의 예상 지연 값을 계산해요. 어떤 이유로 그 지연 값이 조금 어긋나면 이 함수로 바이어스 값을 줘 계산값을 보정할 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pahandle` | 지연 바이어스를 설정·조회할 오디오 장치 핸들 | 필수 |
+| `biasSecs` | 예상 지연에 더할 보정 바이어스(초) | 현재 값만 조회 |
 
-이 `biasSecs` 설정은 장치가 재생 또는 캡처 중 하나만 하는 심플렉스 모드면 재생이나 캡처에 적용돼요. 동시 캡처·재생용 풀듀플렉스 모드로 열었으면 바이어스 값은 재생 타이밍과 타임스탬프에만 적용되고 캡처 타이밍·타임스탬프에는 적용되지 않아요.
+## 주의할 점
 
-지연에 대한 더 자세한 설명은 PsychPortAudio 온라인 도움말을 보세요.
+- 장치가 열린 상태에서만 적용되며 장치를 다시 열 때마다 `0`으로 초기화됩니다.
+- 재생 또는 캡처 중 하나만 쓰는 단방향(simplex) 모드에서는 해당 방향에 적용되지만, 동시 캡처·재생(full-duplex) 모드에서는 재생 타이밍과 타임스탬프에만 적용되고 캡처에는 적용되지 않습니다.
 
-## 같이 보기
-Open, GetDeviceSettings
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-LatencyBias](https://psychtoolbox.org/docs/PsychPortAudio-LatencyBias) · 확인: 2026-12-22 · 관련: [Open](PsychPortAudio-Open.md), [GetStatus](PsychPortAudio-GetStatus.md), [GetDeviceSettings](PsychPortAudio-GetDeviceSettings.md)</sub>

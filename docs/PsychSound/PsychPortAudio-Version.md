@@ -1,16 +1,23 @@
 # PsychPortAudio('Version') — 드라이버 버전 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudio-Version
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+현재 설치된 `PsychPortAudio` 드라이버의 버전 정보를 MATLAB 구조체로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-struct = PsychPortAudio('Version')
+paVersion = PsychPortAudio('Version');
+disp(paVersion);
 ```
 
-PsychPortAudio의 버전을 구조체(struct)로 반환해요.
+## 인자 한눈에 보기
 
-반환 구조체에 어떤 필드가 들어 있는지는 원문에 적혀 있지 않아요(미확인).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 입력 인자 없이 호출하며 드라이버 버전 정보가 담긴 구조체를 반환 | — |
 
-## 같이 보기
-원문에 없음
+## 주의할 점
+
+- 실험 환경 기록이나 드라이버 호환성 점검 시 반환 구조체를 출력해 확인할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudio-Version](https://psychtoolbox.org/docs/PsychPortAudio-Version) · 확인: 2026-12-23 · 관련: [PsychPortAudio](PsychPortAudio.md), [GetDevices](PsychPortAudio-GetDevices.md), [Verbosity](PsychPortAudio-Verbosity.md)</sub>
