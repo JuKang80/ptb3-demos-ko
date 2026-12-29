@@ -1,32 +1,24 @@
-# QuestSd
+# QuestSd — 사후 PDF 표준편차로 역치 추정 불확실성 계산
 
-- **원문 URL**: https://psychtoolbox.org/docs/QuestSd
-- **확인 날짜**: 2026-12-26
-- **번역 범위**: 공식 원문 기반 한국어 설명·요약 (호출 문법, 역치 사후 분포의 표준편차 반환, 벡터 입력 처리, `See`, 공식 소스 경로). 단, PDF 정규화 여부·빈 이력 시 반환값 및 다차원 구조체 배열 지원 여부는 원문 미기재(`미확인`).
+QUEST 구조체의 사후 확률밀도함수(posterior PDF)에서 역치 추정치의 표준편차(`sd`)를 계산해 반환합니다.
 
-## 개요
-
-`QuestSd`는 QUEST 역치 사후 분포(posterior PDF)의 표준편차(`sd`)를 계산해 반환하는 함수입니다. (공식 경로: `Psychtoolbox/Quest/QuestSd.m`)
+## 자주 쓰는 예시
 
 ```matlab
-sd = QuestSd(q)
+threshold = QuestMean(q);
+thresholdSd = QuestSd(q);
 ```
 
-- 입력 `q`가 QUEST 구조체 벡터이면 반환값 역시 `q`와 같은 크기의 벡터로 반환됩니다.
+## 인자 한눈에 보기
 
-## 입력 인자 및 반환값
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `q` | 시행 데이터가 반영된 QUEST 구조체 또는 QUEST 구조체 벡터 | 필수 |
 
-| 구분 | 이름 | 필수 여부 | 설명 |
-|---|---|---|---|
-| 입력 | `q` | 필수 | QUEST 구조체 또는 QUEST 구조체 벡터 |
-| 출력 | `sd` | - | 역치 사후 분포의 표준편차 (`q`가 벡터이면 같은 크기의 벡터) |
+## 주의할 점
 
-## 원문 미확인 사항
+- 실험 종료 후 `QuestMean`으로 최종 역치 추정치를 구할 때 추정 정밀도(불확실성)를 함께 확인하는 용도로 짝지어 사용합니다.
+- 입력 `q`가 QUEST 구조체 벡터이면 반환값 `sd`도 같은 크기의 표준편차 벡터로 돌려줍니다.
 
-- `q.pdf`가 비정규화 상태이거나 합이 0일 때의 처리 및 2차원 이상 구조체 배열 지원 여부: `미확인`
-
-[역주] 원문 시그니처의 반환 변수명은 `sd`이지만, 두 번째 문장에는 `"the returned t is a vector of the same size"`처럼 `QuestMean`의 문구를 그대로 복사한 것으로 보이는 `t` 오기가 남아 있습니다.
-
-## 관련 함수
-
-- `Quest`, `QuestMean`, `QuestMode`, `QuestQuantile`
+---
+<sub>출처: [psychtoolbox.org/docs/QuestSd](https://psychtoolbox.org/docs/QuestSd) · 확인: 2026-12-26 · 관련: [QuestMean](QuestMean.md), [QuestMode](QuestMode.md), [QuestQuantile](QuestQuantile.md), [QuestCreate](QuestCreate.md)</sub>

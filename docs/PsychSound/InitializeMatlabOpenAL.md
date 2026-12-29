@@ -1,25 +1,26 @@
-# InitializeMatlabOpenAL — OpenAL 래퍼 초기화
+# InitializeMatlabOpenAL — MATLAB용 OpenAL 래퍼(MOAL) 초기화
 
-- 원문: https://psychtoolbox.org/docs/InitializeMatlabOpenAL
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부)
+저수준 OpenAL 사운드 명령을 제공하는 MOAL(`moalcore`) 환경을 초기화하고 OpenAL 상수를 MATLAB 작업공간에 올립니다. OpenAL 사운드 명령을 쓰기 전 스크립트 맨 앞에서 호출합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-InitializeMatlabOpenAL([debuglevel] [, snddevicename] [, openal_c_style])
+InitializeMatlabOpenAL;
+InitializeMatlabOpenAL(1); % 오류 출력 및 OpenAL 오류 발생 시 실행 중단
 ```
 
-MATLAB용 OpenAL 래퍼 moal을 초기화해요. moalcore 확장으로 제공하는 저수준 OpenAL 사운드 명령을 스크립트에서 쓰려면 실험 스크립트 맨 앞에서 호출해요. moal이 제대로 설치됐는지 확인하고 필요한 OpenAL 상수를 MATLAB 작업공간에 올리며, 외부 OpenAL 코드와 연동할 수 있게 Psychtoolbox를 설정해요.
+## 인자 한눈에 보기
 
-macOS 사용자는 따로 할 일이 없고 OpenAL이 Tiger(10.4)부터 기본 설치돼 있다고 적어요. 현대 GNU/Linux 배포판도 마찬가지예요. Windows 사용자는 OpenAL 런타임을 내려받아 설치해야 해요. 원문은 운영체제 표기를 "MacOS/X"라고 적어요.
-[역주] Mac OS X의 표기 변형이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `debuglevel` | 디버그 출력 수준 (`0`: 끔, `1`: 오류 출력·중단, `2`: 최적화 정보 추가, `3`: 매우 자세함) | 기본값(선택) |
+| `snddevicename` | 사용할 사운드 출력 장치 이름 문자열 | 시스템 기본 출력 장치 자동 선택 |
+| `openal_c_style` | 표준 C 스타일 상수(`AL_xxx`) 추가 노출 여부 (`0`: `AL.xxx` 구조체만 사용, `1`: C 스타일 추가) | `0` |
 
-## 선택 인자
+## 주의할 점
 
-전부 선택 사항이에요.
+- `openal_c_style`을 `0`(기본값)으로 두면 작업공간을 어지럽히지 않도록 상수가 구조체에 담기므로 `AL_TRUE` 대신 `AL.TRUE` 형태로 써야 하며, `1`로 켜더라도 메인 함수에서만 동작하고 서브루틴에서는 동작하지 않습니다.
+- macOS(10.4 이상)와 최신 GNU/Linux 배포판은 OpenAL이 기본 포함되어 별도 설치가 필요 없지만, Windows에서는 OpenAL 런타임을 별도로 내려받아 설치해야 합니다.
 
-- `debuglevel` = 0~3. 0이면 디버그 출력을 끄고, 1이면 오류 메시지를 출력하며 OpenAL 오류를 감지하면 스크립트 실행을 중단해요. 2는 코드 최적화에 도움이 될 추가 정보를, 3은 매우 자세한 출력을 제공해요. 원문은 중단 대목을 "scripts execution"이라고 적어요.
-[역주] 소유격 아포스트로피가 빠진 표기예요.
-- `snddevicename`: 이름으로 특정 사운드 출력 장치를 요청해요. 생략하거나 잘못된 이름을 주면 OpenAL이 시스템에서 가장 유능하고 효율적인 기본 출력 장치를 골라요.
-- `openal_c_style` = 0/1. 생략하거나 0이면 상수를 구조체에 담아 작업공간을 어지럽히지 않으므로 `AL_xxx` 대신 `AL.xxx`로 써야 해요(예: `AL_TRUE` → `AL.TRUE`). 1이면 표준 C 스타일 상수도 추가로 제공하지만 메인 함수에서만 동작하고 서브루틴에서는 안 돼요.
-
-moal은 Mario Kleiner가 구현했고, Richard F. Murray 교수가 GPL로 기여한 MOGL에서 파생됐으며, 2011년부터 MIT 라이선스예요.
+---
+<sub>출처: [psychtoolbox.org/docs/InitializeMatlabOpenAL](https://psychtoolbox.org/docs/InitializeMatlabOpenAL) · 확인: 2026-12-23 · 관련: [MOAL](MOAL.md), [moalcore](moalcore.md), [OpenAL](OpenAL.md), [PsychSound](PsychSound.md)</sub>

@@ -1,9 +1,23 @@
-# HRTF — OpenAL Soft의 머리전달함수 기반 사운드 렌더링(언급 기준)
+# HRTF — OpenAL Soft 머리전달함수 기반 공간 사운드 렌더링
 
-- 원문: https://psychtoolbox.org/docs/PsychSound (PsychSound 개요 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (개요 설명 재구성)
+OpenAL Soft가 고급 확장 기능으로 지원하는 머리전달함수(HRTF) 기반 입체 음향 렌더링 기능입니다. 직접 호출하는 함수가 아니라 `PsychSound` 공식 개요에서 OpenAL Soft 확장 예시로 언급되는 항목입니다.
 
-PsychSound 개요는 OpenAL Soft의 고급 확장 기능 예로 꽤 유연한 HRTF 기반 사운드 렌더링을 들어요. HRTF의 풀어쓴 이름이나 Psychtoolbox에서 켜는 방법은 이 개요에 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 개요 원문은 immediatels, Lot's 같은 오타를 포함해요.
+```matlab
+% OpenAL 래퍼를 초기화한 뒤 MOAL/OpenAL Soft 환경에서 사운드 기능 사용
+InitializeMatlabOpenAL;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(함수 아님)* | OpenAL Soft의 고급 사운드 렌더링 확장 개념으로 직접 호출하는 MATLAB 함수가 아님 | — |
+
+## 주의할 점
+
+- `PsychSound` 공식 개요에서는 OpenAL Soft가 유연한 HRTF 기반 사운드 렌더링을 지원한다는 점만 소개하므로, 세부 설정은 OpenAL Soft 문서와 `MOAL`·`OpenAL-Soft` 문서를 함께 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychSound](https://psychtoolbox.org/docs/PsychSound) (HRTF 단독 페이지 없음) · 확인: 2026-12-26 · 관련: [PsychSound](PsychSound.md), [OpenAL-Soft](OpenAL-Soft.md), [OpenAL](OpenAL.md), [MOAL](MOAL.md)</sub>
