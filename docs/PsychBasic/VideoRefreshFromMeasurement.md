@@ -1,5 +1,7 @@
 # VideoRefreshFromMeasurement — 디스플레이 프레임 간격 정밀 측정
 
+> 📘 원문 번역본: [VideoRefreshFromMeasurement — 원문 충실 번역](../../docs-full-ko/PsychBasic/VideoRefreshFromMeasurement.md)
+
 온스크린 창이 표시된 디스플레이의 비디오 리프레시 간격(주사율의 역수, 프레임 지속 시간)을 가능한 한 정확하게 측정해 초 단위로 반환합니다.
 
 ## 자주 쓰는 예시

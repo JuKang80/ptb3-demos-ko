@@ -1,5 +1,7 @@
 # WaitSecs — 지정 시간 또는 목표 시각까지 고정밀 대기
 
+> 📘 원문 번역본: [WaitSecs — 원문 충실 번역](../../docs-full-ko/PsychBasic/WaitSecs.md)
+
 지정한 초(seconds)만큼 또는 특정 시스템 시각까지 고정밀로 대기하고, 대기가 끝난 실제 `GetSecs` 시각(`realWakeupTimeSecs`)을 선택적으로 반환합니다.
 
 ## 자주 쓰는 예시

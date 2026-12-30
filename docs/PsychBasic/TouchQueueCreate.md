@@ -1,5 +1,7 @@
 # TouchQueueCreate — 터치 입력 이벤트 큐 생성
 
+> 📘 원문 번역본: [TouchQueueCreate — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchQueueCreate.md)
+
 터치스크린, 태블릿, 터치패드 등 터치 입력 장치로부터 이벤트를 수집할 터치 큐를 생성합니다.
 
 ## 자주 쓰는 예시

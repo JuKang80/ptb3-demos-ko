@@ -1,5 +1,7 @@
 # psychassert — 조건 검증 (구형 MATLAB·Octave 호환 `assert`)
 
+> 📘 원문 번역본: [psychassert — 원문 충실 번역](../../docs-full-ko/PsychBasic/psychassert.md)
+
 조건식 `expression`이 참인지 검증하고, 거짓이면 오류를 발생시킵니다. 내장 `assert`를 지원하는 환경에서는 내장 함수를 그대로 호출하고, 없는 환경에서는 자체 구현으로 대체합니다.
 
 ## 자주 쓰는 예시

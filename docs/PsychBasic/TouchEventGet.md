@@ -1,5 +1,7 @@
 # TouchEventGet — 터치 큐에서 가장 오래된 이벤트 꺼내기
 
+> 📘 원문 번역본: [TouchEventGet — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchEventGet.md)
+
 지정한 터치 큐의 이벤트 버퍼에서 가장 오래된 터치 이벤트 구조체(`event`)를 꺼내고, 큐에 남아 있는 이벤트 개수(`nremaining`)를 반환합니다.
 
 ## 자주 쓰는 예시
