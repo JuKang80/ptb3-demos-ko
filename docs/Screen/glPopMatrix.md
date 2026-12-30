@@ -1,5 +1,7 @@
 # Screen('glPopMatrix') — 행렬 스택에서 OpenGL 행렬 복원
 
+> 📘 원문 번역본: [Screen('glPopMatrix') — 원문 충실 번역](../../docs-full-ko/Screen/glPopMatrix.md)
+
 지정한 창 `windowPtr`의 행렬 스택(matrix stack)에 보관해 둔 OpenGL 행렬을 꺼내 현재 행렬 상태로 복원합니다.
 
 ## 자주 쓰는 예시

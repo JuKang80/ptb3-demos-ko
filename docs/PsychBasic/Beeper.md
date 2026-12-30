@@ -1,5 +1,7 @@
 # Beeper — 간단한 비프음 재생
 
+> 📘 원문 번역본: [Beeper — 원문 충실 번역](../../docs-full-ko/PsychBasic/Beeper.md)
+
 지정한 주파수·볼륨·지속 시간으로 간단한 비프음을 재생합니다. MATLAB 내장 `beep` 함수와의 이름 충돌을 피하기 위해 `Beeper`라는 이름을 사용합니다.
 
 ## 자주 쓰는 예시

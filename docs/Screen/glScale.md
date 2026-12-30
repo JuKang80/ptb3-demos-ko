@@ -1,5 +1,7 @@
 # Screen('glScale') — OpenGL 좌표계 크기 배율 변환
 
+> 📘 원문 번역본: [Screen('glScale') — 원문 충실 번역](../../docs-full-ko/Screen/glScale.md)
+
 지정한 창 `windowPtr`에서 상위 기준 좌표계를 기준으로 X·Y·Z축에 각각 `(sx, sy, sz)` 배율의 OpenGL 크기 변환을 적용합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DisableKeysForKbCheck — KbCheck·KbWait에서 특정 키 무시 설정
 
+> 📘 원문 번역본: [DisableKeysForKbCheck — 원문 충실 번역](../../docs-full-ko/PsychBasic/DisableKeysForKbCheck.md)
+
 `KbCheck`와 `KbWait`가 무시할 키 코드(keycode) 벡터를 지정하고, 이전에 설정되어 있던 비활성화 키 코드 집합 `olddisabledkeys`를 반환합니다.
 
 ## 자주 쓰는 예시

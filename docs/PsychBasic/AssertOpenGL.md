@@ -1,5 +1,7 @@
 # AssertOpenGL — OpenGL 기반 Psychtoolbox-3 환경 확인
 
+> 📘 원문 번역본: [AssertOpenGL — 원문 충실 번역](../../docs-full-ko/PsychBasic/AssertOpenGL.md)
+
 현재 설치된 Psychtoolbox가 OpenGL 기반(PTB-3)이며 `Screen`이 정상 동작하는지 확인합니다. 조건을 만족하지 못하면 오류 메시지를 출력하고 실행을 중단합니다.
 
 ## 자주 쓰는 예시

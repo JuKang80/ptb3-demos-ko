@@ -1,5 +1,7 @@
 # DrawFormattedText — 줄바꿈·정렬을 지원하는 서식 텍스트 그리기
 
+> 📘 원문 번역본: [DrawFormattedText — 원문 충실 번역](../../docs-full-ko/PsychBasic/DrawFormattedText.md)
+
 Psychtoolbox 창 `win`에 줄바꿈(`\n`), 가로·세로 정렬, 자동 줄바꿈, 좌우·상하 반전 등 기본 서식을 적용해 문자열을 그립니다.
 
 ## 자주 쓰는 예시

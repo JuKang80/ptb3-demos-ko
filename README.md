@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **106개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **118개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -343,6 +343,18 @@
 | [`docs-full-ko/Screen/Windows.md`](docs-full-ko/Screen/Windows.md) | [`docs/Screen/Windows.md`](docs/Screen/Windows.md) | `Screen('Windows')` |
 | [`docs-full-ko/Screen/glLoadIdentity.md`](docs-full-ko/Screen/glLoadIdentity.md) | [`docs/Screen/glLoadIdentity.md`](docs/Screen/glLoadIdentity.md) | `Screen('glLoadIdentity')` |
 | [`docs-full-ko/Screen/glPoint.md`](docs-full-ko/Screen/glPoint.md) | [`docs/Screen/glPoint.md`](docs/Screen/glPoint.md) | `Screen('glPoint')` |
+| [`docs-full-ko/Screen/glPopMatrix.md`](docs-full-ko/Screen/glPopMatrix.md) | [`docs/Screen/glPopMatrix.md`](docs/Screen/glPopMatrix.md) | `Screen('glPopMatrix')` |
+| [`docs-full-ko/Screen/glPushMatrix.md`](docs-full-ko/Screen/glPushMatrix.md) | [`docs/Screen/glPushMatrix.md`](docs/Screen/glPushMatrix.md) | `Screen('glPushMatrix')` |
+| [`docs-full-ko/Screen/glRotate.md`](docs-full-ko/Screen/glRotate.md) | [`docs/Screen/glRotate.md`](docs/Screen/glRotate.md) | `Screen('glRotate')` |
+| [`docs-full-ko/Screen/glScale.md`](docs-full-ko/Screen/glScale.md) | [`docs/Screen/glScale.md`](docs/Screen/glScale.md) | `Screen('glScale')` |
+| [`docs-full-ko/Screen/glTranslate.md`](docs-full-ko/Screen/glTranslate.md) | [`docs/Screen/glTranslate.md`](docs/Screen/glTranslate.md) | `Screen('glTranslate')` |
+| [`docs-full-ko/Screen/gluDisk.md`](docs-full-ko/Screen/gluDisk.md) | [`docs/Screen/gluDisk.md`](docs/Screen/gluDisk.md) | `Screen('gluDisk')` |
+| [`docs-full-ko/PsychBasic/AssertOpenGL.md`](docs-full-ko/PsychBasic/AssertOpenGL.md) | [`docs/PsychBasic/AssertOpenGL.md`](docs/PsychBasic/AssertOpenGL.md) | `AssertOpenGL` |
+| [`docs-full-ko/PsychBasic/Beeper.md`](docs-full-ko/PsychBasic/Beeper.md) | [`docs/PsychBasic/Beeper.md`](docs/PsychBasic/Beeper.md) | `Beeper` |
+| [`docs-full-ko/PsychBasic/CharAvail.md`](docs-full-ko/PsychBasic/CharAvail.md) | [`docs/PsychBasic/CharAvail.md`](docs/PsychBasic/CharAvail.md) | `CharAvail` |
+| [`docs-full-ko/PsychBasic/DisableKeysForKbCheck.md`](docs-full-ko/PsychBasic/DisableKeysForKbCheck.md) | [`docs/PsychBasic/DisableKeysForKbCheck.md`](docs/PsychBasic/DisableKeysForKbCheck.md) | `DisableKeysForKbCheck` |
+| [`docs-full-ko/PsychBasic/DoNothing.md`](docs-full-ko/PsychBasic/DoNothing.md) | [`docs/PsychBasic/DoNothing.md`](docs/PsychBasic/DoNothing.md) | `DoNothing` |
+| [`docs-full-ko/PsychBasic/DrawFormattedText.md`](docs-full-ko/PsychBasic/DrawFormattedText.md) | [`docs/PsychBasic/DrawFormattedText.md`](docs/PsychBasic/DrawFormattedText.md) | `DrawFormattedText` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
