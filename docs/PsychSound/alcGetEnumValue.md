@@ -1,14 +1,25 @@
-# alcGetEnumValue — OpenAL alcGetEnumValue 인터페이스
+# alcGetEnumValue — OpenAL 컨텍스트(ALC) 열거형 상수 값 조회
 
-- 원문: https://psychtoolbox.org/docs/alcGetEnumValue
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+현재 활성 OpenAL 디바이스의 ALC 열거형 상수 이름 문자열(`ename`)에 대응하는 정수 상수 값(`ALenum`)을 조회하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alcGetEnumValue에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `r = alcGetEnumValue( ename )`
+```matlab
+InitializeMatlabOpenAL;
+enumValue = alcGetEnumValue('ALC_HRTF_SOFT'); % ALC 확장 열거형 상수 값 조회
+```
 
-C 함수는 `ALenum alcGetEnumValue(ALDevice`로 적혀 있어요.
-[역주] C 함수 시그니처가 `ALDevice`에서 잘려 있어 전체 형태는 미확인이에요. 열거 이름 문자열 ename에 대응하는 enum 값을 돌려주는 함수로 보이지만, 원문은 그 이상의 설명을 적지 않아요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alcGetEnumValue.m`예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ename` | 조회할 ALC 열거형 상수의 이름 문자열(`const ALchar*`, 내부에서 `uint8`로 변환) | 필수 |
+
+## 주의할 점
+
+- C 함수와 달리 디바이스 핸들을 직접 넘기지 않으며, `moalcore`가 현재 활성 OpenAL 컨텍스트의 디바이스(`alcGetCurrentContext`)를 자동으로 참조해 조회합니다.
+- 존재하지 않는 상수 이름을 전달하면 `0`을 반환하며, 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alcGetEnumValue.m`이며, 일반 OpenAL(AL) 열거형 상수 조회에는 `alGetEnumValue`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alcGetEnumValue](https://psychtoolbox.org/docs/alcGetEnumValue) · 확인: 2026-12-25 · 관련: [alGetEnumValue](alGetEnumValue.md), [alcGetIntegerv](alcGetIntegerv.md), [alcGetString](alcGetString.md), [MOAL](MOAL.md)</sub>

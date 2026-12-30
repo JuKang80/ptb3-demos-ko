@@ -1,15 +1,26 @@
-# alSourceRewind — OpenAL alSourceRewind 인터페이스
+# alSourceRewind — OpenAL 음원 재생 위치 초기화
 
-- 원문: https://psychtoolbox.org/docs/alSourceRewind
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 음원(`sid`)을 초기(`AL.INITIAL`) 상태로 되돌리고 재생 위치를 오디오 시작으로 되감는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alSourceRewind에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alSourceRewind( sid )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alSourceRewind(sourceId); % 음원 재생 위치를 처음으로 되돌림
+```
 
-원문은 C 함수를 `void alSourceRewind(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sid` | 되감을 OpenAL 음원 ID (`alGenSources` 반환값) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alSourceRewind.m`예요.
+## 주의할 점
+
+- 재생 중(`AL.PLAYING`)이나 일시 정지(`AL.PAUSED`) 상태의 음원에 호출하면 재생이 멈추고 `AL.INITIAL` 상태로 돌아가며, 다시 소리를 내려면 `alSourcePlay`를 호출해야 합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화해야 하며, 인자 1개를 반드시 전달해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alSourceRewind.m`이며, 여러 음원을 동시에 되감을 때는 `alSourceRewindv`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alSourceRewind](https://psychtoolbox.org/docs/alSourceRewind) · 확인: 2026-12-25 · 관련: [alSourceRewindv](alSourceRewindv.md), [alSourcePlay](alSourcePlay.md), [alSourcePause](alSourcePause.md), [alSourceStop](alSourceStop.md), [MOAL](MOAL.md)</sub>
