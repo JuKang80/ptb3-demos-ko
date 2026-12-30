@@ -1,11 +1,25 @@
-# DatapixxAudioFeedbackDemo — Datapixx 마이크 입력 피드백 예제
+# DatapixxAudioFeedbackDemo — DATAPixx 마이크 오디오 피드백 예제
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetMicrophoneSchedule (하위 명령 페이지의 예제 언급 기준, 단독 페이지 404 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (언급 맥락을 설명으로 재구성)
+VPixx DATAPixx의 마이크 오디오 입력과 오디오 출력을 함께 사용하는 피드백 데모로, `Datapixx('SetMicrophoneSchedule')` 문서에서 `DatapixxMicrophone*Demo` 파일들과 함께 참고 예제로 안내됩니다.
 
-Datapixx 오디오 입력 수집 스케줄을 설정하는 SetMicrophoneSchedule 페이지가 DatapixxMicrophone*Demo 파일들과 함께 예제로 보라고 가리키는 파일이에요. 오디오 입력과 출력은 타이밍 자원을 공유해 동시에 돌릴 때는 같은 속도로 설정해야 한다고 원문이 설명해요.
+## 자주 쓰는 예시
 
-호출 구문과 피드백 지연 기본값 같은 세부 내용은 언급 페이지에 없어 미확인이에요.
+```matlab
+% DATAPixx 마이크 수집 스케줄 및 관련 예제 안내 확인
+Datapixx SetMicrophoneSchedule?;
+help DatapixxToolbox;
+```
 
-[역주] SetMicrophoneSchedule 원문은 preceeded라고 적어 일반적인 preceded 표기와 달라요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(단독 문서 없음)* | 공식 단독 페이지는 제공되지 않으며, 마이크 입력·출력 스케줄 연동 예제로 참조됨 | — |
+
+## 주의할 점
+
+- DATAPixx의 오디오 입력과 오디오 출력은 하드웨어 타이밍 자원을 공유하므로 동시에 실행할 때는 반드시 동일한 샘플링 속도로 설정해야 합니다.
+- 공식 단독 문서 페이지는 제공되지 않으며(404), 구체적인 마이크 스케줄 설정은 `Datapixx-SetMicrophoneSchedule` 및 `DatapixxToolbox` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetMicrophoneSchedule](https://psychtoolbox.org/docs/Datapixx-SetMicrophoneSchedule) (DatapixxAudioFeedbackDemo 단독 404·예제 언급 기준) · 확인: 2026-12-26 · 관련: [Datapixx-SetMicrophoneSchedule](../PsychHardware/Datapixx-SetMicrophoneSchedule.md), [DatapixxToolbox](../PsychHardware/DatapixxToolbox.md), [DatapixxDemos](DatapixxDemos.md)</sub>

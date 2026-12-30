@@ -1,21 +1,26 @@
-# ContrastModulatedNoiseTheElegantStyleDemo — 이미징 파이프라인으로 대비 변조 노이즈 그리기
+# ContrastModulatedNoiseTheElegantStyleDemo — 이미징 파이프라인 대비 변조 노이즈 데모
 
-- 원문: https://psychtoolbox.org/docs/ContrastModulatedNoiseTheElegantStyleDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+Psychtoolbox 이미징 파이프라인과 고정밀 부동소수점 프레임버퍼(16bpc float)를 이용해 최신 그래픽 하드웨어에서 대비 변조 노이즈를 빠르고 정밀하게 그리는 데모입니다.
 
-`ContrastModulatedNoiseTheElegantStyleDemo([noisesize=512] [, staticnoise=0])`는 Psychtoolbox 이미징 파이프라인과 고정밀 프레임버퍼를 써서 최신 그래픽 하드웨어에서 대비가 변조되는 노이즈를 효율적으로 그리는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. `noisesize` × `noisesize`픽셀 크기의 무작위 노이즈 직사각형 이미지를 만들어 디스플레이에 그려요.
+## 자주 쓰는 예시
 
-알파 블렌딩 기법으로 노이즈 대비를 실시간으로 바꿔요. 마우스 포인터를 움직여 지름 50픽셀의 "변조 원판"을 끌고 다닐 수 있고, 원판 안 노이즈는 `fgcontrast`, 나머지 이미지는 `bgcontrast` 대비를 가져요. 두 값은 코드 맨 위를 보라고 원문이 안내해요. 왼쪽·오른쪽 방향키로 원판 안 대비를 0.01 단위로 줄이거나 늘리고, 위쪽 방향키로 안쪽 대비를 바깥쪽과 같게 맞추며, ESCAPE 키로 데모를 끝내요.
+```matlab
+ContrastModulatedNoiseTheElegantStyleDemo;         % 512x512 동적 노이즈 패치 실행
+ContrastModulatedNoiseTheElegantStyleDemo(512, 1); % 고정 노이즈 Texture로 최고 속도 테스트
+```
 
-선택 인자 `staticnoise`를 1로 두면 매 프레임 바뀌는 노이즈 대신 고정된 노이즈 이미지를 그려요. 매 프레임 노이즈 텍스처를 다시 만들 필요가 없어서 더 빨라요.
+## 인자 한눈에 보기
 
-원리는 표준 Screen 2D 그리기 명령으로 "대비 값 가중치 맵"을 알파 채널에 그리는 거예요. 알파 채널은 0.0부터 1.0까지의 대비 값을 담아요. 그다음 고정 대비의 노이즈 텍스처를 프레임버퍼에 그리면, 알파 블렌딩 하드웨어가 알파 채널 값으로 그려진 노이즈 텍스처의 대비를 바꿔 줘요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `noisesize` | 무작위 노이즈 정사각형 패치의 한 변 크기(픽셀) | `512` |
+| `staticnoise` | `1`이면 노이즈 `Texture`를 매 프레임 재생성하지 않고 고정 이미지 사용 (`0`: 동적 노이즈) | `0` |
 
-하드웨어 요구 사항은 ATI Radeon X-1000 이상, NVidia Geforce 6000 이상이에요. 원문은 최대의 재미를 위해 Radeon HD2000/3000/…이나 Geforce-8000/9000/… 하드웨어를 권해요.
+## 주의할 점
 
-> [역주] 원문은 NVidia, MacOS/X, Geforce처럼 표기해요. 일반적인 NVIDIA, macOS, GeForce 표기와 달라요.
+- ATI Radeon X1000 또는 NVIDIA GeForce 6000 이상 GPU가 필요하며, 기본 16bpc float(약 1024단계) 정밀도로 동작하고 Radeon HD2000 / GeForce 8000 이상에서는 코드 한 줄 변경으로 32bpc float(약 800만 단계)까지 높일 수 있습니다.
+- 표준 2D 그리기 명령으로 설정하는 대비 값 범위는 macOS에서 `0.0~1.0`으로 제한되지만, Windows와 Linux에서는 제한이 없습니다.
+- 마우스로 지름 50픽셀 변조 원판을 옮기고 좌·우 화살표 키로 대비를 0.01 단위 조절, 위쪽 화살표 키로 배경과 통일, `ESC` 키로 종료하며 파일 위치는 `Psychtoolbox/PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m`입니다.
 
-표준 2D 그리기 명령에서 허용되는 대비 값은 MacOS/X에서는 0.0~1.0으로 제한되지만, MS-Windows나 GNU/Linux에서는 제한이 없어요. 정밀도는 16bpc float로 설정돼서 소수점 아래 약 3자리, 즉 구분 가능한 단계가 1024개 정도예요. 가장 최근의 ATI HD-2000과 NVidia Geforce 8000 하드웨어에서는 코드 한 줄을 바꿔 이 한계를 32bpc float, 즉 6.5자리나 약 800만 단계까지 올릴 수 있다고 적어요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/ContrastModulatedNoiseTheElegantStyleDemo](https://psychtoolbox.org/docs/ContrastModulatedNoiseTheElegantStyleDemo) · 확인: 2026-12-26 · 관련: [ContrastModulatedNoiseTheClumsyStyleDemo](ContrastModulatedNoiseTheClumsyStyleDemo.md), [PsychImaging](../PsychImaging.md), [BlendFunction](../Screen/BlendFunction.md)</sub>

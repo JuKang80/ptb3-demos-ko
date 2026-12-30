@@ -1,15 +1,27 @@
 # BubbleDemo — 시선 중심 버블 디스플레이 데모
 
-- 원문: https://psychtoolbox.org/docs/BubbleDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+OpenGL Alpha 블렌딩과 공간 가우시안 가중 마스크(`Aperture`)를 사용해 응시 영역(중심와) 이미지와 주변부 이미지를 GPU에서 부드럽게 합성하는 버블 디스플레이 데모입니다.
 
-`BubbleDemo(mode, ms, myimgfile)`
+## 자주 쓰는 예시
 
-일반적인 버블 디스플레이의 데모 구현이에요. 입력 이미지 하나를 받아 이미지 처리를 거쳐 두 이미지를 만들어요. 하나는 피험자가 응시하는(아이트래커 기준) 화면 위치에 보여 줄 이미지이고, 다른 하나는 피험자 시야 주변부에 보여 줄 이미지예요. 두 이미지는 가우시안 가중 마스크(조리개)를 통해 서로 블렌딩돼요. 마스크는 시선 중심에 놓이고 두 이미지 사이를 부드럽게 전환하게 해요.
+```matlab
+BubbleDemo;                             % 기본 모드(중심 컬러·주변 흑백), 마스크 반지름 200픽셀 실행
+BubbleDemo(2, 150);                     % 중심 원본·주변 블러 모드, 마스크 반지름 150픽셀 실행
+BubbleDemo(1, 200, 'myScene.jpg');      % 사용자 지정 이미지 파일로 실행
+```
 
-이는 공간 가우시안 가중 마스크를 기반으로 두 이미지를 합성하는 OpenGL 알파 블렌딩의 응용을 보여 줘요. 합성은 그래픽 하드웨어가 수행해요. 같이 보기는 PsychDemos, MovieDemo, DriftDemo예요. 인자 `mode`, `ms`, `myimgfile`의 의미는 원문에 설명이 없어 미확인이에요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/BubbleDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 중심와·주변부 이미지 조합 모드 (`1`: 중심 컬러/주변 흑백, `2`: 중심 원본/주변 블러, `3`: 중심 색 반전/주변 원본, `4`: 동일 이미지 블렌딩 검증용) | `1` |
+| `ms` | 가우시안 `Aperture` 마스크 반지름(픽셀, 전체 마스크 크기 `2*ms x 2*ms`) | `200` |
+| `myimgfile` | 표시할 입력 이미지 파일 경로 | 기본 데모 이미지 (`konijntjes1024x768.jpg`) |
 
-[역주] 원문의 "were", "peripery", 소문자 "gaussian"은 오타·표기로 보여요.
+## 주의할 점
+
+- OpenGL 기반 Psychtoolbox 환경(`AssertOpenGL`)이 필요하며, 입력 이미지가 화면 해상도보다 크면 자동 축소 없이 화면 크기에 맞춰 잘립니다.
+- 실행 중 키 입력이나 마우스 클릭으로 종료하며, 파일 위치는 `Psychtoolbox/PsychDemos/BubbleDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/BubbleDemo](https://psychtoolbox.org/docs/BubbleDemo) · 확인: 2026-12-26 · 관련: [AlphaImageDemo](AlphaImageDemo.md), [BlurredMipmapDemo](BlurredMipmapDemo.md), [DriftDemo](DriftDemo.md), [BlendFunction](../Screen/BlendFunction.md)</sub>

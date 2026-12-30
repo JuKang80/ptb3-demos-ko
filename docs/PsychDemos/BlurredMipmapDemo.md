@@ -1,21 +1,28 @@
-# BlurredMipmapDemo — 적응형 밉매핑으로 실시간 영상 흐리게 하기
+# BlurredMipmapDemo — 적응형 밉매핑 실시간 영상 블러 데모
 
-- 원문: https://psychtoolbox.org/docs/BlurredMipmapDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+GLSL 셰이더와 GPU 가속 OpenGL 밉매핑을 이용해 실시간 카메라 영상이나 동영상에서 마우스(모의 시선) 주변은 선명하게, 멀어질수록 점진적으로 흐리게 그리는 데모입니다.
 
-BlurredMipmapDemo는 적응형 밉매핑으로 실시간 영상이나 동영상을 흐리게 하는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. 연결된 카메라에서 캡처한 실시간 영상 스트림이나 재생 중인 동영상에서 영역을 골라 흐리게 해요.
+## 자주 쓰는 예시
 
-이 방식은 GLSL 셰이더로 출력 픽셀마다 흐림 수준을 골라요. 마우스 커서(예컨대 아이트래커로 얻는 시선 위치를 흉내 낸 거예요)에 가까운 픽셀은 선명하게 그리고, 반경 방향 거리가 멀어질수록 저역 통과 필터링으로 점점 흐리게 그려요.
+```matlab
+BlurredMipmapDemo;                          % 기본 카메라 영상에 반경 25픽셀 중심와 블러 적용
+BlurredMipmapDemo('sample.mov', 40);        % 동영상 파일에 반경 40픽셀 중심와 블러 적용
+BlurredMipmapDemo(0, 25, 1);                % 내장 필터 대신 사용자 지정 셰이더 밉맵으로 실행
+```
 
-> [역주] 원문은 시선 위치를 얻는다는 문장에서 "aquired"라고 적어요. acquired의 오타로 보여요. 또 "a image resolution pyramid"처럼 관사 표기가 어긋난 곳이 있어요.
+## 인자 한눈에 보기
 
-흐림 방식이 계산상 효율적이고 빠른 이유는, 해상도가 다른 여러 버전의 영상 이미지를 미리 계산한 이미지 해상도 피라미드를 만들어 쓰기 때문이에요. 셰이더는 출력 픽셀마다 저역 통과 필터링된 이미지 피라미드의 알맞은 "세부 수준(level of detail)"에서 색 정보를 찾아와요. 해상도 피라미드는 OpenGL "밉매핑(mip-mapping)"으로 각 이미지마다 GPU 가속으로 빠르게 자동 생성돼요. 이 방식은 다운샘플링에 고정된 저역 통과 필터를 쓰는데 보통 박스 필터이고, 정확한 필터 종류는 시스템에 따라 달라서 그래픽 카드, 그래픽 드라이버 버전, 운영체제에 따라 바뀔 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndexOrMoviename` | 비디오 캡처 장치 인덱스 또는 동영상 파일 전체 경로 | `0` (기본 영상 소스 자동 선택) |
+| `gazeRadius` | 커서(모의 시선) 위치에서 해상도가 떨어지는 감쇠 반경(픽셀, 작을수록 중심와 영역 축소) | `25` |
+| `customMipmap` | `0`이 아니면 밉맵 다운샘플링에 GPU 내장 필터 대신 사용자 지정 셰이더 사용 | `0` |
 
-데모는 최근 그래픽 하드웨어가 필요하고 오래된 그래픽 카드에서는 동작하지 않아요.
+## 주의할 점
 
-사용법은 `BlurredMipmapDemo([deviceIndexOrMoviename=0][, gazeRadius=25][, customMipmap=0])`예요. `gazeRadius`는 픽셀 단위의 감쇠 반경으로, 커서 위치에서 멀어질수록 해상도가 얼마나 빨리 떨어지는지를 정해요. 값이 작을수록 흉내 낸 "중심와 영역"이 작아져요. `deviceIndexOrMoviename`은 선택 인자로, 영상 캡처 장치의 인덱스나 동영상 파일의 전체 경로예요. 기본값은 자동 선택된 기본 영상 소스예요. `customMipmap`도 선택 인자로, 0이 아니면 밉맵을 만들 때 다운샘플링에 GPU의 비교적 단순한 내장 필터 대신 사용자 지정 셰이더를 써요.
+- 최신 그래픽 하드웨어가 필요하며 구형 GPU에서는 동작하지 않습니다.
+- 기본 OpenGL 밉매핑은 GPU·드라이버·OS에 따라 다운샘플링 저역 통과 필터(보통 박스 필터) 구현이 달라질 수 있으므로, 일관된 필터 특성이 필요하면 `customMipmap = 1` 옵션을 검토합니다.
+- 실행 중 아무 키나 누르면 종료하며, 파일 위치는 `Psychtoolbox/PsychDemos/BlurredMipmapDemo.m`입니다.
 
-아무 키나 누르면 데모가 끝나요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/BlurredMipmapDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/BlurredMipmapDemo](https://psychtoolbox.org/docs/BlurredMipmapDemo) · 확인: 2026-12-26 · 관련: [BlurredVideoCaptureDemo](BlurredVideoCaptureDemo.md), [BubbleDemo](BubbleDemo.md), [VideoCaptureDemo](VideoCaptureDemo.md), [OpenVideoCapture](../Screen/OpenVideoCapture.md)</sub>
