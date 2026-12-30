@@ -1,5 +1,7 @@
 # HideCursor — 화면의 마우스 커서 숨기기
 
+> 📘 원문 번역본: [HideCursor — 원문 충실 번역](../../docs-full-ko/PsychBasic/HideCursor.md)
+
 지정한 화면이나 온스크린 창과 연결된 마우스 커서를 숨깁니다. 실험 중 커서가 자극을 가리지 않게 할 때 창을 연 직후 호출합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # KbQueueCheck — 키보드 큐에서 누적 키 입력 조회
 
+> 📘 원문 번역본: [KbQueueCheck — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueCheck.md)
+
 지정한 입력 장치에서 직전 `KbQueueCheck`, `KbQueueStart`, 또는 `KbQueueWait` 호출 이후 발생한 키 입력 데이터를 반환합니다. 호출 시 이미 채점(scored)된 이벤트는 큐에서 비워집니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # GetTicksTick — GetTicks 시계 1틱 주기 조회
 
+> 📘 원문 번역본: [GetTicksTick — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetTicksTick.md)
+
 `GetTicks` 시계의 1틱 주기(period)를 초 단위로 반환합니다. 이 값은 정의상 항상 `1/60.15`초입니다.
 
 ## 자주 쓰는 예시

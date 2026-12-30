@@ -1,5 +1,7 @@
 # KbEventGet — 키보드 큐에서 가장 오래된 이벤트 꺼내기
 
+> 📘 원문 번역본: [KbEventGet — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbEventGet.md)
+
 키보드 큐의 이벤트 버퍼에서 대기 중인 가장 오래된 이벤트 구조체와 버퍼에 남은 이벤트 수를 반환합니다.
 
 ## 자주 쓰는 예시

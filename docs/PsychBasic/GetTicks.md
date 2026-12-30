@@ -1,5 +1,7 @@
 # GetTicks — 시스템 시작 이후 경과 틱 수 조회
 
+> 📘 원문 번역본: [GetTicks — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetTicks.md)
+
 시스템 시작 이후 경과한 시스템 틱(system ticks) 수를 반환합니다. 1틱은 `1/60.15`초이며, 정밀한 시간 측정에는 `GetSecs` 또는 `WaitSecs`를 사용합니다.
 
 ## 자주 쓰는 예시

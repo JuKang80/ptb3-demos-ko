@@ -1,5 +1,7 @@
 # KbEventAvail — 키보드 큐 이벤트 버퍼의 대기 이벤트 수 조회
 
+> 📘 원문 번역본: [KbEventAvail — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbEventAvail.md)
+
 키보드 큐의 이벤트 버퍼에 현재 기록되어 대기 중인 이벤트 개수를 반환합니다.
 
 ## 자주 쓰는 예시
