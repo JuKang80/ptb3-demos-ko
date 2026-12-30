@@ -1,15 +1,26 @@
-# alIsBuffer — OpenAL alIsBuffer 인터페이스
+# alIsBuffer — OpenAL 버퍼 ID 유효성 확인
 
-- 원문: https://psychtoolbox.org/docs/alIsBuffer
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+지정한 ID(`bid`)가 현재 유효한 OpenAL 오디오 버퍼인지 판별해 불리언 값(`r`)으로 반환하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alIsBuffer에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `r = alIsBuffer( bid )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+isValid = alIsBuffer(bufferId); % 유효한 OpenAL 버퍼 ID인지 확인
+```
 
-원문은 C 함수를 `ALboolean alIsBuffer(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 유효성을 검사할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alIsBuffer.m`예요.
+## 주의할 점
+
+- `alGenBuffers`로 생성해 아직 삭제되지 않은 버퍼 ID이면 참(`AL.TRUE`), `alDeleteBuffers`로 해제되었거나 유효하지 않은 ID이면 거짓(`AL.FALSE`)을 반환합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 하며, 인자 1개를 반드시 전달해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alIsBuffer.m`이며, 음원 ID 유효성은 `alIsSource`로 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alIsBuffer](https://psychtoolbox.org/docs/alIsBuffer) · 확인: 2026-12-25 · 관련: [alGenBuffers](alGenBuffers.md), [alDeleteBuffers](alDeleteBuffers.md), [alBufferData](alBufferData.md), [alIsSource](alIsSource.md), [MOAL](MOAL.md)</sub>

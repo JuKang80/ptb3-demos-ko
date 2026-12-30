@@ -1,15 +1,26 @@
-# alSourcePause — OpenAL alSourcePause 인터페이스
+# alSourcePause — OpenAL 음원 재생 일시 정지
 
-- 원문: https://psychtoolbox.org/docs/alSourcePause
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+재생 중인 OpenAL 음원(`sid`)을 현재 위치에서 일시 정지(`AL.PAUSED`) 상태로 전환하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alSourcePause에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alSourcePause( sid )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alSourcePause(sourceId); % 재생 중인 음원을 현재 위치에서 일시 정지
+```
 
-원문은 C 함수를 `void alSourcePause(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sid` | 일시 정지할 OpenAL 음원 ID (`alGenSources` 반환값) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alSourcePause.m`예요.
+## 주의할 점
+
+- 일시 정지된 음원은 `alSourcePlay`를 다시 호출하면 멈춘 지점부터 이어서 재생되며, 처음부터 다시 재생하려면 `alSourceRewind` 또는 `alSourceStop`을 사용합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 하며, 인자 1개를 반드시 전달해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alSourcePause.m`이며, 여러 음원을 동시에 일시 정지할 때는 `alSourcePausev`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alSourcePause](https://psychtoolbox.org/docs/alSourcePause) · 확인: 2026-12-25 · 관련: [alSourcePausev](alSourcePausev.md), [alSourcePlay](alSourcePlay.md), [alSourceStop](alSourceStop.md), [alSourceRewind](alSourceRewind.md), [MOAL](MOAL.md)</sub>
