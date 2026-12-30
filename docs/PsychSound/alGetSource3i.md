@@ -1,15 +1,27 @@
-# alGetSource3i — OpenAL alGetSource3i 인터페이스
+# alGetSource3i — OpenAL 음원 정수 3성분 속성 조회
 
-- 원문: https://psychtoolbox.org/docs/alGetSource3i
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 음원(`sid`)의 위치·속도·지향 방향 등 3개 값으로 구성된 속성(`param`)을 `int32` 스칼라 3개로 조회하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alGetSource3i에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `[ value1, value2, value3 ] = alGetSource3i( sid, param )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+[posX, posY, posZ] = alGetSource3i(sourceId, AL.POSITION); % 음원 3D 위치를 정수로 조회
+```
 
-원문은 C 함수를 `void alGetSource3i(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sid` | 속성을 조회할 OpenAL 음원 ID (`alGenSources` 반환값) | 필수 |
+| `param` | 조회할 음원 3성분 속성 상수(`AL.POSITION`, `AL.VELOCITY`, `AL.DIRECTION` 등) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetSource3i.m`예요.
+## 주의할 점
+
+- 래퍼 내부에서 `int32` 출력 변수를 할당해 `[value1, value2, value3]`을 반환하며, 2개 인자를 모두 전달해야 합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetSource3i.m`이며, 소수점 정밀도가 필요한 위치·속도·방향 조회에는 `alGetSource3f`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alGetSource3i](https://psychtoolbox.org/docs/alGetSource3i) · 확인: 2026-12-25 · 관련: [alSource3i](alSource3i.md), [alGetSource3f](alGetSource3f.md), [alGetSourcei](alGetSourcei.md), [alGetSourceiv](alGetSourceiv.md), [MOAL](MOAL.md)</sub>
