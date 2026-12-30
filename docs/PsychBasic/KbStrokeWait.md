@@ -1,5 +1,7 @@
 # KbStrokeWait — 단일 키 입력 한 번 기다리기
 
+> 📘 원문 번역본: [KbStrokeWait — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbStrokeWait.md)
+
 모든 키가 떼어진 뒤 참가자가 키를 한 번 눌렀다 떼는 동작 전체를 기다립니다. 키를 떼어 입력이 끝나면 키를 누른 시점의 시각과 키보드 상태를 반환합니다.
 
 ## 자주 쓰는 예시

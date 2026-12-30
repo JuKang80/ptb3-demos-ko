@@ -1,5 +1,7 @@
 # ListenChar — 문자 입력 듣기 켜고 끄기
 
+> 📘 원문 번역본: [ListenChar — 원문 충실 번역](../../docs-full-ko/PsychBasic/ListenChar.md)
+
 `GetChar`가 키보드 문자 입력을 수집하도록 듣기를 켜거나 끄고, MATLAB·Octave 명령창으로의 키 출력 억제 모드를 전환합니다.
 
 ## 자주 쓰는 예시

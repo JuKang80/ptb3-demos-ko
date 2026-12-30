@@ -1,5 +1,7 @@
 # KbTriggerWait — 트리거 키 누름 기다리기
 
+> 📘 원문 번역본: [KbTriggerWait — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbTriggerWait.md)
+
 지정한 트리거 키가 하나 이상 눌릴 때까지 USB-HID 이벤트 큐로 대기하고 첫 누름 시각을 초 단위로 반환합니다. 짧게 눌림 신호를 보내는 외부 트리거 장치에서도 신호를 안정적으로 감지합니다.
 
 ## 자주 쓰는 예시

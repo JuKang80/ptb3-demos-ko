@@ -1,5 +1,7 @@
 # MaxPriority — 지정 함수와 호환되는 최대 우선순위 조회
 
+> 📘 원문 번역본: [MaxPriority — 원문 충실 번역](../../docs-full-ko/PsychBasic/MaxPriority.md)
+
 함께 사용할 함수 이름 목록을 받아 현재 시스템에서 해당 함수들이 정상 동작할 수 있는 최대 `priorityLevel`을 반환합니다. OS별 상수를 직접 적는 대신 `Priority`에 넘길 안전한 우선순위를 구할 때 사용합니다.
 
 ## 자주 쓰는 예시

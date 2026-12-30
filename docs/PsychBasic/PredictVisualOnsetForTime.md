@@ -1,5 +1,7 @@
 # PredictVisualOnsetForTime — Flip 요청 시각의 실제 화면 표시 시점 예측
 
+> 📘 원문 번역본: [PredictVisualOnsetForTime — 원문 충실 번역](../../docs-full-ko/PsychBasic/PredictVisualOnsetForTime.md)
+
 `Screen('Flip', window, when)`에 넘길 목표 시각 `when`이 모니터 주사율에 동기화되었을 때, 실제 자극이 화면에 표시될 예상 시작 시점(`onsetTime`)을 계산합니다. `PsychPortAudio` 등 다른 감각 자극을 시각 자극 시작 시점에 맞출 때 활용합니다.
 
 ## 자주 쓰는 예시

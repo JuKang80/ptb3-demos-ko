@@ -1,5 +1,7 @@
 # KbWait — 키가 눌릴 때까지 기다리기
 
+> 📘 원문 번역본: [KbWait — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbWait.md)
+
 키보드에서 키 눌림이나 키 뗌이 발생할 때까지 기다리고, 발생 시각(초)과 `KbCheck` 형식의 `keyCode` 벡터를 반환합니다.
 
 ## 자주 쓰는 예시

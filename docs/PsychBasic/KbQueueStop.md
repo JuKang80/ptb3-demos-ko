@@ -1,5 +1,7 @@
 # KbQueueStop — 키보드 큐로 새 이벤트 전달 중단
 
+> 📘 원문 번역본: [KbQueueStop — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueStop.md)
+
 지정한 입력 장치에서 새 키보드 이벤트가 큐로 전달되는 것을 멈춥니다. 이미 큐에 들어간 이벤트 데이터는 지워지지 않아 `KbQueueCheck`로 계속 가져올 수 있습니다.
 
 ## 자주 쓰는 예시
