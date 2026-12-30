@@ -1,5 +1,7 @@
 # KbQueueCreate — 백그라운드 키보드 이벤트 큐 생성
 
+> 📘 원문 번역본: [KbQueueCreate — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueCreate.md)
+
 지정한 HID 입력 장치의 키·버튼 이벤트를 백그라운드 큐로 수집할 키보드 큐를 생성합니다. `KbCheck`·`KbWait`보다 짧은 키 입력을 놓치지 않고 누름·뗌 시각을 더 정확히 기록합니다.
 
 ## 자주 쓰는 예시

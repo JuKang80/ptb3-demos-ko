@@ -1,5 +1,7 @@
 # KbQueueFlush — 키보드 큐 비우기
 
+> 📘 원문 번역본: [KbQueueFlush — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueFlush.md)
+
 키보드 큐의 미처리 이벤트를 모두 제거하고 이미 채점된 이벤트를 `0`으로 초기화합니다. `flushType`으로 비울 버퍼 범위를 고르거나 남은 이벤트 수만 조회할 수 있습니다.
 
 ## 자주 쓰는 예시

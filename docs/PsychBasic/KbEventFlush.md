@@ -1,5 +1,7 @@
 # KbEventFlush — 키보드 큐 이벤트 버퍼 비우기
 
+> 📘 원문 번역본: [KbEventFlush — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbEventFlush.md)
+
 키보드 큐의 이벤트 버퍼에 저장된 모든 이벤트를 제거하고, 지워진 이벤트 수를 반환합니다.
 
 ## 자주 쓰는 예시

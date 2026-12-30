@@ -1,5 +1,7 @@
 # KbKeysAction — 눌린 키에 따라 값 올리고 내리기
 
+> 📘 원문 번역본: [KbKeysAction — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbKeysAction.md)
+
 눌린 키 상태에 따라 지정한 값을 증가하거나 감소한 새 값을 반환합니다.
 
 ## 자주 쓰는 예시

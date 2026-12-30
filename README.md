@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **130개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **142개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -368,7 +368,19 @@
 | [`docs-full-ko/PsychBasic/GetPID.md`](docs-full-ko/PsychBasic/GetPID.md) | [`docs/PsychBasic/GetPID.md`](docs/PsychBasic/GetPID.md) | `GetPID` |
 | [`docs-full-ko/PsychBasic/GetSecs.md`](docs-full-ko/PsychBasic/GetSecs.md) | [`docs/PsychBasic/GetSecs.md`](docs/PsychBasic/GetSecs.md) | `GetSecs` |
 | [`docs-full-ko/PsychBasic/GetSecsTick.md`](docs-full-ko/PsychBasic/GetSecsTick.md) | [`docs/PsychBasic/GetSecsTick.md`](docs/PsychBasic/GetSecsTick.md) | `GetSecsTick` |
+| [`docs-full-ko/PsychBasic/GetTicks.md`](docs-full-ko/PsychBasic/GetTicks.md) | [`docs/PsychBasic/GetTicks.md`](docs/PsychBasic/GetTicks.md) | `GetTicks` |
+| [`docs-full-ko/PsychBasic/GetTicksTick.md`](docs-full-ko/PsychBasic/GetTicksTick.md) | [`docs/PsychBasic/GetTicksTick.md`](docs/PsychBasic/GetTicksTick.md) | `GetTicksTick` |
+| [`docs-full-ko/PsychBasic/HideCursor.md`](docs-full-ko/PsychBasic/HideCursor.md) | [`docs/PsychBasic/HideCursor.md`](docs/PsychBasic/HideCursor.md) | `HideCursor` |
 | [`docs-full-ko/PsychBasic/KbCheck.md`](docs-full-ko/PsychBasic/KbCheck.md) | [`docs/PsychBasic/KbCheck.md`](docs/PsychBasic/KbCheck.md) | `KbCheck` |
+| [`docs-full-ko/PsychBasic/KbEventAvail.md`](docs-full-ko/PsychBasic/KbEventAvail.md) | [`docs/PsychBasic/KbEventAvail.md`](docs/PsychBasic/KbEventAvail.md) | `KbEventAvail` |
+| [`docs-full-ko/PsychBasic/KbEventFlush.md`](docs-full-ko/PsychBasic/KbEventFlush.md) | [`docs/PsychBasic/KbEventFlush.md`](docs/PsychBasic/KbEventFlush.md) | `KbEventFlush` |
+| [`docs-full-ko/PsychBasic/KbEventGet.md`](docs-full-ko/PsychBasic/KbEventGet.md) | [`docs/PsychBasic/KbEventGet.md`](docs/PsychBasic/KbEventGet.md) | `KbEventGet` |
+| [`docs-full-ko/PsychBasic/KbKeysAction.md`](docs-full-ko/PsychBasic/KbKeysAction.md) | [`docs/PsychBasic/KbKeysAction.md`](docs/PsychBasic/KbKeysAction.md) | `KbKeysAction` |
+| [`docs-full-ko/PsychBasic/KbName.md`](docs-full-ko/PsychBasic/KbName.md) | [`docs/PsychBasic/KbName.md`](docs/PsychBasic/KbName.md) | `KbName` |
+| [`docs-full-ko/PsychBasic/KbPressWait.md`](docs-full-ko/PsychBasic/KbPressWait.md) | [`docs/PsychBasic/KbPressWait.md`](docs/PsychBasic/KbPressWait.md) | `KbPressWait` |
+| [`docs-full-ko/PsychBasic/KbQueueCheck.md`](docs-full-ko/PsychBasic/KbQueueCheck.md) | [`docs/PsychBasic/KbQueueCheck.md`](docs/PsychBasic/KbQueueCheck.md) | `KbQueueCheck` |
+| [`docs-full-ko/PsychBasic/KbQueueCreate.md`](docs-full-ko/PsychBasic/KbQueueCreate.md) | [`docs/PsychBasic/KbQueueCreate.md`](docs/PsychBasic/KbQueueCreate.md) | `KbQueueCreate` |
+| [`docs-full-ko/PsychBasic/KbQueueFlush.md`](docs-full-ko/PsychBasic/KbQueueFlush.md) | [`docs/PsychBasic/KbQueueFlush.md`](docs/PsychBasic/KbQueueFlush.md) | `KbQueueFlush` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
 
 ### 핵심 입문 가이드 바로가기
