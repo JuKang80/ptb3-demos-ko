@@ -1,15 +1,26 @@
-# alGetBoolean — OpenAL alGetBoolean 인터페이스
+# alGetBoolean — OpenAL 불리언 상태 값 조회
 
-- 원문: https://psychtoolbox.org/docs/alGetBoolean
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+지정한 OpenAL 전역 상태 매개변수(`param`)의 불리언(`ALboolean`) 값을 조회하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alGetBoolean에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `r = alGetBoolean( param )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+stateFlag = alGetBoolean(param); % 지정한 상태 상수의 불리언 값 조회
+```
 
-원문은 C 함수를 `ALboolean alGetBoolean(ALenum`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `param` | 조회할 OpenAL 상태 상수(`ALenum`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBoolean.m`예요.
+## 주의할 점
+
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 배열 인터페이스나 다른 자료형으로 전역 상태를 조회할 때는 `alGetBooleanv`, `alGetInteger`, `alGetFloat`, `alGetDouble`을 사용합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBoolean.m`이며, 내부적으로 `moalcore`를 호출하므로 인자 1개를 반드시 전달해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alGetBoolean](https://psychtoolbox.org/docs/alGetBoolean) · 확인: 2026-12-25 · 관련: [alGetBooleanv](alGetBooleanv.md), [alGetInteger](alGetInteger.md), [alGetFloat](alGetFloat.md), [alGetDouble](alGetDouble.md), [MOAL](MOAL.md)</sub>

@@ -1,15 +1,27 @@
-# alGetBufferiv — OpenAL alGetBufferiv 인터페이스
+# alGetBufferiv — OpenAL 버퍼 정수 벡터 속성 조회
 
-- 원문: https://psychtoolbox.org/docs/alGetBufferiv
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 오디오 버퍼(`bid`)의 정수 속성(`param`)을 벡터(`values`)로 조회하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alGetBufferiv에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `values = alGetBufferiv( bid, param )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+values = alGetBufferiv(bufferId, AL.FREQUENCY);
+```
 
-원문은 C 함수를 `void alGetBufferiv(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 속성을 조회할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
+| `param` | 조회할 OpenAL 버퍼 속성 상수(`ALenum`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBufferiv.m`예요.
+## 주의할 점
+
+- 래퍼 내부에서 길이 32의 `int32` 버퍼를 `intmax`로 채워 `moalcore`에 전달한 뒤 값이 기록된 원소(`values ~= intmax`)만 추려 반환합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBufferiv.m`이며, 단일 정수 속성은 `alGetBufferi`로도 조회할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alGetBufferiv](https://psychtoolbox.org/docs/alGetBufferiv) · 확인: 2026-12-25 · 관련: [alBufferiv](alBufferiv.md), [alGetBufferi](alGetBufferi.md), [alGetBuffer3i](alGetBuffer3i.md), [alGetBufferfv](alGetBufferfv.md), [MOAL](MOAL.md)</sub>
