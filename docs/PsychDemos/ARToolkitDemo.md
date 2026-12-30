@@ -1,15 +1,25 @@
-# ARToolkitDemo — ARToolkit 마커 추적 데모
+# ARToolkitDemo — ARToolkit 3D 마커 추적 데모
 
-- 원문: https://psychtoolbox.org/docs/ARToolkitDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+실시간 카메라 영상에서 ARToolkit으로 마커의 강체 3D 위치·방향을 추적하고, OpenGL로 3D 물체를 겹쳐 시각화하는 최소 데모입니다.
 
-`ARToolkitDemo([multiMarker = 2])`
+## 자주 쓰는 예시
 
-ARToolkit을 써서 실시간 영상에서 3D 물체를 추적하고 시각화하는 PsychDemos 데모예요. 영상 데이터를 캡처하고 ARToolkit을 써서 마커의 강체 위치와 방향을 검출·추적한 뒤, OpenGL로 영상 위에 대응하는 3D 물체를 시각화하는 최소 데모예요.
+```matlab
+ARToolkitDemo;    % 기본 설정(단일 마커 추적, multiMarker = 2)으로 실행
+ARToolkitDemo(1); % 마커 가림에 강한 멀티(복합) 마커 추적 모드로 실행
+```
 
-ARToolkit은 Psychtoolbox를 GNU/Octave 아래에서 실행할 때만 지원되고 Matlab과 함께 쓸 때는 지원되지 않아요. 그래서 이 데모는 Matlab에서는 동작하지 않아요.
+## 인자 한눈에 보기
 
-파라미터 `multiMarker`를 2(기본값)로 설정하면 단일 마커를 추적해요. 1로 설정하면 이른바 멀티 마커, 즉 단일 마커 가림에 더 강건한 복합 마커를 추적해요. 3(=1+2) 설정은 두 종류 마커를 동시에 추적해야 하지만, 아직 그다지 잘 동작하지 않는 것 같아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `multiMarker` | 추적할 마커 유형(`2`: 단일 마커, `1`: 멀티/복합 마커, `3`: 두 유형 동시 추적) | `2` |
 
-파일 위치는 `Psychtoolbox/PsychDemos/ARToolkitDemo.m`이에요.
+## 주의할 점
+
+- ARToolkit(`PsychCV` MEX의 ARToolkit 기능)은 GNU/Octave 환경에서만 지원되므로 MATLAB에서는 오류를 내며 실행되지 않습니다.
+- `multiMarker = 1`은 단일 마커가 일부 가려져도 추적을 유지하는 복합 마커 모드이며, `3`은 두 유형을 동시에 추적하도록 설계되었으나 안정적으로 동작하지 않을 수 있습니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ARToolkitDemo.m`이며, MATLAB에서 마커 추적이 필요하면 `ApriltagsDemo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ARToolkitDemo](https://psychtoolbox.org/docs/ARToolkitDemo) · 확인: 2026-12-26 · 관련: [ApriltagsDemo](ApriltagsDemo.md), [PsychCV](../PsychBasic/PsychCV.md)</sub>

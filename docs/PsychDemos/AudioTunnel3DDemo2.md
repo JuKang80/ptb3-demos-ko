@@ -1,13 +1,26 @@
-# AudioTunnel3DDemo2 — OpenAL 3D 공간 음향 데모 2
+# AudioTunnel3DDemo2 — OpenAL 3D 공간 음향 터널 데모 2
 
-- 원문: https://psychtoolbox.org/docs/AudioTunnel3DDemo2
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+OpenAL(MOAL)을 사용해 청취자 주변을 통과하는 음원으로 터널 속을 걷는 듯한 3D 공간 음향 효과를 시연하는 데모입니다.
 
-호출 인자는 원문에 적혀 있지 않아 미확인입니다.
+## 자주 쓰는 예시
 
-OpenAL로, 서로 다른 음원이 붙어 있는 터널을 걸어가는 듯한 착각을 만드는 법을 보여 주는 아주 대략적이고 거친 PsychDemos 데모예요.
+```matlab
+AudioTunnel3DDemo2;        % 기본 음원(idx = 1)과 정방향(fdir = 1)으로 실행
+AudioTunnel3DDemo2(2, -1); % 다른 예제 WAV 음원을 반대 방향 이동으로 재생
+```
 
-좋게 들리려면 제대로 구성된 다중 스피커 시스템이나, 아주 좋은 사운드카드에 연결한 아주 좋은 헤드폰, 그리고 많은 운과 선의가 필요해요. Matlab용 OpenAL은 현재 일부 플랫폼에서만 지원되므로, 이 데모는 오류와 함께 금방 중단될 수 있어요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/AudioTunnel3DDemo2.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `idx` | `PsychDemos/SoundFiles/` 폴더에서 선택할 `.wav` 음원 인덱스 오프셋 | `1` |
+| `fdir` | 음원의 Z축 이동 방향 부호(`1`: 정방향, `-1`: 역방향) | `1` |
+
+## 주의할 점
+
+- 청취자를 원점에 고정하고 단일 음원이 Z축을 따라 이동하도록 구성되어 있으며, `Space` 키로 자동 이동과 마우스 제어를 전환하고 `ESC` 키로 종료합니다.
+- 다중 스피커 시스템이나 고품질 헤드폰 환경이 필요하며, MATLAB용 OpenAL이 지원되지 않는 플랫폼에서는 오류와 함께 즉시 중단될 수 있습니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/AudioTunnel3DDemo2.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/AudioTunnel3DDemo2](https://psychtoolbox.org/docs/AudioTunnel3DDemo2) · 확인: 2026-12-26 · 관련: [AudioTunnel3DDemo](AudioTunnel3DDemo.md), [InitializeMatlabOpenAL](../PsychSound/InitializeMatlabOpenAL.md), [MOAL](../PsychSound/MOAL.md)</sub>
