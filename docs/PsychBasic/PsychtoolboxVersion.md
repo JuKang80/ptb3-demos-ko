@@ -1,5 +1,7 @@
 # PsychtoolboxVersion — 설치된 PTB 버전 문자열·정보 구조체 조회
 
+> 📘 원문 번역본: [PsychtoolboxVersion — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychtoolboxVersion.md)
+
 현재 사용 중인 Psychtoolbox 릴리스의 버전 문자열(`versionString`)과 세부 정보 구조체(`versionStructure`)를 반환합니다. 앞 세 숫자는 주 버전(major)·부 버전(minor)·패치 레벨(patch)을 나타냅니다.
 
 ## 자주 쓰는 예시

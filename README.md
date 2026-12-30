@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **154개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **166개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -394,6 +394,18 @@
 | [`docs-full-ko/PsychBasic/MaxPriority.md`](docs-full-ko/PsychBasic/MaxPriority.md) | [`docs/PsychBasic/MaxPriority.md`](docs/PsychBasic/MaxPriority.md) | `MaxPriority` |
 | [`docs-full-ko/PsychBasic/PredictVisualOnsetForTime.md`](docs-full-ko/PsychBasic/PredictVisualOnsetForTime.md) | [`docs/PsychBasic/PredictVisualOnsetForTime.md`](docs/PsychBasic/PredictVisualOnsetForTime.md) | `PredictVisualOnsetForTime` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
+| [`docs-full-ko/PsychBasic/PsychCV.md`](docs-full-ko/PsychBasic/PsychCV.md) | [`docs/PsychBasic/PsychCV.md`](docs/PsychBasic/PsychCV.md) | `PsychCV` |
+| [`docs-full-ko/PsychBasic/PsychComputeSHA.md`](docs-full-ko/PsychBasic/PsychComputeSHA.md) | [`docs/PsychBasic/PsychComputeSHA.md`](docs/PsychBasic/PsychComputeSHA.md) | `PsychComputeSHA` |
+| [`docs-full-ko/PsychBasic/PsychDrawSprites2D.md`](docs-full-ko/PsychBasic/PsychDrawSprites2D.md) | [`docs/PsychBasic/PsychDrawSprites2D.md`](docs/PsychBasic/PsychDrawSprites2D.md) | `PsychDrawSprites2D` |
+| [`docs-full-ko/PsychBasic/PsychTweak.md`](docs-full-ko/PsychBasic/PsychTweak.md) | [`docs/PsychBasic/PsychTweak.md`](docs/PsychBasic/PsychTweak.md) | `PsychTweak` |
+| [`docs-full-ko/PsychBasic/PsychWatchDog.md`](docs-full-ko/PsychBasic/PsychWatchDog.md) | [`docs/PsychBasic/PsychWatchDog.md`](docs/PsychBasic/PsychWatchDog.md) | `PsychWatchDog` |
+| [`docs-full-ko/PsychBasic/PsychtoolboxDate.md`](docs-full-ko/PsychBasic/PsychtoolboxDate.md) | [`docs/PsychBasic/PsychtoolboxDate.md`](docs/PsychBasic/PsychtoolboxDate.md) | `PsychtoolboxDate` |
+| [`docs-full-ko/PsychBasic/PsychtoolboxVersion.md`](docs-full-ko/PsychBasic/PsychtoolboxVersion.md) | [`docs/PsychBasic/PsychtoolboxVersion.md`](docs/PsychBasic/PsychtoolboxVersion.md) | `PsychtoolboxVersion` |
+| [`docs-full-ko/PsychBasic/RemapMouse.md`](docs-full-ko/PsychBasic/RemapMouse.md) | [`docs/PsychBasic/RemapMouse.md`](docs/PsychBasic/RemapMouse.md) | `RemapMouse` |
+| [`docs-full-ko/PsychBasic/RestrictKeysForKbCheck.md`](docs-full-ko/PsychBasic/RestrictKeysForKbCheck.md) | [`docs/PsychBasic/RestrictKeysForKbCheck.md`](docs/PsychBasic/RestrictKeysForKbCheck.md) | `RestrictKeysForKbCheck` |
+| [`docs-full-ko/PsychBasic/Rush.md`](docs-full-ko/PsychBasic/Rush.md) | [`docs/PsychBasic/Rush.md`](docs/PsychBasic/Rush.md) | `Rush` |
+| [`docs-full-ko/PsychBasic/SetMouse.md`](docs-full-ko/PsychBasic/SetMouse.md) | [`docs/PsychBasic/SetMouse.md`](docs/PsychBasic/SetMouse.md) | `SetMouse` |
+| [`docs-full-ko/PsychBasic/ShowCursor.md`](docs-full-ko/PsychBasic/ShowCursor.md) | [`docs/PsychBasic/ShowCursor.md`](docs/PsychBasic/ShowCursor.md) | `ShowCursor` |
 
 ### 핵심 입문 가이드 바로가기
 

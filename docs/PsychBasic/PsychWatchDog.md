@@ -1,5 +1,7 @@
 # PsychWatchDog — GNU Octave용 온스크린 창 자동 복구 워치독
 
+> 📘 원문 번역본: [PsychWatchDog — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychWatchDog.md)
+
 GNU Octave 환경에서 스크립트 오류·중단이나 타임아웃이 발생했을 때 열려 있는 모든 온스크린 창을 자동으로 닫아 주는 워치독 타이머와 오류 핸들러를 제어합니다.
 
 ## 자주 쓰는 예시

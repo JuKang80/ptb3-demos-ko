@@ -1,5 +1,7 @@
 # PsychtoolboxDate — 설치된 PTB 릴리스 날짜 문자열 조회
 
+> 📘 원문 번역본: [PsychtoolboxDate — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychtoolboxDate.md)
+
 현재 설치된 Psychtoolbox의 릴리스 날짜를 영문 날짜 문자열(예: `'1 August 1998'`)로 반환합니다. 반환된 문자열은 MATLAB `datenum`에 전달해 날짜 일련번호로 변환할 수 있습니다.
 
 ## 자주 쓰는 예시
