@@ -1,15 +1,27 @@
-# alListenerf — OpenAL alListenerf 인터페이스
+# alListenerf — OpenAL 리스너 단일 부동소수점 속성 설정
 
-- 원문: https://psychtoolbox.org/docs/alListenerf
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 리스너(청자)의 마스터 게인(`AL.GAIN`) 등 단일 부동소수점 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alListenerf에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `alListenerf( param, value )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+alListenerf(AL.GAIN, 0.8); % 리스너 전체 음량(게인)을 0.8로 설정
+```
 
-원문은 C 함수를 `void alListenerf(ALenum`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `param` | 설정할 리스너 부동소수점 속성 상수(예: `AL.GAIN`) | 필수 |
+| `value` | 설정할 부동소수점 값(`AL.GAIN`의 경우 0 이상의 스칼라) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alListenerf.m`예요.
+## 주의할 점
+
+- 내부적으로 `moalcore`를 호출하므로 2개 인자를 모두 전달해야 하며, 호출 전 `InitializeMatlabOpenAL`과 `global AL;` 선언이 필요합니다.
+- 위치·속도 등 3성분 속성은 `alListener3f`로, 방향(`AL.ORIENTATION`) 등 벡터 속성은 `alListenerfv`로 설정합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alListenerf.m`이며, 설정한 값은 `alGetListenerf`로 조회할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alListenerf](https://psychtoolbox.org/docs/alListenerf) · 확인: 2026-12-25 · 관련: [alGetListenerf](alGetListenerf.md), [alListener3f](alListener3f.md), [alListenerfv](alListenerfv.md), [alListeneri](alListeneri.md), [MOAL](MOAL.md)</sub>
