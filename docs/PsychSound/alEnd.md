@@ -1,9 +1,25 @@
-# alEnd — 인자 없는 OpenAL 명령 표기 예시(언급 기준)
+# alEnd — 인자 없는 OpenAL 호출 표기 예시
 
-- 원문: https://psychtoolbox.org/docs/PsychSound (PsychSound 개요 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (개요 설명 재구성)
+`PsychSound` 개요에서 인자가 없는 OpenAL 명령을 MATLAB에서 호출할 때 빈 괄호를 생략하는 규칙을 설명하기 위해 든 표기 예시입니다.
 
-PsychSound 개요는 인자를 받지 않는 명령은 빈 괄호를 쓰지 않는다고 설명하면서, C 언어의 `alEnd();`가 Matlab에서는 `alEnd;`가 되는 예를 들어요. Matlab이 빈 괄호 표기를 허용하지 않기 때문이라고 해요. alEnd 자체가 수행하는 동작은 개요에 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 개요 원문은 immediatels, Lot's 같은 오타·표기 오류를 포함해요.
+```matlab
+% C 언어: alEnd();
+% MATLAB(MOAL): 인자가 없는 OpenAL 명령은 빈 괄호 ()를 생략합니다
+alEnd;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(표기 예시)* | 실제 호출 함수가 아니라 인자 없는 OpenAL 명령의 MATLAB 표기 규칙 예시 | — |
+
+## 주의할 점
+
+- MATLAB은 C 언어와 달리 인자 없는 함수 호출에 빈 괄호 `()`를 쓰는 구문을 허용하지 않으므로, `alGetError`처럼 인자가 없는 MOAL 함수는 괄호 없이 호출합니다.
+- `alEnd`는 `PsychSound` 개요에서 문법 변환 규칙을 설명하기 위해 언급한 예시이며, `Psychtoolbox/PsychSound/MOAL/wrap/`에 포함된 실제 래퍼 함수는 아닙니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychSound](https://psychtoolbox.org/docs/PsychSound) (alEnd 단독 페이지 없음) · 확인: 2026-12-26 · 관련: [PsychSound](PsychSound.md), [MOAL](MOAL.md), [alGetError](alGetError.md)</sub>

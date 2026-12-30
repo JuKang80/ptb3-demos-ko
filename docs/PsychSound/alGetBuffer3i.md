@@ -1,15 +1,27 @@
-# alGetBuffer3i — OpenAL alGetBuffer3i 인터페이스
+# alGetBuffer3i — OpenAL 버퍼 정수 3성분 속성 조회
 
-- 원문: https://psychtoolbox.org/docs/alGetBuffer3i
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성. C 함수 시그니처는 원문에서 잘려 미확인)
+OpenAL 오디오 버퍼(`bid`)에서 정수 3개 값으로 구성된 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
-MOAL wrap 폴더의 함수로, OpenAL 함수 alGetBuffer3i에 대한 인터페이스예요.
+## 자주 쓰는 예시
 
-사용법: `[value1, value2, value3] = alGetBuffer3i( bid, param )`
+```matlab
+global AL;
+InitializeMatlabOpenAL;
+[value1, value2, value3] = alGetBuffer3i(bufferId, param);
+```
 
-원문은 C 함수를 `void alGetBuffer3i(ALuint`까지만 적고 잘려 있어요.
+## 인자 한눈에 보기
 
-[역주] C 함수 시그니처가 중간에서 끊겨 있어 전체 형태는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `bid` | 속성을 조회할 OpenAL 버퍼 ID (`alGenBuffers` 반환값) | 필수 |
+| `param` | 조회할 OpenAL 버퍼 속성 상수(`ALenum`) | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBuffer3i.m`예요.
+## 주의할 점
+
+- 래퍼 내부에서 `int32` 출력 변수를 할당해 `[value1, value2, value3]`을 반환하며, 2개 인자를 모두 전달해야 합니다.
+- 호출 전 `InitializeMatlabOpenAL`로 OpenAL 환경을 초기화하고 `global AL;`을 선언해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychSound/MOAL/wrap/alGetBuffer3i.m`이며, OpenAL 1.1 코어에는 표준 3성분 버퍼 속성이 없어 주로 확장 기능 속성을 조회할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/alGetBuffer3i](https://psychtoolbox.org/docs/alGetBuffer3i) · 확인: 2026-12-25 · 관련: [alBuffer3i](alBuffer3i.md), [alGetBufferi](alGetBufferi.md), [alGetBufferiv](alGetBufferiv.md), [alGetBuffer3f](alGetBuffer3f.md), [MOAL](MOAL.md)</sub>
