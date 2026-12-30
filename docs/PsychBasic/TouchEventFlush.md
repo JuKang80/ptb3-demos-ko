@@ -1,5 +1,7 @@
 # TouchEventFlush — 터치 큐 이벤트 버퍼 비우기
 
+> 📘 원문 번역본: [TouchEventFlush — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchEventFlush.md)
+
 지정한 터치 큐의 이벤트 버퍼에 쌓여 있는 모든 터치 이벤트를 제거하고, 제거한 이벤트 개수를 선택적으로 반환합니다.
 
 ## 자주 쓰는 예시

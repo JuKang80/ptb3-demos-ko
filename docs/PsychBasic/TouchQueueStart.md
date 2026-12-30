@@ -1,5 +1,7 @@
 # TouchQueueStart — 터치 이벤트 수집 시작
 
+> 📘 원문 번역본: [TouchQueueStart — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchQueueStart.md)
+
 지정한 터치 입력 장치에서 발생하는 터치 이벤트를 해당 터치 큐로 전달하기 시작합니다.
 
 ## 자주 쓰는 예시

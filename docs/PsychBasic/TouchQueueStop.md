@@ -1,5 +1,7 @@
 # TouchQueueStop — 터치 이벤트 수집 중지
 
+> 📘 원문 번역본: [TouchQueueStop — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchQueueStop.md)
+
 지정한 터치 입력 장치에서 해당 터치 큐로의 터치 이벤트 전달을 중지합니다.
 
 ## 자주 쓰는 예시

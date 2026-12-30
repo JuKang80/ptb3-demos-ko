@@ -1,5 +1,7 @@
 # TouchEventAvail — 터치 큐에 대기 중인 이벤트 수 조회
 
+> 📘 원문 번역본: [TouchEventAvail — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchEventAvail.md)
+
 지정한 터치 입력 장치의 터치 큐에 현재 쌓여 있는 이벤트 개수를 반환합니다.
 
 ## 자주 쓰는 예시

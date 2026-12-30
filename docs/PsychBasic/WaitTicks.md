@@ -1,5 +1,7 @@
 # WaitTicks — 시스템 틱 단위 대기 (구버전 호환용)
 
+> 📘 원문 번역본: [WaitTicks — 원문 충실 번역](../../docs-full-ko/PsychBasic/WaitTicks.md)
+
 지정한 시스템 틱(system ticks) 수만큼 대기합니다. 정의상 1 틱은 `1/60.15`초(약 16.6 ms)이며, 현재 PTB-3에서는 사용 중단(deprecated) 대상이므로 대신 `WaitSecs`를 사용합니다.
 
 ## 자주 쓰는 예시

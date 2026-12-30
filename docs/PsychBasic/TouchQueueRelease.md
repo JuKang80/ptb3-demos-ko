@@ -1,5 +1,7 @@
 # TouchQueueRelease — 터치 큐 해제
 
+> 📘 원문 번역본: [TouchQueueRelease — 원문 충실 번역](../../docs-full-ko/PsychBasic/TouchQueueRelease.md)
+
 지정한 터치 입력 장치에 연결된 터치 큐를 해제해 자원을 반환합니다.
 
 ## 자주 쓰는 예시

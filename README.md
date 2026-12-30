@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **166개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **178개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -406,6 +406,18 @@
 | [`docs-full-ko/PsychBasic/Rush.md`](docs-full-ko/PsychBasic/Rush.md) | [`docs/PsychBasic/Rush.md`](docs/PsychBasic/Rush.md) | `Rush` |
 | [`docs-full-ko/PsychBasic/SetMouse.md`](docs-full-ko/PsychBasic/SetMouse.md) | [`docs/PsychBasic/SetMouse.md`](docs/PsychBasic/SetMouse.md) | `SetMouse` |
 | [`docs-full-ko/PsychBasic/ShowCursor.md`](docs-full-ko/PsychBasic/ShowCursor.md) | [`docs/PsychBasic/ShowCursor.md`](docs/PsychBasic/ShowCursor.md) | `ShowCursor` |
+| [`docs-full-ko/PsychBasic/Snd.md`](docs-full-ko/PsychBasic/Snd.md) | [`docs/PsychBasic/Snd.md`](docs/PsychBasic/Snd.md) | `Snd` |
+| [`docs-full-ko/PsychBasic/TouchEventAvail.md`](docs-full-ko/PsychBasic/TouchEventAvail.md) | [`docs/PsychBasic/TouchEventAvail.md`](docs/PsychBasic/TouchEventAvail.md) | `TouchEventAvail` |
+| [`docs-full-ko/PsychBasic/TouchEventFlush.md`](docs-full-ko/PsychBasic/TouchEventFlush.md) | [`docs/PsychBasic/TouchEventFlush.md`](docs/PsychBasic/TouchEventFlush.md) | `TouchEventFlush` |
+| [`docs-full-ko/PsychBasic/TouchEventGet.md`](docs-full-ko/PsychBasic/TouchEventGet.md) | [`docs/PsychBasic/TouchEventGet.md`](docs/PsychBasic/TouchEventGet.md) | `TouchEventGet` |
+| [`docs-full-ko/PsychBasic/TouchQueueCreate.md`](docs-full-ko/PsychBasic/TouchQueueCreate.md) | [`docs/PsychBasic/TouchQueueCreate.md`](docs/PsychBasic/TouchQueueCreate.md) | `TouchQueueCreate` |
+| [`docs-full-ko/PsychBasic/TouchQueueRelease.md`](docs-full-ko/PsychBasic/TouchQueueRelease.md) | [`docs/PsychBasic/TouchQueueRelease.md`](docs/PsychBasic/TouchQueueRelease.md) | `TouchQueueRelease` |
+| [`docs-full-ko/PsychBasic/TouchQueueStart.md`](docs-full-ko/PsychBasic/TouchQueueStart.md) | [`docs/PsychBasic/TouchQueueStart.md`](docs/PsychBasic/TouchQueueStart.md) | `TouchQueueStart` |
+| [`docs-full-ko/PsychBasic/TouchQueueStop.md`](docs-full-ko/PsychBasic/TouchQueueStop.md) | [`docs/PsychBasic/TouchQueueStop.md`](docs/PsychBasic/TouchQueueStop.md) | `TouchQueueStop` |
+| [`docs-full-ko/PsychBasic/VideoRefreshFromMeasurement.md`](docs-full-ko/PsychBasic/VideoRefreshFromMeasurement.md) | [`docs/PsychBasic/VideoRefreshFromMeasurement.md`](docs/PsychBasic/VideoRefreshFromMeasurement.md) | `VideoRefreshFromMeasurement` |
+| [`docs-full-ko/PsychBasic/WaitSecs.md`](docs-full-ko/PsychBasic/WaitSecs.md) | [`docs/PsychBasic/WaitSecs.md`](docs/PsychBasic/WaitSecs.md) | `WaitSecs` |
+| [`docs-full-ko/PsychBasic/WaitTicks.md`](docs-full-ko/PsychBasic/WaitTicks.md) | [`docs/PsychBasic/WaitTicks.md`](docs/PsychBasic/WaitTicks.md) | `WaitTicks` |
+| [`docs-full-ko/PsychBasic/psychassert.md`](docs-full-ko/PsychBasic/psychassert.md) | [`docs/PsychBasic/psychassert.md`](docs/PsychBasic/psychassert.md) | `psychassert` |
 
 ### 핵심 입문 가이드 바로가기
 
