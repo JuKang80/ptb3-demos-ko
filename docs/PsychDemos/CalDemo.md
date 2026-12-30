@@ -1,15 +1,24 @@
-# CalDemo — PsychCal 보정 구조·루틴 기본 사용 데모
+# CalDemo — PsychCal 디스플레이 보정 구조·루틴 기본 데모
 
-- 원문: https://psychtoolbox.org/docs/CalDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (변경 이력 요약 포함)
+`PsychCal` 색 보정 데이터 구조와 관련 보정 루틴의 기본 사용법을 대화식으로 보여 주는 데모 스크립트입니다.
 
-PsychCal 보정 구조와 관련 루틴의 기본 사용법을 보여 주는 데모예요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-같이 보기로 PsychCal, DKLDemo, RenderDemo, DumpMonCalSpd가 적혀 있어요.
+```matlab
+CalDemo; % 실행 후 명령 창 안내에 따라 보정 파일 이름(기본 PTB3TestCal)과 감마 방식 입력
+```
 
-변경 이력 요약이에요. 2007-01-15 dhb가 작성했고, 2008-09-27 파일 이름 입력과 그래프 라벨 정리, 감마 방법 입력이 더해졌어요. 2014-05-08 @CalStruct 객체로 보정 자료에 접근하는 방식이 반영됐고, 2014-07-09 원래 PTB 방식과 새 객체 지향 보정 코드(BrainardLabToolbox) 모두에서 동작하게 됐어요. 2023-06-30 하드웨어에 항상 256칸 감마 CLUT가 있다고 가정하지 않고 gammaTable에서 크기를 가져오도록 바뀌었어요. 원문은 대부분 현대 시스템의 현대 하드웨어에는 그 가정이 맞지 않는다고 적어요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/CalDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(입력 인자 없음)* | 명령 창 입력으로 보정 파일 이름과 감마 피팅 방식을 받아 실행하는 스크립트 | — |
 
-[역주] 원문 같이 보기에서 DKLDemo 링크 표기가 `[DKLDemo](DKLDemo)` 형태로 겹쳐 보여요. 또 gitHub 표기는 GitHub의 대소문자 표기와 달라요.
+## 주의할 점
+
+- 기존 Psychtoolbox 보정 구조체와 객체 지향 `@CalStruct` 보정 방식(BrainardLabToolbox) 모두에서 동작하도록 설계되어 있습니다.
+- 현대 그래픽 하드웨어는 감마 `CLUT` 크기가 항상 256칸이 아니므로, 256칸을 가정하지 않고 보정 데이터의 `gammaTable`에서 실제 크기를 읽어 처리합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/CalDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CalDemo](https://psychtoolbox.org/docs/CalDemo) · 확인: 2026-12-26 · 관련: [DKLDemo](DKLDemo.md), [RenderDemo](RenderDemo.md)</sub>
