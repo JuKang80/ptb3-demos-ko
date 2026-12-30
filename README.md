@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **142개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **154개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -381,6 +381,18 @@
 | [`docs-full-ko/PsychBasic/KbQueueCheck.md`](docs-full-ko/PsychBasic/KbQueueCheck.md) | [`docs/PsychBasic/KbQueueCheck.md`](docs/PsychBasic/KbQueueCheck.md) | `KbQueueCheck` |
 | [`docs-full-ko/PsychBasic/KbQueueCreate.md`](docs-full-ko/PsychBasic/KbQueueCreate.md) | [`docs/PsychBasic/KbQueueCreate.md`](docs/PsychBasic/KbQueueCreate.md) | `KbQueueCreate` |
 | [`docs-full-ko/PsychBasic/KbQueueFlush.md`](docs-full-ko/PsychBasic/KbQueueFlush.md) | [`docs/PsychBasic/KbQueueFlush.md`](docs/PsychBasic/KbQueueFlush.md) | `KbQueueFlush` |
+| [`docs-full-ko/PsychBasic/KbQueueRelease.md`](docs-full-ko/PsychBasic/KbQueueRelease.md) | [`docs/PsychBasic/KbQueueRelease.md`](docs/PsychBasic/KbQueueRelease.md) | `KbQueueRelease` |
+| [`docs-full-ko/PsychBasic/KbQueueStart.md`](docs-full-ko/PsychBasic/KbQueueStart.md) | [`docs/PsychBasic/KbQueueStart.md`](docs/PsychBasic/KbQueueStart.md) | `KbQueueStart` |
+| [`docs-full-ko/PsychBasic/KbQueueStop.md`](docs-full-ko/PsychBasic/KbQueueStop.md) | [`docs/PsychBasic/KbQueueStop.md`](docs/PsychBasic/KbQueueStop.md) | `KbQueueStop` |
+| [`docs-full-ko/PsychBasic/KbQueueWait.md`](docs-full-ko/PsychBasic/KbQueueWait.md) | [`docs/PsychBasic/KbQueueWait.md`](docs/PsychBasic/KbQueueWait.md) | `KbQueueWait` |
+| [`docs-full-ko/PsychBasic/KbReleaseWait.md`](docs-full-ko/PsychBasic/KbReleaseWait.md) | [`docs/PsychBasic/KbReleaseWait.md`](docs/PsychBasic/KbReleaseWait.md) | `KbReleaseWait` |
+| [`docs-full-ko/PsychBasic/KbStrokeWait.md`](docs-full-ko/PsychBasic/KbStrokeWait.md) | [`docs/PsychBasic/KbStrokeWait.md`](docs/PsychBasic/KbStrokeWait.md) | `KbStrokeWait` |
+| [`docs-full-ko/PsychBasic/KbTriggerWait.md`](docs-full-ko/PsychBasic/KbTriggerWait.md) | [`docs/PsychBasic/KbTriggerWait.md`](docs/PsychBasic/KbTriggerWait.md) | `KbTriggerWait` |
+| [`docs-full-ko/PsychBasic/KbWait.md`](docs-full-ko/PsychBasic/KbWait.md) | [`docs/PsychBasic/KbWait.md`](docs/PsychBasic/KbWait.md) | `KbWait` |
+| [`docs-full-ko/PsychBasic/ListenChar.md`](docs-full-ko/PsychBasic/ListenChar.md) | [`docs/PsychBasic/ListenChar.md`](docs/PsychBasic/ListenChar.md) | `ListenChar` |
+| [`docs-full-ko/PsychBasic/MachAbsoluteTimeClockFrequency.md`](docs-full-ko/PsychBasic/MachAbsoluteTimeClockFrequency.md) | [`docs/PsychBasic/MachAbsoluteTimeClockFrequency.md`](docs/PsychBasic/MachAbsoluteTimeClockFrequency.md) | `MachAbsoluteTimeClockFrequency` |
+| [`docs-full-ko/PsychBasic/MaxPriority.md`](docs-full-ko/PsychBasic/MaxPriority.md) | [`docs/PsychBasic/MaxPriority.md`](docs/PsychBasic/MaxPriority.md) | `MaxPriority` |
+| [`docs-full-ko/PsychBasic/PredictVisualOnsetForTime.md`](docs-full-ko/PsychBasic/PredictVisualOnsetForTime.md) | [`docs/PsychBasic/PredictVisualOnsetForTime.md`](docs/PsychBasic/PredictVisualOnsetForTime.md) | `PredictVisualOnsetForTime` |
 | [`docs-full-ko/PsychBasic/Priority.md`](docs-full-ko/PsychBasic/Priority.md) | [`docs/PsychBasic/Priority.md`](docs/PsychBasic/Priority.md) | `Priority` |
 
 ### 핵심 입문 가이드 바로가기

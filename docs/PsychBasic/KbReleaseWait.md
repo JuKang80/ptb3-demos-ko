@@ -1,5 +1,7 @@
 # KbReleaseWait — 모든 키가 떼어지길 기다리기
 
+> 📘 원문 번역본: [KbReleaseWait — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbReleaseWait.md)
+
 키보드의 모든 키가 떼어질 때까지 기다린 뒤 시각과 키보드 상태를 반환합니다. `untilTime`에 도달하면 키가 눌려 있더라도 즉시 반환합니다.
 
 ## 자주 쓰는 예시

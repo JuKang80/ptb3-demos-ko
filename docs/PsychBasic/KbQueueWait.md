@@ -1,5 +1,7 @@
 # KbQueueWait — 키보드 큐에서 키 입력 기다리기
 
+> 📘 원문 번역본: [KbQueueWait — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueWait.md)
+
 키보드 큐에서 키 눌림이나 키 뗌 이벤트가 발생할 때까지 기다리고, 해당 시각을 초 단위로 반환합니다. `forWhat`으로 대기 조건을, `untilTime`으로 마감 시각을 지정합니다.
 
 ## 자주 쓰는 예시

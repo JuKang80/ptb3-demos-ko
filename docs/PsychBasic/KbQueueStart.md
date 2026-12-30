@@ -1,5 +1,7 @@
 # KbQueueStart — 키보드 큐로 이벤트 전달 시작
 
+> 📘 원문 번역본: [KbQueueStart — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueStart.md)
+
 지정한 입력 장치의 키보드 이벤트를 생성된 큐로 전달하기 시작합니다.
 
 ## 자주 쓰는 예시

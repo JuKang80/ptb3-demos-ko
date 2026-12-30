@@ -1,5 +1,7 @@
 # KbQueueRelease — 키보드 큐 자원 해제
 
+> 📘 원문 번역본: [KbQueueRelease — 원문 충실 번역](../../docs-full-ko/PsychBasic/KbQueueRelease.md)
+
 지정한 키보드 큐와 관련된 메모리와 백그라운드 자원을 해제합니다. 호출 후 다른 `KbQueue*` 함수를 다시 쓰려면 `KbQueueCreate`를 먼저 호출해야 합니다.
 
 ## 자주 쓰는 예시

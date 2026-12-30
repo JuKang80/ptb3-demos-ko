@@ -1,5 +1,7 @@
 # MachAbsoluteTimeClockFrequency — macOS Mach 절대 시간 시계 주파수 조회
 
+> 📘 원문 번역본: [MachAbsoluteTimeClockFrequency — 원문 충실 번역](../../docs-full-ko/PsychBasic/MachAbsoluteTimeClockFrequency.md)
+
 macOS(OS X) Mach 커널의 절대 시간 기준 시계(absolute timebase clock) 주파수를 Hz 단위로 반환합니다. 실시간 스레드 우선순위 설정 시 초 단위 시간 간격을 Mach 시간 단위로 변환할 때 사용합니다.
 
 ## 자주 쓰는 예시
