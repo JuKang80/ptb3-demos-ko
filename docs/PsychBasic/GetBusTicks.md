@@ -1,5 +1,7 @@
 # GetBusTicks — OS X 시스템 버스 틱 수 조회
 
+> 📘 원문 번역본: [GetBusTicks — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetBusTicks.md)
+
 OS X에서 시스템 시작 이후 경과한 시스템 버스 틱(system bus ticks) 수를 반환합니다. 표준 초 단위 고정밀 시간 측정에는 `GetBusTicks` 대신 `GetSecs`를 사용합니다.
 
 ## 자주 쓰는 예시

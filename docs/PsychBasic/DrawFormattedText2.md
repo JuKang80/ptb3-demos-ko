@@ -1,5 +1,7 @@
 # DrawFormattedText2 — 인라인 서식 태그·기하 변환·캐시를 지원하는 고급 텍스트 그리기
 
+> 📘 원문 번역본: [DrawFormattedText2 — 원문 충실 번역](../../docs-full-ko/PsychBasic/DrawFormattedText2.md)
+
 FTGL 텍스트 플러그인 기반으로 인라인 서식 태그(`<b>`, `<i>`, `<color=...>` 등), 정밀 정렬, 기하 변환(`transform`), 전처리 캐시(`cache`) 재사용을 지원하며 문자열을 그립니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Gestalt — OS X 시스템 기능·버전 비트 조회
 
+> 📘 원문 번역본: [Gestalt — 원문 충실 번역](../../docs-full-ko/PsychBasic/Gestalt.md)
+
 OS X의 Macintosh 시스템 함수 `Gestalt`를 호출해 지정한 4문자 셀렉터에 해당하는 하드웨어·시스템 기능 정보를 32원소 `logical` 배열로 반환합니다.
 
 ## 자주 쓰는 예시

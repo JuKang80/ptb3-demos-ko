@@ -1,5 +1,7 @@
 # GetMouseWheel — 마우스 휠 이동량 조회
 
+> 📘 원문 번역본: [GetMouseWheel — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetMouseWheel.md)
+
 직전 호출 이후 휠 마우스의 휠 위치가 얼마나 변했는지 휠 클릭(wheel clicks) 단위로 반환합니다.
 
 ## 자주 쓰는 예시
