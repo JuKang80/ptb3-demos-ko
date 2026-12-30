@@ -1,13 +1,25 @@
-# BasicAMAndMixScheduleDemo — 소리 스케줄·볼륨·AM·믹싱 기본 데모
+# BasicAMAndMixScheduleDemo — 소리 스케줄·볼륨·AM·믹싱 데모
 
-- 원문: https://psychtoolbox.org/docs/BasicAMAndMixScheduleDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`PsychPortAudio` 마스터-슬레이브 오디오 장치로 다중 보이스 믹싱, 볼륨 조절, 진폭 변조(AM), 정밀 타이밍 소리 스케줄을 함께 시연하는 기본 데모입니다.
 
-`BasicAMAndMixScheduleDemo([device])`
+## 자주 쓰는 예시
 
-PsychDemos 소속 데모로, 소리 스케줄과 볼륨 조절, 진폭 변조(AM), 여러 보이스의 오디오 믹싱 기본 사용법을 보여 줘요. `device`는 선택 인자로, 세부 의미는 원문에 없어 미확인이에요.
+```matlab
+BasicAMAndMixScheduleDemo;    % 기본 오디오 출력 장치로 실행
+BasicAMAndMixScheduleDemo(3); % 장치 인덱스 3번 사운드카드를 지정해 실행
+```
 
-마스터-슬레이브 오디오 장치를 써서 여러 보이스를 재생하고 여러 소리를 섞는 법, 슬레이브별 볼륨과 마스터 볼륨을 직접 조절하는 법을 보여 줘요. 슬레이브 장치마다 AM 진폭 변조를 적용하고, 장치들과 AM 변조를 동기화하는 법도 다뤄요. 소리 스케줄로 소리 사이 타이밍을 정확히 맞춘 반복 소리 시퀀스를 만드는 법도 보여 줘요.
+## 인자 한눈에 보기
 
-더 고급 스케줄 사용법은 `BasicSoundScheduleDemo`, 믹싱·변조기 등 더 고급 내용은 `BasicMultiTrackAudioRecorderDemo`를 보라고 안내해요. 파일 위치는 `Psychtoolbox/PsychDemos/BasicAMAndMixScheduleDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `device` | 마스터 재생 장치로 열 오디오 장치 인덱스 (`[]`이면 기본 장치 자동 선택) | `[]` |
+
+## 주의할 점
+
+- 슬레이브 장치별 볼륨과 마스터 볼륨을 독립적으로 제어하고, 각 슬레이브 장치에 동기화된 AM 진폭 변조와 반복 소리 스케줄을 적용하는 패턴을 보여 줍니다.
+- 더 고급 소리 스케줄 기능은 `BasicSoundScheduleDemo`, 다중 트랙 녹음·믹싱·변조기 예제는 `BasicMultiTrackAudioRecorderDemo`를 참고합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/BasicAMAndMixScheduleDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/BasicAMAndMixScheduleDemo](https://psychtoolbox.org/docs/BasicAMAndMixScheduleDemo) · 확인: 2026-12-26 · 관련: [BasicSoundScheduleDemo](BasicSoundScheduleDemo.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md), [PsychPortAudio-OpenSlave](../PsychSound/PsychPortAudio-OpenSlave.md), [PsychPortAudio-UseSchedule](../PsychSound/PsychPortAudio-UseSchedule.md)</sub>

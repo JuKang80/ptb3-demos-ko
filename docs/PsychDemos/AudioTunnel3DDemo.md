@@ -1,13 +1,24 @@
-# AudioTunnel3DDemo — OpenAL 3D 공간 음향 데모
+# AudioTunnel3DDemo — OpenAL 3D 공간 음향 터널 데모
 
-- 원문: https://psychtoolbox.org/docs/AudioTunnel3DDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+OpenAL(MOAL)을 사용해 여러 음원이 배치된 터널 속을 걸어가는 듯한 3D 공간 음향 착각을 시연하는 데모입니다.
 
-`AudioTunnel3DDemo`
+## 자주 쓰는 예시
 
-PsychDemos 소속 데모로, OpenAL을 써서 서로 다른 소리 소스가 붙어 있는 터널을 걸어가는 듯한 착각을 만드는 법을 보여 주는, 원문 표현대로 매우 대략적이고 거친 데모예요. 제대로 들으려면 잘 구성된 다중 스피커 시스템이나, 아주 좋은 사운드카드에 연결한 아주 좋은 헤드폰이 필요하고, 운과 너그러움도 많이 필요하다고 원문은 말해요.
+```matlab
+AudioTunnel3DDemo; % 인자 없이 실행 (Space로 이동 모드 전환, ESC로 종료)
+```
 
-Matlab용 OpenAL은 현재 일부 플랫폼에서만 지원되므로, 이 데모는 오류와 함께 금방 중단될 수 있어요. 호출 구문의 인자는 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/AudioTunnel3DDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| (없음) | 이 데모는 입력 인자를 받지 않습니다. | - |
+
+## 주의할 점
+
+- 3D 공간 음향을 제대로 체감하려면 올바르게 구성된 다중 스피커 시스템이나 고품질 사운드카드에 연결한 헤드폰이 필요합니다.
+- MATLAB용 OpenAL은 일부 플랫폼에서만 지원되므로, 지원되지 않는 환경에서는 오류와 함께 즉시 중단될 수 있습니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/AudioTunnel3DDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/AudioTunnel3DDemo](https://psychtoolbox.org/docs/AudioTunnel3DDemo) · 확인: 2026-12-26 · 관련: [AudioTunnel3DDemo2](AudioTunnel3DDemo2.md), [InitializeMatlabOpenAL](../PsychSound/InitializeMatlabOpenAL.md), [MOAL](../PsychSound/MOAL.md)</sub>

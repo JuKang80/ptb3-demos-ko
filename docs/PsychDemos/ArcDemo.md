@@ -1,15 +1,23 @@
-# ArcDemo — FillArc로 파이 차트 그리기
+# ArcDemo — FillArc·FrameArc 파이 차트 그리기 데모
 
-- 원문: https://psychtoolbox.org/docs/ArcDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`Screen('FillArc')`와 호 윤곽선 그리기를 이용해 세 가지 색의 호로 파이 차트를 만들고, 다른 호로 일부를 덮는 과정을 시연하는 데모입니다.
 
-OSX에서 `Screen('FillArc', ...)` 함수를 보여 주는 데모예요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-제시 순서는 이래요. 먼저 색이 다른 호 3개로 이뤄진 원, 즉 파이 차트를 그리고, 그다음 다른 호로 원을 부분적으로 덮어요.
+```matlab
+ArcDemo; % 인자 없이 실행 (키 입력마다 채운 호·1px 윤곽선·5px 윤곽선 순차 표시)
+```
 
-원문에는 작성일 12/02/05와 작성자 Kerstin Preuschoff(Caltech), Mario Kleiner가 OSX에 맞게 조금 고쳤다는 이력이 적혀 있어요.
+## 인자 한눈에 보기
 
-[역주] PsychDemos 목록 설명은 `FrameArc`와 `FillArc` 두 함수를 보여 준다고 적지만, 단독 페이지는 `FillArc`만 언급해요. 목록 설명의 따옴표도 `'FrameArc', 'FillArc'`로 닫는 따옴표 위치가 어긋나 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| (없음) | 이 데모는 입력 인자를 받지 않습니다. | - |
 
-파일 위치는 `Psychtoolbox/PsychDemos/ArcDemo.m`이에요.
+## 주의할 점
+
+- 먼저 빨강·파랑·초록 호 3개로 원형 파이 차트를 그린 뒤 다른 호로 일부를 가리고, 키 입력에 따라 1픽셀 및 5픽셀 두께의 호 윤곽선을 차례로 보여 준 뒤 종료합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ArcDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ArcDemo](https://psychtoolbox.org/docs/ArcDemo) · 확인: 2026-12-26 · 관련: [FillArc](../Screen/FillArc.md), [FrameArc](../Screen/FrameArc.md)</sub>

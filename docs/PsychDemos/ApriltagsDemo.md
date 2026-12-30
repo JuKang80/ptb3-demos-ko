@@ -1,17 +1,28 @@
-# ApriltagsDemo — April 태그 마커 추적 데모
+# ApriltagsDemo — AprilTag 마커 3D 추적 데모
 
-- 원문: https://psychtoolbox.org/docs/ApriltagsDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+실시간 카메라 영상에서 `PsychCV` 내장 AprilTag 추적기로 기준 마커의 3D 위치·방향을 검출하고, OpenGL로 3D 물체를 겹쳐 시각화하는 최소 데모입니다.
 
-`ApriltagsDemo([camId][, colordepth=1][, tagSize=0.017][, tagFamily='tag16h5'][, targetMarkers])`
+## 자주 쓰는 예시
 
-April 태그 마커를 추적하고 실시간 영상에 시각화하는 PsychDemos 데모예요. 영상 데이터를 캡처하고 PsychCV 내장 apriltag 마커 추적을 써서 그런 기준 마커의 강체 위치와 방향을 검출·추적한 뒤, OpenGL로 마커 실시간 영상 위에 대응하는 3D 물체를 시각화하는 최소 데모예요.
+```matlab
+ApriltagsDemo;                         % 기본 카메라, 회색조, 17mm tag16h5 마커 추적
+ApriltagsDemo(0, 3, 0.05, 'tag36h11'); % 0번 카메라, RGB 컬러, 50mm tag36h11 마커 추적
+```
 
-이 데모는 출발점으로만 쓸 수 있어요. 특정 사용 사례에 맞게 설정해야 할 파라미터가 너무 많아서 전부 함수 파라미터로 넘길 수는 없어요. 코드를 읽고, 생각하고, 그에 맞게 고치세요.
+## 인자 한눈에 보기
 
-선택 파라미터는 이래요. `camId`는 쓸 카메라의 Id이고 `[]`는 기본 카메라를 골라요. `colordepth`는 영상 캡처 모드로 1 = 모노/회색, 3 = RGB 컬러, 4 = RGBA 컬러예요. `tagSize`는 미터 단위 April 태그 크기(모서리 길이)로 3D 자세 추정에 필요해요. `tagFamily`는 쓸 April 태그 계열이에요. `targetMarkers`는 추적해서 반환할 마커 id 목록이고, 기본값 `[]`는 "모든 마커"예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `camId` | 사용할 카메라 ID (`[]`이면 기본 카메라 선택) | `[]` |
+| `colordepth` | 영상 캡처 색상 모드(`1`: 모노/회색조, `3`: RGB 컬러, `4`: RGBA 컬러) | `1` |
+| `tagSize` | 3D 자세 추정에 필요한 AprilTag 한 변의 물리적 크기(미터 단위) | `0.017` |
+| `tagFamily` | 검출할 AprilTag 패밀리 이름 문자열 | `'tag16h5'` |
+| `targetMarkers` | 추적해 반환할 특정 마커 ID 목록 (`[]`이면 모든 마커 추적) | `[]` |
 
-아무 키나 누르면 데모가 끝나요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/ApriltagsDemo.m`이에요.
+- 사용 환경에 맞춰 조정해야 할 카메라·추적 파라미터가 많아 모든 옵션을 인자로 받지 않으므로, 코드를 직접 열어 목적에 맞게 수정하는 출발점으로 사용합니다.
+- 실행 중 아무 키나 누르면 데모가 종료되며, 파일 위치는 `Psychtoolbox/PsychDemos/ApriltagsDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ApriltagsDemo](https://psychtoolbox.org/docs/ApriltagsDemo) · 확인: 2026-12-26 · 관련: [ARToolkitDemo](ARToolkitDemo.md), [PsychCV](../PsychBasic/PsychCV.md)</sub>
