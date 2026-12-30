@@ -1,5 +1,7 @@
 # CharAvail — 키보드 문자 이벤트 큐에 대기 중인 문자 확인
 
+> 📘 원문 번역본: [CharAvail — 원문 충실 번역](../../docs-full-ko/PsychBasic/CharAvail.md)
+
 키보드 이벤트 큐에 읽어 들일 수 있는 문자가 있는지 여부(`avail`)와 대기 중인 문자 수(`numChars`)를 확인합니다.
 
 ## 자주 쓰는 예시

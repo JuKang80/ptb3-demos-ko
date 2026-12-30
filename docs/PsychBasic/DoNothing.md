@@ -1,5 +1,7 @@
 # DoNothing — MEX 함수 호출 오버헤드 측정용 더미 함수
 
+> 📘 원문 번역본: [DoNothing — 원문 충실 번역](../../docs-full-ko/PsychBasic/DoNothing.md)
+
 MATLAB에서 MEX 함수를 호출할 때 발생하는 최소 오버헤드를 측정하기 위한 더미 MEX 루틴입니다. 전달한 입력 인자는 모두 무시하고 요청한 출력 인자마다 빈 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

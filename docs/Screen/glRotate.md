@@ -1,5 +1,7 @@
 # Screen('glRotate') — 지정 축을 중심으로 OpenGL 회전 변환
 
+> 📘 원문 번역본: [Screen('glRotate') — 원문 충실 번역](../../docs-full-ko/Screen/glRotate.md)
+
 지정한 창 `windowPtr`에서 상위 기준 좌표계를 기준으로 축 벡터 `(rx, ry, rz)` 둘레로 `angle`도(`degrees`)만큼 회전하는 OpenGL 변환을 적용합니다.
 
 ## 자주 쓰는 예시

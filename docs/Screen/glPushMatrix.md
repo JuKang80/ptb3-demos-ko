@@ -1,5 +1,7 @@
 # Screen('glPushMatrix') — 현재 OpenGL 행렬을 스택에 백업
 
+> 📘 원문 번역본: [Screen('glPushMatrix') — 원문 충실 번역](../../docs-full-ko/Screen/glPushMatrix.md)
+
 지정한 창 `windowPtr`에서 현재 활성화된 OpenGL 행렬의 복사본을 나중에 복원할 수 있도록 행렬 스택(matrix stack)에 저장합니다.
 
 ## 자주 쓰는 예시

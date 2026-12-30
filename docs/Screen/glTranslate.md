@@ -1,5 +1,7 @@
 # Screen('glTranslate') — OpenGL 좌표계 평행 이동 변환
 
+> 📘 원문 번역본: [Screen('glTranslate') — 원문 충실 번역](../../docs-full-ko/Screen/glTranslate.md)
+
 지정한 창 `windowPtr`에서 상위 기준 좌표계를 기준으로 공간상 `(tx, ty, tz)`만큼 평행 이동하는 OpenGL 변환을 적용합니다.
 
 ## 자주 쓰는 예시

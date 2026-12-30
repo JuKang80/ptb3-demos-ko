@@ -1,5 +1,7 @@
 # Screen('gluDisk') — 지정 위치에 원형 점(디스크) 그리기
 
+> 📘 원문 번역본: [Screen('gluDisk') — 원문 충실 번역](../../docs-full-ko/Screen/gluDisk.md)
+
 지정한 창 `windowPtr`의 `(x, y)` 위치에 `color` 색상과 선택 반지름 `size`를 갖는 원형 점을 그립니다.
 
 ## 자주 쓰는 예시
