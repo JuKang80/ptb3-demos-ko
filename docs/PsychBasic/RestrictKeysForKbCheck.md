@@ -1,5 +1,7 @@
 # RestrictKeysForKbCheck — KbCheck·KbWait가 검사할 키 제한
 
+> 📘 원문 번역본: [RestrictKeysForKbCheck — 원문 충실 번역](../../docs-full-ko/PsychBasic/RestrictKeysForKbCheck.md)
+
 `KbCheck`·`KbWait` 등이 검사할 키보드 키를 지정한 키코드 목록으로 제한하고, 직전 활성 키 목록(`oldEnableKeys`)을 반환합니다. 노트북 고정 키(stuck key) 문제를 우회하거나 macOS에서 키 검사 속도를 높일 때 사용합니다.
 
 ## 자주 쓰는 예시

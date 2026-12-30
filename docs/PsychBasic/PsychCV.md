@@ -1,5 +1,7 @@
 # PsychCV — 컴퓨터 비전·AprilTag 마커 추적 MEX 모듈
 
+> 📘 원문 번역본: [PsychCV — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychCV.md)
+
 영상 처리와 컴퓨터 비전 기능을 제공하는 MEX 보조 모듈입니다. 메모리 버퍼 복사 및 `apriltag` 라이브러리 기반 2D/3D 마커 추적 하위 명령을 지원합니다.
 
 ## 자주 쓰는 예시

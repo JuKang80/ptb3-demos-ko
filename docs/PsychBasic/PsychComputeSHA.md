@@ -1,5 +1,7 @@
 # PsychComputeSHA — 문자열의 SHA 해시 계산
 
+> 📘 원문 번역본: [PsychComputeSHA — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychComputeSHA.md)
+
 입력 문자열의 SHA 해시 값을 계산해 문자열로 반환합니다. 기본 알고리즘은 SHA-256이며 SHA-1부터 SHA-512까지 선택할 수 있습니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychTweak — PTB 저수준 동작·디버깅 파라미터 조정
 
+> 📘 원문 번역본: [PsychTweak — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychTweak.md)
+
 모든 Psychtoolbox MEX 파일에 영향을 주는 저수준 동작 옵션(가상 머신 호환, 멀티 GPU 선택, GStreamer·LibUSB 디버깅, Linux 시계 선택, Windows 시계 우회 등)을 설정합니다.
 
 ## 자주 쓰는 예시

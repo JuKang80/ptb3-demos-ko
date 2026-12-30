@@ -1,5 +1,7 @@
 # RemapMouse — 기하 보정 창의 마우스 좌표를 자극 좌표로 변환
 
+> 📘 원문 번역본: [RemapMouse — 원문 충실 번역](../../docs-full-ko/PsychBasic/RemapMouse.md)
+
 `PsychImaging`의 기하 표시 보정(`GeometryCorrection` 등)으로 화면과 자극 픽셀의 1:1 대응이 깨진 창에서, 마우스 커서 위치 `(xm, ym)`에 대응하는 원본 자극 픽셀 좌표 `(xo, yo)`를 계산합니다.
 
 ## 자주 쓰는 예시

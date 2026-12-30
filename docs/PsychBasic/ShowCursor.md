@@ -1,5 +1,7 @@
 # ShowCursor — 마우스 커서 다시 표시 및 모양 변경
 
+> 📘 원문 번역본: [ShowCursor — 원문 충실 번역](../../docs-full-ko/PsychBasic/ShowCursor.md)
+
 `HideCursor`로 숨긴 마우스 커서를 다시 표시하고, 필요하면 커서 모양도 함께 바꿉니다.
 
 ## 자주 쓰는 예시

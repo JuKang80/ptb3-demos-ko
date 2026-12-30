@@ -1,5 +1,7 @@
 # PsychDrawSprites2D — 작은 텍스처를 여러 위치에 한꺼번에 그리기
 
+> 📘 원문 번역본: [PsychDrawSprites2D — 원문 충실 번역](../../docs-full-ko/PsychBasic/PsychDrawSprites2D.md)
+
 `Screen('DrawDots')`와 유사한 문법으로 작은 텍스처 복사본 여러 개를 지정 좌표에 한 번에 그립니다. 저수준 명령인 `Screen('DrawTextures')`를 간편하게 감싼 편의 래퍼 함수입니다.
 
 ## 자주 쓰는 예시
