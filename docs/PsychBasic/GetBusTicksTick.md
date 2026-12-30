@@ -1,5 +1,7 @@
 # GetBusTicksTick — OS X 시스템 버스 틱 주기 조회
 
+> 📘 원문 번역본: [GetBusTicksTick — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetBusTicksTick.md)
+
 OS X에서 `GetBusTicks` 시계의 1틱 주기(period)를 반환합니다. 표준 초 단위 고정밀 타이밍에는 `GetBusTicks` 계열 대신 `GetSecs`를 사용합니다.
 
 ## 자주 쓰는 예시

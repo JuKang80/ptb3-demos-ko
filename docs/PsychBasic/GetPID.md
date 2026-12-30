@@ -1,5 +1,7 @@
 # GetPID — 현재 MATLAB 프로세스 ID 조회
 
+> 📘 원문 번역본: [GetPID — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetPID.md)
+
 현재 실행 중인 MATLAB 프로세스의 프로세스 ID(PID)를 반환합니다. 내부적으로 POSIX 함수 `getpid`를 호출합니다.
 
 ## 자주 쓰는 예시

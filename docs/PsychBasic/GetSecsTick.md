@@ -1,5 +1,7 @@
 # GetSecsTick — GetSecs 시계 1틱 해상도 조회
 
+> 📘 원문 번역본: [GetSecsTick — 원문 충실 번역](../../docs-full-ko/PsychBasic/GetSecsTick.md)
+
 `GetSecs` 시계의 1틱(tick)이 몇 초에 해당하는지 초 단위의 분수 값으로 반환합니다. 시스템 고정밀 시계의 최소 시간 단위를 확인할 때 사용합니다.
 
 ## 자주 쓰는 예시

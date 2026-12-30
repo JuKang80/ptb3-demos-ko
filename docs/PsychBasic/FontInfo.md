@@ -1,5 +1,7 @@
 # FontInfo — 설치된 시스템 폰트 정보 조회 (OS X 전용)
 
+> 📘 원문 번역본: [FontInfo — 원문 충실 번역](../../docs-full-ko/PsychBasic/FontInfo.md)
+
 컴퓨터에 설치된 텍스트 폰트 개수, 폰트별 속성 구조체 배열, 명령 버전 정보를 조회합니다.
 
 ## 자주 쓰는 예시
