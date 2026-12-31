@@ -1,5 +1,7 @@
 # BalanceTrials — 목표 총 시행 수 기준으로 요인 균형 배정
 
+> 📘 원문 번역본: [BalanceTrials — 원문 충실 번역](../../docs-full-ko/PsychProbability/BalanceTrials.md)
+
 주어진 요인 수준들의 모든 조합을 목표 시행 수 `NTRIALS`에 맞춰 균형 있게 배정하고, 선택적으로 시행 순서를 무작위 셔플해 반환합니다. 첫 번째 인자로 조건당 반복 횟수가 아닌 총 시행 수를 받는 점만 `BalanceFactors`와 다릅니다.
 
 ## 자주 쓰는 예시

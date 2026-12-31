@@ -1,5 +1,7 @@
 # SetRect — 네 경계 좌표로 사각형 벡터 생성
 
+> 📘 원문 번역본: [SetRect — 원문 충실 번역](../../docs-full-ko/PsychRects/SetRect.md)
+
 왼쪽·위쪽·오른쪽·아래쪽 좌표 네 개를 받아 `[left, top, right, bottom]` 형태의 4요소 행 벡터를 생성합니다. 벡터 리터럴 `[left, top, right, bottom]`과 완전히 동일하며 생성 의도를 코드에서 명확히 드러낼 때 사용합니다.
 
 ## 자주 쓰는 예시

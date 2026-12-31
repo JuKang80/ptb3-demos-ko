@@ -1,5 +1,7 @@
 # ChiSquarePDF — 카이제곱 확률밀도함수(PDF) 계산
 
+> 📘 원문 번역본: [ChiSquarePDF — 원문 충실 번역](../../docs-full-ko/PsychProbability/ChiSquarePDF.md)
+
 자유도 `df`를 갖는 카이제곱(chi-squared) 분포의 확률밀도함수(PDF) 값을 `x`에서 계산해 반환합니다.
 
 ## 자주 쓰는 예시

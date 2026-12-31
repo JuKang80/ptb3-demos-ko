@@ -1,5 +1,7 @@
 # RectWidth — 사각형의 가로 너비 반환
 
+> 📘 원문 번역본: [RectWidth — 원문 충실 번역](../../docs-full-ko/PsychRects/RectWidth.md)
+
 사각형 `[left, top, right, bottom]`의 가로 너비(`right - left`)를 반환합니다.
 
 ## 자주 쓰는 예시

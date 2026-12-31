@@ -1,5 +1,7 @@
 # ClockRandSeed — 현재 시각 기반 난수 생성기 시드 초기화
 
+> 📘 원문 번역본: [ClockRandSeed — 원문 충실 번역](../../docs-full-ko/PsychProbability/ClockRandSeed.md)
+
 현재 시각이나 운영체제 난수원을 이용해 MATLAB/GNU Octave의 난수 생성기 시드(seed)를 초기화합니다. 반환된 `seed`를 기록했다가 다시 입력하면 동일한 난수 시퀀스를 재현할 수 있습니다.
 
 ## 자주 쓰는 예시
