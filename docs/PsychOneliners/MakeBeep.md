@@ -1,5 +1,7 @@
 # MakeBeep — 지정 주파수·길이의 순음(비프음) 파형 생성
 
+> 📘 원문 번역본: [MakeBeep — 원문 충실 번역](../../docs-full-ko/PsychOneliners/MakeBeep.md)
+
 지정한 주파수(`freq`, Hz)와 지속 시간(`duration`, 초)의 순음(pure tone) 비프음 파형 배열과 실제 사용된 샘플링 레이트를 반환합니다.
 
 ## 자주 쓰는 예시

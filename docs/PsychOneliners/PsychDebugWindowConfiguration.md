@@ -1,5 +1,7 @@
 # PsychDebugWindowConfiguration — 디버깅용 반투명 온스크린 창 설정
 
+> 📘 원문 번역본: [PsychDebugWindowConfiguration — 원문 충실 번역](../../docs-full-ko/PsychOneliners/PsychDebugWindowConfiguration.md)
+
 단일 모니터 환경에서 스크립트를 디버깅할 수 있도록 Psychtoolbox 온스크린 창을 반투명 모드로 전환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychDefaultSetup — PTB-3 실험 스크립트 기본 환경 일괄 초기화
 
+> 📘 원문 번역본: [PsychDefaultSetup — 원문 충실 번역](../../docs-full-ko/PsychOneliners/PsychDefaultSetup.md)
+
 지정한 `featureLevel`에 따라 `AssertOpenGL`, `KbName('UnifyKeyNames')`, 정규화 색상 범위(`0.0`~`1.0`) 설정 등 실험 스크립트 시작 시 필요한 기본 초기화를 한 번에 수행합니다.
 
 ## 자주 쓰는 예시

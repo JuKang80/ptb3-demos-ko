@@ -1,5 +1,7 @@
 # NameFrequency — 주파수(Hz)를 읽기 쉬운 단위 문자열로 변환
 
+> 📘 원문 번역본: [NameFrequency — 원문 충실 번역](../../docs-full-ko/PsychOneliners/NameFrequency.md)
+
 헤르츠(Hz) 단위의 주파수 숫자를 `MHz`, `GHz` 등 적절한 단위 접두사가 붙은 읽기 쉬운 문자열로 변환합니다.
 
 ## 자주 쓰는 예시

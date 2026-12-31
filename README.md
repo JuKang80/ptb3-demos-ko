@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **238개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **250개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -478,6 +478,18 @@
 | [`docs-full-ko/PsychProbability/URandSel.md`](docs-full-ko/PsychProbability/URandSel.md) | [`docs/PsychProbability/URandSel.md`](docs/PsychProbability/URandSel.md) | `URandSel` |
 | [`docs-full-ko/PsychProbability/UniqueAndN.md`](docs-full-ko/PsychProbability/UniqueAndN.md) | [`docs/PsychProbability/UniqueAndN.md`](docs/PsychProbability/UniqueAndN.md) | `UniqueAndN` |
 | [`docs-full-ko/PsychProbability/UniqueNoSorting.md`](docs-full-ko/PsychProbability/UniqueNoSorting.md) | [`docs/PsychProbability/UniqueNoSorting.md`](docs/PsychProbability/UniqueNoSorting.md) | `UniqueNoSorting` |
+| [`docs-full-ko/PsychOneliners/BlackIndex.md`](docs-full-ko/PsychOneliners/BlackIndex.md) | [`docs/PsychOneliners/BlackIndex.md`](docs/PsychOneliners/BlackIndex.md) | `BlackIndex` |
+| [`docs-full-ko/PsychOneliners/GetEchoNumber.md`](docs-full-ko/PsychOneliners/GetEchoNumber.md) | [`docs/PsychOneliners/GetEchoNumber.md`](docs/PsychOneliners/GetEchoNumber.md) | `GetEchoNumber` |
+| [`docs-full-ko/PsychOneliners/GetEchoString.md`](docs-full-ko/PsychOneliners/GetEchoString.md) | [`docs/PsychOneliners/GetEchoString.md`](docs/PsychOneliners/GetEchoString.md) | `GetEchoString` |
+| [`docs-full-ko/PsychOneliners/GrayIndex.md`](docs-full-ko/PsychOneliners/GrayIndex.md) | [`docs/PsychOneliners/GrayIndex.md`](docs/PsychOneliners/GrayIndex.md) | `GrayIndex` |
+| [`docs-full-ko/PsychOneliners/IsLinux.md`](docs-full-ko/PsychOneliners/IsLinux.md) | [`docs/PsychOneliners/IsLinux.md`](docs/PsychOneliners/IsLinux.md) | `IsLinux` |
+| [`docs-full-ko/PsychOneliners/IsOSX.md`](docs-full-ko/PsychOneliners/IsOSX.md) | [`docs/PsychOneliners/IsOSX.md`](docs/PsychOneliners/IsOSX.md) | `IsOSX` |
+| [`docs-full-ko/PsychOneliners/IsOctave.md`](docs-full-ko/PsychOneliners/IsOctave.md) | [`docs/PsychOneliners/IsOctave.md`](docs/PsychOneliners/IsOctave.md) | `IsOctave` |
+| [`docs-full-ko/PsychOneliners/IsWin.md`](docs-full-ko/PsychOneliners/IsWin.md) | [`docs/PsychOneliners/IsWin.md`](docs/PsychOneliners/IsWin.md) | `IsWin` |
+| [`docs-full-ko/PsychOneliners/MakeBeep.md`](docs-full-ko/PsychOneliners/MakeBeep.md) | [`docs/PsychOneliners/MakeBeep.md`](docs/PsychOneliners/MakeBeep.md) | `MakeBeep` |
+| [`docs-full-ko/PsychOneliners/NameFrequency.md`](docs-full-ko/PsychOneliners/NameFrequency.md) | [`docs/PsychOneliners/NameFrequency.md`](docs/PsychOneliners/NameFrequency.md) | `NameFrequency` |
+| [`docs-full-ko/PsychOneliners/PsychDebugWindowConfiguration.md`](docs-full-ko/PsychOneliners/PsychDebugWindowConfiguration.md) | [`docs/PsychOneliners/PsychDebugWindowConfiguration.md`](docs/PsychOneliners/PsychDebugWindowConfiguration.md) | `PsychDebugWindowConfiguration` |
+| [`docs-full-ko/PsychOneliners/PsychDefaultSetup.md`](docs-full-ko/PsychOneliners/PsychDefaultSetup.md) | [`docs/PsychOneliners/PsychDefaultSetup.md`](docs/PsychOneliners/PsychDefaultSetup.md) | `PsychDefaultSetup` |
 
 ### 핵심 입문 가이드 바로가기
 

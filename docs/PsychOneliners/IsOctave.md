@@ -1,5 +1,7 @@
 # IsOctave — 현재 실행 환경이 GNU/Octave인지 확인
 
+> 📘 원문 번역본: [IsOctave — 원문 충실 번역](../../docs-full-ko/PsychOneliners/IsOctave.md)
+
 현재 스크립트가 MATLAB이 아니라 GNU/Octave에서 실행 중이면 `true`, MATLAB이면 `false`를 반환합니다.
 
 ## 자주 쓰는 예시
