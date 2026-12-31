@@ -1,5 +1,7 @@
 # CoinFlipPDF — 베르누이 분포(동전 던지기) 확률 계산
 
+> 📘 원문 번역본: [CoinFlipPDF — 원문 충실 번역](../../docs-full-ko/PsychProbability/CoinFlipPDF.md)
+
 앞면(`1`)이 나올 확률이 `p`인 동전 던지기(`CoinFlip`, 베르누이 분포)에서 결과 `x`가 관측될 확률을 계산해 반환합니다.
 
 ## 자주 쓰는 예시

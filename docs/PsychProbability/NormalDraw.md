@@ -1,5 +1,7 @@
 # NormalDraw — 단변량 정규분포 난수 표본 추출
 
+> 📘 원문 번역본: [NormalDraw — 원문 충실 번역](../../docs-full-ko/PsychProbability/NormalDraw.md)
+
 평균 `u`와 분산 `var`를 갖는 단변량 정규분포 `N(u, var)`에서 `ndraws`개의 난수 표본을 생성해 열 벡터로 반환합니다.
 
 ## 자주 쓰는 예시
