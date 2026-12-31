@@ -1,5 +1,7 @@
 # RectLeft — 사각형의 왼쪽 좌표(xLeft) 인덱스 상수
 
+> 📘 원문 번역본: [RectLeft — 원문 충실 번역](../../docs-full-ko/PsychRects/RectLeft.md)
+
 Psychtoolbox 사각형 벡터 `[left, top, right, bottom]`에서 왼쪽 좌표(`xLeft`)의 위치 인덱스 `1`을 반환하는 상수 함수입니다. 숫자 인덱스 대신 사용해 코드 가독성을 높이고 `AdjoinRect`·`AlignRect`의 변 지정 인자로도 넘깁니다.
 
 ## 자주 쓰는 예시

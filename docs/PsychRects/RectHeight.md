@@ -1,5 +1,7 @@
 # RectHeight — 사각형의 세로 높이 반환
 
+> 📘 원문 번역본: [RectHeight — 원문 충실 번역](../../docs-full-ko/PsychRects/RectHeight.md)
+
 사각형 `[left, top, right, bottom]`의 세로 높이(`bottom - top`)를 반환합니다.
 
 ## 자주 쓰는 예시

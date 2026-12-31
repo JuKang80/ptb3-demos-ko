@@ -1,5 +1,7 @@
 # RectCenterd — 사각형의 부동소수점 중심 좌표 계산
 
+> 📘 원문 번역본: [RectCenterd — 원문 충실 번역](../../docs-full-ko/PsychRects/RectCenterd.md)
+
 사각형의 중심 좌표 `[x, y]`를 정수 반올림 없이 부동소수점 값 그대로 반환합니다. 서브픽셀 단위의 정밀한 자극 배치가 필요할 때 `CenterRectOnPointd`와 함께 사용합니다.
 
 ## 자주 쓰는 예시

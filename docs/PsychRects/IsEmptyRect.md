@@ -1,5 +1,7 @@
 # IsEmptyRect — 사각형이 비어 있는지 판별
 
+> 📘 원문 번역본: [IsEmptyRect — 원문 충실 번역](../../docs-full-ko/PsychRects/IsEmptyRect.md)
+
 사각형의 면적이 없거나 좌표가 역전된 빈 사각형인지 검사합니다. 비어 있으면 `1`, 유효한 면적을 가지면 `0`을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # RectRight — 사각형의 오른쪽 좌표(xRight) 인덱스 상수
 
+> 📘 원문 번역본: [RectRight — 원문 충실 번역](../../docs-full-ko/PsychRects/RectRight.md)
+
 Psychtoolbox 사각형 벡터 `[left, top, right, bottom]`에서 오른쪽 좌표(`xRight`)의 위치 인덱스 `3`을 반환하는 상수 함수입니다. 숫자 인덱스 대신 사용해 코드 가독성을 높이고 `AdjoinRect`·`AlignRect`의 변 지정 인자로도 넘깁니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # RectOfMatrix — 이미지 행렬 크기에 맞는 사각형 생성
 
+> 📘 원문 번역본: [RectOfMatrix — 원문 충실 번역](../../docs-full-ko/PsychRects/RectOfMatrix.md)
+
 MATLAB 이미지 행렬의 크기를 읽어 `[0, 0, columns, rows]` 형태의 Psychtoolbox 사각형을 반환합니다. `imread`로 불러온 이미지의 원본 경계 사각형을 만들 때 유용합니다.
 
 ## 자주 쓰는 예시

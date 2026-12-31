@@ -1,5 +1,7 @@
 # RectSize — 사각형의 너비와 높이를 함께 반환
 
+> 📘 원문 번역본: [RectSize — 원문 충실 번역](../../docs-full-ko/PsychRects/RectSize.md)
+
 사각형 `[left, top, right, bottom]`의 가로 너비(`width`)와 세로 높이(`height`)를 두 출력 인자로 한 번에 반환합니다.
 
 ## 자주 쓰는 예시
