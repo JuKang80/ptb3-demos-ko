@@ -1,15 +1,26 @@
 # ImageUndistortionDemo — GPU 가속 이미지 기하 왜곡 보정 데모
 
-- 원문: https://psychtoolbox.org/docs/ImageUndistortionDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+기하 보정 파일을 불러와 GPU 가속으로 이미지의 기하 왜곡을 보정하는 기본 데모입니다. 보정된 이미지를 화면에 표시한 뒤 아무 키나 누르면 종료합니다.
 
-`ImageUndistortionDemo(calibfilename [, imagefilename])`는 GPU 가속으로 이미지의 기하 왜곡을 보정하는 방법을 보여 주는 아주 대략적인 데모예요. 소속 폴더는 PsychDemos예요.
+## 자주 쓰는 예시
 
-`calibfilename`은 보정 파일 이름이에요. PsychImaging의 'GeometryCorrection' 태스크에서도 쓰는 파일이고, DisplayUndistortionBVL, DisplayUndistortionCSV, DisplayUndistortionBezier 같은 보정 절차로 만들어요. `imagefilename`은 처리할 이미지 파일의 선택적 이름이에요. 생략하면 표준 토끼 이미지를 쓰고, 'checkerboard'로 두면 체커보드 패턴을 써요.
+```matlab
+ImageUndistortionDemo('calibFile.mat');                 % 기본 토끼 이미지에 기하 왜곡 보정 적용
+ImageUndistortionDemo('calibFile.mat', 'checkerboard'); % 체커보드 패턴으로 보정 결과 확인
+```
 
-> [역주] 원문은 표준 토끼 이미지를 "our standardy bunny image"라고 적어요. standard의 오타로 보여요.
+## 인자 한눈에 보기
 
-왜곡이 보정된 이미지가 표시된 뒤 아무 키나 누르면 데모가 끝나요. 원문은 이 데모가 바로 쓸 수 있는 완성품이라기보다, 목적에 맞는 코드를 쓰기 시작할 때 참고할 템플릿에 가깝다고 적어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `calibfilename` | 기하 왜곡 보정 파일 이름(`DisplayUndistortionBVL`, `DisplayUndistortionCSV`, `DisplayUndistortionBezier` 등으로 생성) | (필수) |
+| `imagefilename` | 보정할 이미지 파일 이름(`'checkerboard'` 지정 시 체커보드 패턴 사용) | 표준 토끼 이미지 |
 
-파일 위치는 `Psychtoolbox/PsychDemos/ImageUndistortionDemo.m`이에요.
+## 주의할 점
+
+- `calibfilename`은 `PsychImaging`의 `'GeometryCorrection'` 태스크에서 사용하는 보정 파일과 동일한 형식입니다.
+- 바로 실전에 쓰는 완성 도구라기보다 목적에 맞는 기하 보정 코드를 작성할 때 출발점으로 삼는 대략적인 템플릿 데모입니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ImageUndistortionDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ImageUndistortionDemo](https://psychtoolbox.org/docs/ImageUndistortionDemo) · 확인: 2026-12-26 · 관련: [PsychImaging](../PsychImaging.md), [DisplayUndistortionBVL](../PsychGLImageProcessing/DisplayUndistortionBVL.md), [DisplayUndistortionCSV](../PsychGLImageProcessing/DisplayUndistortionCSV.md), [DisplayUndistortionBezier](../PsychGLImageProcessing/DisplayUndistortionBezier.md)</sub>

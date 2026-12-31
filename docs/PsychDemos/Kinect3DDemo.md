@@ -1,19 +1,25 @@
 # Kinect3DDemo — Kinect 영상·깊이 데이터 3D 표시 데모
 
-- 원문: https://psychtoolbox.org/docs/Kinect3DDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+USB에 연결된 Microsoft Kinect 센서에서 영상과 깊이(depth) 데이터를 캡처해 3D 메시 또는 포인트 클라우드로 표시하는 초기 프로토타입 데모입니다.
 
-`Kinect3DDemo([stereomode=0])`
+## 자주 쓰는 예시
 
-Kinect 상자에서 영상과 깊이 데이터를 캡처하고 표시하는 PsychDemos 데모예요. USB 버스의 Microsoft Kinect 장치에 연결한 뒤, Kinect가 전달하는 영상과 깊이 데이터를 캡처하고 표시해요. 초기 프로토타입이에요.
+```matlab
+Kinect3DDemo;     % 단안 3D 표시(stereomode=0)로 Kinect 영상·깊이 데이터 보기
+Kinect3DDemo(8);  % 적청 애너글리프 입체 렌더링(stereomode=8)으로 실행
+```
 
-제어 키와 의미는 이래요. `a`는 물체를 보는 사람에게서 멀리 옮겨 축소, `z`는 물체를 보는 사람 가까이 옮겨 확대예요. 왼쪽·오른쪽 커서 키는 물체를 수직축 둘레로 회전시키고, 위·아래 커서 키는 수평축 둘레로 회전시켜요. SPACE는 실시간 3D 피드를 켜고 끄고, `m`은 메시 표시와 포인트 클라우드 표시를 전환하며, ESCAPE는 데모를 종료해요.
+## 인자 한눈에 보기
 
-옵션 `stereomode = n`에서 n > 0이면 입체 렌더링이 활성화돼요. 형상을 약간 다른 두 시점에서 렌더링하고 Psychtoolbox 내장 입체 표시 알고리즘 중 하나를 써서 3D 자극을 제시해요. 아주 예비 단계라 아직 그다지 잘 동작하지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `stereomode` | `0`이면 단안 3D 표시, `0`보다 큰 값이면 Psychtoolbox 내장 입체 표시 알고리즘 활성화 | `0` |
 
-자세한 정보는 PsychKinect, PsychKinectCore, InstallKinect 도움말을 보세요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/Kinect3DDemo.m`이에요.
+- USB 버스에 연결된 Microsoft Kinect 장치와 드라이버 설정(`PsychKinect`, `PsychKinectCore`, `InstallKinect` 참고)이 필요하며, 입체 렌더링(`stereomode > 0`)은 초기 예비 단계라 동작이 불안정할 수 있습니다.
+- 조작 키는 `a`/`z`(축소/확대), `좌/우 화살표`(수직축 회전), `위/아래 화살표`(수평축 회전), `Space`(실시간 3D 피드 일시정지/재개), `m`(메시↔포인트 클라우드 전환), `Esc`(종료)입니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/Kinect3DDemo.m`입니다.
 
-[역주] 원문의 "depths data"는 depth data의 표기로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/Kinect3DDemo](https://psychtoolbox.org/docs/Kinect3DDemo) · 확인: 2026-12-26 · 관련: [KinectDemo](KinectDemo.md), [PsychKinect](../PsychHardware/PsychKinect.md), [PsychKinectCore](../PsychHardware/PsychKinectCore.md)</sub>
