@@ -1,5 +1,7 @@
 # UniqueAndN — 정렬된 고유 원소와 출현 횟수 집계
 
+> 📘 원문 번역본: [UniqueAndN — 원문 충실 번역](../../docs-full-ko/PsychProbability/UniqueAndN.md)
+
 입력 배열 `input`에서 정렬된 고유 원소(또는 고유 행)와 각 항목이 몇 번 등장했는지 출현 빈도를 함께 반환합니다.
 
 ## 자주 쓰는 예시

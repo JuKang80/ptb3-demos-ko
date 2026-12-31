@@ -1,5 +1,7 @@
 # RandLim — 지정 범위의 균등분포 실수 난수 배열 생성
 
+> 📘 원문 번역본: [RandLim — 원문 충실 번역](../../docs-full-ko/PsychProbability/RandLim.md)
+
 하한 `lower`와 상한 `upper` 사이의 균등분포에서 실수 의사난수를 추출해 `n`으로 지정한 크기의 배열로 반환합니다.
 
 ## 자주 쓰는 예시

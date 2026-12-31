@@ -1,5 +1,7 @@
 # Ranint — 1부터 n 사이 무작위 정수 열 벡터 생성
 
+> 📘 원문 번역본: [Ranint — 원문 충실 번역](../../docs-full-ko/PsychProbability/Ranint.md)
+
 `1`부터 `n` 범위에서 무작위 정수 `dim`개를 추출해 반환합니다. 첫 번째 인자 `dim`을 생략하면 단일 정수 1개를 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # RandDim — 배열의 지정 차원만 무작위로 섞기
 
+> 📘 원문 번역본: [RandDim — 원문 충실 번역](../../docs-full-ko/PsychProbability/RandDim.md)
+
 2차원 행렬이나 고차원 배열 `in`에서 지정한 차원 `dim` 축을 따라 원소 순서를 무작위로 섞습니다.
 
 ## 자주 쓰는 예시

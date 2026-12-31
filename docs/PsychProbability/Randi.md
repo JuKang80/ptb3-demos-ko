@@ -1,5 +1,7 @@
 # Randi — 1부터 n 사이 무작위 정수 추출
 
+> 📘 원문 번역본: [Randi — 원문 충실 번역](../../docs-full-ko/PsychProbability/Randi.md)
+
 `1`부터 `n` 사이의 정수에서 무작위 표본 하나 또는 지정한 크기 `dims`의 독립 무작위 정수 배열을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # NormalPDF — 단변량 정규 확률밀도함수(PDF) 계산
 
+> 📘 원문 번역본: [NormalPDF — 원문 충실 번역](../../docs-full-ko/PsychProbability/NormalPDF.md)
+
 평균 `u`와 분산 `theVar`를 갖는 단변량 정규분포의 확률밀도함수 값 `p(x)`를 `x`의 각 원소에 대해 계산합니다.
 
 ## 자주 쓰는 예시

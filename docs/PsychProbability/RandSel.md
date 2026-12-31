@@ -1,5 +1,7 @@
 # RandSel — 배열에서 복원 추출로 무작위 선택
 
+> 📘 원문 번역본: [RandSel — 원문 충실 번역](../../docs-full-ko/PsychProbability/RandSel.md)
+
 입력 배열 `in`에서 중복을 허용하는 복원 추출(sampling with replacement) 방식으로 원소를 무작위 선택해 반환합니다.
 
 ## 자주 쓰는 예시

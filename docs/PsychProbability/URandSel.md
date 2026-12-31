@@ -1,5 +1,7 @@
 # URandSel — 배열에서 비복원 추출로 무작위 선택
 
+> 📘 원문 번역본: [URandSel — 원문 충실 번역](../../docs-full-ko/PsychProbability/URandSel.md)
+
 입력 배열 `in`에서 각 원소를 최대 한 번만 뽑는 비복원 추출(sampling without replacement) 방식으로 원소를 무작위 선택해 반환합니다.
 
 ## 자주 쓰는 예시

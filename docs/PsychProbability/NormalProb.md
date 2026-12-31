@@ -1,5 +1,7 @@
 # NormalProb — 정규분포 특정 구간의 확률 계산
 
+> 📘 원문 번역본: [NormalProb — 원문 충실 번역](../../docs-full-ko/PsychProbability/NormalProb.md)
+
 평균 `u`와 분산 `var`를 갖는 단변량 정규분포 `N(u, var)`의 값이 `[center - width/2, center + width/2]` 구간 안에 놓일 확률을 계산합니다.
 
 ## 자주 쓰는 예시
