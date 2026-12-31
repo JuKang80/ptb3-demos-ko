@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **226개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **238개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -466,6 +466,18 @@
 | [`docs-full-ko/PsychProbability/NRandPerm.md`](docs-full-ko/PsychProbability/NRandPerm.md) | [`docs/PsychProbability/NRandPerm.md`](docs/PsychProbability/NRandPerm.md) | `NRandPerm` |
 | [`docs-full-ko/PsychProbability/NormalCumulative.md`](docs-full-ko/PsychProbability/NormalCumulative.md) | [`docs/PsychProbability/NormalCumulative.md`](docs/PsychProbability/NormalCumulative.md) | `NormalCumulative` |
 | [`docs-full-ko/PsychProbability/NormalDraw.md`](docs-full-ko/PsychProbability/NormalDraw.md) | [`docs/PsychProbability/NormalDraw.md`](docs/PsychProbability/NormalDraw.md) | `NormalDraw` |
+| [`docs-full-ko/PsychProbability/NormalPDF.md`](docs-full-ko/PsychProbability/NormalPDF.md) | [`docs/PsychProbability/NormalPDF.md`](docs/PsychProbability/NormalPDF.md) | `NormalPDF` |
+| [`docs-full-ko/PsychProbability/NormalProb.md`](docs-full-ko/PsychProbability/NormalProb.md) | [`docs/PsychProbability/NormalProb.md`](docs/PsychProbability/NormalProb.md) | `NormalProb` |
+| [`docs-full-ko/PsychProbability/RandDim.md`](docs-full-ko/PsychProbability/RandDim.md) | [`docs/PsychProbability/RandDim.md`](docs/PsychProbability/RandDim.md) | `RandDim` |
+| [`docs-full-ko/PsychProbability/RandLim.md`](docs-full-ko/PsychProbability/RandLim.md) | [`docs/PsychProbability/RandLim.md`](docs/PsychProbability/RandLim.md) | `RandLim` |
+| [`docs-full-ko/PsychProbability/RandSel.md`](docs-full-ko/PsychProbability/RandSel.md) | [`docs/PsychProbability/RandSel.md`](docs/PsychProbability/RandSel.md) | `RandSel` |
+| [`docs-full-ko/PsychProbability/Randi.md`](docs-full-ko/PsychProbability/Randi.md) | [`docs/PsychProbability/Randi.md`](docs/PsychProbability/Randi.md) | `Randi` |
+| [`docs-full-ko/PsychProbability/Ranint.md`](docs-full-ko/PsychProbability/Ranint.md) | [`docs/PsychProbability/Ranint.md`](docs/PsychProbability/Ranint.md) | `Ranint` |
+| [`docs-full-ko/PsychProbability/Sample.md`](docs-full-ko/PsychProbability/Sample.md) | [`docs/PsychProbability/Sample.md`](docs/PsychProbability/Sample.md) | `Sample` |
+| [`docs-full-ko/PsychProbability/Shuffle.md`](docs-full-ko/PsychProbability/Shuffle.md) | [`docs/PsychProbability/Shuffle.md`](docs/PsychProbability/Shuffle.md) | `Shuffle` |
+| [`docs-full-ko/PsychProbability/URandSel.md`](docs-full-ko/PsychProbability/URandSel.md) | [`docs/PsychProbability/URandSel.md`](docs/PsychProbability/URandSel.md) | `URandSel` |
+| [`docs-full-ko/PsychProbability/UniqueAndN.md`](docs-full-ko/PsychProbability/UniqueAndN.md) | [`docs/PsychProbability/UniqueAndN.md`](docs/PsychProbability/UniqueAndN.md) | `UniqueAndN` |
+| [`docs-full-ko/PsychProbability/UniqueNoSorting.md`](docs-full-ko/PsychProbability/UniqueNoSorting.md) | [`docs/PsychProbability/UniqueNoSorting.md`](docs/PsychProbability/UniqueNoSorting.md) | `UniqueNoSorting` |
 
 ### 핵심 입문 가이드 바로가기
 

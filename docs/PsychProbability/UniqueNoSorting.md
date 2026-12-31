@@ -1,5 +1,7 @@
 # UniqueNoSorting — 정렬 없이 등장 순서대로 고유 원소 추출
 
+> 📘 원문 번역본: [UniqueNoSorting — 원문 충실 번역](../../docs-full-ko/PsychProbability/UniqueNoSorting.md)
+
 벡터 `sequence`의 고유 원소를 오름차순 정렬 없이 최초 등장 순서 또는 최종 등장 순서를 유지해 반환합니다.
 
 ## 자주 쓰는 예시
