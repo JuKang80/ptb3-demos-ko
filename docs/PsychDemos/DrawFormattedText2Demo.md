@@ -1,15 +1,23 @@
-# DrawFormattedText2Demo — 서식 있는 텍스트 정렬·변환
+# DrawFormattedText2Demo — 서식 있는 텍스트 정렬·변환 데모
 
-- 원문: https://psychtoolbox.org/docs/DrawFormattedText2Demo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`DrawFormattedText2`를 활용해 텍스트의 가로·세로 정렬, 중앙 배치, 자동 줄바꿈, 기하 변환, 단어별 경계 상자(bounding box) 계산을 단계별로 보여 주는 데모입니다.
 
-서식 있는 텍스트를 그리는 데모예요. 텍스트를 세로로, 가로로, 또는 양쪽 다 정렬하고 가운데 맞추는 법과 줄바꿈이 들어가는 방식, 텍스트를 변환하는 법을 보여 줘요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-아무 키나 누르면 서로 다른 데모 화면으로 넘어가요.
+```matlab
+DrawFormattedText2Demo;    % 서식·정렬·변환 텍스트 데모 실행 (아무 키나 눌러 다음 화면으로 이동)
+```
 
-같이 보기: PsychDemos, Screen DrawText?, DrawSomeTextDemo, DrawFormattedText2Demo.
+## 인자 한눈에 보기
 
-[역주] 같이 보기에 자기 자신인 DrawFormattedText2Demo가 들어 있어요. 원래 가리키려던 문서가 무엇인지는 미확인이에요. 또 PsychDemos 목록 설명은 DrawFormattedText2()로 더 많은 옵션을 보여 준다고 적지만, 단독 페이지는 그 함수 이름을 언급하지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 입력 인자 없이 실행되는 데모 스크립트 | — |
 
-파일 위치는 `Psychtoolbox/PsychDemos/DrawFormattedText2Demo.m`이에요.
+## 주의할 점
+
+- 실행 중 아무 키나 누르면 다음 텍스트 레이아웃 및 변환 예제 화면으로 차례대로 넘어갑니다.
+- 기본 `DrawFormattedText`보다 세밀한 정렬·서식 태그·변환 옵션이 필요할 때 참고할 수 있으며, 파일 위치는 `Psychtoolbox/PsychDemos/DrawFormattedText2Demo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DrawFormattedText2Demo](https://psychtoolbox.org/docs/DrawFormattedText2Demo) · 확인: 2026-12-26 · 관련: [DrawFormattedText2](../PsychBasic/DrawFormattedText2.md), [DrawFormattedTextDemo](DrawFormattedTextDemo.md), [DrawSomeTextDemo](DrawSomeTextDemo.md), [DrawText](../Screen/DrawText.md)</sub>

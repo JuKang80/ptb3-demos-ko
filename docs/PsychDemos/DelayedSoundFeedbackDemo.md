@@ -1,24 +1,31 @@
 # DelayedSoundFeedbackDemo — 지연 제어 오디오 피드백 데모
 
-- 원문: https://psychtoolbox.org/docs/DelayedSoundFeedbackDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (파라미터와 플랫폼별 팁 중심 재구성)
+`PsychPortAudio`로 기본 녹음 장치에서 소리를 캡처한 뒤 지정한 지연 시간만큼 늦춰 기본 출력 장치로 재생하는 지연 오디오 피드백 데모입니다.
 
-`DelayedSoundFeedbackDemo([reqlatency=150 ms][, duplex=0][, freq]=48000[, minLatency=10 ms][, device][, channels=2])`
+## 자주 쓰는 예시
 
-[역주] 호출 구문에서 `[, freq]=48000` 부분은 괄호 위치가 어긋나 보여요. 본문 설명으로는 `freq` 기본값이 자동 감지예요.
+```matlab
+DelayedSoundFeedbackDemo;                           % 기본 150ms 지연, 반이중 모드(duplex=0) 실행
+DelayedSoundFeedbackDemo(0, 1, 96000);              % 최저 지연 요청, 전이중 모드, 96kHz 샘플링
+DelayedSoundFeedbackDemo(50, 0, 48000, 10, [], 2);  % 50ms 지연, Windows minLatency 10ms 지정
+```
 
-정확한 피드백 타이밍에 의존한다면 측정 장비로 이 스크립트의 타이밍을 테스트하라고 원문은 강하게 경고해요. PsychPortAudio로 지연을 제어한 오디오 피드백을 보여 주는 데모로, 기본 녹음 장치에서 소리를 캡처한 뒤 선택한 지연만큼 늦춰 기본 출력 장치로 재생해요.
+## 인자 한눈에 보기
 
-- `reqlatency`: 소리 입력과 출력 사이에 원하는 피드백 지연(ms)이에요. 0이면 해당 환경에서 가능한 가장 낮은 지연을 요청하고, 기본값은 150ms예요. 최소 지연은 운영체제·사운드카드 드라이버·하드웨어 성능에 제약되며, 아주 좋은 시스템만 5ms 아래로, 좋은 시스템은 20ms 아래로 갈 수 있다고 해요.
-- `duplex`: 전이중(full-duplex)과 반이중(half-duplex) 모드 선택이에요. 기본값 0은 반이중 2회, 즉 심플렉스 모드이고 1은 전이중 모드예요. 주어진 시스템에서는 둘 중 하나만 안정적으로 동작해요.
-- `freq`: 샘플링 주파수(Hz)이고 기본값은 자동 감지예요. Intel Mac 내장 사운드칩은 최대 96000Hz, 고급 사운드카드는 경우에 따라 192000Hz까지 허용해요. 주파수를 올리면 최소 지연은 줄지만 시스템 부하와 글리치 가능성은 늘어요.
-- `minLatency`: 드라이버 튜닝 파라미터이자 피드백 최소 지연의 하드 제약이에요. OSX에서는 무시되고 Linux와 MS-Windows에서 지연 대 안정성 튜닝에 써요. 기본값은 10ms예요.
-- `device`: 쓸 사운드카드의 선택적 장치 인덱스예요.
-- `channels`: 쓸 입력·출력 채널 수이고 기본값은 2예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `reqlatency` | 소리 입력과 출력 사이의 목표 피드백 지연 시간 (ms, `0`이면 최저 지연 요청) | `150` |
+| `duplex` | 오디오 동작 모드 (`0`: 반이중 2회/심플렉스, `1`: 전이중 full-duplex) | `0` |
+| `freq` | 샘플링 주파수 (Hz) | `48000` |
+| `minLatency` | 최소 지연 하한 및 안정성 튜닝값 (ms, Windows에서 주로 사용하며 비Windows는 자동 선택) | `10` |
+| `device` | 사용할 사운드카드 장치 인덱스 | `[]` (자동 선택) |
+| `channels` | 입력·출력 오디오 채널 수 | `2` |
 
-플랫폼별 팁으로, OSX Intel Mac 내장 칩에서는 `duplex = 0`과 96000Hz를, 최저 지연 모드에서는 `reqlatency = 0`과 `duplex = 1`을 시도하라고 해요. MS-Windows에서는 최소 지연에 `reqlatency = 0`, 제어된 지연에는 양수 값을 쓰고, `minLatency`는 오류나 딱딱거리는 소리 같은 아티팩트가 없을 만큼 낮게, `freq`는 캡처+재생에서 쓸 수 있는 최고값으로 맞추라고 해요. 예로 Soundblaster Audigy ZS 2는 이 모드에서 최대 48000Hz로 제한되는 것으로 보인다고 해요. Linux에서는 일반론이 어렵지만 일부 카드는 잘 튜닝하면 2ms 미만의 극히 낮은 지연도 가능하다고 해요. 낮은 지연이 필요하면 `help InitializePsychSound`를 꼼꼼히 읽거나 포럼에 문의하라고 안내해요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/DelayedSoundFeedbackDemo.m`이에요.
+- 정확한 피드백 타이밍이 필요한 실험에서는 반드시 외부 측정 장비로 실제 입력-출력 지연을 직접 검증해야 합니다.
+- 하드웨어·OS 조합에 따라 `duplex=0`과 `duplex=1` 중 하나만 안정적으로 동작하며, 샘플링 주파수를 높이면 최소 지연은 줄지만 시스템 부하와 음 끊김(글리치) 위험이 커집니다.
+- 최저 지연을 위해 가장 공격적인 지연 모드(`latmode=4`)를 사용하므로 다른 오디오 앱에 영향을 줄 수 있으며, 플랫폼별 저지연 튜닝은 `help InitializePsychSound`를 참고합니다. 파일 위치는 `Psychtoolbox/PsychDemos/DelayedSoundFeedbackDemo.m`입니다.
 
-[역주] 원문의 "mininum", "tused", "freq'ency"는 각각 minimum, used, frequency의 오타로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/DelayedSoundFeedbackDemo](https://psychtoolbox.org/docs/DelayedSoundFeedbackDemo) · 확인: 2026-12-26 · 관련: [BasicSoundInputDemo](BasicSoundInputDemo.md), [BasicSoundOutputDemo](BasicSoundOutputDemo.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md)</sub>

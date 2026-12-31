@@ -1,11 +1,25 @@
-# DatapixxGazeContingentDemo — Datapixx 가로 오버레이 시선 연동 예제
+# DatapixxGazeContingentDemo — DATAPixx 가로 오버레이 시선 연동 예제
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayAlpha (하위 명령 페이지의 예제 언급 기준, 단독 페이지 404 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (언급 맥락을 설명으로 재구성)
+VPixx DATAPixx의 가로 오버레이 알파(Alpha) 기능을 활용해 초저지연 시선 연동 표시를 구현하는 데모로, `Datapixx('SetVideoHorizontalOverlayAlpha')` 문서에서 참고 예제로 안내됩니다.
 
-Datapixx 가로 오버레이의 알파 함수를 정하는 SetVideoHorizontalOverlayAlpha 페이지가 예제로 보라고 가리키는 데모 파일이에요. 가로 오버레이는 영상 프레임의 왼쪽·오른쪽 절반을 따로 합성하는데, 오버레이 경계를 영상 프레임마다 여러 번 바꿀 수 있어 OpenGL 페이지 Flip을 기다리지 않는 아주 짧은 지연의 시선 연동 표시를 만들 수 있다고 원문이 설명해요.
+## 자주 쓰는 예시
 
-호출 구문과 인자는 언급 페이지에 없어 미확인이에요.
+```matlab
+% DATAPixx 가로 오버레이 알파 설정 및 관련 예제 안내 확인
+Datapixx SetVideoHorizontalOverlayAlpha?;
+help DatapixxToolbox;
+```
 
-[역주] 원문은 overlayed라고 적어 일반적인 overlaid 표기와 달라요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(단독 문서 없음)* | 공식 단독 페이지는 제공되지 않으며, 가로 오버레이 알파 기능의 참고 예제로 안내됨 | — |
+
+## 주의할 점
+
+- 가로 오버레이는 영상 프레임의 왼쪽·오른쪽 절반을 별도로 합성하며 프레임 도중에도 오버레이 경계를 여러 번 변경할 수 있어, OpenGL 페이지 `Flip`을 기다리지 않는 저지연 시선 연동 표시에 활용됩니다.
+- 공식 단독 문서 페이지는 제공되지 않으며(404), 구체적인 알파 함수 설정은 `Datapixx-SetVideoHorizontalOverlayAlpha` 및 `DatapixxToolbox` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayAlpha](https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayAlpha) (DatapixxGazeContingentDemo 단독 404·예제 언급 기준) · 확인: 2026-12-26 · 관련: [Datapixx-SetVideoHorizontalOverlayAlpha](../PsychHardware/Datapixx-SetVideoHorizontalOverlayAlpha.md), [DatapixxToolbox](../PsychHardware/DatapixxToolbox.md), [DatapixxDemos](DatapixxDemos.md)</sub>

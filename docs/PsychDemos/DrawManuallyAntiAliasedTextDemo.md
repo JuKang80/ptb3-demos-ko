@@ -1,19 +1,25 @@
-# DrawManuallyAntiAliasedTextDemo — 수동 안티앨리어싱 텍스트
+# DrawManuallyAntiAliasedTextDemo — 셰이더 기반 수동 안티앨리어싱 텍스트 데모
 
-- 원문: https://psychtoolbox.org/docs/DrawManuallyAntiAliasedTextDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+운영체제 내장 텍스트 안티앨리어싱을 쓸 수 없는 특수 환경에서 텍스트를 직접 부드럽게 그리는 데모입니다. 텍스트를 안티앨리어싱 없이 크게 오프스크린 창에 그린 뒤, Alpha 블렌딩·쌍선형 텍스처 필터링·GLSL 가우시안 블러 셰이더를 적용해 50% 크기로 축소해 화면에 표시합니다.
 
-`DrawManuallyAntiAliasedTextDemo([textSize=96])` — 특수 목적 응용을 위해 텍스트를 수동으로 안티앨리어싱해요.
+## 자주 쓰는 예시
 
-운영체제 내장 텍스트 안티앨리어싱을 어떤 이유로 쓸 수 없을 때, 어느 정도 안티앨리어싱된 텍스트를 효율적으로 그리는 법을 보여 주는 데모예요.
+```matlab
+DrawManuallyAntiAliasedTextDemo;       % 기본 글자 크기(96)로 수동 안티앨리어싱 텍스트 표시
+DrawManuallyAntiAliasedTextDemo(128);  % 글자 크기 128로 실행
+```
 
-방식은 이래요. 텍스트를 안티앨리어싱 없이 크게 오프스크린 창에 그린 뒤, 알파 블렌딩과 쌍선형 텍스처 필터링을 적용해 50% 크기로 줄이며 온스크린 창에 그려요. 그리는 동안 GLSL 셰이더 기반 가우시안 블러 연산자를 적용해 텍스트 윤곽의 고주파 경계가 만드는 앨리어싱을 줄여요.
+## 인자 한눈에 보기
 
-동작하려면 최신 그래픽 카드가 필요하고 운영체제 안티앨리어싱만큼 효율적이지는 않지만, 제대로 하면 그래도 꽤 빠르다고 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `textSize` | 오프스크린 창에 렌더링할 텍스트 크기 (픽셀) | `96` |
 
-같이 보기: PsychDemos.
+## 주의할 점
 
-[역주] 원문의 "operating systems built-in"과 "operating systems anti-aliasing"은 소유격 아포스트로피가 빠져 있어요. 또 "aliasing caused high-frequency edges"는 동사가 어긋난 문장이고, gaussian은 소문자로 적혀 있어요.
+- GLSL 셰이더 기반 가우시안 블러를 사용하므로 셰이더를 지원하는 최신 그래픽 카드가 필요합니다.
+- 운영체제 내장 안티앨리어싱보다 효율은 낮으므로 OS 기본 안티앨리어싱을 사용할 수 없을 때의 대안 기법으로 활용합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/DrawManuallyAntiAliasedTextDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/DrawManuallyAntiAliasedTextDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/DrawManuallyAntiAliasedTextDemo](https://psychtoolbox.org/docs/DrawManuallyAntiAliasedTextDemo) · 확인: 2026-12-26 · 관련: [DrawHighQualityUnicodeTextDemo](DrawHighQualityUnicodeTextDemo.md), [DrawText](../Screen/DrawText.md), [BlendFunction](../Screen/BlendFunction.md)</sub>
