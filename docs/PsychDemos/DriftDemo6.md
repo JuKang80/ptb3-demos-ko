@@ -1,17 +1,27 @@
-# DriftDemo6 — GLSL 셰이더로 두 표류 격자 합치기
+# DriftDemo6 — GLSL 셰이더로 두 이동 격자 합치기 데모
 
-- 원문: https://psychtoolbox.org/docs/DriftDemo6
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+`Screen('DrawTexture')`와 `MakeTextureDrawShader()`로 만든 GLSL 텍스처 그리기 셰이더를 조합해 원형 조리개 격자와 외곽 고리(annulus) 격자를 단일 패스로 빠르게 합성하는 데모입니다. 격자 패턴을 휘도 채널에, 조리개 마스크를 같은 텍스처의 알파 채널에 저장해 알파 채널은 고정한 채 휘도 채널만 이동시킵니다.
 
-DriftDemo6는 `Screen('DrawTexture')`를 GLSL 텍스처 그리기 셰이더와 함께 써서 두 표류 격자를 효율적으로 합치는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. 원형 조리개를 통해 표류하는 사인 격자를 보여 주고, 그 둘레의 고리(annulus)에는 방향이 다른 두 번째 표류 격자가 나타나요. 키를 누르거나 60초가 지나면 데모가 끝나요. 셰이딩을 지원하는 최신 그래픽 하드웨어가 필요하며, 없으면 중단돼요.
+## 자주 쓰는 예시
 
-이전 데모들과 달리 조리개를 격자 텍스처를 그린 뒤 두 번째 패스에서 적용하지 않고, 격자 텍스처를 그리는 동안 한 번의 그리기 패스에서 적용해요. 이중 패스 방식보다 단순하고 빨라요. 이를 위해 격자 패턴을 단일 텍스처의 휘도 채널에, 알파 마스크를 같은 텍스처의 알파 채널에 저장해요. 그리는 동안 `MakeTextureDrawShader()`로 만든 특수 텍스처 필터 셰이더를 적용하는데, 이 셰이더는 텍스처의 알파 채널을 휘도나 rgb 채널과 따로 다룰 수 있게 해요. 알파 채널은 그대로 적용하고, 휘도나 rgb 채널에는 이동을 적용해요. 두 번째 마스크 텍스처로 같은 절차를 반복해 서로 겹쳐진 두 개의 다른 표류 격자를 만들어요.
+```matlab
+DriftDemo6;              % 기본값(30도, 1 cyc/s, 0.05 cyc/px)으로 실행
+DriftDemo6(45, 2, 0.04); % 45도, 초당 2사이클, 공간 주파수 0.04 cyc/px
+```
 
-같은 효과는 DriftDemo5처럼 오래된 하드웨어에서 영리한 알파 블렌딩으로도 얻을 수 있다고 해요. 이 데모의 요점은 그리는 동안 텍스처를 조작하는 더 효율적인 방법으로 GLSL 셰이더를 쓰는 법을 보여 주는 거예요.
+## 인자 한눈에 보기
 
-사용법은 `DriftDemo6(angle, cyclespersecond, f)`예요. `angle`은 수직 방향에 대한 격자의 각도, `cyclespersecond`는 격자의 속도(초당 사이클 수), `f`는 격자의 주파수(픽셀당 사이클 수)예요. 기본값은 원문에 적혀 있지 않아 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `angle` | 수직 방향 기준 격자 각도(도) | `30` |
+| `cyclespersecond` | 격자 이동 속도(초당 사이클 수) | `1` |
+| `f` | 격자 공간 주파수(픽셀당 사이클 수) | `0.05` |
 
-같이 보기로 PsychDemos, MovieDemo를 안내해요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/DriftDemo6.m`이에요.
+- GLSL 셰이더를 지원하는 최신 그래픽 하드웨어가 필요하며, 미지원 환경에서는 중단됩니다. 구형 하드웨어에서는 알파 블렌딩을 쓰는 `DriftDemo5`를 사용합니다.
+- 60초가 지나거나 아무 키나 누르면 종료합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/DriftDemo6.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DriftDemo6](https://psychtoolbox.org/docs/DriftDemo6) · 확인: 2026-12-26 · 관련: [DriftDemo5](DriftDemo5.md), [DrawTexture](../Screen/DrawTexture.md), [MakeTextureDrawShader](../PsychGLImageProcessing/MakeTextureDrawShader.md)</sub>

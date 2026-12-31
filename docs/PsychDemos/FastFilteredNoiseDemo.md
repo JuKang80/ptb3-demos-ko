@@ -1,21 +1,32 @@
-# FastFilteredNoiseDemo — 셰이더로 노이즈 패치를 빠르게 생성·필터링·그리기
+# FastFilteredNoiseDemo — GLSL 셰이더 실시간 노이즈 필터링·벤치마크 데모
 
-- 원문: https://psychtoolbox.org/docs/FastFilteredNoiseDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+GLSL 프래그먼트 셰이더(`CreateGLOperator`)로 무작위 노이즈 패치를 실시간 생성·컨볼루션 필터링해 그리는 고속 데모입니다. `syncToVBL=0`과 다양한 패치 크기·커널 크기를 조합해 시스템 그래픽 처리 성능을 벤치마크할 수 있습니다.
 
-FastFilteredNoiseDemo는 GLSL 프래그먼트 셰이더로 노이즈 패치를 그때그때 빠르게 생성하고, 필터링하고, 그리는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. 부하를 바꿔 가며 시스템 벤치마크에 쓸 수 있어요. 알파 블렌딩으로 마스킹된 자극을 효율적으로 그리는 방법은 FastMaskedNoiseDemo를 같이 보라고 안내해요.
+## 자주 쓰는 예시
 
-사용법은 `FastFilteredNoiseDemo([validate=1][, filtertype=1][, rectSize=128][, kwidth=5][, scale=1][, syncToVBL=1][, dontclear=0])`예요. `validate`의 의미는 원문에 설명이 없어 미확인이에요.
+```matlab
+FastFilteredNoiseDemo;                          % 기본값(검증 켬, 가우시안 흐림, 128px, 5x5 커널)
+FastFilteredNoiseDemo(0, 1, 256, 7, 2, 0, 1);   % 검증 끄고 256px 2배 확대 벤치마크(VBL 비동기)
+FastFilteredNoiseDemo(0, 0, 128, 5, 2);         % 필터링 없이(filtertype=0) 최근접 확대 노이즈 표시
+```
 
-`filtertype`은 적용할 필터 종류예요. 지원하는 필터는 원문이 코드의 switch 문을 보라고 안내해요. 0은 필터링 없음, 1은 가우시안 흐림(Gaussian blur)이에요. `rectSize`는 생성되는 무작위 노이즈 이미지의 크기로, `rectSize`×`rectSize` 픽셀이고 Psychtoolbox 노이즈 텍스처의 크기와 같아요. `kwidth`는 커널 크기를 바꿀 수 있는 필터에서 쓰는 커널 크기로, `kwidth`×`kwidth` 컨볼루션 커널을 만들어요.
+## 인자 한눈에 보기
 
-`scale`은 그리는 동안 텍스처에 적용하는 배율이에요. 예를 들어 `scale = 2`로 두면 노이즈 픽셀 하나하나가 복제돼 입력 노이즈 이미지보다 너비와 높이가 두 배인 이미지를 그려요. 이 데모에서는 최근접 이웃(nearest neighbour) 필터를 적용해 픽셀을 복제만 하고 이중선형 필터링은 하지 않아요. 무작위 픽셀 값들의 통계적 독립성을 지키는 데 중요하다고 원문이 강조해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `validate` | GPU 필터 결과를 CPU `conv2` 결과와 비교 검증할지 여부 (`1`: 검증, `0`: 생략) | `1` |
+| `filtertype` | 필터 종류 (`0`: 없음, `1`: 가우시안 흐림, `2`: Prewitt, `3`: Sobel, `4`: Laplacian, `5`: 분리 가우시안, `6`: 무작위 커널, `7`: 체커 커널) | `1` |
+| `rectSize` | 생성할 정사각형 노이즈 이미지 크기(`rectSize`×`rectSize` 픽셀) | `128` |
+| `kwidth` | 컨볼루션 커널 크기(`kwidth`×`kwidth`, 가변 커널 필터에 적용) | `5` |
+| `scale` | 그리기 배율(최근접 이웃 보간으로 픽셀 복제 확대) | `1` |
+| `syncToVBL` | 수직 귀선(VBL) 동기화 여부 (`1`: 동기화, `0`: 즉시 스왑해 최대 프레임률 측정) | `1` |
+| `dontclear` | `Flip` 뒤 백버퍼 자동 지우기 생략 여부 (`1`: 생략해 구형 GPU에서 최대 ~1 ms 절감, `0`: 지움) | `0` |
 
-`syncToVBL`이 1이면 버퍼 스왑을 수직 귀선(vertical retrace)에 동기화하고, 0이면 그리기가 끝나는 즉시 바꿔요. 0은 시스템 전체 벤치마크에 유용해요. 측정된 프레임률이 모니터 주사율(refresh rate)에 제한되지 않아 루프에 여유가 얼마나 남았는지 가늠할 수 있기 때문이에요. `dontclear`를 1로 두면 Flip 뒤 백버퍼를 배경색으로 자동 지우지 않아요. 오래된 그래픽 하드웨어에서는 최대 1밀리초를 아낄 수 있어요.
+## 주의할 점
 
-> [역주] 원문은 `scale` 설명에서 "Scalefactor"를 한 단어로 붙여 쓰고, `syncToVBL` 설명에서 "bufferswaps"도 붙여 써요. 또 벤치마크 환경 표기에서 "3.2 Ghz", "NVidia", "M$-Windows XP SP3"처럼 적어요.
+- 노이즈 픽셀 간 통계적 독립성을 유지하기 위해 이중선형 필터링을 끄고 최근접 이웃(nearest neighbour) 필터로 확대합니다.
+- `syncToVBL=0`은 모니터 주사율 제한 없이 순수 처리 여유를 측정하는 벤치마크 용도이며, 실제 실험에서는 시각적 티어링(tearing) 방지를 위해 `1`을 사용합니다.
+- 알파 블렌딩 기반 마스킹 노이즈는 `FastMaskedNoiseDemo`를 참고합니다. 파일 위치는 `Psychtoolbox/PsychDemos/FastFilteredNoiseDemo.m`입니다.
 
-원문이 든 예시 결과는 Intel Pentium-4 3.2 Ghz 기기에 NVidia GeForce 7800 GTX 그래픽 카드를 달고 M$-Windows XP SP3에서 실행한 값이에요. 256×256 노이즈 픽셀 패치 두 개를 1~5 사이 배율로 확대하면 다시 그리기 속도는 100 Hz예요. 패치 하나면 196 Hz예요. 128×128 패치 두 개면 360~380 Hz, 하나면 670 Hz예요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/FastFilteredNoiseDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/FastFilteredNoiseDemo](https://psychtoolbox.org/docs/FastFilteredNoiseDemo) · 확인: 2026-12-26 · 관련: [FastMaskedNoiseDemo](FastMaskedNoiseDemo.md), [FastNoiseDemo](FastNoiseDemo.md), [CreateGLOperator](../PsychGLImageProcessing/CreateGLOperator.md), [DrawTexture](../Screen/DrawTexture.md), [Flip](../Screen/Flip.md)</sub>

@@ -1,19 +1,30 @@
-# DriftDemo2 — 텍스처 하나로 애니메이션 격자 그리기
+# DriftDemo2 — 단일 텍스처와 알파 마스크로 이동 격자 그리기 데모
 
-- 원문: https://psychtoolbox.org/docs/DriftDemo2
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+정적 1차원 코사인 격자 `Texture` 하나만 만들고 매 프레임 `srcRect` 조리개 영역을 이동시켜 2차원 이동 격자를 실시간으로 그리는 데모입니다. 알파 블렌딩 기반 가우시안 투명도 마스크, 회전 그리기, `Screen('Flip')`을 활용한 프레임 타이밍 제어까지 함께 시연합니다.
 
-DriftDemo2는 새로운 `Screen('DrawTexture')` 명령으로 애니메이션 격자를 보여 주는 데모예요. 소속 폴더는 PsychDemos예요. 사용법은 `function DriftDemo2([angle=30][, cyclespersecond=1][, f=0.05][, drawmask=1][, gratingsize=400])`예요.
+## 자주 쓰는 예시
 
-Psychtoolbox 3에서는 `Screen('DrawTexture')`가 `Screen('CopyWindow')`를 대신해요. 데모는 약 20초가 지나거나 사용자가 키를 누르면 멈춰요. 이 데모는 1차원 격자 텍스처 하나만으로 애니메이션 2차원 격자를 온라인으로 그리는 방법을 보여 줘요. 정적인 코사인 격자 텍스처 하나를 만들고, 이어지는 각 프레임에서는 텍스처의 직사각형 부분 영역만 화면에 그려서 기본적으로 조리개를 통해 텍스처를 보여 줘요. 부분 영역, 곧 조리개가 프레임마다 이동해서 움직이는 격자라는 인상을 만들어요.
+```matlab
+DriftDemo2;                        % 기본값(30도, 1 cyc/s, 0.05 cyc/px, 가우시안 마스크, 400px)
+DriftDemo2(45, 2, 0.04, 1, 300);   % 45도, 초당 2사이클, 크기 300px 마스크 격자
+DriftDemo2(0, 1, 0.05, 0);         % 가우시안 마스크 없이 사각형 격자만 표시
+```
 
-이 데모는 가우시안 투명도 마스크(투명도 레이어가 있는 텍스처)로 격자를 마스킹하는 알파 블렌딩 사용법도 보여 줘요. 마지막으로 회전 그리기와, 새로운 Flip 명령으로 옛 OS-9 `WaitBlanking` 명령을 흉내 내는 방법도 시연해요.
+## 인자 한눈에 보기
 
-선택 파라미터는 다음과 같아요. `angle`은 수직 방향에 대한 격자의 각도예요. `cyclespersecond`는 초당 사이클 단위의 격자 속도예요. `f`는 픽셀당 사이클 단위의 격자 주파수예요. `drawmask`를 1로 설정하면 격자 위에 가우시안 조리개가 그려져요. `gratingsize`는 화면 픽셀 단위의 보이는 격자 크기예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `angle` | 수직 방향 기준 격자 회전 각도(도) | `30` |
+| `cyclespersecond` | 격자 이동 속도(초당 사이클 수) | `1` |
+| `f` | 공간 주파수(픽셀당 사이클 수) | `0.05` |
+| `drawmask` | 가우시안 투명도 조리개 마스크 적용 여부 (`1`: 적용, `0`: 미적용) | `1` |
+| `gratingsize` | 화면에 보이는 격자 패치 크기(픽셀) | `400` |
 
-CopyWindow와 DrawTexture의 차이는 DriftDemo와 같아요. OS 9 Psychtoolbox에서는 시간에 민감한 이미지 표시에 모두 `Screen('CopyWindow')`를 썼고, `Screen('DrawTexture')`는 MATLAB 행렬 표시에만 써야 하며, 선·직사각형·타원 같은 요소는 애니메이션 중에 표시 창에 직접 그리는 것을 원문이 권해요.
+## 주의할 점
 
-[역주] 원문은 `Screen ('CopyWindow")`로 따옴표가 어긋나 있고, `alpha-blending`, `gaussian`, `OS-9`로 표기하며, 같이 보기의 `MovieDemo`가 어느 데모를 가리키는지는 미확인이에요.
+- 약 20초가 지나거나 아무 키나 누르면 종료합니다.
+- `Screen('DrawTexture')`는 MATLAB 이미지 행렬 표시에 쓰고, 선·사각형·타원 같은 일반 도형은 오프스크린 창 대신 표시 창에 직접 그리는 것을 권장합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/DriftDemo2.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/DriftDemo2.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/DriftDemo2](https://psychtoolbox.org/docs/DriftDemo2) · 확인: 2026-12-26 · 관련: [DriftDemo](DriftDemo.md), [DriftDemo3](DriftDemo3.md), [DriftDemo4](DriftDemo4.md), [DriftingMaskedGratingTutorial](DriftingMaskedGratingTutorial.md), [DrawTexture](../Screen/DrawTexture.md), [BlendFunction](../Screen/BlendFunction.md), [Flip](../Screen/Flip.md)</sub>
