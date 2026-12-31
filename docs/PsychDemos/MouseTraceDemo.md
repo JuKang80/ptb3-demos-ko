@@ -1,11 +1,23 @@
-# MouseTraceDemo — 마우스 궤적 그리기 데모
+# MouseTraceDemo — 마우스 궤적 그리기 기본 데모
 
-- 원문: https://psychtoolbox.org/docs/MouseTraceDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+화면에서 마우스 움직임을 추적해 곡선(윤곽)을 그리는 기본 데모입니다. `GetMouse`로 마우스 좌표를 읽어 화면에 궤적을 표시하는 가장 단순한 예시를 보여 줍니다.
 
-`MouseTraceDemo`
+## 자주 쓰는 예시
 
-마우스로 곡선을 그리는 PsychDemos 데모예요. PsychDemos 목록 설명으로는 화면에서 마우스를 추적해 윤곽을 그리는 데모예요. 관련 항목은 PsychDemos, MouseTraceDemo2, GetMouse예요. 호출 구문의 인자는 원문에 없어 미확인이에요.
+```matlab
+MouseTraceDemo;  % 기본 마우스 궤적 그리기 데모 실행
+```
 
-파일 위치는 `Psychtoolbox/PsychDemos/MouseTraceDemo.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(원문 미기재)` | 공식 문서 호출 구문(`MouseTraceDemo`)에 별도 입력 인자가 기재되어 있지 않음 | — |
+
+## 주의할 점
+
+- 매 프레임 전체 궤적을 다시 그리는 기본 방식이므로, 프레임버퍼를 지우지 않고 누적해 더 빠르게 그리려면 `MouseTraceDemo2`를 참고합니다.
+- Linux에서 여러 포인팅 장치의 동시 그리기가 필요하면 `MouseTraceDemo3`를 참고합니다. 파일 위치는 `Psychtoolbox/PsychDemos/MouseTraceDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/MouseTraceDemo](https://psychtoolbox.org/docs/MouseTraceDemo) · 확인: 2026-12-26 · 관련: [MouseTraceDemo2](MouseTraceDemo2.md), [MouseTraceDemo3](MouseTraceDemo3.md), [GetMouse](../PsychBasic/GetMouse.md)</sub>

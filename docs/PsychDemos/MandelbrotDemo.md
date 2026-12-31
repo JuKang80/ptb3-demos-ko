@@ -1,21 +1,25 @@
-# MandelbrotDemo — GPU로 프랙털 만델브로 집합 시각화하기
+# MandelbrotDemo — GPU 셰이더로 만델브로 집합을 그리는 절차적 텍스처 데모
 
-- 원문: https://psychtoolbox.org/docs/MandelbrotDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+GLSL 프래그먼트 셰이더를 순수 가상 텍스처(procedural texture)에 연결해 프랙털 만델브로 집합(Mandelbrot set)을 GPU에서 실시간으로 계산·시각화하는 데모입니다. 표준 `Screen('DrawTexture')`의 `sourceRect` 인자로 특정 영역을 확대·탐색하는 절차적 텍스처 활용법을 보여 줍니다.
 
-MandelbrotDemo는 프랙털 만델브로 집합(Mandelbrot set)을 GPU로 시각화해요. 소속 폴더는 PsychDemos예요. 호출 구문과 인자는 원문에 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-이 데모는 Psychtoolbox 절차적 텍스처(procedural texture) 사용법을 보여 줘요. 절차적 텍스처는 메모리의 이미지 행렬로 직접 표현되는 텍스처가 아니에요. 텍스처를 그리는 동안 작은 알고리즘인 셰이더가 이미지 내용을 그때그때 생성해요. 셰이더는 수학 공식이나 모델을 계산해 이미지 내용을 만들거나, 데이터 행렬의 내용을 읽어 그림으로 바꿔요. Psychtoolbox는 알고리즘만으로 생성되는 크기 제한 없는 순수 가상 텍스처와, 알고리즘이 텍스처 내용을 그릴 것으로 바꾸는 혼합 텍스처를 모두 지원해요.
+```matlab
+help MandelbrotDemo;  % 로컬 소스 헤더에서 세부 동작 확인
+MandelbrotDemo;       % GPU 절차적 텍스처 만델브로 데모 실행
+```
 
-알고리즘은 GLSL 셰이더 프로그램으로 구현해야 해요. 버텍스 셰이더, 프리미티브 셰이더, 프래그먼트 셰이더 중 하나나 그 조합을 쓸 수 있어요. 셰이더 프로그램은 파일에서 읽어 컴파일한 뒤 텍스처를 만들 때 텍스처에 붙여요. 절차적 텍스처는 최소한 하드웨어 프래그먼트 셰이더를 충분히 지원하는 그래픽 하드웨어에서만 동작해요.
+## 인자 한눈에 보기
 
-이 데모는 유명한 프랙털 만델브로 집합의 시각화 수학 공식을 프래그먼트 셰이더로 구현해요. 셰이더는 순수 가상 텍스처에 붙고, 텍스처는 표준 `Screen('DrawTexture')` 명령으로 그려요. 그래픽 프로세서가 만델브로 공식을 계산해 텍스처를 그리는 동안 만델브로 집합의 이미지 내용을 그때그때 생성해요. 부분 영역을 고르면(`DrawTexture`의 sourceRect 인자) 만델브로 집합의 특정 부분 영역으로 확대할 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(원문 미기재)` | 공식 문서에 호출 구문과 인자 설명이 없어 인자 없이 실행하거나 로컬 소스 확인 필요 | — |
 
-구현은 그려지는 픽셀마다 방정식을 최대 150회 반복하므로 오래된 하드웨어에서는 느릴 수 있어요. 데모에서는 마우스를 부드럽게 움직여 집합 안을 스크롤하고, 마우스 왼쪽·오른쪽 버튼으로 집합을 확대·축소해요. 키보드 아무 키나 누르면 데모가 끝나요.
+## 주의할 점
 
-> [역주] 원문은 마우스 버튼 설명에서 "left- right- mouse button"처럼 하이픈 뒤에 공백을 두고 적어요. 또 만델브로 공식을 가리키는 문장에서 "mandelbrot"를 소문자로 적어요.
+- 하드웨어 프래그먼트 셰이더를 충분히 지원하는 그래픽 하드웨어에서만 동작하며, 그려지는 픽셀마다 방정식을 최대 150회 반복하므로 오래된 GPU에서는 느릴 수 있습니다.
+- 마우스를 부드럽게 움직여 집합 내부를 스크롤하고 왼쪽·오른쪽 버튼으로 확대·축소하며, 키보드 아무 키나 누르면 종료합니다.
+- 사용된 셰이더는 OpenGL "Orange Book"에 수록된 3DLabs 저작권 코드이며, 라이선스는 `PsychDemos/OpenGLDemos/GLSLDemoShaders/3DLabs-License.txt`에서 확인합니다. 파일 위치는 `Psychtoolbox/PsychDemos/MandelbrotDemo.m`입니다.
 
-원문은 Wikipedia(http://www.wikipedia.org)에서 "Mandelbrot set" 검색어로 만델브로 집합 설명을 볼 수 있다고 안내해요. 이 데모에 쓴 셰이더는 OpenGL 셰이딩 언어 안내서인 "Orange book"의 일부예요. 코드는 3DLabs가 저작권을 갖고 있고, 라이선스는 PsychDemos/OpenGLDemos/GLSLDemoShaders/ 하위 폴더의 3DLabs-License.txt 파일을 보라고 해요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/MandelbrotDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/MandelbrotDemo](https://psychtoolbox.org/docs/MandelbrotDemo) · 확인: 2026-12-26 · 관련: [DrawTexture](../Screen/DrawTexture.md), [ProceduralGaborDemo](ProceduralGaborDemo.md), [ProceduralNoiseDemo](ProceduralNoiseDemo.md)</sub>
