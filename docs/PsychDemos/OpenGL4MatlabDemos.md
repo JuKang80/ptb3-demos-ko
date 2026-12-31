@@ -1,13 +1,25 @@
-# OpenGL4MatlabDemos — Matlab에서 OpenGL 직접 사용 데모 폴더
+# OpenGL4MatlabDemos — MATLAB OpenGL 3D 자극 데모 모음
 
-- 원문: https://psychtoolbox.org/docs/OpenGL4MatlabDemos
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+MATLAB에서 OpenGL 명령을 직접 호출해 3D 자극과 셰이더 효과를 렌더링하는 `PsychDemos` 하위 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며 입문용 3D 렌더링, 3D 점 애니메이션, GLSL 셰이더, 3D 메쉬 모핑, VR HMD 출력 등 13개 데모를 안내합니다.
 
-Matlab에서 OpenGL을 직접 써서 3D 자극을 만들거나 그 밖의 fancy things(TM)를 하는 방법을 보여 주는 M-파일이 들어 있는 폴더예요. 데모가 모두 꽤 베타 수준이고 다소 거칠다고 원문이 밝히고 있어요.
+## 자주 쓰는 예시
 
-목록은 이래요. CylinderAnnulusOpenGLDemo는 Matlab 스크립트에서 OpenGL 명령으로 2D 이미지를 3D 원통 투영 표면에 입혀요. DrawDots3DDemo는 moglDrawDots3D 명령으로 3D 점을 그리고 빠른 GLSL 버텍스 셰이딩으로 3D 점 애니메이션을 해요. FDFDemo는 moglFDF()로 렌더링하는 운동 자극의 "formless dot field" 구조 데모예요. GLSLDemo는 GLSL OpenGL 셰이딩 언어를 보여 줘요. MinimalisticOpenGLDemo는 입문용으로, 단순 조명의 장면을 먼저 그리고 텍스처 매핑을 보여 주는 회전하는 지구본 애니메이션을 이어서 그려요. MorphDemo는 파일시스템에서 미리 만든 3D 객체를 불러와 Psychtoolbox 함수 moglmorpher()로 서로 모핑하고, 일반 3D 소프트웨어로 만들 수 있는 단순한 Alias-Wavefront OBJ 파일을 불러올 수 있어요. MorphTextureDemo는 MorphDemo와 같지만 GPU 가속 텍스처 모핑이 더해져요. ShepardZoomDemo는 셰퍼드 톤 착시의 시각 버전이에요. SpinningCubeDemo는 UtahTeapotDemo를 확장해 텍스처 매핑을 도입하고, SpinningMovieCube는 SpinningCubeDemo를 확장해 큐브 면에서 Quicktime 동영상 파일을 재생하며 Psychtoolbox와 Matlab OpenGL 사이 텍스처 교환을 보여 줘요. SuperShapeDemo는 OpenGL로 이른바 SuperShapes를 렌더링해요. UtahTeapotDemo는 회전하는 3D 주전자를 그리며 조명·카메라·기하 설정의 기본을 보여 줘요. VRHMDDemo1은 VR HMD 헤드셋에 3D 렌더링 장면을 보여 줘 몰입감을 줘요.
+```matlab
+help OpenGL4MatlabDemos;  % 수록된 OpenGL 3D 데모 목록 확인
+MinimalisticOpenGLDemo;   % 3D 조명·텍스처 매핑 입문 데모 실행
+UtahTeapotDemo;           % 회전하는 3D 주전자 기본 데모 실행
+```
 
-파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/Contents.m`이에요.
+## 인자 한눈에 보기
 
-[역주] 원문의 "fancy things(TM)"와 "pretty beta" 표기는 원문 표기로 보여요. 개별 데모 중 VRHMDDemo1·ShepardZoomDemo는 이번 실행에서 따로 번역했고, 나머지 개별 데모의 단독 페이지 존재는 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(함수 아님)* | MATLAB OpenGL 데모 `.m` 파일이 들어 있는 폴더 개요(`Contents.m`)로 직접 호출하는 함수가 아님 | — |
+
+## 주의할 점
+
+- 수록 데모는 `MinimalisticOpenGLDemo`(입문용 조명·지구본 텍스처), `UtahTeapotDemo`(3D 주전자 기본), `SpinningCubeDemo`(큐브 텍스처 매핑), `SpinningMovieCube`(큐브 면 동영상 재생 및 PTB-OpenGL 텍스처 교환), `CylinderAnnulusOpenGLDemo`(2D 이미지를 3D 원통 투영), `DrawDots3DDemo`(`moglDrawDots3D` + GLSL 3D 점 애니메이션), `FDFDemo`(`moglFDF` 무정형 점장 운동 자극), `GLSLDemo`(GLSL 셰이딩), `MorphDemo`/`MorphTextureDemo`(OBJ 불러오기 및 `moglmorpher` 3D·GPU 텍스처 모핑), `ShepardZoomDemo`(시각 셰퍼드 톤 착시), `SuperShapeDemo`(SuperShapes 렌더링), `VRHMDDemo1`(VR HMD 3D 출력)입니다.
+- 수록 데모들은 전반적으로 베타 수준이며 거친 예제 코드를 포함하고 있으므로 실제 실험에 적용하기 전 동작과 호환성을 점검합니다. 파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/Contents.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/OpenGL4MatlabDemos](https://psychtoolbox.org/docs/OpenGL4MatlabDemos) · 확인: 2026-12-26 · 관련: [MinimalisticOpenGLDemo](MinimalisticOpenGLDemo.md), [UtahTeapotDemo](UtahTeapotDemo.md), [SpinningCubeDemo](SpinningCubeDemo.md), [SpinningMovieCube](SpinningMovieCube.md), [CylinderAnnulusOpenGLDemo](CylinderAnnulusOpenGLDemo.md), [DrawDots3DDemo](DrawDots3DDemo.md), [FDFDemo](FDFDemo.md), [GLSLDemo](GLSLDemo.md), [MorphDemo](MorphDemo.md), [MorphTextureDemo](MorphTextureDemo.md), [ShepardZoomDemo](ShepardZoomDemo.md), [SuperShapeDemo](SuperShapeDemo.md), [VRHMDDemo1](VRHMDDemo1.md)</sub>

@@ -1,23 +1,27 @@
 # ProceduralGaborDemo — 절차적 텍스처로 Gabor 패치 빠르게 그리기
 
-- 원문: https://psychtoolbox.org/docs/ProceduralGaborDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+미리 만든 이미지 `Texture` 대신 GPU의 절차적 GLSL 셰이더로 Gabor 패치를 실시간 계산·렌더링하는 데모입니다. 단순 표시뿐 아니라 최대 그리기 속도 벤치마크와 MATLAB 기준 코드 대비 수치 정확도 검증 기능까지 제공합니다.
 
-ProceduralGaborDemo는 절차적 텍스처 매핑으로 Gabor 패치를 빠르게 그리는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. GLSL 셰이딩 언어와 버텍스·프래그먼트 셰이더를 지원하는 하드웨어에서만 동작해요.
+## 자주 쓰는 예시
 
-> [역주] 원문은 use procedural처럼 of가 빠져 있어요.
+```matlab
+ProceduralGaborDemo;        % 기본 대칭 원형 Gabor 표시(benchmark=0)
+ProceduralGaborDemo(1, 0);  % 대칭 Gabor 최대 그리기 속도 벤치마크
+ProceduralGaborDemo(2, 1);  % 비대칭 타원형 Gabor의 GPU vs MATLAB 오차 검증
+```
 
-Gabor는 텍스처에 인코딩되지 않고, 작은 알고리즘인 절차적 텍스처 셰이더가 그래픽 프로세서(GPU)에서 실행돼요. 매우 빠르고 효율적이며, Gabor 패치의 모든 파라미터를 개별적으로 설정할 수 있어요.
+## 인자 한눈에 보기
 
-사용법은 `ProceduralGaborDemo([benchmark=0][, nonsymmetric=0])`예요. 기본적으로 선택 인자 `nonsymmetric` 플래그를 주지 않거나 0으로 두면 대칭 원형 Gabor만 그려요. 플래그를 1로 두면 가로세로 비율이 1이 아닌 타원형 Gabor도 그려요. 대칭 Gabor로 제한하면 그리기가 추가로 빨라져요(2세대 MacBookPro에서 약 15%).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `benchmark` | 실행 모드 (`0`: 일반 Gabor 표시, `1`: 최대 그리기 속도 벤치마크, `2`: GPU vs MATLAB 기준 코드 최대 오차 및 오차 지도 검증) | `0` |
+| `nonsymmetric` | `0`이면 대칭 원형 Gabor(더 빠름), `1`이면 가로세로비가 1이 아닌 타원형 Gabor 허용 | `0` |
 
-이 데모는 속도 벤치마크이자 정확성 테스트예요. 선택 인자 benchmark 플래그를 2로 두고 실행하면 Gabor 패치를 GPU(새 방식)와 MATLAB 코드로 반복해 그린 뒤 이미지를 다시 읽어 검증하고, 옛 MATLAB 방식과 새 GPU 방식 사이의 최대 오차를 평가하는 루프를 실행해요. 최대 오차값과 그려진 오차 지도는 절차적 셰이딩이 내 설정에서 올바르게 동작하는지와 정확도가 목적에 충분한지를 평가하는 수단이에요. 벤치마크 모드(플래그 1)에서는 Gabor를 가능한 한 빠르게 그려 시스템이 Gabor를 그릴 수 있는 최대 속도를 시험해요. 기본 설정 benchmark==0에서는 잘 그려진 Gabor를 보여 주기만 해요.
+## 주의할 점
 
-원문이 든 전형적인 결과예요. OS/X 10.4.11의 Radeon X1600을 단 MacBookPro에서는 MATLAB 기준 코드에 대한 오차가 0.0005536900, 즉 약 2000분의 1로 11비트 DAC 해상도의 그래픽 시스템에서 완벽한 표시와 같아요. 오차는 공간 주파수와 절대 크기에 따라 달라지므로 전형적인 자극에서는 실제 오차가 보통 더 작고, 이 값은 스크립트에 하드코딩된 설정에서의 오차예요. 전형적인 속도는 초당 2800프레임이에요. Radeon HD 2400 XT의 오차는 0.0000842185로 약 11000분의 1, 13비트 DAC 해상도와 같아요. OS/X 10.6의 Radeon HD 5870 오차는 0.0000274425로 약 15비트 유효 해상도이며 프레임 속도는 8175fps예요. WindowsXP의 Intel Pentium IV와 NVidia Geforce7800에서는 오차 0.0000146741, 즉 68000분의 1로 15비트 DAC 표시 장치에서도 완벽하고 프레임 속도는 약 초당 2344프레임이에요. OS/X의 Geforce 8800은 최대 오차 약 0.0000207, 최대 fps 초당 3029프레임에 도달해요.
+- GLSL 버텍스·프래그먼트 셰이더를 지원하는 GPU에서만 동작합니다. 대칭 원형(`nonsymmetric=0`)으로 제한하면 그리기 속도가 추가로 빨라집니다(예: 2세대 MacBook Pro 기준 약 15% 향상).
+- 성능과 수치 정확도는 GPU 모델·드라이버·OS에 따라 달라지므로 실험 전 `benchmark=2`로 시스템 정확도(최신 카드 기준 13~15비트 DAC 유효 해상도 수준)를 직접 확인합니다.
+- 매 프레임 많은 Gabor를 그릴 때는 루프 내 개별 호출 대신 파라미터 행렬을 한 번에 넘기는 `Screen('DrawTextures')` 일괄 그리기를 사용합니다(`ProceduralGarboriumDemo` 참고). 파일 위치는 `Psychtoolbox/PsychDemos/ProceduralGaborDemo.m`입니다.
 
-성능과 정확도 결과는 그래픽 카드 모델, 그래픽 드라이버 버전, 경우에 따라 운영체제에 따라 달라지므로, 다른 설정에서 측정하기 전에는 항상 확인하라고 해요. 최신 그래픽 카드일수록 더 빠르고 정확하며, 최신 세대 카드는 시각 연구에 딱 완벽하다고 해요.
-
-프레임마다 많은 Gabor를 그리려면 이 스크립트처럼 하지 말고 `Screen('DrawTextures', ...)`의 일괄 그리기 버전을 쓰라고 해요. DrawingSpeedTest.m이 그 예예요. 그렇게 하면 모든 Gabor의 사양(파라미터)을 하나의 행렬로 한 번의 `Screen('DrawTextures')` 호출에 제출할 수 있어 더 효율적이고 빠르다고 해요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/ProceduralGaborDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/ProceduralGaborDemo](https://psychtoolbox.org/docs/ProceduralGaborDemo) · 확인: 2026-12-26 · 관련: [CreateProceduralGabor](../PsychGLImageProcessing/CreateProceduralGabor.md), [ProceduralGarboriumDemo](ProceduralGarboriumDemo.md), [DrawTextures](../Screen/DrawTextures.md), [DrawTexture](../Screen/DrawTexture.md)</sub>

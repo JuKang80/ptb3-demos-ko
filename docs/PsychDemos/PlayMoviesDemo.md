@@ -1,21 +1,31 @@
-# PlayMoviesDemo — 소리 있는 동영상 재생 데모
+# PlayMoviesDemo — 소리·HDR·배경 마스킹 지원 동영상 재생 데모
 
-- 원문: https://psychtoolbox.org/docs/PlayMoviesDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+영상과 소리를 자동 비동기 방식으로 동기화해 반복 재생하는 대표 동영상 데모입니다. 와일드카드 패턴 재생뿐 아니라 HDR-10 출력, 특정 배경색 마스킹, 픽셀 포맷 최적화, 멀티스레드 디코딩 옵션을 지원합니다.
 
-호출 구문은 `PlayMoviesDemo(moviename [, hdr=0][, backgroundMaskOut][, tolerance][, pixelFormat=4][, maxThreads=-1])`예요. `moviename`에는 `*.mpg` 같은 패턴을 줄 수 있고, 그러면 현재 작업 디렉터리에서 패턴과 맞는 동영상을 모두 재생해요. 이름을 지정하지 않으면 표준 DualDiscs.mov 데모 동영상을 재생할지, 인터넷에서 스트리밍되는 재생 목록의 영상들을 재생할지 물어봐요.
+## 자주 쓰는 예시
 
-자동 비동기 재생으로 영상과 소리를 동기화해 재생해요. 각 동영상은 끝까지 재생된 뒤 되감겨 처음부터 다시 재생돼요. 위·아래 방향키는 일시 정지·재개와 재생 속도 증감을 하고, `c` 키는 마우스 커서 위치 아래 픽셀의 색 값을 알려 주는 색상 선택기를 켜고 꺼요. 좌·우 방향키는 1초 단위로 이동하고, SPACE는 목록의 다음 동영상으로, ESC는 데모 종료예요.
+```matlab
+PlayMoviesDemo;                                % 기본 DualDiscs.mov 또는 인터넷 스트리밍 목록 선택
+PlayMoviesDemo('*.mpg');                       % 현재 폴더의 모든 .mpg 파일 반복 재생
+PlayMoviesDemo('clip.mov', 0, [0 0 0], 0.01);  % 검은 배경 픽셀(허용 오차 0.01) 마스킹하며 재생
+```
 
-`hdr`를 0이 아닌 값으로 지정하면 온스크린 창이 HDR-10 지원 디스플레이와 시스템에 표시된다고 보고 HDR 모드 전환을 시도해요. 운영체제·GPU 드라이버·GPU·디스플레이 조합이 HDR을 지원하지 않으면 오류로 중단해요. 1은 그 동작 그대로이고, 2는 동영상의 EOTF를 PQ 유형으로 강제해 HDR-10의 Perceptual Quantizer 인코딩으로 가정해요. 이는 GStreamer 1.18.0보다 오래된 버전에서 HDR 콘텐츠를 재생할 때 쓸 수 있지만 HDR 메타데이터를 받지 못해 최상의 품질을 얻지 못할 수 있어요. HDR 재생에는 GStreamer 1.18 이상으로 올리라고 권해요. 3이나 4는 Linux/X11에서만 가능한 대안 HDR 표시 방식을 쓰며, 4는 2와 같은 오래된 GStreamer 대응 방식을 적용해요.
+## 인자 한눈에 보기
 
-RGB 색 벡터 `backgroundMaskOut`을 주면 그 색과 같거나 가까운 영상 픽셀을 그릴 때 버려요. 예를 들어 `[1 1 1]`은 흰 픽셀을, `[0 0 0]`은 검은 픽셀을 버려요. `tolerance`는 허용 범위를 정하는데, 0.01이면 RGB 색 공간에서 유클리드 거리가 0.01 미만인 픽셀을 모두 버려요. 배경색 마스킹은 프래그먼트 셰이더를 지원하는 그래픽 카드가 필요하고, 없으면 실패해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `moviename` | 재생할 파일 경로 또는 와일드카드 패턴(예: `'*.mpg'`). 생략 시 기본 데모 또는 스트리밍 목록 선택 프롬프트 표시 | `[]` (대화형 선택) |
+| `hdr` | HDR-10 출력 모드 (`0`: 끔, `1`: 표준 HDR-10, `2`: GStreamer <1.18용 PQ EOTF 강제, `3`/`4`: Linux/X11 대안 HDR 방식, `4`는 `2`와 동일 보정) | `0` |
+| `backgroundMaskOut` | 그리기에서 버릴 RGB 배경색 벡터(예: 흰색 `[1 1 1]`, 검정 `[0 0 0]`) | `[]` (마스킹 안 함) |
+| `tolerance` | `backgroundMaskOut` 허용 오차(RGB 유클리드 거리 미만 픽셀 제거, 예: `0.01`) | `[]` |
+| `pixelFormat` | 콘텐츠 최적화 재생 포맷 (`1`/`2`: 회색조, `7`/`8`: 최신 GPU GLSL 최적화 회색조, `3`~`6`: 컬러, `5`/`6`은 최신 GPU 고속 재생) | `4` |
+| `maxThreads` | 멀티스레드 비디오 코덱의 최대 병렬 스레드 수 (`n`: n개, `0`: 자동 최적 선택, `-1`: 코덱 기본값) | `-1` |
 
-`pixelFormat`은 특정 콘텐츠에 최적화된 재생 방식을 고르는 데 써요. 1이나 2는 회색조 영상 재생, 7이나 8은 GLSL 셰이딩을 지원하는 최신 GPU에서의 최적화된 회색조 재생이에요. 3·4·5·6은 컬러 영상을 재생하고, 기본값은 4이며, 5나 6은 최신 GPU에서 재생 성능을 크게 높일 수 있어요.
+## 주의할 점
 
-`maxThreads`는 멀티스레드 비디오 코덱이 재생에 쓸 병렬 처리 스레드의 최대 개수를 정해요. n이면 n개, 0이면 컴퓨터에 맞는 최적 개수를 자동 선택해요. 기본값은 코덱별 기본 개수이며 보통 스레드 하나예요.
+- 조작 키는 위·아래 방향키(일시 정지·재개 및 속도 증감), 좌·우 방향키(1초 이동), `c`(마우스 커서 아래 픽셀 색 확인기 토글), `Space`(다음 동영상), `Esc`(종료)입니다.
+- `hdr > 0`은 OS·GPU·드라이버·디스플레이가 모두 HDR-10을 지원하지 않으면 오류로 중단되며, 정상적인 HDR 메타데이터 처리를 위해 **GStreamer 1.18 이상**을 권장합니다(`hdr=3`/`4`는 Linux/X11 전용).
+- `backgroundMaskOut` 배경색 마스킹은 프래그먼트 셰이더 지원 GPU가 없으면 실패합니다. 파일 위치는 `Psychtoolbox/PsychDemos/MovieDemos/PlayMoviesDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/MovieDemos/PlayMoviesDemo.m`이에요.
-
-[역주] 원문의 `'c'ool`, `left- right`, `iow.`, greyscale/grayscale 혼용, `GPU's` 표기는 원문 표기예요. `maxThreads=-1` 기본값의 의미는 원문에 직접 설명이 없어 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/PlayMoviesDemo](https://psychtoolbox.org/docs/PlayMoviesDemo) · 확인: 2026-12-26 · 관련: [MovieDemos](MovieDemos.md), [SimpleMovieDemo](SimpleMovieDemo.md), [PlayDualMoviesDemo](PlayDualMoviesDemo.md), [OpenMovie](../Screen/OpenMovie.md), [PlayMovie](../Screen/PlayMovie.md), [GetMovieImage](../Screen/GetMovieImage.md)</sub>
