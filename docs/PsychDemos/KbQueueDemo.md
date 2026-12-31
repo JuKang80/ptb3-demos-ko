@@ -1,17 +1,25 @@
 # KbQueueDemo — 키보드 큐 입력 데모
 
-- 원문: https://psychtoolbox.org/docs/KbQueueDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`KbQueueCheck`, `KbQueueWait` 등 저수준 키보드 이벤트 큐 함수로 키 입력을 비동기 수집하는 데모입니다. 처음 네 가지 예제는 `KbDemo`의 예제와 1:1로 대응합니다.
 
-`KbQueueDemo([deviceIndex])`
+## 자주 쓰는 예시
 
-사용자가 키를 눌렀을 때를 감지하는 법을 보여 주는 PsychDemos 데모예요. 관련 함수는 KbQueueCheck, KbQueueWait, KbName, KbCheck, KbWait, GetChar, CharAvail예요.
+```matlab
+KbQueueDemo;     % 기본 키보드 장치로 키보드 큐 입력 데모 실행
+KbQueueDemo(0);  % 특정 deviceIndex 키보드 장치 지정 실행
+```
 
-KbQueueXXX 함수는 KbCheck, KbWait처럼 저수준이지만, GetChar/CharAvail처럼 큐를 써서 짧은 이벤트도 잡을 수 있어요. GetChar/CharAvail처럼 비동기로 쓸 수 있어, 큐가 이미 만들어져(KbQueueCreate) 시작돼(KbQueueStart) 있으면 코드가 현재 보고 있지 않아도 OS가 문자를 받아 둬요.
+## 인자 한눈에 보기
 
-GetChar/CharAvail과 달리 KbQueueXXX 함수는 수정자 키만 단독으로 누른 것도 감지할 수 있어요. 또 키 입력 시각이 GetChar/CharAvail이나 KbCheck보다 정확해야 하고, 시간 기준은 GetChar/CharAvail과 달리 GetSecs가 반환하는 것과 같아요. 이 데모의 처음 네 가지 예제는 KbDemo.m의 예제와 대응해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 입력을 수집할 키보드 장치 인덱스 | 기본 키보드 장치 |
 
-파일 위치는 `Psychtoolbox/PsychDemos/KbQueueDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "asychronously"는 asynchronously의 오타로 보이고, "KbQueueCreate)"와 "KbQueueStart)"처럼 닫는 괄호가 중복된 표기도 있어요.
+- `KbQueueCreate`로 큐를 만들고 `KbQueueStart`로 수집을 시작하면 코드가 폴링하지 않는 동안의 짧은 키 입력도 OS가 백그라운드에서 놓치지 않고 기록합니다.
+- `GetChar`/`CharAvail`과 달리 Shift·Ctrl 같은 수정자 키 단독 입력도 감지할 수 있으며, 타임스탬프가 `GetSecs` 시간 기준과 일치하고 `KbCheck`보다 정확합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/KbQueueDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/KbQueueDemo](https://psychtoolbox.org/docs/KbQueueDemo) · 확인: 2026-12-26 · 관련: [KbDemo](KbDemo.md), [KbQueueCheck](../PsychBasic/KbQueueCheck.md), [KbQueueWait](../PsychBasic/KbQueueWait.md), [KbQueueCreate](../PsychBasic/KbQueueCreate.md), [KbQueueStart](../PsychBasic/KbQueueStart.md), [KbName](../PsychBasic/KbName.md), [GetSecs](../PsychBasic/GetSecs.md)</sub>

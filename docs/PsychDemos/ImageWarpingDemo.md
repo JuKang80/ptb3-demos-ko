@@ -1,11 +1,24 @@
 # ImageWarpingDemo — GPU 가속 이미지 영역 워핑 데모
 
-- 원문: https://psychtoolbox.org/docs/ImageWarpingDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (PsychDemos 목록 설명 기준, 단독 페이지 본문은 미확인)
+GPU 가속으로 이미지 영역을 기하학적으로 워핑(warping)하는 방법을 보여 주는 데모입니다. 공식 `PsychDemos` 목록에는 소개되어 있으나 단독 문서 페이지에 상세 호출 구문과 인자 설명은 제공되지 않습니다.
 
-PsychDemos 목록은 ImageWarpingDemo를 GPU 가속으로 이미지 영역을 워핑하는 방법을 보여 주는 데모로 소개해요. 소속 폴더는 PsychDemos예요.
+## 자주 쓰는 예시
 
-단독 페이지에서는 호출 구문과 인자 설명을 확인하지 못했어요. 단독 페이지에 적힌 "PTB-3 properly installed and working?" 문구가 이 데모의 설명인지도 미확인이에요.
+```matlab
+help ImageWarpingDemo;  % 로컬 PTB-3 소스 헤더에서 호출 구문과 인자 확인
+ImageWarpingDemo;       % GPU 가속 이미지 영역 워핑 데모 실행
+```
 
-파일 위치는 `Psychtoolbox/PsychDemos/ImageWarpingDemo.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(원문 미기재)` | 공식 단독 문서 페이지에 호출 구문과 인자 설명이 없어 로컬 소스 코드 확인 필요 | — |
+
+## 주의할 점
+
+- 공식 웹사이트의 단독 페이지에 상세 사용법이 실려 있지 않으므로, 실제 인자와 동작 방식은 `Psychtoolbox/PsychDemos/ImageWarpingDemo.m` 파일을 열어 확인합니다.
+- 유사한 GPU 가속 기하 보정 예제는 `ImageUndistortionDemo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ImageWarpingDemo](https://psychtoolbox.org/docs/ImageWarpingDemo) (단독 페이지 본문 미제공·목록 요약 기준) · 확인: 2026-12-26 · 관련: [ImageUndistortionDemo](ImageUndistortionDemo.md), [PsychImaging](../PsychImaging.md)</sub>

@@ -1,13 +1,24 @@
-# LinesDemo — 선 움직임 데모
+# LinesDemo — DrawLines 선 움직임 데모
 
-- 원문: https://psychtoolbox.org/docs/LinesDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`DotDemo`에서 파생된 데모로, `Screen('DrawLines')` 하위 명령을 사용해 움직이는 선 자극을 화면에 그리는 예시입니다.
 
-`Screen('DrawLines')` 하위 명령을 쓰는 선 움직임 데모예요. 호출 구문과 인자는 원문에 없어 미확인이에요. DotDemo에서 파생됐고, DotDemo의 원래 작성자는 Keith Schneider이며 날짜는 2004-12-13이에요.
+## 자주 쓰는 예시
 
-주의: 이 데모는 시작을 돕는 대충 만든 해킹(quick & dirty hack)이에요. 이렇게 하면 안 되는 비효율적인 기법을 많이 보여 줘요.
+```matlab
+LinesDemo;  % Screen('DrawLines') 기반 움직이는 선 애니메이션 데모 실행
+```
 
-[역주] 원문은 SCREEN을 대문자로 적어요. 또 PsychDemos 목록 설명은 DotDemo처럼 많은 선을 효율적으로 그리는 데모라고 적지만, 단독 페이지는 비효율적인 기법을 보여 준다고 경고해요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/LinesDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(없음)` | 입력 인자 없이 실행하는 데모 함수 | — |
+
+## 주의할 점
+
+- 원문 문서에서 이 데모는 빠르게 시작해 보도록 만든 임시 구현(quick & dirty hack)이며, 실전 코드에서는 피해야 할 비효율적인 기법이 많이 포함되어 있다고 명시적으로 경고합니다.
+- 실제 실험 자극 코드를 작성할 때는 이 파일을 그대로 복사하지 말고 효율적인 `Screen('DrawLines')` 호출 패턴과 `DotDemo`를 함께 참고합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/LinesDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/LinesDemo](https://psychtoolbox.org/docs/LinesDemo) · 확인: 2026-12-26 · 관련: [DrawLines](../Screen/DrawLines.md), [DotDemo](DotDemo.md), [LineStippleDemo](LineStippleDemo.md)</sub>

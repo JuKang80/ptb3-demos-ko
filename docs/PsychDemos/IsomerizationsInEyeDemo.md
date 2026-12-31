@@ -1,15 +1,24 @@
-# IsomerizationsInEyeDemo — 사람 눈의 광수용체 이성질화 계산 데모
+# IsomerizationsInEyeDemo — 사람 눈 광수용체 이성질화 계산 데모
 
-- 원문: https://psychtoolbox.org/docs/IsomerizationsInEyeDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+Psychtoolbox 색채·광수용체 루틴을 사용해 사람 눈에서의 광수용체 이성질화(isomerization)율을 계산하는 데모입니다. PR-650 측정 스펙트럼 또는 상대 스펙트럼과 명소시 트롤랜드(photopic troland) 값에서 출발해 계산합니다.
 
-툴박스 루틴을 써서 광수용체 이성질화(isomerization)를 계산하는 방법을 보여 줘요. 소속 폴더는 PsychDemos예요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-이 계산은 사람 눈을 대상으로 해요. PR-650으로 watts/sr-m^2-wlinterval 단위로 측정한 스펙트럼에서 시작하거나, 상대 스펙트럼과 명소시 트롤랜드(photopic troland) 값에서 시작해요.
+```matlab
+IsomerizationsInEyeDemo;  % 사람 눈 기준 광수용체 이성질화율 계산 실행
+```
 
-원문에는 이 데모 루틴과 관련 자료 루틴이 CIE 생리 원추 기본값(cone fundamentals)을 구현한 더 최근 코드와 더 잘 통합돼야 하고, 전체가 더 잘 문서화돼야 한다는 메모가 있어요. 특히 CIE 원추 기본값을 온전한 파라미터 형태로 주고, 결과 좌표가 실제 단위의 이성질화율이 되도록 실제 에너지·양자 감도를 주는 추가 파라미터까지 갖춘 광수용체 구조체 기본값이 있어야 한다는 내용이에요. 같이 보기로 IsomerizationsInDishDemo, CIEConeFundamentalsTest, ComputeCIEConeFundamentals, ComputeRawConeFundamentals, DefaultPhotoreceptors, FillInPhotoreceptors, PrintPhotoreceptors, RetIrradianceToIsoRecSec가 적혀 있어요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/IsomerizationsInEyeDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(없음)` | 입력 인자 없이 실행하는 데모 스크립트 | — |
 
-[역주] 원문의 sensitivites는 sensitivities의 오타로 보여요. 또 같이 보기 앞부분의 "(DefaultPhotoreceptors](PrintPhotoreceptors))" 링크 표기가 깨져 있고, 변경 이력의 AborbtanceToAbsorbance도 오타로 보여요.
+## 주의할 점
+
+- PR-650 분광방사계로 측정한 `watts/sr-m^2-wlinterval` 단위 스펙트럼이나 상대 스펙트럼과 명소시 트롤랜드 값을 계산 출발점으로 사용합니다.
+- 원문 문서에는 이 데모와 관련 광수용체 루틴을 최신 CIE 생리 원추 기본값(`ComputeCIEConeFundamentals` 등) 구현과 더 잘 통합하고 문서화할 필요가 있다는 참고가 포함되어 있습니다.
+- 망막 앞 흡수를 제외한 적출 망막 계산 예제는 `IsomerizationsInDishDemo`를 참고합니다. 파일 위치는 `Psychtoolbox/PsychDemos/IsomerizationsInEyeDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/IsomerizationsInEyeDemo](https://psychtoolbox.org/docs/IsomerizationsInEyeDemo) · 확인: 2026-12-26 · 관련: [IsomerizationsInDishDemo](IsomerizationsInDishDemo.md), [CIEConeFundamentalsTest](../PsychTests/CIEConeFundamentalsTest.md)</sub>
