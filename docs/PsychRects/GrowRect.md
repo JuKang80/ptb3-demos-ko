@@ -1,5 +1,7 @@
 # GrowRect — 사각형의 네 변을 지정 픽셀만큼 바깥으로 확장
 
+> 📘 원문 번역본: [GrowRect — 원문 충실 번역](../../docs-full-ko/PsychRects/GrowRect.md)
+
 사각형의 좌우 변을 `horizontalPixels`, 상하 변을 `verticalPixels`만큼 바깥쪽으로 넓힙니다. `M×4` 행렬을 넘기면 여러 사각형을 한 번에 확장할 수 있습니다.
 
 ## 자주 쓰는 예시

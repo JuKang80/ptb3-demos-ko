@@ -1,5 +1,7 @@
 # psychlasterror — 마지막 오류 정보 조회 (구형 MATLAB·Octave 호환)
 
+> 📘 원문 번역본: [psychlasterror — 원문 충실 번역](../../docs-full-ko/PsychBasic/psychlasterror.md)
+
 가장 최근에 발생한 오류 정보를 반환합니다. 환경에서 `lasterror`를 지원하면 `lasterror` 결과를, 지원하지 않으면 구형 `lasterr` 값을 대신 반환합니다.
 
 ## 자주 쓰는 예시

@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **178개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **190개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -418,6 +418,18 @@
 | [`docs-full-ko/PsychBasic/WaitSecs.md`](docs-full-ko/PsychBasic/WaitSecs.md) | [`docs/PsychBasic/WaitSecs.md`](docs/PsychBasic/WaitSecs.md) | `WaitSecs` |
 | [`docs-full-ko/PsychBasic/WaitTicks.md`](docs-full-ko/PsychBasic/WaitTicks.md) | [`docs/PsychBasic/WaitTicks.md`](docs/PsychBasic/WaitTicks.md) | `WaitTicks` |
 | [`docs-full-ko/PsychBasic/psychassert.md`](docs-full-ko/PsychBasic/psychassert.md) | [`docs/PsychBasic/psychassert.md`](docs/PsychBasic/psychassert.md) | `psychassert` |
+| [`docs-full-ko/PsychBasic/psychlasterror.md`](docs-full-ko/PsychBasic/psychlasterror.md) | [`docs/PsychBasic/psychlasterror.md`](docs/PsychBasic/psychlasterror.md) | `psychlasterror` |
+| [`docs-full-ko/PsychBasic/psychrethrow.md`](docs-full-ko/PsychBasic/psychrethrow.md) | [`docs/PsychBasic/psychrethrow.md`](docs/PsychBasic/psychrethrow.md) | `psychrethrow` |
+| [`docs-full-ko/PsychRects/AdjoinRect.md`](docs-full-ko/PsychRects/AdjoinRect.md) | [`docs/PsychRects/AdjoinRect.md`](docs/PsychRects/AdjoinRect.md) | `AdjoinRect` |
+| [`docs-full-ko/PsychRects/AlignRect.md`](docs-full-ko/PsychRects/AlignRect.md) | [`docs/PsychRects/AlignRect.md`](docs/PsychRects/AlignRect.md) | `AlignRect` |
+| [`docs-full-ko/PsychRects/ArrangeRects.md`](docs-full-ko/PsychRects/ArrangeRects.md) | [`docs/PsychRects/ArrangeRects.md`](docs/PsychRects/ArrangeRects.md) | `ArrangeRects` |
+| [`docs-full-ko/PsychRects/CenterRect.md`](docs-full-ko/PsychRects/CenterRect.md) | [`docs/PsychRects/CenterRect.md`](docs/PsychRects/CenterRect.md) | `CenterRect` |
+| [`docs-full-ko/PsychRects/CenterRectArrayOnPoint.md`](docs-full-ko/PsychRects/CenterRectArrayOnPoint.md) | [`docs/PsychRects/CenterRectArrayOnPoint.md`](docs/PsychRects/CenterRectArrayOnPoint.md) | `CenterRectArrayOnPoint` |
+| [`docs-full-ko/PsychRects/CenterRectOnPoint.md`](docs-full-ko/PsychRects/CenterRectOnPoint.md) | [`docs/PsychRects/CenterRectOnPoint.md`](docs/PsychRects/CenterRectOnPoint.md) | `CenterRectOnPoint` |
+| [`docs-full-ko/PsychRects/CenterRectOnPointd.md`](docs-full-ko/PsychRects/CenterRectOnPointd.md) | [`docs/PsychRects/CenterRectOnPointd.md`](docs/PsychRects/CenterRectOnPointd.md) | `CenterRectOnPointd` |
+| [`docs-full-ko/PsychRects/ClipRect.md`](docs-full-ko/PsychRects/ClipRect.md) | [`docs/PsychRects/ClipRect.md`](docs/PsychRects/ClipRect.md) | `ClipRect` |
+| [`docs-full-ko/PsychRects/GrowRect.md`](docs-full-ko/PsychRects/GrowRect.md) | [`docs/PsychRects/GrowRect.md`](docs/PsychRects/GrowRect.md) | `GrowRect` |
+| [`docs-full-ko/PsychRects/InsetRect.md`](docs-full-ko/PsychRects/InsetRect.md) | [`docs/PsychRects/InsetRect.md`](docs/PsychRects/InsetRect.md) | `InsetRect` |
 
 ### 핵심 입문 가이드 바로가기
 

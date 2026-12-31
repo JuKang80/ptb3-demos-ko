@@ -1,5 +1,7 @@
 # ArrangeRects — 여러 사각형을 창 안에 격자로 자동 배치
 
+> 📘 원문 번역본: [ArrangeRects — 원문 충실 번역](../../docs-full-ko/PsychRects/ArrangeRects.md)
+
 지정한 창 영역 안에 주어진 종횡비의 객체 `n`개가 균형 있게 들어가도록 연속된 `n`개의 사각형 배열을 계산합니다. 반환 행렬의 각 행이 하나의 사각형(`[left, top, right, bottom]`)입니다.
 
 ## 자주 쓰는 예시
