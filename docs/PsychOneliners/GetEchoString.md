@@ -1,5 +1,7 @@
 # GetEchoString — 화면에 표시하며 키보드로 문자열 입력받기
 
+> 📘 원문 번역본: [GetEchoString — 원문 충실 번역](../../docs-full-ko/PsychOneliners/GetEchoString.md)
+
 온스크린 창에 안내 문구와 입력 문자를 실시간으로 표시하면서 `<return>` 또는 `<enter>` 키로 종료되는 문자열 입력을 받습니다.
 
 ## 자주 쓰는 예시

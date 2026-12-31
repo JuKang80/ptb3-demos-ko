@@ -1,5 +1,7 @@
 # GetEchoNumber — 화면에 표시하며 키보드로 숫자 입력받기
 
+> 📘 원문 번역본: [GetEchoNumber — 원문 충실 번역](../../docs-full-ko/PsychOneliners/GetEchoNumber.md)
+
 온스크린 창에 안내 문구와 입력 문자를 표시하면서 참가자로부터 숫자를 입력받아 수치로 반환합니다. 공백이나 쉼표로 구분해 여러 숫자를 입력하면 열 벡터로 반환합니다.
 
 ## 자주 쓰는 예시

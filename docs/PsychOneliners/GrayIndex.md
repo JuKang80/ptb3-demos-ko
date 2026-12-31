@@ -1,5 +1,7 @@
 # GrayIndex — 현재 화면의 회색 색상값 조회
 
+> 📘 원문 번역본: [GrayIndex — 원문 충실 번역](../../docs-full-ko/PsychOneliners/GrayIndex.md)
+
 `0`(검은색)부터 `1`(흰색) 사이의 반사율 비율(`reflectance`)에 해당하는 표준 색상표(CLUT) 기준 회색 값을 반환합니다.
 
 ## 자주 쓰는 예시
