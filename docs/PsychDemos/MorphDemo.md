@@ -1,21 +1,28 @@
-# MorphDemo — moglmorpher로 3D 모양을 빠르게 모핑·렌더링하는 데모
+# MorphDemo — moglmorpher 3D 모양 모핑·렌더링 데모
 
-- 원문: https://psychtoolbox.org/docs/MorphDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+`moglmorpher`를 사용해 OBJ 파일에서 불러온 두 3D 모양을 사인 함수 시간 경과에 따라 서로에게로 연속 모핑·렌더링하는 데모입니다. 텍스처 적용, 메시 버텍스·와이어프레임·표면 법선 벡터 시각화, 예비 스테레오 렌더링 옵션을 함께 시험할 수 있습니다.
 
-사용법: `function MorphDemo([textureon][, dotson][, normalson][, stereomode])`
+## 자주 쓰는 예시
 
-빠른 3D 모양 모핑과 렌더링을 위한 "moglmorpher" 사용을 보여 줘요. moglmorpher의 목적과 기능은 "help moglmorpher"를 보라고 해요. 이 데모는 OBJ 파일에서 모핑 가능한 모양 두 개를 불러와, 단순 사인 함수로 모핑의 시간 경과를 정해 서로에게로 계속 모핑해요.
+```matlab
+MorphDemo;              % 텍스처 없이 기본 3D 모양 모핑 데모 실행
+MorphDemo(1, 0, 1, 0);  % 텍스처와 표면 법선 벡터를 함께 표시
+```
 
-데모는 몇 가지 제한과 함께 OpenGL-ES1과 호환돼요. CPU 기반의 느린 모핑만 되고, `dotson` 플래그는 무시돼요.
+## 인자 한눈에 보기
 
-조작 키는 이래요. 'a'는 물체를 관찰자에게서 멀리 옮겨 축소하고, 'z'는 물체를 관찰자에게 가까이 옮겨 확대해요. 'k'와 'l'은 축을 중심으로 물체를 회전시키고, 'ESC'는 데모를 종료해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `textureon` | `1`이면 물체에 텍스처 적용, `0`이면 텍스처 없이 음영만 표시 | `0` |
+| `dotson` | `0` 표면만 표시, `1` 메시 버텍스 점 표시, `2` 메시 겹쳐 표시, `3`·`4` 투영된 2D 버텍스 좌표를 MATLAB 그림 창에도 표시 | `0` |
+| `normalson` | `1`이면 표면 법선 벡터를 표면 위 작은 녹색 선으로 시각화 | 원문 미기재 |
+| `stereomode` | `0`보다 큰 값이면 Psychtoolbox 내장 스테레오 알고리즘으로 두 시점 스테레오스코픽 렌더링 활성화 | 원문 미기재 |
 
-옵션은 이래요. `textureon`을 1로 설정하면 물체에 텍스처가 입혀지고, 그렇지 않으면 텍스처 없이 음영만 들어가요. 기본값은 0이에요. `dotson`이 0이면(기본값) 표면만 보여 주고, 1이면 밑에 있는 메시의 버텍스를 시각화하는 점 몇 개를 그려요. 2이면 메시 자체를 모양 위에 겹쳐 보여 주고, 3이나 4이면 투영된 버텍스 2D 좌표도 표준 Matlab 그림 창에 시각화해요. `normalson`을 1로 설정하면 표면 법선 벡터를 표면 위 작은 녹색 선으로 시각화해요. `stereomode = n`에서 n>0이면 스테레오스코픽 렌더링을 켜요. 모양을 약간 다른 두 시점에서 렌더링하고 Psychtoolbox 내장 스테레오 표시 알고리즘 중 하나로 3D 자극을 제시해요. 매우 예비적이라 아직 그다지 잘 동작하지 않는다고 해요.
+## 주의할 점
 
-이 데모와 모핑 가능한 OBJ 모양은 독일 Tuebingen의 MPI for Biological Cybernetics 소속 Dr. Quoc C. Vuong이 기여했어요.
+- OpenGL-ES1 환경에서는 CPU 기반의 느린 모핑만 동작하며 `dotson` 플래그는 무시됩니다.
+- `stereomode`는 매우 예비적인 단계로 아직 안정적으로 동작하지 않을 수 있습니다.
+- 조작 키는 `a`(축소/멀리 이동), `z`(확대/가까이 이동), `k`·`l`(축 중심 회전), `Esc`(종료)입니다. 세부 기능은 `help moglmorpher`를 참고하며, 파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/MorphDemo/MorphDemo.m`이에요.
-
-[역주] 원문의 "morpheable", "continously", "cpu" 표기는 원문 표기로 보여요. `normalson`·`stereomode`의 기본값은 원문에 없어 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/MorphDemo](https://psychtoolbox.org/docs/MorphDemo) · 확인: 2026-12-26 · 관련: [MorphTextureDemo](MorphTextureDemo.md), [OpenGL4MatlabDemos](OpenGL4MatlabDemos.md), [MinimalisticOpenGLDemo](MinimalisticOpenGLDemo.md)</sub>

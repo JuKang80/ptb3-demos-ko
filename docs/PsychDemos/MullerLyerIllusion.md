@@ -1,19 +1,25 @@
-# MullerLyerIllusion — 뮐러-라이어 착시 완전 실험
+# MullerLyerIllusion — 뮐러-라이어 착시 완전 실험 예제
 
-- 원문: https://psychtoolbox.org/docs/MullerLyerIllusion
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+안쪽 또는 바깥쪽 화살촉이 달린 두 선(`l1`, `l2`)의 상대 길이를 판단하는 뮐러-라이어(Müller-Lyer) 착시 완전 실험 스크립트입니다. 무작위 훈련 시행 3회와 역균형 `2x2x2x2` 검사 시행 16회를 진행하며, PTB 타이밍(`rt PTB`)과 MATLAB `tic`/`toc`(`rt ML`) 반응시간을 함께 기록해 `results` 행렬로 반환합니다.
 
-호출 구문은 `results = MullerLyerIllusion(subID)`이에요. Psychtoolbox로 뮐러-라이어 착시를 제시하는 완전한 실험이에요.
+## 자주 쓰는 예시
 
-입력 subID는 참가자 ID(스칼라)이고 기본값은 66이에요. 출력 results는 시행마다 한 행인 수치 행렬이고 열은 subID, trial no, trial ID, length l1, headdir l1, length l2, headdir l2, length ratio, correct, rt PTB, rt ML이에요.
+```matlab
+results = MullerLyerIllusion;      % 기본 참가자 ID(66)로 실험 실행
+results = MullerLyerIllusion(12);  % 참가자 ID 12로 실행 후 시행별 결과 행렬 반환
+```
 
-실험에서는 두 선 l1과 l2를 제시하고, 각 선 끝에는 안쪽이나 바깥쪽을 가리키는 화살촉이 있을 수 있어요. 참가자는 기본 선들의 상대 길이를 판단해 같으면 s, 다르면 d를 눌러 응답해요. 정답 여부와 반응 시간을 기록하는데, 반응 시간은 정밀도를 비교하려고 두 방법으로 재요. rt PTB는 더 정밀하다고 여겨지는 PTB 명령에 기대고, rt ML은 Matlab 기본 tic/toc 스톱워치를 써요.
+## 인자 한눈에 보기
 
-설계는 선 길이(l1, l2)와 화살촉 방향(l1, l2)을 요인으로 하는 역균형 2x2x2x2 설계예요. 검사 시행 16개는 무작위 순서로 제시되고, 그 앞에 무작위로 뽑은 훈련 시행 3개가 있어요. 정확한 설계는 condtable에 정의돼 있고, 각 행이 한 시행, 열이 네 요인이에요. 선 길이는 1이나 2일 수 있고, 이 값은 1x2 벡터 hll(반쪽 선 길이, 차이 10%)의 색인으로 쓰여요. 색인을 쓰면 시행마다 자극을 무작위 배율로 키우거나 줄일 수 있어요. 화살촉 방향은 -1(바깥쪽), 0(화살촉 없음), 1(안쪽)일 수 있는데, 0은 현재 설계에서 쓰지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `subID` | 참가자 ID(스칼라). 출력 행렬 `results`의 첫 번째 열에 기록 | `66` |
 
-N. Ruh가 2008-02-15에 작성했어요. 예시 참고 문헌으로 Restle과 Decker(1977)의 뮐러-라이어 착시 크기에 관한 논문이 적혀 있어요. 2008-03-03에 Psychtoolbox에 포함됐어요(MK).
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m`이에요.
+- 출력 `results`는 시행당 1행인 수치 행렬이며 11개 열(`subID`, `trial no`, `trial ID`, `length l1`, `headdir l1`, `length l2`, `headdir l2`, `length ratio`, `correct`, `rt PTB`, `rt ML`)로 구성됩니다.
+- 참가자는 두 기준 선의 길이가 같으면 `s`, 다르면 `d` 키로 응답하며, 정밀한 반응시간 측정에는 MATLAB `tic`/`toc`(`rt ML`)보다 PTB 타이밍 명령에 기반한 `rt PTB`가 권장됩니다.
+- 실험 조건은 `condtable`에 정의되며(`hll` 길이 차이 10%, 화살촉 방향 `-1` 바깥쪽 / `1` 안쪽 / `0` 없음은 현재 설계에서 미사용), 파일 위치는 `Psychtoolbox/PsychDemos/PsychExampleExperiments/MullerLyerIllusion.m`입니다.
 
-[역주] 원문 제목과 함수명은 MullerLyer로 적히고 참고 문헌 설명에서는 Mueller-Lyer로 적혀 표기가 달라요. 또 Matlab's 표기는 소유격 형태가 어색해요.
+---
+<sub>출처: [psychtoolbox.org/docs/MullerLyerIllusion](https://psychtoolbox.org/docs/MullerLyerIllusion) · 확인: 2026-12-26 · 관련: [DrawLine](../Screen/DrawLine.md), [KbCheck](../PsychBasic/KbCheck.md)</sub>
