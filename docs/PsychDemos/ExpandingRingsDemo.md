@@ -1,19 +1,25 @@
-# ExpandingRingsDemo — 절차적 텍스처로 확장하는 고리 자극 만들기
+# ExpandingRingsDemo — 절차적 텍스처로 확장 고리 자극 그리기 데모
 
-- 원문: https://psychtoolbox.org/docs/ExpandingRingsDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+GLSL 셰이더와 Psychtoolbox 순수 가상 절차적 텍스처(procedural texture)로 확장·이동하는 동심원 고리 자극을 실시간 생성하는 데모입니다. 메모리에 이미지 행렬을 미리 만들지 않고 `Screen('DrawTexture')` 호출 시 GPU가 각 출력 픽셀을 즉석에서 계산합니다.
 
-ExpandingRingsDemo는 GLSL 셰이더와 Psychtoolbox 절차적 텍스처(procedural texture)로 "확장하는 고리(expanding rings)" 자극을 만들어요. 소속 폴더는 PsychDemos예요.
+## 자주 쓰는 예시
 
-절차적 텍스처는 메모리의 이미지 행렬로 직접 표현되는 텍스처가 아니에요. 텍스처를 그리는 동안 작은 알고리즘인 셰이더가 이미지 내용을 그때그때 생성해요. 셰이더는 수학 공식이나 모델을 계산해 이미지 내용을 만들거나, 데이터 행렬의 내용을 읽어 그림으로 바꿔요. Psychtoolbox는 알고리즘만으로 생성되는 크기 제한 없는 순수 가상 텍스처와, 알고리즘이 텍스처 내용을 그릴 것으로 바꾸는 혼합 텍스처를 모두 지원해요.
+```matlab
+ExpandingRingsDemo;     % 기본값(ringtype=0, 경계가 뚜렷한 빨강-노랑 고리) 실행
+ExpandingRingsDemo(1);  % 부드러운 사인파 전환 고리(ringtype=1) 실행
+```
 
-알고리즘은 GLSL 셰이더 프로그램으로 구현해야 해요. 버텍스 셰이더, 지오메트리 셰이더, 프래그먼트 셰이더 중 하나나 그 조합을 쓸 수 있어요. 셰이더 프로그램은 파일에서 읽어 컴파일한 뒤 텍스처를 만들 때 텍스처에 붙여요. 절차적 텍스처는 최소한 하드웨어 프래그먼트 셰이더를 충분히 지원하는 그래픽 하드웨어에서만 동작해요.
+## 인자 한눈에 보기
 
-이 데모는 확장하고 움직일 수 있는 고리 집합을 보여 주는 절차적 텍스처를 구현해요. 셰이더는 순수 가상 텍스처에 붙고, 텍스처는 표준 `Screen('DrawTexture')` 명령으로 그려요. 그래픽 프로세서가 각 출력 픽셀 위치에서 셰이더를 실행해 자극의 이미지 내용을 그리는 동안 생성해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ringtype` | 고리 경계 전환 형태 (`0`: 빨강·노랑 고리 경계가 뚜렷함, `1`: 사인파로 부드럽게 전환) | `0` |
 
-사용법은 `ExpandingRingsDemo([ringtype=0])`예요. 선택 인자 `ringtype`으로 고리 모양을 고를 수 있고 기본값은 0이에요. 0은 빨간 고리와 노란 고리 사이의 전환이 딱딱하게 끊겨요. 1은 전환을 부드러운 사인파로 모델링해 노란색에서 빨간색으로, 다시 노란색으로 부드럽게 옅어져요.
+## 주의할 점
 
-> [역주] 원문은 `ringtype` 설명에서 "allows to select"라고 적어요. allows 뒤에 목적어가 빠진 문법 표기로 보여요.
+- 하드웨어 프래그먼트 셰이더를 지원하는 그래픽 하드웨어에서만 동작합니다.
+- 셰이더 프로그램은 `Screen('DrawTexture')`의 보조 매개변수로 동적 값을 전달받아 매 프레임 자극을 갱신합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ExpandingRingsDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/ExpandingRingsDemo.m`이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/ExpandingRingsDemo](https://psychtoolbox.org/docs/ExpandingRingsDemo) · 확인: 2026-12-26 · 관련: [DrawTexture](../Screen/DrawTexture.md), [DriftDemo4](DriftDemo4.md), [ProceduralGaborDemo](ProceduralGaborDemo.md)</sub>

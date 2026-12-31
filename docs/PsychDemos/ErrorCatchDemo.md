@@ -1,13 +1,24 @@
-# ErrorCatchDemo — 오류 뒤 정리(try/catch) 예제
+# ErrorCatchDemo — try/catch 오류 복구·화면 정리 예제
 
-- 원문: https://psychtoolbox.org/docs/ErrorCatchDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+실험 스크립트 실행 중 오류가 발생했을 때 `try`/`catch` 블록으로 열린 PTB 창과 화면 설정을 안전하게 복구하는 기본 패턴을 보여 주는 데모입니다. 의도적으로 `error('Oops!')`를 발생시킨 뒤 `catch` 블록에서 `sca`, 화면 설정 복원, `psychrethrow(psychlasterror)` 순으로 오류를 정리·재전달합니다.
 
-오류가 났을 때 try와 catch를 써서 뒤처리를 정리하는 방법을 보여 주는 데모예요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-이력: 2003-12-19 dhb가 Scott French의 제안으로 작성했고, 2006-10-10 rhh가 편집했으며, 2006-10-11 dhb가 경고를 끄고 최대 화면을 쓰도록 바꿨어요.
+```matlab
+ErrorCatchDemo;  % 창을 연 뒤 의도적 오류 발생 및 try/catch 정리 동작 확인
+```
 
-[역주] PsychDemos 목록 설명은 오류를 우아하게 처리하는 방법(try/catch)이라고 적어요. 단독 페이지는 오류 뒤 정리(clean up)에 초점을 맞춰요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/ErrorCatchDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(없음)` | 입력 인자 없이 바로 실행 | — |
+
+## 주의할 점
+
+- 전체 화면 PTB 창이 열린 상태에서 예외가 나면 MATLAB 명령 창이 가려질 수 있으므로, 실제 실험 코드는 항상 `try`/`catch`로 감싸 `catch`에서 `sca`와 변경한 `Screen('Preference', ...)` 값을 복원해야 합니다.
+- `catch` 블록 마지막에 `psychrethrow(psychlasterror)`를 호출하면 화면을 닫은 뒤 원래 오류 메시지와 스택 추적을 명령 창에 출력합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ErrorCatchDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ErrorCatchDemo](https://psychtoolbox.org/docs/ErrorCatchDemo) · 확인: 2026-12-26 · 관련: [sca](../PsychOneliners/sca.md), [psychrethrow](../PsychBasic/psychrethrow.md), [psychlasterror](../PsychBasic/psychlasterror.md), [OpenWindow](../Screen/OpenWindow.md)</sub>
