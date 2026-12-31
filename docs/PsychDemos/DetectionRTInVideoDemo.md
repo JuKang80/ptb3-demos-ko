@@ -1,17 +1,27 @@
 # DetectionRTInVideoDemo — 동영상 사건 탐지 반응 시간 데모
 
-- 원문: https://psychtoolbox.org/docs/DetectionRTInVideoDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+동영상에서 특정 시각에 발생하는 사건을 참가자가 탐지할 때의 반응 시간(`reactionTime`)을 측정하는 데모입니다. 자동 동기화 오디오·영상 스트리밍 재생을 사용해 긴 동영상이나 소리가 포함된 동영상에서 프레임 표시와 키 입력 반응을 함께 기록합니다.
 
-호출 구문은 `DetectionRTInVideoDemo(moviename, timeOfEvent, trials)`예요. 동영상 파일에서 특정 시간에 고정된 사건을 탐지하는 반응 시간을 수집하는 방법의 데모 구현이에요.
+## 자주 쓰는 예시
 
-`moviename`은 사용할 동영상 파일 이름이며, 주지 않으면 PTB에 포함된 단순한 DualDiscs 충돌 동영상을 써요. `timeOfEvent`는 참가자가 탐지해야 하는 시간 고정 사건이 일어나는 시간(초)이며, 기본값은 DualDiscs 충돌의 접촉 시간이에요. `trials`는 실행할 시행 수이며 기본값은 10 또는 ESC 키 누름이에요. 데모가 어떻게 동작하는지는 잘 문서화된 소스 코드를 읽으라고 안내해요.
+```matlab
+DetectionRTInVideoDemo;                             % 기본 내장 DualDiscs 충돌 동영상으로 10회 시행
+DetectionRTInVideoDemo('stimulus.mov', 2.5, 20);    % 사용자 동영상, 2.5초 사건, 20회 시행
+```
 
-이 데모는 영상과 동기화해 재생해야 하는 소리가 있는 동영상이나, 메모리에 들어가지 않거나 메모리에 불러오고 싶지 않은 긴 동영상이 있을 때의 최적 방식을 보여 줘요. 자동 동기화 오디오·영상 재생을 써요. 중앙 while 루프는 표시할 새 프레임의 도착을 확인해 때가 되면 표시하고, 참가자의 키 누름 반응을 등록하며 모든 기록과 정상성 검사를 해요.
+## 인자 한눈에 보기
 
-대안으로는 동영상 전체를 텍스처에 미리 불러오는 방식이 있어요. 시행 시작 전에 동영상 전체를 PTB 텍스처로 읽고, MovieDemo처럼 텍스처를 빠르게 연달아 보여 줘요. 장점은 표시 타이밍과 표시 순서를 정확히 제어할 수 있어 하드웨어가 허용하는 한 프레임을 원하는 순서와 속도로 보여 줄 수 있다는 점이에요. 단점은 동영상 전체를 불러오는 시행 준비 시간이 길고, 현재 프레임만 유지하는 대신 n개 프레임을 모두 메모리에 유지해 메모리 소비가 높으며, 소리를 영상과 동기화해 재생할 수 없다는 점이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `moviename` | 재생할 동영상 파일 경로 | 기본 내장 DualDiscs 충돌 동영상 |
+| `timeOfEvent` | 참가자가 탐지해야 할 사건 발생 시각 (초) | `1.16` (DualDiscs 접촉 시각) |
+| `trials` | 실행할 총 시행 수 (`ESC` 키로 조기 종료 가능) | `10` |
 
-파일 위치는 `Psychtoolbox/PsychDemos/MovieDemos/DetectionRTInVideoDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 its는 it's의 표기로, timelocked는 time-locked의 붙음 표기로 보여요. 대안 설명에서 참조하는 MovieDemo가 현재 어떤 데모를 가리키는지는 원문에 설명이 없어 미확인이에요.
+- 전체 프레임을 미리 `Texture`로 메모리에 올리는 방식은 프레임 순서·타이밍 제어에 유리하지만, 준비 시간이 길고 메모리 사용량이 크며 소리를 영상과 동기화해 재생할 수 없습니다.
+- 이 데모는 스트리밍 방식으로 긴 영상이나 오디오 동기화가 필요한 실험에 적합하며, 실행 중 `ESC` 키를 누르면 종료됩니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/MovieDemos/DetectionRTInVideoDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DetectionRTInVideoDemo](https://psychtoolbox.org/docs/DetectionRTInVideoDemo) · 확인: 2026-12-26 · 관련: [SimpleMovieDemo](SimpleMovieDemo.md), [PlayMoviesDemo](PlayMoviesDemo.md)</sub>

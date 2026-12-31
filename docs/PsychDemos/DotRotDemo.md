@@ -1,13 +1,23 @@
-# DotRotDemo — 점 회전 패턴
+# DotRotDemo — 회전하는 점 패턴 애니메이션 데모
 
-- 원문: https://psychtoolbox.org/docs/DotRotDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`Screen('DrawDots')`를 사용해 점들이 원형으로 회전하는 운동 패턴을 보여 주는 데모입니다.
 
-`Screen('DrawDots')` 하위 명령을 쓰는 점 움직임 데모로, 점 회전 패턴을 보여 줘요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-원문에는 작성자 Keith Schneider와 날짜 12/13/04가 적혀 있어요.
+```matlab
+DotRotDemo;    % 회전하는 점 패턴 애니메이션 실행 (키 입력 또는 마우스 클릭으로 종료)
+```
 
-[역주] 원문은 `SCREEN('DrawDots')`처럼 SCREEN을 대문자로 표기해요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/DotRotDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 입력 인자 없이 바로 실행하며, 점 개수·프레임 간격·회전 모드 등은 소스 상단 변수에서 직접 수정 | — |
+
+## 주의할 점
+
+- 소스 상단의 `ndots`, `waitframes`, `rot_flag` 등의 변수를 변경해 점 개수와 움직임 특성을 실험할 수 있습니다.
+- 아무 키나 마우스 클릭으로 종료하며 기본 1000프레임 실행 후 자동 종료됩니다. 파일 위치는 `Psychtoolbox/PsychDemos/DotRotDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DotRotDemo](https://psychtoolbox.org/docs/DotRotDemo) · 확인: 2026-12-26 · 관련: [DotDemo](DotDemo.md), [DotDemoStencil](DotDemoStencil.md), [DrawDots](../Screen/DrawDots.md)</sub>
