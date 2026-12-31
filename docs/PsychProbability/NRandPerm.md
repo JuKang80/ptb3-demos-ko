@@ -1,5 +1,7 @@
 # NRandPerm — 1부터 n 중 중복 없이 nret개 무작위 추출
 
+> 📘 원문 번역본: [NRandPerm — 원문 충실 번역](../../docs-full-ko/PsychProbability/NRandPerm.md)
+
 `1`부터 `n`까지의 정수 무작위 순열에서 중복 없이 `nret`개의 정수를 무작위로 선택해 반환합니다.
 
 ## 자주 쓰는 예시

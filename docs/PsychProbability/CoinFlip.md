@@ -1,5 +1,7 @@
 # CoinFlip — 베르누이 분포(0/1) 동전 던지기 난수 생성
 
+> 📘 원문 번역본: [CoinFlip — 원문 충실 번역](../../docs-full-ko/PsychProbability/CoinFlip.md)
+
 `1`이 나올 확률이 `p`인 동전 던지기(베르누이 분포) 통계에 따라 `0`과 `1`로 이루어진 난수 목록을 `ndraws`개 생성합니다.
 
 ## 자주 쓰는 예시

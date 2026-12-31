@@ -1,5 +1,7 @@
 # NormalCumulative — 단변량 정규 누적분포함수(CDF) 계산
 
+> 📘 원문 번역본: [NormalCumulative — 원문 충실 번역](../../docs-full-ko/PsychProbability/NormalCumulative.md)
+
 평균 `u`와 분산 `var`를 갖는 단변량 정규분포 `N(u, var)`에서 표본이 `x`보다 작을 누적 확률을 계산합니다.
 
 ## 자주 쓰는 예시

@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **214개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **226개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -454,6 +454,18 @@
 | [`docs-full-ko/PsychProbability/ChiSquarePDF.md`](docs-full-ko/PsychProbability/ChiSquarePDF.md) | [`docs/PsychProbability/ChiSquarePDF.md`](docs/PsychProbability/ChiSquarePDF.md) | `ChiSquarePDF` |
 | [`docs-full-ko/PsychProbability/ChooseKFromN.md`](docs-full-ko/PsychProbability/ChooseKFromN.md) | [`docs/PsychProbability/ChooseKFromN.md`](docs/PsychProbability/ChooseKFromN.md) | `ChooseKFromN` |
 | [`docs-full-ko/PsychProbability/ClockRandSeed.md`](docs-full-ko/PsychProbability/ClockRandSeed.md) | [`docs/PsychProbability/ClockRandSeed.md`](docs/PsychProbability/ClockRandSeed.md) | `ClockRandSeed` |
+| [`docs-full-ko/PsychProbability/CoinFlip.md`](docs-full-ko/PsychProbability/CoinFlip.md) | [`docs/PsychProbability/CoinFlip.md`](docs/PsychProbability/CoinFlip.md) | `CoinFlip` |
+| [`docs-full-ko/PsychProbability/CoinFlipPDF.md`](docs-full-ko/PsychProbability/CoinFlipPDF.md) | [`docs/PsychProbability/CoinFlipPDF.md`](docs/PsychProbability/CoinFlipPDF.md) | `CoinFlipPDF` |
+| [`docs-full-ko/PsychProbability/ColMean.md`](docs-full-ko/PsychProbability/ColMean.md) | [`docs/PsychProbability/ColMean.md`](docs/PsychProbability/ColMean.md) | `ColMean` |
+| [`docs-full-ko/PsychProbability/ColStd.md`](docs-full-ko/PsychProbability/ColStd.md) | [`docs/PsychProbability/ColStd.md`](docs/PsychProbability/ColStd.md) | `ColStd` |
+| [`docs-full-ko/PsychProbability/CombVec.md`](docs-full-ko/PsychProbability/CombVec.md) | [`docs/PsychProbability/CombVec.md`](docs/PsychProbability/CombVec.md) | `CombVec` |
+| [`docs-full-ko/PsychProbability/CovToCorr.md`](docs-full-ko/PsychProbability/CovToCorr.md) | [`docs/PsychProbability/CovToCorr.md`](docs/PsychProbability/CovToCorr.md) | `CovToCorr` |
+| [`docs-full-ko/PsychProbability/FindNeighborCorr.md`](docs-full-ko/PsychProbability/FindNeighborCorr.md) | [`docs/PsychProbability/FindNeighborCorr.md`](docs/PsychProbability/FindNeighborCorr.md) | `FindNeighborCorr` |
+| [`docs-full-ko/PsychProbability/MultiNormalDraw.md`](docs-full-ko/PsychProbability/MultiNormalDraw.md) | [`docs/PsychProbability/MultiNormalDraw.md`](docs/PsychProbability/MultiNormalDraw.md) | `MultiNormalDraw` |
+| [`docs-full-ko/PsychProbability/MultiNormalPDF.md`](docs-full-ko/PsychProbability/MultiNormalPDF.md) | [`docs/PsychProbability/MultiNormalPDF.md`](docs/PsychProbability/MultiNormalPDF.md) | `MultiNormalPDF` |
+| [`docs-full-ko/PsychProbability/NRandPerm.md`](docs-full-ko/PsychProbability/NRandPerm.md) | [`docs/PsychProbability/NRandPerm.md`](docs/PsychProbability/NRandPerm.md) | `NRandPerm` |
+| [`docs-full-ko/PsychProbability/NormalCumulative.md`](docs-full-ko/PsychProbability/NormalCumulative.md) | [`docs/PsychProbability/NormalCumulative.md`](docs/PsychProbability/NormalCumulative.md) | `NormalCumulative` |
+| [`docs-full-ko/PsychProbability/NormalDraw.md`](docs-full-ko/PsychProbability/NormalDraw.md) | [`docs/PsychProbability/NormalDraw.md`](docs/PsychProbability/NormalDraw.md) | `NormalDraw` |
 
 ### 핵심 입문 가이드 바로가기
 

@@ -1,5 +1,7 @@
 # MultiNormalPDF — 다변량 정규분포 확률밀도(PDF) 계산
 
+> 📘 원문 번역본: [MultiNormalPDF — 원문 충실 번역](../../docs-full-ko/PsychProbability/MultiNormalPDF.md)
+
 평균 벡터 `u`와 공분산 행렬 `K`를 갖는 다변량 정규분포 `N(u, K)`에서 위치 벡터 `x`의 확률밀도 `p(x)`를 계산해 반환합니다.
 
 ## 자주 쓰는 예시

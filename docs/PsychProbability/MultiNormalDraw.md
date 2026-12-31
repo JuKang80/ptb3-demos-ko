@@ -1,5 +1,7 @@
 # MultiNormalDraw — 다변량 정규분포 표본 추출
 
+> 📘 원문 번역본: [MultiNormalDraw — 원문 충실 번역](../../docs-full-ko/PsychProbability/MultiNormalDraw.md)
+
 평균 벡터 `u`와 공분산 행렬 `K`를 갖는 다변량 정규분포에서 표본 `n`개를 추출합니다. 반환 행렬의 각 열이 하나의 표본 벡터에 해당합니다.
 
 ## 자주 쓰는 예시

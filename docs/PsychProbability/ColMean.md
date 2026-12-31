@@ -1,5 +1,7 @@
 # ColMean — 1행 행렬도 벡터로 유지하는 열별 평균
 
+> 📘 원문 번역본: [ColMean — 원문 충실 번역](../../docs-full-ko/PsychProbability/ColMean.md)
+
 입력 행렬 `matrix`의 각 열 평균을 계산해 벡터로 반환합니다. MATLAB 기본 `mean`과 달리 행이 1개뿐인 행렬을 넣어도 스칼라로 축약하지 않고 열별 값을 담은 벡터로 돌려줍니다.
 
 ## 자주 쓰는 예시

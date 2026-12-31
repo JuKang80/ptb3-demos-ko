@@ -1,5 +1,7 @@
 # FindNeighborCorr — 데이터셋의 최근접 이웃 상관 계산
 
+> 📘 원문 번역본: [FindNeighborCorr — 원문 충실 번역](../../docs-full-ko/PsychProbability/FindNeighborCorr.md)
+
 입력 데이터셋 `X`에서 최근접 이웃 상관(nearest neighbor correlation)을 계산해 반환합니다.
 
 ## 자주 쓰는 예시
