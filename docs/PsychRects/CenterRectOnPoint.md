@@ -1,5 +1,7 @@
 # CenterRectOnPoint — 사각형 중심을 지정 좌표로 이동 (정수 픽셀)
 
+> 📘 원문 번역본: [CenterRectOnPoint — 원문 충실 번역](../../docs-full-ko/PsychRects/CenterRectOnPoint.md)
+
 사각형의 중심이 지정한 `(x, y)` 좌표에 오도록 평행 이동하며, 결과를 정수 픽셀 위치로 반올림해 반환합니다. 다수의 사각형 행렬에 대한 벡터화 연산도 지원합니다.
 
 ## 자주 쓰는 예시

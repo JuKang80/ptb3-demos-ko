@@ -1,5 +1,7 @@
 # CenterRectArrayOnPoint — 사각형 묶음 전체를 특정 좌표 중심으로 이동
 
+> 📘 원문 번역본: [CenterRectArrayOnPoint — 원문 충실 번역](../../docs-full-ko/PsychRects/CenterRectArrayOnPoint.md)
+
 여러 사각형으로 이루어진 묶음 전체의 외접 경계 상자 중심이 지정한 `(x, y)` 좌표에 오도록 한꺼번에 이동합니다. 개별 사각형 사이의 상대적 배치는 그대로 유지됩니다.
 
 ## 자주 쓰는 예시

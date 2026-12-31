@@ -1,5 +1,7 @@
 # psychrethrow — 저장한 오류 다시 발생 (구형 MATLAB·Octave 호환)
 
+> 📘 원문 번역본: [psychrethrow — 원문 충실 번역](../../docs-full-ko/PsychBasic/psychrethrow.md)
+
 `catch` 블록에서 받아 둔 오류 정보를 다시 발생시킵니다. 환경에서 내장 `rethrow`를 지원하면 이를 호출하고, 지원하지 않는 구형 MATLAB이나 Octave에서는 자체 에뮬레이션으로 오류를 던집니다.
 
 ## 자주 쓰는 예시
