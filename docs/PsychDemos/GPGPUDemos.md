@@ -1,19 +1,26 @@
-# GPGPUDemos — GPGPU 컴퓨팅 데모 폴더
+# GPGPUDemos — GPGPU 범용 GPU 컴퓨팅 데모 모음
 
-- 원문: https://psychtoolbox.org/docs/GPGPUDemos
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+자극 제시 과정에서 현대 GPU의 대규모 병렬 연산(GPGPU)을 활용하는 Psychtoolbox 데모 폴더(`PsychDemos/GPGPUDemos/`) 안내입니다. 정적 이미지·동영상·실시간 카메라 영상의 GPU 가속 2D-FFT 필터링 예제를 포함합니다.
 
-Psychtoolbox와 함께 GPGPU 컴퓨팅을 사용하는 데모예요.
+## 자주 쓰는 예시
 
-이 데모들은 자극 제시 맥락에서 범용 계산("GP")에 대규모 병렬 컴퓨팅 하드웨어, 주로 현대 그래픽 처리 장치("GPU")를 사용하는 방법을 보여 줘요.
+```matlab
+GPUFFTDemo1;               % 정적 이미지 2D-FFT GPU 가속 벤치마크
+GPUFFTMoviePlaybackDemo;   % 동영상 재생 중 실시간 2D-FFT 필터링
+GPUFFTVideoCaptureDemo;    % 라이브 카메라 피드 실시간 2D-FFT 필터링
+```
 
-현재 데모는 NVidia CUDA 계산 가능 GPU와 Matlab용 무료 오픈소스 GPUmat 툴박스 설치가 필요해요.
+## 인자 한눈에 보기
 
-- GPUFFTDemo1: 정적 이미지 필터링을 위한 GPU 가속 2D-FFT를 보여 줘요. 벤치마크예요.
-- GPUFFTMoviePlaybackDemo: 라이브 재생 무비 필터링에 GPU 가속 FFT를 써요.
-- GPUFFTVideoCaptureDemo: 라이브 비디오 피드 필터링에 GPU 가속 FFT를 써요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(폴더 개요)` | 직접 호출하는 함수가 아니라 하위 GPGPU 데모 3종의 목록 문서 | — |
 
-파일 위치는 `Psychtoolbox/PsychDemos/GPGPUDemos/Contents.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "NVidia" 표기는 원문 표기로 보여요. 정식 표기는 NVIDIA예요.
+- 포함된 데모는 모두 CUDA 연산을 지원하는 NVIDIA GPU와 MATLAB용 무료 오픈소스 `GPUmat` 툴박스 설치가 필요합니다.
+- 실제 실행 옵션과 필터 설정은 `GPUFFTDemo1`, `GPUFFTMoviePlaybackDemo`, `GPUFFTVideoCaptureDemo` 문서를 참고합니다.
+- 폴더 목차 파일 위치는 `Psychtoolbox/PsychDemos/GPGPUDemos/Contents.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GPGPUDemos](https://psychtoolbox.org/docs/GPGPUDemos) · 확인: 2026-12-26 · 관련: [GPUFFTDemo1](GPUFFTDemo1.md), [GPUFFTMoviePlaybackDemo](GPUFFTMoviePlaybackDemo.md), [GPUFFTVideoCaptureDemo](GPUFFTVideoCaptureDemo.md), [GPUTypeFromToGL](GPUTypeFromToGL.md), [PsychGPGPU](PsychGPGPU.md)</sub>

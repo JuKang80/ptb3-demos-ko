@@ -1,13 +1,27 @@
-# GazeContingentTutorial — 시선 연동 표시 튜토리얼
+# GazeContingentTutorial — 시선 연동 알파 블렌딩 튜토리얼
 
-- 원문: https://psychtoolbox.org/docs/GazeContingentTutorial
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+입력 이미지에서 중심와(fovea)용과 주변부(periphery)용 두 이미지를 만들고, 마우스 위치로 시뮬레이션한 시선 중심에 가우시안 마스크를 씌워 OpenGL 알파 블렌딩으로 합성하는 튜토리얼 데모입니다.
 
-GazeContingentTutorial은 일반적인 시선 연동(gaze-contingent) 표시를 구현한 데모예요. 소속 폴더는 PsychDemos 아래 PsychTutorials이고, 호출 구문과 인자는 원문에 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-입력 이미지 하나로 영상 처리를 거쳐 이미지 두 장을 만들어요. 한 장은 참가자가 응시하는 화면 위치(아이트래커 기준)에 보여 주고, 다른 한 장은 시야 주변부에 보여 줘요. 두 이미지는 가우시안 가중치 마스크(조리개)로 서로 블렌딩되며, 마스크는 시선 중심에 놓여 두 이미지 사이를 부드럽게 이어 줘요. 이는 공간 가우시안 가중치 마스크를 기준으로 두 이미지를 합성하는 OpenGL 알파 블렌딩 응용이며, 합성은 그래픽 하드웨어가 맡아요.
+```matlab
+GazeContingentTutorial;          % 기본값(주변부 흑백, 반경 200px)으로 실행
+GazeContingentTutorial(2, 150);  % 주변부 블러 모드, 가우시안 마스크 반경 150px
+```
 
-[역주] 원문은 `were`(where의 오타로 보임), `peripery`(periphery의 오타), `subjects`(소유격 표기 누락), `gaussian` 소문자로 표기해요. 같이 보기의 `MovieDemo`가 어느 데모를 가리키는지는 미확인이에요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/PsychTutorials/GazeContingentTutorial.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 합성 모드(`1`: 주변부 흑백, `2`: 주변부 블러, `3`: 중심와 색 반전, `4`: 블렌딩 검증용 동일 이미지) | `1` |
+| `ms` | 가우시안 마스크 반경(마스크 크기는 `2*ms+1` 픽셀) | `200` |
+| `myimgfile` | 사용할 이미지 파일 경로 문자열 | 기본 데모 토끼 이미지 |
+
+## 주의할 점
+
+- `PsychDefaultSetup(2)`와 `PsychImaging('OpenWindow', ...)`를 사용해 0.0~1.0 정규화 색상 범위로 동작하도록 정리된 학습용 코드입니다.
+- 실행 중 `Priority(MaxPriority(window))`로 우선순위를 높여 부드럽게 그리며, 키 입력이나 마우스 클릭 시 종료하고 커서와 우선순위를 복구합니다.
+- VR HMD 아이트래커 연동이 필요하면 `GazeContingentDemo`를 참고합니다. 파일 위치는 `Psychtoolbox/PsychDemos/PsychTutorials/GazeContingentTutorial.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GazeContingentTutorial](https://psychtoolbox.org/docs/GazeContingentTutorial) · 확인: 2026-12-26 · 관련: [GazeContingentDemo](GazeContingentDemo.md), [BubbleDemo](BubbleDemo.md), [DriftDemo](DriftDemo.md), [BlendFunction](../Screen/BlendFunction.md)</sub>
