@@ -1,5 +1,7 @@
 # ChiSqrCumulative — 카이제곱 누적분포함수(CDF) 계산
 
+> 📘 원문 번역본: [ChiSqrCumulative — 원문 충실 번역](../../docs-full-ko/PsychProbability/ChiSqrCumulative.md)
+
 자유도 `v`인 카이제곱(chi-squared) 분포에서 통계량이 `X2` 이하일 누적 확률 `P(X2|v)`를 계산합니다. 단위 분산 정규분포 확률변수 `v`개의 제곱합이 `X2` 이하가 될 확률을 불완전 감마 함수로 구합니다.
 
 ## 자주 쓰는 예시

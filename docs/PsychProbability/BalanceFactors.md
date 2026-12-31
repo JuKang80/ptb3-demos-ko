@@ -1,5 +1,7 @@
 # BalanceFactors — 조건 조합당 반복 횟수 기준으로 요인 균형 배정
 
+> 📘 원문 번역본: [BalanceFactors — 원문 충실 번역](../../docs-full-ko/PsychProbability/BalanceFactors.md)
+
 주어진 요인 수준들의 모든 조합을 조건(cell)당 `N`회씩 균형 있게 배정하고, 선택적으로 시행 순서를 무작위 셔플해 반환합니다. 각 출력은 대응 입력 수준과 같은 자료형(수치 벡터 또는 셀 배열)으로 반환됩니다.
 
 ## 자주 쓰는 예시

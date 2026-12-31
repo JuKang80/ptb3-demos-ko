@@ -1,5 +1,7 @@
 # BuildMarkovK — 마르코프 과정 공분산 행렬 생성
 
+> 📘 원문 번역본: [BuildMarkovK — 원문 충실 번역](../../docs-full-ko/PsychProbability/BuildMarkovK.md)
+
 마르코프 과정(Markov process)의 공분산 행렬 `K`를 생성합니다. 모든 변수의 분산이 같을 때는 행렬 크기 `n`과 스칼라 분산을 전달하고, 분산이 다를 때는 분산 열 벡터만 전달해 2인자로 호출합니다.
 
 ## 자주 쓰는 예시

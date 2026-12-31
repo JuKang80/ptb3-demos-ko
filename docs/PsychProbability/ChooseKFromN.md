@@ -1,5 +1,7 @@
 # ChooseKFromN — 1부터 n 중 중복 없이 k개 정수 뽑기
 
+> 📘 원문 번역본: [ChooseKFromN — 원문 충실 번역](../../docs-full-ko/PsychProbability/ChooseKFromN.md)
+
 `1`부터 `n`까지의 정수 가운데 중복 없이 서로 다른 `k`개의 정수를 무작위로 선택해 반환합니다. 세 번째 인자로 반환 순서를 무작위로 유지할지 정렬할지 선택할 수 있습니다.
 
 ## 자주 쓰는 예시
