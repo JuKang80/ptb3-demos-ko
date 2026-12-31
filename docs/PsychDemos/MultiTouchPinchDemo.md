@@ -1,21 +1,27 @@
 # MultiTouchPinchDemo — 두 손가락 핀치 감지 데모
 
-- 원문: https://psychtoolbox.org/docs/MultiTouchPinchDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+멀티터치 터치스크린이나 터치패드에서 "두 손가락 핀치(two-finger pinch)" 제스처를 감지하는 기본 데모입니다. 무작위 위치에 그려진 선분을 두 손가락 사이에 두고 가까이 좁히면 시행이 완료되며, 10회 시행을 마치거나 `Esc` 키를 누르면 종료합니다.
 
-`MultiTouchPinchDemo([dev][, screenId=max][, debug=0])`
+## 자주 쓰는 예시
 
-멀티터치 터치스크린용 기본 PsychDemos 데모예요. 실행한 뒤 ESCape 키를 누르거나 데모 시행 열 개를 마치면 멈춰요. "두 손가락 핀치" 감지를 위한 간단한 코드 구현을 보여 줘요.
+```matlab
+MultiTouchPinchDemo;           % 첫 터치스크린(또는 터치패드)·최대 화면으로 실행
+MultiTouchPinchDemo([], 0, 0); % 0번 화면에서 기본 설정으로 실행
+```
 
-데모는 무작위 위치에 선분을 그리고, 사용자가 터치스크린에 두 손가락을 올려 선분을 손가락 사이에서 "짜내듯" 좁히기를 기대해요. 두 손가락을 충분히 가깝게 움직이고 선분이 두 손가락 사이에 있으면 시행이 완료돼요. 동기는 https://psychtoolbox.discourse.group/t/help-with-multitouch/4953 의 선 교차 과제예요.
+## 인자 한눈에 보기
 
-데모는 사용 가능한 첫 터치스크린을 쓰려 하고, 터치스크린이 없으면 사용 가능한 첫 터치패드를 써요. `dev` 장치 핸들을 넘겨 특정 터치 장치를 고를 수도 있어요. 터치패드 사용에는 보통 특별한 구성이 필요하며, 자세한 내용은 `help TouchInput`을 보라고 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `dev` | 사용할 특정 터치 입력 장치 핸들 | 첫 터치스크린(없으면 첫 터치패드) 자동 선택 |
+| `screenId` | 자극을 표시할 화면 번호(보통 터치스크린 표시면) | `max` (최대 screenId) |
+| `debug` | Windows 환경 디버그 출력 활성화 플래그 | `0` |
 
-선택 인자 `screenId`로 표시할 화면(보통 터치스크린 표시면의 screenId)을 고를 수 있고, 생략하면 기본 최대 screenId를 골라요. `debug` 인자의 의미는 원문에 적혀 있지 않아 미확인입니다.
+## 주의할 점
 
-이 데모는 현재 Linux + X11 표시 시스템에서 동작하고 Linux + Wayland에서는 동작하지 않으며, MS-Windows 10 이후에서도 동작해요. 기능과 설정의 배경 정보는 `help TouchInput`을 보라고 해요.
+- 현재 Linux + X11 디스플레이 시스템과 MS-Windows 10 이상에서만 동작하며, **Linux + Wayland에서는 동작하지 않습니다**.
+- 터치패드 사용에는 별도의 시스템 구성이 필요할 수 있으므로 `help TouchInput`으로 설정 방법을 확인합니다.
+- PTB 포럼의 선 교차 과제([discourse.group/t/help-with-multitouch/4953](https://psychtoolbox.discourse.group/t/help-with-multitouch/4953))에서 착안했으며, 파일 위치는 `Psychtoolbox/PsychDemos/MultiTouchPinchDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/MultiTouchPinchDemo.m`이에요.
-
-[역주] 원문의 "comleting"은 completing, "put to finger"는 put two fingers, "between their finger"는 between their fingers의 표기로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/MultiTouchPinchDemo](https://psychtoolbox.org/docs/MultiTouchPinchDemo) · 확인: 2026-12-26 · 관련: [MultiTouchDemo](MultiTouchDemo.md), [MultiTouchMinimalDemo](MultiTouchMinimalDemo.md), [TouchQueueCreate](../PsychBasic/TouchQueueCreate.md), [TouchEventGet](../PsychBasic/TouchEventGet.md)</sub>

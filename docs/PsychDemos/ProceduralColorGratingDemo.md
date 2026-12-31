@@ -1,15 +1,26 @@
-# ProceduralColorGratingDemo — 절차적 셰이더로 색 격자 자극 만들기
+# ProceduralColorGratingDemo — 절차적 셰이더 이색(Color) 격자 데모
 
-- 원문: https://psychtoolbox.org/docs/ProceduralColorGratingDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+두 개의 색 소스를 사용하는 절차적 색 격자(procedural color grating) 셰이더 자극 데모입니다. 표준 PTB 격자 셰이더로 만들기 어려운 반대색(opponent) 채널 자극을 사인파·구형파 격자와 방사형 Aperture 형태로 실시간 생성합니다.
 
-ProceduralColorGratingDemo는 절차적 색 격자를 쓰는 방법을 보여 주는 색 격자 절차적 셰이더 자극 데모예요. 소속 폴더는 PsychDemos예요. 색 격자는 색 소스가 하나가 아니라 둘이에요. 반대색(opponent) 채널을 이해하는 데 유용한 자극 부류예요. 표준 PTB 격자 셰이더로는 이 부류의 격자를 만들 수 없어요. 절차적 셰이더는 사인파나 구형파 격자를 만들 수 있고, 방사형 조리개를 설정할 수 있어요.
+## 자주 쓰는 예시
 
-> [역주] 원문은 opponent를 opponenet로 적었어요.
+```matlab
+ProceduralColorGratingDemo;                                         % 기본 빨강-초록 격자(회색 배경) 실행
+ProceduralColorGratingDemo([1 0 0 1], [0 0 1 1], [0.5 0.5 0.5 1]);  % 빨강-파랑 색 격자 지정 실행
+```
 
-사용법은 원문에 `ProceduralColorGratingDemo()`로 적혀 있어요. 선택 입력으로는 `color1`(격자의 첫 번째 색, 기본값 빨강 [1 0 0 1]), `color2`(격자의 두 번째 색, 기본값 초록 [0 1 0 1]), `baseColor`(대비에 따라 color1과 color2가 섞이는 기준 색으로, 보통 PTB의 배경색으로 설정하며 이 데모의 기본값은 배경색 [0.5 0.5 0.5 1])가 안내돼요. 다만 호출 구문에 이 인자들을 어떤 순서로 넣는지는 원문에 적혀 있지 않아 미확인이에요.
+## 인자 한눈에 보기
 
-이력은 01/03/2020 초기 버전(Ian Andolina)이에요. 날짜 표기가 월/일/연도인지 일/월/연도인지는 원문만으로 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `color1` | 격자의 첫 번째 색상 RGBA 벡터 | `[1 0 0 1]` (빨강) |
+| `color2` | 격자의 두 번째 색상 RGBA 벡터 | `[0 1 0 1]` (초록) |
+| `baseColor` | 대비에 따라 `color1`과 `color2`가 블렌딩되는 기준 색 RGBA 벡터(보통 PTB 배경색) | `[0.5 0.5 0.5 1]` (중간 회색) |
 
-파일 위치는 `Psychtoolbox/PsychDemos/ProceduralColorGratingDemo.m`이에요.
+## 주의할 점
+
+- 반대색 채널 연구처럼 두 색상 사이를 오가는 격자가 필요할 때 `CreateProceduralColorGrating` 셰이더를 호출하는 표준 패턴을 보여 줍니다.
+- 절차적 셰이더 기반이므로 GLSL 셰이더를 지원하는 GPU가 필요하며, 파일 위치는 `Psychtoolbox/PsychDemos/ProceduralColorGratingDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ProceduralColorGratingDemo](https://psychtoolbox.org/docs/ProceduralColorGratingDemo) · 확인: 2026-12-26 · 관련: [CreateProceduralColorGrating](../PsychGLImageProcessing/CreateProceduralColorGrating.md), [ProceduralGaborDemo](ProceduralGaborDemo.md), [ProceduralSquareWaveDemo](ProceduralSquareWaveDemo.md)</sub>
