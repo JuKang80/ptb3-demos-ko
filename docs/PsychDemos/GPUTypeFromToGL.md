@@ -1,22 +1,32 @@
-# GPUTypeFromToGL — OpenGL 객체와 GPU 객체 사이 데이터 전송
+# GPUTypeFromToGL — OpenGL 객체와 GPU 객체 간 데이터 전송
 
-- 원문: https://psychtoolbox.org/docs/GPUTypeFromToGL
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+Psychtoolbox의 OpenGL 객체(텍스처·오프스크린 창·프레임버퍼)와 `GPUmat` 등 GPU 컴퓨팅 객체 사이에서 데이터를 상호 변환하고 CUDA 매핑 수명 주기를 제어합니다.
 
-사용법: `outObj = GPUTypeFromToGL(cmd, inObj [, glObjType][, outObj][, keepmapped][, mapflags])`
+## 자주 쓰는 예시
 
-주의: 이 명령을 호출하려면 먼저 Psychtoolbox GPU 컴퓨팅 지원을 초기화하는 다음 명령을 호출해야 해요: `PsychImaging('AddTask', 'General', 'UseGPGPUCompute', 'GPUmat');`
+```matlab
+PsychImaging('AddTask', 'General', 'UseGPGPUCompute', 'GPUmat'); % 사전 초기화 필수
+gpuMatrix = GPUTypeFromToGL(0, srcTexture, 0);                   % OpenGL 텍스처 -> GPU 객체
+dstTexture = GPUTypeFromToGL(1, gpuMatrix, 0, dstTexture);       % GPU 객체 -> OpenGL 텍스처 재활용
+GPUTypeFromToGL(4);                                              % 창 닫기 전 전체 OpenGL 객체 캐시 해제
+```
 
-지원하는 `cmd` 명령:
-- cmd가 0이면, 핸들 inObj가 가리키는 glObjType형 OpenGL 객체를 GPU 객체로 변환해 outObj로 반환해요. 선택 인자 outObj를 입력으로 주면 재활용을 시도해 내용만 OpenGL 객체 내용으로 채워요. 그렇지 않으면 내용에 맞는 형식의 outObj를 새로 만들어요. `keepmapped`를 1로 설정하면 OpenGL 객체가 GPU 컴퓨팅 API에 매핑된 상태로 남고, 그렇지 않으면 변환 직후 매핑이 해제돼요. 매핑을 유지하면 더 효율적이지만 오작동을 막으려면 객체를 더 조심스럽게 관리해야 해요.
-- cmd가 1이면, GPU 객체 inObj를 glObjType형 OpenGL 객체로 변환해 outObj로 반환해요. 넘겨받은 outObj가 있으면 가능하면 재활용하고, 그렇지 않으면 새로 만들어요. `keepmapped`는 cmd 0 설명을 보세요.
-- cmd가 2이면, OpenGL 객체의 매핑을 해제해요. 복사 작업 중 선택 플래그 `keepmapped`를 1로 설정했고 이제 그 복사의 원본이나 대상이었던 객체를 OpenGL이나 Screen(), 즉 Psychtoolbox 그리기·이미지 처리 함수로 다시 쓰려면 반드시 해야 해요. 매핑 해제는 올바른 OpenGL 동작에 필요하지만, Linux처럼 잘 동작하는 운영체제에서는 1밀리초의 일부에 해당하는 오버헤드만 들어요. `keepmapped` 플래그와 이 수동 매핑 해제 방식을 잘 쓰면 때로 중복 매핑 해제 호출을 아낄 수 있어요.
-- cmd가 3이면, GPU 컴퓨팅 툴킷 사용에서 OpenGL 객체를 제거해요. 창이나 텍스처 핸들 x에 대한 `Screen('Close', x);` 호출처럼 OpenGL 객체를 파괴·삭제하기 전에 반드시 해야 해요. 이 작업은 수 밀리초 수준으로 매우 비쌀 수 있으니 아껴 써야 해요.
-- cmd가 4이면, 모든 OpenGL 객체가 제거돼요. 보통 `Screen('CloseAll')`이나 sca로 (모든) 온스크린 창을 닫기 전에 써요. 이 캐시 비우기는 매우 비싸요.
-- cmd가 5이면, glObjType형 OpenGL 객체 inObj가 매핑되고 CUDA 메모리 포인터가 반환돼, 외부 mex 파일이 매핑된 자원에 직접 접근할 수 있어요. 객체는 읽기 전용으로 매핑돼요.
-- cmd가 6이면, cmd 5와 같은 작업이 일어나지만 객체가 쓰기 전용으로 매핑돼요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychGPGPU/GPUTypeFromToGL.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `cmd` | 작업 코드: `0`(OpenGL→GPU), `1`(GPU→OpenGL), `2`(매핑 해제), `3`(단일 객체 제거), `4`(전체 제거), `5`(읽기 전용 CUDA 포인터), `6`(쓰기 전용 CUDA 포인터) | 필수 |
+| `inObj` | 입력 객체 핸들(OpenGL 핸들/구조체 또는 GPU 객체) | `cmd=4` 외 필수 |
+| `glObjType` | OpenGL 객체 유형(`0`: PTB 텍스처/오프스크린 창, `1`: 저수준 OpenGL 구조체, `2`: 가상 프레임버퍼) | `0` |
+| `outObj` | 기존 출력 객체를 재활용할 때 전달하는 대상 객체 | 새로 생성 |
+| `keepmapped` | `1`이면 변환 뒤에도 GPU 컴퓨팅 API 매핑 유지, `0`이면 즉시 해제 | `0` |
+| `mapflags` | CUDA-OpenGL 리소스 매핑 시 전달하는 내부 플래그 | `-1` |
 
-[역주] 원문의 "neccessary" 오타와 소문자 "api" 표기는 원문 표기로 보여요. `mapflags` 인자의 의미는 원문에 설명이 없어 미확인이에요.
+## 주의할 점
+
+- 호출 전 반드시 `PsychImaging('AddTask', 'General', 'UseGPGPUCompute', 'GPUmat')`로 GPGPU 지원을 초기화해야 합니다.
+- `keepmapped=1`을 썼다면 해당 객체를 `Screen()`이나 OpenGL 그리기에 다시 쓰기 전에 반드시 `cmd=2`로 매핑을 해제해야 합니다.
+- `Screen('Close', x)` 전에는 `cmd=3`, `Screen('CloseAll')`·`sca` 전에는 `cmd=4`로 객체를 제거해야 하며, `cmd=3`·`4`는 수 ms 이상 드는 고비용 작업이므로 꼭 필요할 때만 호출합니다. 파일 위치는 `Psychtoolbox/PsychGPGPU/GPUTypeFromToGL.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GPUTypeFromToGL](https://psychtoolbox.org/docs/GPUTypeFromToGL) · 확인: 2026-12-26 · 관련: [PsychGPGPU](PsychGPGPU.md), [GPGPUDemos](GPGPUDemos.md), [GPUFFTDemo1](GPUFFTDemo1.md), [PsychImaging](../PsychImaging.md)</sub>

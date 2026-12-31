@@ -1,17 +1,24 @@
-# GLSLDemo — GLSL OpenGL 셰이딩 언어 사용 데모
+# GLSLDemo — GLSL OpenGL 셰이딩 언어 입문 데모
 
-- 원문: https://psychtoolbox.org/docs/GLSLDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+Psychtoolbox에서 OpenGL 셰이딩 언어(GLSL)로 작성한 버텍스·프래그먼트 셰이더를 불러와 3D 객체에 적용하는 방법을 보여 줍니다. C 문법과 유사한 셰이더 코드를 GPU에서 직접 실행해 조명 모델이나 실시간 이미지 처리를 구현할 수 있습니다.
 
-Psychtoolbox에서 GLSL OpenGL 셰이딩 언어를 쓰는 방법을 보여 줘요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-OpenGL 셰이딩 언어(GLSL)로는 그래픽 하드웨어 자체에 업로드되는 전용 프로그램을 쓸 수 있고, 이 프로그램은 그래픽 하드웨어에서 매우 효율적으로 실행돼요. 버텍스 셰이더는 버텍스 단위로 실행돼 변위·색·법선 벡터 같은 버텍스별 속성을 계산하고 조작해요. 프래그먼트 셰이더는 백버퍼에 그려지는 각 프래그먼트나 픽셀마다 실행돼, 예를 들어 자기만의 조명 모델을 구현하거나 이미지에 이미지 처리를 할 수 있게 해요. GLSL 프로그램은 문법이 C 프로그래밍 언어와 매우 비슷해서, 기본적으로 행렬·벡터 수학과 전형적인 그래픽 목적의 함수로 확장한 C예요.
+```matlab
+GLSLDemo;  % 여러 셰이더와 3D 객체를 전환하며 시각 효과 확인
+```
 
-특정 그래픽 하드웨어는 버텍스 셰이더나 프래그먼트 셰이더 중 하나만 지원하거나 둘 다 지원하지 않을 수 있어요. 이 기능이 컴퓨터 그래픽 세계에서는 꽤 새것이라, 이 데모가 아예 실행되지 않거나 최소한 일부 셰이더가 실패하거나 예상과 다른 결과를 낼 수 있다고 해요. GLSL을 쓰려면 컴퓨터에 최신 그래픽 하드웨어를 갖춰야 해요.
+## 인자 한눈에 보기
 
-이 데모는 셰이더 모음을 불러와 물체 모음에 적용해 몇 가지 시각 효과를 보여 줘요. 초기 베타 코드라 너무 기대하지 말라고 하며, 주로 Psychtoolbox에서 셰이더 프로그래밍을 시작하는 방법을 보여 줘요. 'n' 키를 누르면 서로 다른 물체를 전환하고, SPACE 키를 누르면 서로 다른 셰이더를 전환해요. 다른 아무 키나 누르면 데모가 멈춰요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `(없음)` | 입력 인자 없이 실행하는 데모 함수 | — |
 
-파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "allows to write", "grahpics", "its basically" 표기는 원문 표기로 보여요.
+- 실행 중 `n` 키로 객체를 전환하고 `SPACE` 키로 셰이더를 전환하며, 그 밖의 아무 키나 누르면 종료합니다.
+- 그래픽 카드가 버텍스·프래그먼트 셰이더를 지원해야 하며, 미지원 GPU에서는 `AssertGLSL` 단계에서 중단되거나 일부 셰이더가 정상 동작하지 않을 수 있습니다.
+- 초기 베타 성격의 입문 데모로, 파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/GLSLDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GLSLDemo](https://psychtoolbox.org/docs/GLSLDemo) · 확인: 2026-12-26 · 관련: [OpenGL4MatlabDemos](OpenGL4MatlabDemos.md), [MinimalisticOpenGLDemo](MinimalisticOpenGLDemo.md), [BeginOpenGL](../Screen/BeginOpenGL.md), [EndOpenGL](../Screen/EndOpenGL.md)</sub>

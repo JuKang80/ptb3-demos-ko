@@ -1,19 +1,29 @@
-# GazeContingentDemo — 시선 연동 디스플레이 데모
+# GazeContingentDemo — 시선 연동 중심와·주변부 합성 데모
 
-- 원문: https://psychtoolbox.org/docs/GazeContingentDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (호출 구문이 원문에 없어 미확인)
+입력 이미지로 중심와(fovea)용과 주변부(periphery)용 두 이미지를 만든 뒤, 시선 위치에 맞춘 가우시안 가중치 마스크(조리개)로 OpenGL 알파 블렌딩 합성하는 시선 연동(gaze-contingent) 데모입니다.
 
-범용 시선 연동(gaze-contingent) 디스플레이의 데모 구현이에요. 호출 구문은 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-입력 이미지 하나를 받아 이미지 처리를 거쳐 이미지 두 개를 만들어요. 하나는 피험자가 응시하는(아이트래커 기준) 화면 위치에 보여 줄 이미지이고, 다른 하나는 피험자 시야의 주변부에 보여 줄 이미지예요. 두 이미지는 가우시안 가중 마스크(조리개)를 통해 서로 섞여요. 마스크는 시선 중심에 놓여 두 이미지 사이에 부드러운 전환을 만들어요.
+```matlab
+GazeContingentDemo;           % 기본값(주변부 흑백, 반경 200px, 마우스 시뮬레이션)
+GazeContingentDemo(2, 150);   % 주변부 블러 모드, 마스크 반경 150px로 실행
+GazeContingentDemo(1, 200, [], 1); % VR HMD 출력 및 지원 아이트래커 시선 추적 사용
+```
 
-이는 공간 가우시안 가중 마스크를 바탕으로 이미지 두 개를 합성하는 OpenGL 알파 블렌딩의 응용을 보여 줘요. 합성은 그래픽 하드웨어가 해요.
+## 인자 한눈에 보기
 
-선택 파라미터 `usehmd`를 1로 설정하면 데모가 VR HMD에 표시하고, 그 HMD에 지원되는 아이트래커가 있으면 사용자의 추적된 시선에 맞춰 중심와 영역을 시선 연동으로 움직이는 데 써요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 합성 모드(`1`: 주변부 흑백, `2`: 주변부 블러, `3`: 중심와 색 반전, `4`: 동일 이미지 검증 테스트) | `1` |
+| `ms` | 가우시안 마스크 반경(마스크 크기는 `2*ms+1` 픽셀) | `200` |
+| `myimgfile` | 사용할 이미지 파일 경로 문자열 | 기본 데모 토끼 이미지 |
+| `usehmd` | `1`이면 VR HMD로 출력하고 지원 시 HMD 아이트래커 시선 좌표 사용 | `0` |
 
-같이 보기: PsychDemos, MovieDemo, DriftDemo
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/GazeContingentDemo.m`이에요.
+- 두 이미지의 공간 가우시안 블렌딩은 그래픽 하드웨어의 OpenGL 알파 블렌딩으로 실시간 처리됩니다.
+- `usehmd=1`로 실행했는데 연결된 VR HMD가 감지되지 않으면 데모가 즉시 종료합니다.
+- 키 입력이나 마우스 클릭으로 종료합니다. 파일 위치는 `Psychtoolbox/PsychDemos/GazeContingentDemo.m`입니다.
 
-[역주] 원문의 "were"(where), "peripery"(periphery), "suported"(supported), "users"(user's), 소문자 "gaussian"은 오타·표기로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/GazeContingentDemo](https://psychtoolbox.org/docs/GazeContingentDemo) · 확인: 2026-12-26 · 관련: [GazeContingentTutorial](GazeContingentTutorial.md), [BubbleDemo](BubbleDemo.md), [DriftDemo](DriftDemo.md), [BlendFunction](../Screen/BlendFunction.md)</sub>
