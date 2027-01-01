@@ -1,5 +1,7 @@
 # FitNakaRushton — 대비-반응 데이터에 Naka-Rushton 함수 적합
 
+> 📘 원문 번역본: [FitNakaRushton — 원문 충실 번역](../../docs-full-ko/Psychometric/FitNakaRushton.md)
+
 관측된 대비(`contrast`)와 반응(`response`) 데이터에 3-매개변수 Naka-Rushton 함수(`[Rmax, sigma, n]`)를 제약 최적화(`fmincon`)로 적합합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # InvertLogistic — 로지스틱 함수의 역함수(자극 수준) 계산
 
+> 📘 원문 번역본: [InvertLogistic — 원문 충실 번역](../../docs-full-ko/Psychometric/InvertLogistic.md)
+
 밑이 10인 로지스틱 함수 `y = 1 / (1 + 10^-(a*x + b))`의 역함수를 계산해 목표 확률 `y`에 대응하는 자극 수준 `x`를 구합니다.
 
 ## 자주 쓰는 예시

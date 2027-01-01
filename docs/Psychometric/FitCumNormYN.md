@@ -1,5 +1,7 @@
 # FitCumNormYN — Yes-No 데이터에 누적 정규 심리측정 함수 적합
 
+> 📘 원문 번역본: [FitCumNormYN — 원문 충실 번역](../../docs-full-ko/Psychometric/FitCumNormYN.md)
+
 Yes-No 실험 데이터(`inputs`, `nYes`, `nNo`)에 누적 정규분포(cumulative normal) 함수를 최대우도법(MLE)으로 적합하고 평균과 분산을 추정합니다.
 
 ## 자주 쓰는 예시

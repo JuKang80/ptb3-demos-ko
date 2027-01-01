@@ -1,5 +1,7 @@
 # FitWeibAlphTAFC — 기울기(beta) 고정 TAFC Weibull 함수 적합
 
+> 📘 원문 번역본: [FitWeibAlphTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/FitWeibAlphTAFC.md)
+
 기울기 `beta0`를 고정한 상태에서 2AFC(TAFC) 심리측정 데이터에 Weibull 함수의 척도 매개변수 `alpha`만 최대우도법(MLE)으로 적합하고 92% 정답 역치를 계산합니다.
 
 ## 자주 쓰는 예시

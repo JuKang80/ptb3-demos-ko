@@ -1,5 +1,7 @@
 # FindThreshWeibYN — Yes-No Weibull 함수에서 역치 계산
 
+> 📘 원문 번역본: [FindThreshWeibYN — 원문 충실 번역](../../docs-full-ko/Psychometric/FindThreshWeibYN.md)
+
 Yes-No Weibull 심리측정 함수(`ComputeWeibYN`)를 역으로 풀어 지정한 "예(Yes)" 반응 확률에 해당하는 자극 역치를 계산합니다.
 
 ## 자주 쓰는 예시
