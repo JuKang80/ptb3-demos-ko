@@ -1,5 +1,7 @@
 # QuestBetaAnalysis — QUEST 데이터에서 역치와 기울기(beta) 동시 추정
 
+> 📘 원문 번역본: [QuestBetaAnalysis — 원문 충실 번역](../../docs-full-ko/Quest/QuestBetaAnalysis.md)
+
 심리측정 함수의 기울기 `beta`를 자유 매개변수로 두고 QUEST 시행 데이터를 재분석해 역치(`logC`)와 `beta`의 평균 추정치를 출력하고 `beta` 추정값을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # QuestCreate — QUEST 적응형 역치 측정 구조체 초기화
 
+> 📘 원문 번역본: [QuestCreate — 원문 충실 번역](../../docs-full-ko/Quest/QuestCreate.md)
+
 사전 역치 추정치와 Weibull 심리측정 함수 매개변수, 내부 탐색 테이블을 담은 QUEST 구조체 `q`를 생성합니다.
 
 ## 자주 쓰는 예시

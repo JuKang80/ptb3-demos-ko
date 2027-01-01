@@ -1,5 +1,7 @@
 # QuestDemo — QUEST 베이지안 적응형 역치 추정 입문 데모
 
+> 📘 원문 번역본: [QuestDemo — 원문 충실 번역](../../docs-full-ko/Quest/QuestDemo.md)
+
 Watson & Pelli(1983) 기반 베이지안 적응형 역치 추정 도구 상자(QUEST)의 표준 실험 루프와 3가지 추천·추정 절차(`QuestMode`, `QuestMean`, `QuestQuantile`)를 직접 실행해 비교하는 데모 스크립트입니다.
 
 ## 자주 쓰는 예시
