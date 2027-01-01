@@ -1,5 +1,7 @@
 # BitsPlusPlus — CRS Bits++/Bits# 14비트 고정밀 출력 인터페이스
 
+> 📘 원문 번역본: [BitsPlusPlus — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/BitsPlusPlus.md)
+
 Cambridge Research Systems(CRS)의 Bits++ 및 Bits# 장치와 연동해 아날로그 디스플레이에 14비트 정밀도의 자극 출력, T-Lock DIO 제어, Bits# USB 직렬 통신을 수행하는 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Add2DConvolutionToGLOperator — GLOperator에 비분리 2D 컨볼루션 필터 추가
 
+> 📘 원문 번역본: [Add2DConvolutionToGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/Add2DConvolutionToGLOperator.md)
+
 OpenGL 이미지 처리 연산자(`gloperator`)에 비분리(non-separable) 2D 컨볼루션 커널 셰이더를 추가합니다.
 
 ## 자주 쓰는 예시

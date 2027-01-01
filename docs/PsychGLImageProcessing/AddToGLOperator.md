@@ -1,5 +1,7 @@
 # AddToGLOperator — GLOperator에 GLSL 셰이더 연산 추가
 
+> 📘 원문 번역본: [AddToGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/AddToGLOperator.md)
+
 기존 `GLOperator`에 사용자 정의 GLSL 이미지 처리 셰이더를 새 처리 슬롯으로 추가합니다.
 
 ## 자주 쓰는 예시

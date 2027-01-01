@@ -1,5 +1,7 @@
 # SimWeibTAFCObs — TAFC Weibull 가상 관찰자 응답 시뮬레이션
 
+> 📘 원문 번역본: [SimWeibTAFCObs — 원문 충실 번역](../../docs-full-ko/Psychometric/SimWeibTAFCObs.md)
+
 주어진 `alpha`, `beta`를 가진 2AFC(TAFC) Weibull 심리측정 함수에 따라 로그 자극 강도 `log10Intensity`에서의 확률적 정답(`1`) 또는 오답(`0`) 응답을 1회 시뮬레이션합니다.
 
 ## 자주 쓰는 예시

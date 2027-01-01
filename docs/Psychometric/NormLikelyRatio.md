@@ -1,5 +1,7 @@
 # NormLikelyRatio — 두 정규분포의 우도비 l(x) 계산
 
+> 📘 원문 번역본: [NormLikelyRatio — 원문 충실 번역](../../docs-full-ko/Psychometric/NormLikelyRatio.md)
+
 단변량 정규분포를 따르는 신호 분포와 잡음 분포에 대해 관측값 `x`에서의 우도비 `l(x) = f_signal(x) / f_noise(x)`와 각 확률밀도를 계산합니다.
 
 ## 자주 쓰는 예시
