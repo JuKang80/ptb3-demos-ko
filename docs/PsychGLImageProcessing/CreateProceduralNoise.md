@@ -1,5 +1,7 @@
 # CreateProceduralNoise — GPU 실시간 노이즈 패치 프로시저럴 텍스처 생성
 
+> 📘 원문 번역본: [CreateProceduralNoise — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateProceduralNoise.md)
+
 OpenGL GLSL 셰이더로 Perlin 계열 랜덤 노이즈 자극 패치를 GPU에서 빠르게 생성해 그리는 프로시저럴 텍스처를 만듭니다.
 
 ## 자주 쓰는 예시

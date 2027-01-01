@@ -1,5 +1,7 @@
 # CreateProceduralColorGrating — 두 색상 간 사인/사각파 컬러 격자 프로시저럴 텍스처 생성
 
+> 📘 원문 번역본: [CreateProceduralColorGrating — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateProceduralColorGrating.md)
+
 두 색상(`color1`, `color2`) 사이를 오가는 사인파 또는 사각파 컬러 격자(grating)를 GPU에서 실시간으로 그리는 프로시저럴 텍스처를 생성합니다.
 
 ## 자주 쓰는 예시

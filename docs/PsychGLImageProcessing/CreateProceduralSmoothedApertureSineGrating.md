@@ -1,5 +1,7 @@
 # CreateProceduralSmoothedApertureSineGrating — 부드러운 원형 경계 사인파 격자 생성
 
+> 📘 원문 번역본: [CreateProceduralSmoothedApertureSineGrating — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateProceduralSmoothedApertureSineGrating.md)
+
 가장자리가 부드럽게 감쇠하는 원형 개구부(smoothed aperture)를 가진 사인파 격자 프로시저럴 텍스처를 GPU에서 생성합니다.
 
 ## 자주 쓰는 예시

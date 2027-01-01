@@ -1,5 +1,7 @@
 # CreateProceduralSquareWaveGrating — GPU 실시간 사각파 격자 프로시저럴 텍스처 생성
 
+> 📘 원문 번역본: [CreateProceduralSquareWaveGrating — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateProceduralSquareWaveGrating.md)
+
 사각파 격자(square-wave grating) 자극 패치를 GPU 셰이더에서 실시간으로 그리는 프로시저럴 텍스처를 생성합니다.
 
 ## 자주 쓰는 예시

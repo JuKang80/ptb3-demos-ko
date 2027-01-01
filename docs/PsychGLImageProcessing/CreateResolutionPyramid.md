@@ -1,5 +1,7 @@
 # CreateResolutionPyramid — 텍스처용 OpenGL 밉맵(Mip-Map) 해상도 피라미드 생성
 
+> 📘 원문 번역본: [CreateResolutionPyramid — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateResolutionPyramid.md)
+
 `GL_TEXTURE_2D` 텍스처나 오프스크린 창을 `1×1` 크기까지 단계적으로 다운샘플링해 OpenGL 밉맵(mip-map) 해상도 피라미드를 구축합니다.
 
 ## 자주 쓰는 예시

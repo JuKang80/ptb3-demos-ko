@@ -1,5 +1,7 @@
 # CreatePseudoGrayLUT — PseudoGray(비트 스틸링) 고휘도 해상도용 LUT 생성
 
+> 📘 원문 번역본: [CreatePseudoGrayLUT — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreatePseudoGrayLUT.md)
+
 표준 8비트(또는 10·12비트) RGB 프레임버퍼에서 색상 채널 미세 차이를 활용해 지각 휘도 단계를 높이는 PseudoGray(Bit-Stealing)용 `uint16` RGB16 룩업 테이블을 생성합니다.
 
 ## 자주 쓰는 예시
