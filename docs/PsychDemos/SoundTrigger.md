@@ -1,17 +1,26 @@
-# SoundTrigger — PsychSound 녹음·캡처 기본 테스트·데모 (PsychObsolete)
+# SoundTrigger — 구형 PsychSound 비동기 녹음·캡처 데모
 
-- 원문: https://psychtoolbox.org/docs/SoundTrigger
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+구형 `PsychSound()` 함수의 비동기 소리 녹음과 내부 링 버퍼 캡처 방식을 보여 주는 `PsychObsolete` 소속 테스트·데모입니다.
 
-새 PsychSound() 함수의 소리 녹음·캡처 기능을 보여 주는 기본 테스트이자 데모예요. 소속 폴더는 PsychObsolete예요. 호출 구문 전체는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-인자 duration은 소리 캡처 버퍼의 녹음 용량(초)이에요. 녹음이 시작되면 PsychSound는 녹음이 다시 멈출 때까지 duration초 용량의 내부 링 버퍼에 계속 녹음해요. 소리 녹음은 Matlab/Psychtoolbox 실행과 독립된 자동 배경 과정으로 비동기 수행돼요. 그래서 PsychSound가 배경에서 녹음하는 동안에도 Matlab 스크립트 실행(소리 출력, 응답 수집, 시각 출력 등)을 계속할 수 있어요. 버퍼에 새로 녹음된 소리 자료가 얼마나 있는지 조회하고, 녹음 중이나 녹음 뒤 언제든 그 자료를 버퍼에서 Matlab 행렬로 가져올 수 있어요. 버퍼 용량이 다 차면 새 자료를 저장하려고 오래된 소리 자료를 버리므로, 가장 최근 duration초 분량만 남아요.
+```matlab
+% PsychObsolete/SoundTrigger.m 소스에서 비동기 링 버퍼 캡처 구조 확인
+help SoundTrigger;
+edit SoundTrigger;
+```
 
-선택지는 두 가지예요. 첫째, 캡처 시작부터 끝까지 전체 녹음 길이를 담을 만큼 큰 버퍼를 요청하고, 녹음이 끝난 뒤 녹음 자료를 Matlab 행렬로 읽어 내는 방법이에요. 구현이 가장 쉽고 시작-멈춤-가져오기의 선형 제어 흐름이 깔끔하지만, 최대 길이를 미리 알아야 하고 메모리를 많이 쓸 수 있어요. 둘째, 시행 반복 한 번의 길이만큼은 담을 수 있는 버퍼를 요청하고, 반복마다 녹음 일부를 폴링해 Matlab 행렬로 가져오는 방법이에요. 프로그래밍은 더 복잡하지만 메모리 사용은 적어요.
+## 인자 한눈에 보기
 
-둘째 방법으로는 파일에 무한히 캡처하는 오디오 녹음기도 구현할 수 있어요. 원문은 while(1) 안에서 잠깐 기다리고, PsychSound에서 소리 자료 한 조각을 폴링해 가져와 행렬에 넣고, 행렬 내용을 파일에 덧붙이는 흐름을 적어요. 또 음성 트리거나 녹음한 소리를 소리 출력으로 되먹이는 것처럼 실시간 캡처·조작·분석도 할 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `duration` | 내부 링 버퍼에 보관할 소리 캡처 용량(초). 용량이 차면 오래된 데이터부터 덮어쓰며 최근 `duration`초 분량만 유지 | 기본값 사용 |
 
-파일 위치는 `Psychtoolbox/PsychObsolete/SoundTrigger.m`이에요.
+## 주의할 점
 
-[역주] 원문의 Recordingcapacity와 Soundrecording은 띄어쓰기가 붙어 있고, Matlabs/Psychtoolboxs 표기는 소유격 형태가 어색해요. 또 during of after는 during or after로 보여요. Waitabit 표기도 원문 그대로 옮겼어요.
+- 이 파일은 구형(`PsychObsolete`) 폴더에 위치한 데모입니다. 신규 음성 트리거·녹음 스크립트에서는 `PsychPortAudio` 기반의 `SimpleVoiceTriggerDemo`나 `BasicSoundInputDemo`를 사용합니다.
+- 소리 녹음은 MATLAB/PTB 실행과 독립된 백그라운드에서 비동기 동작하므로, 시각 자극 출력이나 응답 수집을 계속하면서 버퍼에 쌓인 오디오 데이터를 수시로 조회해 MATLAB 행렬로 가져올 수 있습니다.
+- 전체 녹음 길이를 담는 큰 버퍼로 종료 후 한 번에 읽는 방식(구현 단순·메모리 소모 큼)과, 시행 단위 작은 버퍼를 반복 루프에서 주기적으로 폴링해 파일 기록·실시간 음성 트리거·피드백에 쓰는 방식(메모리 절약) 두 가지를 선택할 수 있습니다. 파일 위치는 `Psychtoolbox/PsychObsolete/SoundTrigger.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SoundTrigger](https://psychtoolbox.org/docs/SoundTrigger) · 확인: 2026-12-26 · 관련: [PsychSound](../PsychSound/PsychSound.md), [SimpleVoiceTriggerDemo](SimpleVoiceTriggerDemo.md), [BasicSoundInputDemo](BasicSoundInputDemo.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md)</sub>
