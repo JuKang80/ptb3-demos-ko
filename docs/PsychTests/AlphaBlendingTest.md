@@ -1,22 +1,25 @@
-# AlphaBlendingTest — OpenGL 알파 블렌딩 테스트 모음
+# AlphaBlendingTest — OpenGL Alpha 블렌딩 통합 테스트
 
-- 원문: https://psychtoolbox.org/docs/AlphaBlendingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('PutImage')`로 화면에 그린 뒤 `Screen('GetImage')`로 읽어 온 픽셀 값을 MATLAB 예측값과 비교해 OpenGL Alpha 블렌딩을 종합 검증하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-AlphaBlendingTest([screenNumber])
+AlphaBlendingTest;                      % 기본 화면에서 전체 Alpha 블렌딩 테스트 실행
+screenNumber = max(Screen('Screens'));
+AlphaBlendingTest(screenNumber);        % 지정한 화면에서 실행
 ```
 
-OpenGL 알파 블렌딩을 테스트해요. 'PutImage'로 화면에 그리고, 'GetImage'로 실제 값을 읽어 온 뒤, MATLAB에서 계산한 예측값과 비교해요.
+## 인자 한눈에 보기
 
-따로 구현된 테스트들을 한데 묶은 함수라서, 개별 테스트를 따로 돌리거나 이 함수를 호출해 전부 돌릴 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screenNumber` | 테스트 창을 열 디스플레이 화면 번호 | 가장 큰 번호의 화면(`max(Screen('Screens'))`) |
 
-- AlphaBlendSettingTest — `Screen('BlendFunction')`이 이전에 저장한 알파 값을 그대로 불러오는지 테스트해요.
-- AlphaMultiplicationTest — 알파 값 0과 1(Screen 기준 255)의 곱셈이 완벽한 정밀도로 되는지 테스트해요. OpenGL은 이 알파 값들에 대해서만 완벽한 정밀도를 보장해요.
-- AlphaMultiplicationAccuracyTest — 0과 1 사이(Screen 기준 0과 255) 알파 값의 정밀도를 재요. 화면에 그린 결과와 배정밀도 부동소수점으로 시뮬레이션한 블렌딩 결과의 차이를 봐요.
-- AlphaAdditionTest — 소스와 목적지 항의 덧셈이 완벽한 정밀도를 갖는지 테스트해요.
+## 주의할 점
 
-원본 파일은 `Psychtoolbox/PsychTests/AlphaBlendingTest.m`이에요.
+- `AlphaBlendSettingTest`(블렌딩 설정 읽기), `AlphaMultiplicationTest`(Alpha 0·1 곱셈 정밀도), `AlphaMultiplicationAccuracyTest`(중간 Alpha 값 곱셈 오차), `AlphaAdditionTest`(덧셈 블렌딩 정밀도) 4개 개별 테스트를 한꺼번에 실행합니다.
+- OpenGL은 Alpha 값 0과 1(`Screen` 기준 0과 255)에 대해서만 완벽한 곱셈 정밀도를 보장하므로, 중간값 정밀도는 오차 측정 결과로 확인합니다. 파일 위치는 `Psychtoolbox/PsychTests/AlphaBlendingTest.m`입니다.
 
-[역주] 원문은 "calcualated"로 적어요. calculated의 오타예요.
+---
+<sub>출처: [psychtoolbox.org/docs/AlphaBlendingTest](https://psychtoolbox.org/docs/AlphaBlendingTest) · 확인: 2026-12-25 · 관련: [AlphaBlendSettingTest](AlphaBlendSettingTest.md), [AlphaMultiplicationTest](AlphaMultiplicationTest.md), [AlphaMultiplicationAccuracyTest](AlphaMultiplicationAccuracyTest.md), [AlphaAdditionTest](AlphaAdditionTest.md), [BlendFunction](../Screen/BlendFunction.md)</sub>
