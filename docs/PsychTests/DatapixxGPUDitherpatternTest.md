@@ -1,16 +1,26 @@
-# DatapixxGPUDitherpatternTest — Datapixx로 GPU 디더링 진단
+# DatapixxGPUDitherpatternTest — VPixx·Bits# 기반 GPU 디더링 저수준 진단
 
-- 원문: https://psychtoolbox.org/docs/DatapixxGPUDitherpatternTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+VPixx 장치(Datapixx·ViewPixx·Propixx)나 CRS Bits#의 스캔라인 읽어오기(readback)로 256단계 회색조의 실제 GPU 출력 값을 검사해 GPU 디더링 버그를 저수준에서 진단하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-DatapixxGPUDitherpatternTest([fullscreen=1][, useVulkan=0])
+DatapixxGPUDitherpatternTest;        % 전체 화면 OpenGL 백엔드로 GPU 디더링 진단
+DatapixxGPUDitherpatternTest(0);     % 화면 상단 창 모드로 컴포지터 간섭 진단
+DatapixxGPUDitherpatternTest(1, 1);  % Vulkan 표시 백엔드로 전체 화면 진단
 ```
 
-Datapixx·ViewPixx·Propixx 같은 VPixx 장치나 Bits# 같은 CRS 장치를 이용해 GPU 디더링을 저수준으로 진단하는 테스트예요. 원래 Bits+는 해당하지 않아요.
+## 인자 한눈에 보기
 
-회색조 256단계를 차례로 출력하고 Datapixx 등의 스캔라인 읽어오기(readback)로 GPU가 실제로 무엇을 출력하는지 확인해요. 결과를 그래프로 그리고 맨 위 출력 스캔라인의 처음 10픽셀을 인쇄해요. 일반 테스트 스크립트 BitsPlusIdentityClutTest.m이 디더링 문제를 보고하고 자동으로 고치지 못할 때, 저수준 진단을 돕기 위한 것이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `fullscreen` | `1`이면 전체 화면 창 사용, `0`이면 화면 상단의 창 모드 창으로 컴포지터 간섭 가능성 함께 진단 | `1` |
+| `useVulkan` | `1`이면 표준 OpenGL 대신 Vulkan 표시 백엔드 사용 | `0` |
 
-- `fullscreen` — 기본값 1이면 전체 화면 창을 써요. 0이면 화면 맨 위의 창 모드 창을 써서 컴포지터 간섭 가능성도 진단해요.
-- `useVulkan` — 기본값은 0이에요. 1로 설정하면 표준 OpenGL 백엔드 대신 Vulkan 표시 백엔드를 써요.
+## 주의할 점
+
+- VPixx 계열 장치와 CRS Bits#만 지원하며 구형 CRS Bits+는 지원하지 않습니다.
+- `BitsPlusIdentityClutTest`가 디더링 오류를 보고하고 자동으로 해결하지 못할 때 사용합니다. 실행하면 측정 결과를 그래프로 표시하고 최상단 스캔라인의 처음 10픽셀 값을 출력합니다. 파일 위치는 `Psychtoolbox/PsychTests/DatapixxGPUDitherpatternTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DatapixxGPUDitherpatternTest](https://psychtoolbox.org/docs/DatapixxGPUDitherpatternTest) · 확인: 2026-12-25 · 관련: [BitsPlusIdentityClutTest](../PsychHardware/BitsPlusIdentityClutTest.md), [Datapixx](../PsychHardware/Datapixx.md), [PsychVulkan](../PsychGLImageProcessing/PsychVulkan.md)</sub>

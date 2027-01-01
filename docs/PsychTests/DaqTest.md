@@ -1,15 +1,24 @@
-# DaqTest — Daq Toolbox 평가 테스트
+# DaqTest — USB-1208FS Daq Toolbox 종합 평가 테스트
 
-- 원문: https://psychtoolbox.org/docs/DaqTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+Measurement Computing USB-1208FS USB 데이터 수집 장치(DAQ)와 통신하는 Daq Toolbox 및 펌웨어의 전체 기능을 점검하는 테스트 함수입니다.
 
-DaqTest는 특정 USB 데이터 수집 장치(daq)와 통신하는 Daq Toolbox를 평가해요. 대상은 Measurement Computing의 USB-1208FS예요. 원문은 이 daq 가격이 150달러이고, 아날로그 전압의 12비트 샘플링 입력·출력(입력 8개, 출력 2개)과 나사 단자로 꺼낸 디지털 입출력 라인 16개를 제공하며 "50kHz"를 내세운다고 적어요. 50kHz는 이론상 상한이고, 2005년 4월 18일 기준으로는 2kHz에 도달한다고 해요. USB-1208FS는 지갑 크기이고 USB 케이블로 전원을 공급받아요. Daq Toolbox는 PsychHID 확장을 통해 Matlab 안에서 이 장치를 완전히 제어할 수 있게 해요.
+## 자주 쓰는 예시
 
-DaqTest는 USB-1208FS 펌웨어가 제공하는 모든 기능을 평가해요. 위험한 테스트 일부는 꺼져 있지만 모험심 있는 사용자가 다시 켤 수 있다고 해요. 각 기능의 간단한 설명은 DaqFunctions에 있어요.
+```matlab
+DaqTest;  % 연결된 USB-1208FS 장치의 전체 펌웨어 기능 테스트 실행
+```
 
-PsychHID가 응답하지 않으면, 예를 들어 장치의 USB 커넥터를 뽑았다 다시 꽂은 뒤라면, MATLAB을 종료하고 다시 시작해 보라고 안내해요. 이렇게 하면 통신이 안정적으로 복원되는 것을 확인했다고 해요.
+## 인자 한눈에 보기
 
-같이 보기: Daq, DaqFunctions, DaqPins, PsychHIDTest, PsychHID, PsychHardware, DaqDeviceIndex, DaqDIn, DaqDOut, DaqAIn, DaqAOut, DaqAInScan, DaqAOutScan
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자 없이 연결된 USB-1208FS 장치를 자동 탐색해 테스트 실행 | — |
 
-[역주] 원문의 Measurement Computing 링크는 `http://www.http://www.measurementcomputing.com/...`처럼 `http://`가 두 번 적혀 있어요. 또 같이 보기의 PsychHIDTest 단독 페이지는 404로 확인했어요(2026-12-25).
+## 주의할 점
+
+- 대상 장치인 USB-1208FS는 USB 전원으로 동작하며 12비트 아날로그 입력 8채널·출력 2채널과 디지털 입출력 16라인을 제공합니다(이론상 최대 50 kHz, 문서 기준 실측 2 kHz). Daq Toolbox는 `PsychHID` 확장을 통해 이 장치를 제어합니다.
+- 위험할 수 있는 일부 테스트는 기본적으로 꺼져 있으며, 필요한 경우 스크립트 내부에서 직접 켜서 실행할 수 있습니다.
+- USB 케이블을 뽑았다가 다시 꽂은 뒤 `PsychHID`가 응답하지 않으면 MATLAB을 완전히 종료하고 재시작해야 통신이 안정적으로 복원됩니다. 파일 위치는 `Psychtoolbox/PsychTests/DaqTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqTest](https://psychtoolbox.org/docs/DaqTest) · 확인: 2026-12-25 · 관련: [Daq](../PsychHardware/Daq.md), [DaqFunctions](../PsychHardware/DaqFunctions.md), [DaqPins](../PsychHardware/DaqPins.md), [PsychHID](../PsychHardware/PsychHID.md)</sub>
