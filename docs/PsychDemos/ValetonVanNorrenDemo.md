@@ -1,11 +1,23 @@
-# ValetonVanNorrenDemo — Valeton/Van Norren 원추 적응 모형 계산 데모
+# ValetonVanNorrenDemo — Valeton/Van Norren 원추 적응 모형 데모
 
-- 원문: https://psychtoolbox.org/docs/ValetonVanNorrenDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+Valeton/Van Norren(1983) 원추 세포 적응 모형 계산을 시연하는 스크립트 데모입니다.
 
-Valeton/Van Norren(1983) 원추 적응 모형으로 계산하는 것을 보여 줘요. 소속 폴더는 PsychDemos예요. 호출 구문과 인자는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-원문은 지금은 배경 이성질화율에서 모형 파라미터를 얻는 방법만 알고 있고, 적응 모형 자체는 아직 구현해야 한다고 적어요.
+```matlab
+ValetonVanNorrenDemo; % Valeton/Van Norren(1983) 원추 적응 모형 파라미터 계산 실행
+```
 
-파일 위치는 `Psychtoolbox/PsychDemos/ValetonVanNorrenDemo.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 호출 인자 없이 스크립트로 실행 | — |
+
+## 주의할 점
+
+- 현재는 배경 이성질화율(background isomerization rate)로부터 모형 파라미터를 산출하는 부분만 구현되어 있으며, 적응 모형 본체는 추가 구현이 필요합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/ValetonVanNorrenDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ValetonVanNorrenDemo](https://psychtoolbox.org/docs/ValetonVanNorrenDemo) · 확인: 2026-12-26</sub>

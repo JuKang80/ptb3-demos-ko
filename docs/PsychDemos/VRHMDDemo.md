@@ -1,21 +1,29 @@
-# VRHMDDemo — VR HMD 가장 기본적인 사용 데모
+# VRHMDDemo — VR HMD 기본 설정 데모
 
-- 원문: https://psychtoolbox.org/docs/VRHMDDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+Oculus Rift DK2 같은 VR HMD를 모노 또는 스테레오 디스플레이로 여는 최소 구성 데모입니다. 정적 2D 테스트 이미지나 스테레오 이미지 쌍을 키 입력이 있을 때까지 표시합니다.
 
-`VRHMDDemo([stereoscopic=1][, checkerboard=0][, withGazeTracking=0][, deviceindex=0])`
+## 자주 쓰는 예시
 
-Oculus VR Rift DK2 같은 VR HMD의 가장 기본적인 설정을 위한 아주 기본적인 PsychDemos 데모예요. 처음 연결된 HMD를 모노 또는 입체 디스플레이로 쓰는 데 필요한 절대 최소 단계, 즉 코드 한 줄을 보여 줘요.
+```matlab
+VRHMDDemo;             % 첫 연결 HMD를 기본 스테레오 모드로 실행
+VRHMDDemo(0, 1);       % 모노 모드에서 체커보드 테스트 패턴 표시
+VRHMDDemo(1, 0, 0, 1); % 두 번째 HMD(deviceindex = 1)를 스테레오 모드로 실행
+```
 
-`stereoscopic`을 1(기본값)로 설정하면 HMD를 입체 디스플레이로 설정해요. 0 설정은 모노 디스플레이로 설정해요. `checkerboard`를 1로 설정하면 일반 테스트 이미지 대신 체커보드 패턴을 그려요.
+## 인자 한눈에 보기
 
-선택 파라미터 `withGazeTracking`을 주고 0이 아니면, 시선 추적을 지원하는 VR HMD에서 눈 시선 추적의 기본 테스트를 활성화해요. 이 기능은 적어도 v3.0.19.1 기준으로는 아직 공식 Psychtoolbox 릴리스에서 쓸 수 없고, 이 데모에서 쓰는 api는 매우 실험적이며 하위 호환되지 않는 변경이 있을 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `stereoscopic` | 출력 모드(`1`: 스테레오 디스플레이, `0`: 모노 디스플레이) | `1` |
+| `checkerboard` | `1`로 설정하면 일반 테스트 이미지 대신 체커보드 패턴 표시 | `0` |
+| `withGazeTracking` | `0`이 아니면 시선 추적 지원 HMD의 기본 시선 추적 테스트 활성화 | `0` |
+| `deviceindex` | 사용할 VR HMD 장치 인덱스 | `0` (첫 연결 HMD) |
 
-`deviceindex`를 주면 그 인덱스의 HMD를 골라요. 그렇지 않으면 첫 HMD(deviceindex 0)가 선택돼요.
+## 주의할 점
 
-데모는 정적인 단순 2D 이미지 하나, 또는 입체 모드에서는 이미지 쌍을 렌더링한 뒤 키가 눌릴 때까지 루프로 표시해요.
+- `withGazeTracking` 기능은 v3.0.19.1 기준 공식 Psychtoolbox 릴리스에서 사용할 수 없으며, 실험적 API이므로 하위 호환되지 않는 변경이 발생할 수 있습니다.
+- 코드 한 줄 수준으로 첫 연결 HMD를 초기화하는 가장 단순한 예제이므로, 3D 스테레오 헤드 트래킹은 `VRHMDDemo1`을 참고합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/VRHMDDemo.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychDemos/VRHMDDemo.m`이에요.
-
-[역주] 원문의 "checkboard"는 checkerboard의 오타로 보이고, "api"는 소문자 표기예요.
+---
+<sub>출처: [psychtoolbox.org/docs/VRHMDDemo](https://psychtoolbox.org/docs/VRHMDDemo) · 확인: 2026-12-26 · 관련: [VRHMDDemo1](VRHMDDemo1.md), [PsychVRHMD](../PsychHardware/PsychVRToolbox/PsychVRHMD.md), [PsychImaging](../PsychImaging.md)</sub>
