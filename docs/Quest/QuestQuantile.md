@@ -1,5 +1,7 @@
 # QuestQuantile — 다음 시행 최적 강도 및 사후 분포 분위수 계산
 
+> 📘 원문 번역본: [QuestQuantile — 원문 충실 번역](../../docs-full-ko/Quest/QuestQuantile.md)
+
 QUEST 사후 확률밀도함수(posterior PDF)에서 지정한 분위수(quantile)를 계산하거나, 인자를 생략해 다음 시행에서 정보량이 가장 큰 추천 자극 강도를 반환합니다.
 
 ## 자주 쓰는 예시

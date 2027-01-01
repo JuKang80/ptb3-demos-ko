@@ -1,5 +1,7 @@
 # QuestPdf — 후보 역치에서의 QUEST 확률밀도 조회
 
+> 📘 원문 번역본: [QuestPdf — 원문 충실 번역](../../docs-full-ko/Quest/QuestPdf.md)
+
 QUEST 구조체 `q`에서 지정한 후보 역치 `t`에 해당하는 확률밀도(PDF) 값을 반환합니다.
 
 ## 자주 쓰는 예시

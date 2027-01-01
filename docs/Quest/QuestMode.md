@@ -1,5 +1,7 @@
 # QuestMode — 사후 PDF 최빈값으로 QUEST 역치 추정치 계산
 
+> 📘 원문 번역본: [QuestMode — 원문 충실 번역](../../docs-full-ko/Quest/QuestMode.md)
+
 QUEST 구조체의 사후 확률밀도함수(posterior PDF)에서 최빈값(mode) 역치 추정치와 해당 지점의 비정규화 PDF 값을 반환합니다.
 
 ## 자주 쓰는 예시

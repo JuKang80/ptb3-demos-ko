@@ -1,5 +1,7 @@
 # QuestRecompute — 매개변수·시행 이력으로 QUEST PDF 재계산
 
+> 📘 원문 번역본: [QuestRecompute — 원문 충실 번역](../../docs-full-ko/Quest/QuestRecompute.md)
+
 QUEST 구조체 `q`의 매개변수로 심리측정 함수를 다시 만들고, 누적된 시행 이력(`q.intensity`, `q.response`)을 바탕으로 사후 확률밀도함수(PDF)를 처음부터 재구성합니다.
 
 ## 자주 쓰는 예시
