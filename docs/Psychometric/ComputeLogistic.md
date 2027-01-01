@@ -1,5 +1,7 @@
 # ComputeLogistic — 로지스틱 심리측정 함수 값 계산
 
+> 📘 원문 번역본: [ComputeLogistic — 원문 충실 번역](../../docs-full-ko/Psychometric/ComputeLogistic.md)
+
 입력 자극 수준 `x`와 매개변수 `a`, `b`로 밑이 10인 로지스틱 함수 `y = 1 / (1 + 10^-(a*x + b))` 값을 계산합니다.
 
 ## 자주 쓰는 예시

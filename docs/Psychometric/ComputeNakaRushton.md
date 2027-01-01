@@ -1,5 +1,7 @@
 # ComputeNakaRushton — Naka-Rushton 대비 반응 함수 계산
 
+> 📘 원문 번역본: [ComputeNakaRushton — 원문 충실 번역](../../docs-full-ko/Psychometric/ComputeNakaRushton.md)
+
 대비(contrast) 벡터에 대해 Naka-Rushton 비선형 반응 함수를 계산합니다. `params` 벡터 길이(2, 3, 4)에 따라 세 가지 수식 형태를 자동으로 선택합니다.
 
 ## 자주 쓰는 예시

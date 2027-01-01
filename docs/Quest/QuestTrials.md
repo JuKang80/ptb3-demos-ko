@@ -1,5 +1,7 @@
 # QuestTrials — QUEST 시행 이력을 강도별로 정렬·집계
 
+> 📘 원문 번역본: [QuestTrials — 원문 충실 번역](../../docs-full-ko/Quest/QuestTrials.md)
+
 QUEST 구조체 `q`에 누적된 시행 이력을 강도 순으로 정렬하고 각 강도별 반응 빈도를 요약 구조체로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # ComputeOptimalBeta — Yes-No 과제의 최적 의사결정 기준(β) 계산
 
+> 📘 원문 번역본: [ComputeOptimalBeta — 원문 충실 번역](../../docs-full-ko/Psychometric/ComputeOptimalBeta.md)
+
 신호탐지이론(SDT) Yes-No 실험에서 사전 확률과 보상·비용 행렬에 따라 기댓값을 최대화하는 최적 우도비 기준 `beta`를 계산합니다.
 
 ## 자주 쓰는 예시

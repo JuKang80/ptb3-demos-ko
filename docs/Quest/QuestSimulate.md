@@ -1,5 +1,7 @@
 # QuestSimulate — 가상 관찰자 반응 시뮬레이션
 
+> 📘 원문 번역본: [QuestSimulate — 원문 충실 번역](../../docs-full-ko/Quest/QuestSimulate.md)
+
 실제 역치가 `tActual`인 가상 관찰자에게 자극 강도 `intensity`를 제시했을 때의 반응을 시뮬레이션해 반환합니다.
 
 ## 자주 쓰는 예시
