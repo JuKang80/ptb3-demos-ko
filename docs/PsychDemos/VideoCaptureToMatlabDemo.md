@@ -1,17 +1,24 @@
-# VideoCaptureToMatlabDemo — 비디오를 Matlab 행렬로 캡처하는 데모
+# VideoCaptureToMatlabDemo — 비디오를 MATLAB 행렬로 캡처하는 데모
 
-- 원문: https://psychtoolbox.org/docs/VideoCaptureToMatlabDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+카메라 영상을 Psychtoolbox Texture 대신 원시 이미지 행렬(`rawImage`)로 직접 캡처해 MATLAB/Octave 표준 `figure` 창에 `imshow`로 표시하는 최소 데모입니다. 아무 키나 누르거나 600초가 지나면 종료합니다.
 
-`VideoCaptureToMatlabDemo([deviceIndex])`
+## 자주 쓰는 예시
 
-비디오 데이터를 캡처해 Matlab/Octave 행렬로 반환하는 방법을 보여 주는 최소주의 데모예요.
+```matlab
+VideoCaptureToMatlabDemo;    % 자동 감지된 기본 비디오 장치에서 행렬로 캡처
+VideoCaptureToMatlabDemo(0); % 0번 비디오 장치에서 원시 행렬 캡처 실행
+```
 
-데모는 자동 감지되거나 선택 인자 `deviceIndex`로 지정한 비디오 장치에서 비디오 캡처를 시작해요. 이미지를 텍스처로 요청해 ptb 온스크린 창에 표시하는 대신, 이미지를 행렬 `rawImage` 안의 원시 데이터로 요청해요. `rawImage`를 표준 Matlab/Octave 이미지 행렬 형식으로 변환한 뒤, 표준 figure 창에서 이미지를 `imshow()`해요.
+## 인자 한눈에 보기
 
-아무 키나 누르거나 600초 기다리면 데모가 끝나요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 캡처할 비디오 장치 인덱스 | 자동 감지된 기본 비디오 장치 |
 
-파일 위치는 `Psychtoolbox/PsychDemos/VideoCaptureToMatlabDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "Minimalistic"과 소문자 "ptb"는 표기로 보여요.
+- Psychtoolbox 온스크린 창으로 Texture를 출력하지 않고 표준 MATLAB/Octave 이미지 행렬 형식으로 변환해 `imshow`로 표시하므로, 프레임 데이터를 직접 수치 분석할 때 참고하기 적합합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/VideoCaptureToMatlabDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/VideoCaptureToMatlabDemo](https://psychtoolbox.org/docs/VideoCaptureToMatlabDemo) · 확인: 2026-12-26 · 관련: [VideoCaptureDemo](VideoCaptureDemo.md), [OpenVideoCapture](../Screen/OpenVideoCapture.md)</sub>

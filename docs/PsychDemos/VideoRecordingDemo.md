@@ -1,36 +1,31 @@
 # VideoRecordingDemo — 비디오 캡처·무비 파일 기록 데모
 
-- 원문: https://psychtoolbox.org/docs/VideoRecordingDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+기본 비디오 소스와 선택적 오디오 소스를 지정한 코덱으로 인코딩해 무비 파일로 저장하는 데모입니다. 기록 중 실시간 미리보기를 제공하며 아무 키나 누르면 기록을 종료합니다.
 
-`VideoRecordingDemo(moviename [, codec=0][, withsound=0][, showit=1][, windowed=1][, deviceId=0])`
+## 자주 쓰는 예시
 
-간단한 비디오 캡처와 무비 파일 기록을 보여 줘요.
+```matlab
+VideoRecordingDemo('trial_video.mov');                 % 시스템 기본 코덱으로 창 미리보기 녹화
+VideoRecordingDemo('trial_av.mov', 0, 1, 1, 1, 0);     % 오디오 포함 녹화
+VideoRecordingDemo('trial_fast.mov', 0, 0, 0);         % 미리보기 끄기(저사양 CPU 부하 절감)
+```
 
-모든 시스템에서 GStreamer를, Linux와 OSX에서 DC1394 엔진을 지원해요.
+## 인자 한눈에 보기
 
-데모 소스 코드를 주의 깊게 보세요. macOS와 MS-Windows 모두 안정적으로 동작하려면(솔직히 말하면 동작하기만 하려면) 코덱과 파라미터 선택에서 특별한 처리가 필요한 경우가 많아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `moviename` | 출력 무비 파일 이름(기존 파일이 있으면 덮어씀) | *(필수)* |
+| `codec` | 인코딩에 사용할 비디오 코덱 유형(세부 목록은 소스 코드·`help VideoRecording` 참고) | `0` (시스템 기본 코덱) |
+| `withsound` | `0`이 아니면 기본 오디오 소스도 함께 기록 | `0` |
+| `showit` | `0`이 아니면 기록 중 화면에 미리보기 표시(`0`이면 시스템 부하 절감) | `1` |
+| `windowed` | `0`이 아니면 전체 화면 대신 화면 왼쪽 위 창에 표시 | `1` |
+| `deviceId` | 비디오 캡처 장치 인덱스 | `0` (기본 캡처 장치) |
 
-데모는 비디오 캡처 엔진을 시작해 기본 비디오 소스에서 비디오를, 선택적으로 기본 오디오 소스에서 소리를 기록해요. 선택한 `codec`으로 비디오+오디오 데이터를 인코딩해 `moviename` 무비 파일에 써요. 선택적으로 기록 중인 비디오를 화면에 미리 보여 줘요(안정적인 기록에 충분할 만큼 시스템 부하를 낮게 유지하려고 훨씬 낮은 프레임 속도로 보여 주는 경우가 많아요). 키보드에서 아무 키나 누르면 기록이 끝나요.
+## 주의할 점
 
-## 인자와 그 의미
+- 모든 OS에서 GStreamer를, Linux·macOS에서 DC1394 엔진을 지원합니다. 특히 macOS·Windows에서는 안정적인 녹화를 위해 소스 코드를 확인해 환경에 맞는 코덱과 옵션을 골라야 합니다(MPEG-4/H.264는 품질·압축 균형이 좋으나 H.264는 CPU 부하가 크며, DV·컴포넌트 코덱은 CPU 부하가 적은 대신 파일 크기가 매우 큽니다).
+- 저사양 PC에서 프레임 드롭을 방지하려면 `showit = 0`으로 미리보기를 끄는 것이 효과적입니다.
+- Linux에서 비표준 카메라가 GStreamer 오류를 내면 실행 전 `setenv('GST_V4L2_USE_LIBV4L2', '1')`을 설정해 우회하고, Surface Pro 6 등 일부 Windows 10 내장 카메라는 `Screen('OpenVideoCapture')`의 `pixeldepth`를 `6`(YUV-I420)으로 명시해야 합니다. 파일 위치는 `Psychtoolbox/PsychDemos/VideoRecordingDemo.m`입니다.
 
-- `moviename`: 출력 무비 파일 이름이에요. 기록 시작 시 파일이 존재하면 안 돼요. 그렇지 않으면 덮어써요.
-- `codec`: 쓰고 싶은 비디오 코덱 유형을 나타내요. 기본값은 "시스템 기본값이 무엇이든"이에요. 일부 코덱은 매우 빨라 프레임 속도가 높고 시스템 부하가 낮고, 다른 코덱은 압축률이 높아 좋은 품질에 작은 비디오 파일을 만들어요. 보통 인코딩 속도, 품질, 압축률 사이에 트레이드오프가 있어 목적에 맞는 것을 찾으려면 여러 개를 시도해 봐야 해요. 일부 코덱은 특정 프레임 속도나 특정 이미지 크기에서만 동작해요.
-  - GStreamer에서 지원되는 코덱과 설정은 코드에서 찾을 수 있고 `help VideoRecording`에 설명돼 있어요.
-  - 경험상 MPEG-4나 H264 코덱이 품질, 압축, 속도, cpu 부하 사이에 좋은 트레이드오프를 제공하는 것 같아요. 해상도 640x480 픽셀, 초당 30프레임으로 드롭 없는 소리와 비디오를 안정적으로 기록할 수 있어요.
-  - H.264는 품질이 더 좋고 압축률이 더 높지만 MacBookPro를 거의 포화시킬 수 있어, 30 fps로 안정적으로 기록하기 어렵거나 더 강력한 기계가 필요할 수 있어요.
-  - 다른 코덱 중 일부는 가장 높은 이미지 품질과 가장 낮은 cpu 부하를 제공할 수 있지만 거대한 파일도 만들어요. 예를 들어 PAL·NTSC 비디오 캡처용 모든 DVxxx 코덱과 컴포넌트 비디오 코덱이 그래요.
-- `withsound`: 0이 아닌 값으로 설정하면 소리도 함께 기록해요.
-- `showit`: 0이 아니면 기록 중 비디오를 화면에 보여 줘요(기본값: 보여 주기). 기록 중 비디오를 보여 주지 않으면 시스템 부하가 크게 줄어, 낮은 사양 기계에서 건너뜀 없는 기록을 유지하는 데 도움이 될 수 있어요.
-- `windowed`: 0이 아닌 값으로 설정하면 캡처한 비디오를 전체 화면 대신 화면 왼쪽 위에 있는 창에 보여 줘요. 창 표시는 기본값이에요.
-- `deviceId`: 비디오 캡처 장치의 선택적 deviceIndex예요. 기본값은 기본 비디오 캡처 장치용 0이에요.
-
-Linux 팁: 비표준 비디오 형식으로만 비디오를 내보내는 특이한 카메라가 있고 Psychtoolbox가 이를 자동으로 처리하지 못하고 GStreamer 오류(예: "source crop failed", "negotiation error")와 함께 중단된다면, ("clear all"이나 새로 시작한 뒤) 다음 명령을 추가해 문제를 우회할 수 있어요: `setenv('GST_V4L2_USE_LIBV4L2','1');` 이는 GStreamer나 Psychtoolbox가 아직 자동으로 처리하지 못하는 일부 비디오 형식을 변환할 수 있는 헬퍼 라이브러리를 써요. 어쨌든 카메라 모델에 대한 적절한 자동 처리가 향후 Psychtoolbox 버전에 추가될 수 있도록 Psychtoolbox 사용자 포럼에 문제를 보고해 주세요.
-
-Microsoft Surface Pro 6 태블릿과 비슷한 기종 팁: 내장 카메라는 `Screen('OpenVideoCapture')`의 `pixeldepth` 파라미터를 YUV-I420 인코딩용 값 6으로 명시적으로 지정해야만 동작해요. 이는 2020년 12월 Windows-10(20H2) 기준 내장 카메라의 특이점으로 보여요.
-
-파일 위치는 `Psychtoolbox/PsychDemos/VideoRecordingDemo.m`이에요.
-
-[역주] 원문의 "explicitely", 소문자 "cpu", "tradeoff"는 오타·표기로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/VideoRecordingDemo](https://psychtoolbox.org/docs/VideoRecordingDemo) · 확인: 2026-12-26 · 관련: [VideoCaptureDemo](VideoCaptureDemo.md), [VideoMultiCameraCaptureDemo](VideoMultiCameraCaptureDemo.md), [OpenVideoCapture](../Screen/OpenVideoCapture.md)</sub>

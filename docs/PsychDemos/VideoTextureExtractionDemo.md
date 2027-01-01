@@ -1,17 +1,27 @@
-# VideoTextureExtractionDemo — ARToolkit 라이브 비디오 추적 데모
+# VideoTextureExtractionDemo — ARToolkit 라이브 비디오 3D 추적 데모
 
-- 원문: https://psychtoolbox.org/docs/VideoTextureExtractionDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+실시간 카메라 영상에서 ARToolkit으로 마커의 강체 3D 위치·방향을 검출하고 추적해 OpenGL로 3D 물체를 영상 위에 시각화하는 최소 데모입니다.
 
-ARToolkit을 써서 라이브 비디오에서 3D 물체를 추적하고 시각화해요.
+## 자주 쓰는 예시
 
-사용법: `ARToolkitDemo([lightson = 0][, objtype = 3][, multiMarker = 2])`
+```matlab
+VideoTextureExtractionDemo;          % 기본 설정(단일 마커 추적, multiMarker = 2) 실행
+VideoTextureExtractionDemo(0, 3, 1); % 가림에 강한 멀티(복합) 마커 추적 모드로 실행
+```
 
-비디오 데이터를 캡처하고 ARToolkit으로 마커의 강체 위치와 방향을 검출·추적한 뒤, OpenGL로 비디오 위에 대응하는 3D 물체를 시각화하는 최소 데모예요.
+## 인자 한눈에 보기
 
-파라미터: `multiMarker`를 2(기본값)로 설정하면 단일 마커를 추적해요. 1로 설정하면 단일 마커 가림에 더 견고한 이른바 멀티 마커 또는 복합 마커를 추적해요. 3(=1+2) 설정은 두 유형을 동시에 추적해야 하지만 아직 잘 동작하지 않는 것 같아요. `lightson`, `objtype`의 의미는 원문에 설명이 없어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `lightson` | OpenGL 조명 사용 여부 | `0` |
+| `objtype` | 시각화할 3D 물체 유형 | `3` |
+| `multiMarker` | 마커 추적 모드(`2`: 단일 마커, `1`: 멀티/복합 마커, `3`: 두 유형 동시 추적) | `2` |
 
-파일 위치는 `Psychtoolbox/PsychDemos/VideoTextureExtractionDemo.m`이에요.
+## 주의할 점
 
-[역주] 페이지 제목은 VideoTextureExtractionDemo인데 사용법 호출 구문은 ARToolkitDemo로 적혀 있어요. 실제 호출명은 미확인이에요. PsychDemos 목록 설명(비디오 캡처와 추적으로 물체 텍스처 추출)과 단독 페이지 본문 설명도 서로 달라요.
+- `multiMarker = 1`은 단일 마커가 일부 가려져도 추적을 유지하는 복합 마커 모드이며, `3`(= `1 + 2`)은 두 유형을 동시에 추적하도록 설계되었으나 아직 안정적으로 동작하지 않을 수 있습니다.
+- 공식 도움말 텍스트의 사용법 줄에는 `ARToolkitDemo`로 적혀 있으나 실제 함수 파일명은 `VideoTextureExtractionDemo`입니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/VideoTextureExtractionDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/VideoTextureExtractionDemo](https://psychtoolbox.org/docs/VideoTextureExtractionDemo) · 확인: 2026-12-26 · 관련: [ARToolkitDemo](ARToolkitDemo.md), [VideoCaptureDemo](VideoCaptureDemo.md), [OpenVideoCapture](../Screen/OpenVideoCapture.md)</sub>

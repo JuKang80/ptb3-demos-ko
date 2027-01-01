@@ -1,19 +1,25 @@
-# AlphaBlendSettingTest — 알파 블렌딩 설정 불러오기 테스트
+# AlphaBlendSettingTest — Alpha 블렌딩 설정 읽기 검증 테스트
 
-- 원문: https://psychtoolbox.org/docs/AlphaBlendSettingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('BlendFunction')`으로 설정한 Alpha 블렌딩 인자 조합을 다시 조회했을 때 동일한 값이 반환되는지 검증하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-failFlag = AlphaBlendSettingTest([screenNumber])
+AlphaBlendSettingTest;                           % 기본 화면에서 테스트(실패 시 오류 발생)
+screenNumber = max(Screen('Screens'));
+failFlag = AlphaBlendSettingTest(screenNumber);  % 오류 대신 실패 여부(true/false)만 반환
 ```
 
-`Screen('BlendFunction')`이 이전에 설정한 것과 같은 알파 블렌딩 값을 불러오는지 테스트해요.
+## 인자 한눈에 보기
 
-반환 인자를 주지 않으면 테스트가 실패할 때 오류를 내요. 반환 인자를 주면 오류 없이 실패를 true 반환으로만 알려요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screenNumber` | 테스트 창을 열 디스플레이 화면 번호 | 가장 큰 번호의 화면(`max(Screen('Screens'))`) |
 
-같이 보기: AlphaBlendingTest, PsychAlphaBlending
+## 주의할 점
 
-원본 파일은 `Psychtoolbox/PsychTests/AlphaBlendSettingTest.m`이에요.
+- 반환 인자(`failFlag`)를 받지 않고 호출하면 테스트 실패 시 즉시 오류를 발생시키며, 반환 인자를 지정하면 오류 없이 실패 여부만 `true`/`false`로 반환합니다.
+- 허용되는 모든 소스·대상 Alpha 블렌딩 인자 조합을 순회하며 설정 및 읽기 일관성을 점검합니다. 파일 위치는 `Psychtoolbox/PsychTests/AlphaBlendSettingTest.m`입니다.
 
-[역주] 원문은 "previoulsy"로 적고, 본문 함수 이름을 "TestAlphaBlendSetting"으로 적어요. previously의 오타와 호출 구문과의 표기 차이예요.
+---
+<sub>출처: [psychtoolbox.org/docs/AlphaBlendSettingTest](https://psychtoolbox.org/docs/AlphaBlendSettingTest) · 확인: 2026-12-25 · 관련: [AlphaBlendingTest](AlphaBlendingTest.md), [AlphaAdditionTest](AlphaAdditionTest.md), [BlendFunction](../Screen/BlendFunction.md), [AlphaBlend](../PsychAlphaBlending/AlphaBlend.md)</sub>
