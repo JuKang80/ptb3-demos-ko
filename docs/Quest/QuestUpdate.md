@@ -1,5 +1,7 @@
 # QuestUpdate — 시행 결과로 QUEST 이력과 사후 PDF 갱신
 
+> 📘 원문 번역본: [QuestUpdate — 원문 충실 번역](../../docs-full-ko/Quest/QuestUpdate.md)
+
 완료된 시행의 실제 자극 강도와 관찰자 반응을 QUEST 구조체 `q`에 기록하고, 설정에 따라 사후 확률밀도함수(PDF)를 갱신합니다.
 
 ## 자주 쓰는 예시

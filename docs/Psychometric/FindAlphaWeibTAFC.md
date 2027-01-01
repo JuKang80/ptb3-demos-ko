@@ -1,5 +1,7 @@
 # FindAlphaWeibTAFC — 목표 역치에 맞는 TAFC Weibull alpha 계산
 
+> 📘 원문 번역본: [FindAlphaWeibTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/FindAlphaWeibTAFC.md)
+
 지정한 기울기 `beta`를 가진 2AFC(TAFC) Weibull 함수가 `pCorrect` 정답률에서 원하는 `threshold` 값을 갖도록 척도 매개변수 `alpha`를 역산합니다. 주로 시뮬레이션이나 테스트용 매개변수 설정에 활용합니다.
 
 ## 자주 쓰는 예시

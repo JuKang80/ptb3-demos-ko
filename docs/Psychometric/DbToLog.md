@@ -1,5 +1,7 @@
 # DbToLog — 데시벨(dB)을 상용로그 단위로 변환
 
+> 📘 원문 번역본: [DbToLog — 원문 충실 번역](../../docs-full-ko/Psychometric/DbToLog.md)
+
 데시벨(dB) 값을 20으로 나누어 상용로그(`log10`) 단위로 변환합니다.
 
 ## 자주 쓰는 예시

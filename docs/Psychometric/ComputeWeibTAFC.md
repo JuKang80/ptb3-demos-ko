@@ -1,5 +1,7 @@
 # ComputeWeibTAFC — 2AFC(TAFC) Weibull 심리측정 함수 값 계산
 
+> 📘 원문 번역본: [ComputeWeibTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/ComputeWeibTAFC.md)
+
 2지선다(TAFC) 과제용 Weibull 함수 `pCorrect = 1.0 - 0.5 * exp(-(x ./ alpha).^beta)`의 정답 확률을 계산합니다.
 
 ## 자주 쓰는 예시

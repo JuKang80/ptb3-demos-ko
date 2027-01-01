@@ -1,5 +1,7 @@
 # AreaUnderROC — ROC 곡선 아래 면적 계산
 
+> 📘 원문 번역본: [AreaUnderROC — 원문 충실 번역](../../docs-full-ko/Psychometric/AreaUnderROC.md)
+
 ROC 곡선 좌표 행렬을 받아 사다리꼴 적분으로 곡선 아래 면적(AUC)을 계산합니다.
 
 ## 자주 쓰는 예시

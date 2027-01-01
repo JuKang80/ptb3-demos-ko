@@ -1,5 +1,7 @@
 # MinExpEntStair — 최소 기대 엔트로피 베이지안 적응형 계단 절차
 
+> 📘 원문 번역본: [MinExpEntStair — 원문 충실 번역](../../docs-full-ko/PsychStairCase/MinExpEntStair.md)
+
 다음 시행의 정보 이득이 최대가 되도록 기대 엔트로피를 최소화하는 프로브(probe) 값을 선택하는 베이지안 적응형 계단 절차 클래스입니다.
 
 ## 자주 쓰는 예시

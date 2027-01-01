@@ -1,5 +1,7 @@
 # ComputeWeibYN — Yes-No Weibull 심리측정 함수 값 계산
 
+> 📘 원문 번역본: [ComputeWeibYN — 원문 충실 번역](../../docs-full-ko/Psychometric/ComputeWeibYN.md)
+
 Yes-No 과제용 Weibull 함수 `pyes = 1.0 - exp(-(x ./ alpha).^beta)`의 "예(Yes)" 반응 확률을 계산합니다.
 
 ## 자주 쓰는 예시
