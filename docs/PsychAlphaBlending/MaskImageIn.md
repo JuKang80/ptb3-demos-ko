@@ -1,5 +1,7 @@
 # MaskImageIn — 0 픽셀은 투명하게, 나머지 영역은 불투명하게 마스킹
 
+> 📘 원문 번역본: [MaskImageIn — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/MaskImageIn.md)
+
 이미지 행렬에서 값이 `0`인 픽셀은 완전 투명하게 만들고, `0`이 아닌 픽셀은 지정한 불투명도로 설정한 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

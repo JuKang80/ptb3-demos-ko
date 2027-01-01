@@ -1,5 +1,7 @@
 # AlphaBlend — OpenGL 알파 블렌딩 결과 MATLAB 시뮬레이션
 
+> 📘 원문 번역본: [AlphaBlend — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/AlphaBlend.md)
+
 `Screen`이 온스크린 창에서 수행하는 OpenGL 알파 블렌딩 결과를 MATLAB 행렬 연산으로 시뮬레이션해 합성 이미지 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

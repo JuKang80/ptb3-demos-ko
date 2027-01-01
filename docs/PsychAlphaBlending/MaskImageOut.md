@@ -1,5 +1,7 @@
 # MaskImageOut — 0 픽셀은 불투명하게, 나머지 영역은 투명하게 마스킹
 
+> 📘 원문 번역본: [MaskImageOut — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/MaskImageOut.md)
+
 이미지 행렬에서 값이 `0`인 픽셀은 불투명하게 만들고, `0`이 아닌 픽셀은 완전 투명하게 설정해 콘텐츠 영역을 비워 낸 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

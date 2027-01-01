@@ -1,5 +1,7 @@
 # AlphaSum — 알파 블렌딩 소스·대상 항 합산 및 클램핑
 
+> 📘 원문 번역본: [AlphaSum — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/AlphaSum.md)
+
 알파 팩터가 적용된 두 이미지 항을 `Screen`의 OpenGL 알파 블렌딩 방식에 맞게 더하고 최대값을 `255`로 클램핑해 반환합니다.
 
 ## 자주 쓰는 예시

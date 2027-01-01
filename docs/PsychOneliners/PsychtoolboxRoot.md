@@ -1,5 +1,7 @@
 # PsychtoolboxRoot — 현재 설치된 Psychtoolbox 루트 폴더 경로 조회
 
+> 📘 원문 번역본: [PsychtoolboxRoot — 원문 충실 번역](../../docs-full-ko/PsychOneliners/PsychtoolboxRoot.md)
+
 Psychtoolbox 설치 폴더 이름이 변경된 환경에서도 현재 MATLAB/Octave 경로에 등록된 Psychtoolbox 최상위 폴더 경로를 반환합니다.
 
 ## 자주 쓰는 예시

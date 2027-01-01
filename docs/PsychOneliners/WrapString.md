@@ -1,5 +1,7 @@
 # WrapString — 지정 글자 수에 맞춰 문자열 자동 줄바꿈
 
+> 📘 원문 번역본: [WrapString — 원문 충실 번역](../../docs-full-ko/PsychOneliners/WrapString.md)
+
 문자열의 일부 공백을 줄바꿈 문자(`'\n'`)로 바꾸어, 단어를 중간에 끊지 않으면서 각 줄이 지정한 최대 글자 수를 넘지 않도록 정리합니다.
 
 ## 자주 쓰는 예시

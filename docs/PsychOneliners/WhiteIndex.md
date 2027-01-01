@@ -1,5 +1,7 @@
 # WhiteIndex — 현재 화면의 흰색 색상값 조회
 
+> 📘 원문 번역본: [WhiteIndex — 원문 충실 번역](../../docs-full-ko/PsychOneliners/WhiteIndex.md)
+
 지정한 화면 또는 온스크린 창의 표준 색상표(CLUT)를 기준으로 흰색에 해당하는 강도값(색상값)을 반환합니다.
 
 ## 자주 쓰는 예시
