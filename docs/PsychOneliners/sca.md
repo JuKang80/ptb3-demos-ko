@@ -1,5 +1,7 @@
 # sca — 모든 화면 닫고 디스플레이 상태 복구
 
+> 📘 원문 번역본: [sca — 원문 충실 번역](../../docs-full-ko/PsychOneliners/sca.md)
+
 열려 있는 모든 Psychtoolbox 온스크린 창을 닫고 마우스 커서와 그래픽 카드 감마 테이블(CLUT)을 원래 상태로 되돌립니다. `Screen('CloseAll')`을 짧게 줄여 호출하면서 디스플레이와 GUI 복구까지 함께 처리합니다.
 
 ## 자주 쓰는 예시

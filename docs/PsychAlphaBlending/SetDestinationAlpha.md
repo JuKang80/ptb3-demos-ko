@@ -1,5 +1,7 @@
 # SetDestinationAlpha — 대상 블렌딩 팩터에 맞춰 알파 값 자동 삽입
 
+> 📘 원문 번역본: [SetDestinationAlpha — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/SetDestinationAlpha.md)
+
 지정한 OpenGL 대상 블렌딩 팩터(`destinationFactorStr`)로 블렌딩할 때 원하는 `alpha` 값이 대상 알파로 선택되도록, 소스 또는 대상 이미지의 적절한 채널에 `alpha`를 삽입해 반환합니다.
 
 ## 자주 쓰는 예시

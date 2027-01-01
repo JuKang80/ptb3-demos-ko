@@ -1,5 +1,7 @@
 # AlphaTimes — 이미지 행렬과 알파 값 원소별 곱셈
 
+> 📘 원문 번역본: [AlphaTimes — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/AlphaTimes.md)
+
 `Screen` 알파 블렌딩 규칙에 맞춰 이미지 행렬에 스칼라 또는 알파 평면 행렬을 원소별로 곱해 반환합니다.
 
 ## 자주 쓰는 예시

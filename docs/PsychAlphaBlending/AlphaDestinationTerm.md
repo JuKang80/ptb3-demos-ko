@@ -1,5 +1,7 @@
 # AlphaDestinationTerm — 알파 블렌딩의 대상(destination) 항 계산
 
+> 📘 원문 번역본: [AlphaDestinationTerm — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/AlphaDestinationTerm.md)
+
 OpenGL 알파 블렌딩 과정에서 대상 이미지 행렬에 지정한 블렌딩 팩터를 원소별로 곱한 결과를 시뮬레이션해 반환합니다.
 
 ## 자주 쓰는 예시

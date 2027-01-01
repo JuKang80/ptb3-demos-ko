@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **250개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **262개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -490,6 +490,18 @@
 | [`docs-full-ko/PsychOneliners/NameFrequency.md`](docs-full-ko/PsychOneliners/NameFrequency.md) | [`docs/PsychOneliners/NameFrequency.md`](docs/PsychOneliners/NameFrequency.md) | `NameFrequency` |
 | [`docs-full-ko/PsychOneliners/PsychDebugWindowConfiguration.md`](docs-full-ko/PsychOneliners/PsychDebugWindowConfiguration.md) | [`docs/PsychOneliners/PsychDebugWindowConfiguration.md`](docs/PsychOneliners/PsychDebugWindowConfiguration.md) | `PsychDebugWindowConfiguration` |
 | [`docs-full-ko/PsychOneliners/PsychDefaultSetup.md`](docs-full-ko/PsychOneliners/PsychDefaultSetup.md) | [`docs/PsychOneliners/PsychDefaultSetup.md`](docs/PsychOneliners/PsychDefaultSetup.md) | `PsychDefaultSetup` |
+| [`docs-full-ko/PsychOneliners/PsychtoolboxRoot.md`](docs-full-ko/PsychOneliners/PsychtoolboxRoot.md) | [`docs/PsychOneliners/PsychtoolboxRoot.md`](docs/PsychOneliners/PsychtoolboxRoot.md) | `PsychtoolboxRoot` |
+| [`docs-full-ko/PsychOneliners/WhiteIndex.md`](docs-full-ko/PsychOneliners/WhiteIndex.md) | [`docs/PsychOneliners/WhiteIndex.md`](docs/PsychOneliners/WhiteIndex.md) | `WhiteIndex` |
+| [`docs-full-ko/PsychOneliners/WrapString.md`](docs-full-ko/PsychOneliners/WrapString.md) | [`docs/PsychOneliners/WrapString.md`](docs/PsychOneliners/WrapString.md) | `WrapString` |
+| [`docs-full-ko/PsychOneliners/sca.md`](docs-full-ko/PsychOneliners/sca.md) | [`docs/PsychOneliners/sca.md`](docs/PsychOneliners/sca.md) | `sca` |
+| [`docs-full-ko/PsychAlphaBlending/AlphaBlend.md`](docs-full-ko/PsychAlphaBlending/AlphaBlend.md) | [`docs/PsychAlphaBlending/AlphaBlend.md`](docs/PsychAlphaBlending/AlphaBlend.md) | `AlphaBlend` |
+| [`docs-full-ko/PsychAlphaBlending/AlphaDestinationTerm.md`](docs-full-ko/PsychAlphaBlending/AlphaDestinationTerm.md) | [`docs/PsychAlphaBlending/AlphaDestinationTerm.md`](docs/PsychAlphaBlending/AlphaDestinationTerm.md) | `AlphaDestinationTerm` |
+| [`docs-full-ko/PsychAlphaBlending/AlphaSourceTerm.md`](docs-full-ko/PsychAlphaBlending/AlphaSourceTerm.md) | [`docs/PsychAlphaBlending/AlphaSourceTerm.md`](docs/PsychAlphaBlending/AlphaSourceTerm.md) | `AlphaSourceTerm` |
+| [`docs-full-ko/PsychAlphaBlending/AlphaSum.md`](docs-full-ko/PsychAlphaBlending/AlphaSum.md) | [`docs/PsychAlphaBlending/AlphaSum.md`](docs/PsychAlphaBlending/AlphaSum.md) | `AlphaSum` |
+| [`docs-full-ko/PsychAlphaBlending/AlphaTimes.md`](docs-full-ko/PsychAlphaBlending/AlphaTimes.md) | [`docs/PsychAlphaBlending/AlphaTimes.md`](docs/PsychAlphaBlending/AlphaTimes.md) | `AlphaTimes` |
+| [`docs-full-ko/PsychAlphaBlending/MaskImageIn.md`](docs-full-ko/PsychAlphaBlending/MaskImageIn.md) | [`docs/PsychAlphaBlending/MaskImageIn.md`](docs/PsychAlphaBlending/MaskImageIn.md) | `MaskImageIn` |
+| [`docs-full-ko/PsychAlphaBlending/MaskImageOut.md`](docs-full-ko/PsychAlphaBlending/MaskImageOut.md) | [`docs/PsychAlphaBlending/MaskImageOut.md`](docs/PsychAlphaBlending/MaskImageOut.md) | `MaskImageOut` |
+| [`docs-full-ko/PsychAlphaBlending/SetDestinationAlpha.md`](docs-full-ko/PsychAlphaBlending/SetDestinationAlpha.md) | [`docs/PsychAlphaBlending/SetDestinationAlpha.md`](docs/PsychAlphaBlending/SetDestinationAlpha.md) | `SetDestinationAlpha` |
 
 ### 핵심 입문 가이드 바로가기
 
