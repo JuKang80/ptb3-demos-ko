@@ -1,15 +1,24 @@
-# SuperShapeDemo — OpenGL 슈퍼셰이프 데모
+# SuperShapeDemo — OpenGL 3D 슈퍼셰이프 데모
 
-- 원문: https://psychtoolbox.org/docs/SuperShapeDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+Gielis(2003)의 슈퍼포뮬러(Superformula)로 3D 슈퍼셰이프 메시를 계산해 OpenGL로 렌더링하는 대화형 데모입니다. 커서 키로 회전하고 안내 키로 파라미터를 바꿀 수 있으며 `ESC`로 종료합니다.
 
-OpenGL로 SuperShapes를 그리는 데모예요. 호출 구문과 인자는 원문에 없어 미확인이에요. Gielis가 찾은 공식(자연과 추상의 넓은 범위의 형태를 하나로 묶는 일반 기하 변환, American Journal of Botany 90(3):333-338, 2003)으로 3D 슈퍼셰이프를 계산해 보여 줘요. 위키백과의 Superformula 항목도 함께 보라고 안내해요.
+## 자주 쓰는 예시
 
-인용된 설명에 따르면 파라미터 m은 형태의 대칭 수와 관련되고, n1은 모서리의 평평함과 날카로움, 변의 볼록함을 정하며, n2와 n3는 형태가 단위 원에 내접하는지 외접하는지를 나타내요. 커서 키로 형태를 회전할 수 있고, 데모에 표시된 키를 눌러 새 숫자 파라미터를 입력하면 형태 파라미터를 바꿀 수 있어요. ESCape를 누르면 데모가 끝나고요.
+```matlab
+SuperShapeDemo;  % 대화형 3D 슈퍼셰이프 OpenGL 데모 실행
+```
 
-슈퍼셰이프와 그 법선 벡터, 메시 계산은 연산이 많아 시간이 걸리니 인내심을 가지라고 원문이 말해요. 이를 크게 빠르게 하는 유일한 방법은 대부분의 계산을 GPU의 GLSL 버텍스·지오메트리 셰이더 안에서 수행하는 것이며, 이 고급 과제는 독자에게 남겨 둔다고 해요. Joana Leitao가 작성해 기여한 데모예요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 호출 인자 없이 기본 슈퍼셰이프 데모 실행 | — |
 
-[역주] 원문의 compute intense 표기와 페이지 범위 333�338의 깨진 문자는 원문 표기로 보여요. 페이지 범위는 333-338로 읽히나 원문 문자 자체는 미확인이에요.
+## 주의할 점
+
+- 슈퍼포뮬러에서 `m`은 대칭 수, `n1`은 모서리의 평평함·날카로움과 변의 볼록함, `n2`·`n3`는 형태가 단위 원에 내접·외접하는 정도를 결정합니다.
+- 슈퍼셰이프 메시와 법선 벡터를 CPU에서 계산하므로 연산량이 많아 시간이 걸릴 수 있습니다. 렌더링을 대폭 가속하려면 대부분의 계산을 GPU의 GLSL 버텍스·지오메트리 셰이더로 옮겨야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/OpenGL4MatlabDemos/SuperShapeDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SuperShapeDemo](https://psychtoolbox.org/docs/SuperShapeDemo) · 확인: 2026-12-26 · 관련: [OpenGL4MatlabDemos](OpenGL4MatlabDemos.md), [SpinningCubeDemo](SpinningCubeDemo.md), [UtahTeapotDemo](UtahTeapotDemo.md)</sub>

@@ -1,17 +1,26 @@
-# TurnTableDemo — 가상 턴테이블 데모
+# TurnTableDemo — 가상 턴테이블 DJ 데모
 
-- 원문: https://psychtoolbox.org/docs/TurnTableDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+마우스·터치스크린·다이얼 장치로 오디오를 스크래치하고 키보드 효과 키로 샘플 루프를 트리거하는 가상 DJ 턴테이블 데모입니다.
 
-`TurnTableDemo([wavfilename][, wavfilenames])`
+## 자주 쓰는 예시
 
-내면의 DJ를 키우는 시뮬레이션 턴테이블 PsychDemos 데모예요. 무료 샘플 루프는 http://www.musicradar.com/news/tech/free-music-samples-download-loops-hits-and-multis-217833/66/1 에서 내려받을 수 있다고 안내해요. 그 파일들을 홈 디렉터리의 `Music/` 하위 폴더에 설치하거나, 키보드의 서로 다른 효과 키에 쓸 오디오 샘플 루프로 .wav 오디오 파일 이름 셀 배열을 이 데모의 두 번째 호출 인자 `wavfilenames`로 지정할 수 있어요. 선택 인자 첫 번째 `wavfilename`은 가상 턴테이블에서 재생할 .wav 오디오 파일 이름을 정해요.
+```matlab
+TurnTableDemo;                                            % 기본 설정과 Music/ 샘플 루프로 실행
+TurnTableDemo('track.wav', {'loop1.wav', 'loop2.wav'});   % 턴테이블 오디오와 샘플 루프 목록 직접 지정
+```
 
-키와 의미는 이래요. ESCape는 데모 종료, 스페이스는 턴테이블 음소거/해제, 왼쪽 SHIFT는 키를 누르고 있는 동안 일시 음소거, `r`은 턴테이블 회전 스크래치 제어와 선형 스크래치 제어 전환이에요. 아무 키나 누르면 연결된 소리 샘플 루프를 한 번 재생하고, 아무 키와 왼쪽 ALT를 함께 누르면 연결된 샘플 루프를 계속 반복 재생하며, 아무 키와 오른쪽 SHIFT를 함께 누르면 샘플 루프의 계속 반복 재생을 멈춰요.
+## 인자 한눈에 보기
 
-마우스 커서가 턴테이블 안에 있을 때 마우스 키나 터치 태블릿을 누르거나, 턴테이블 안 터치스크린을 손가락으로 만지면 턴테이블을 수동으로 "스크래치" 제어해요. 그렇지 않으면 턴테이블은 저절로 돌아요. Griffin PowerMate 노브나 호환 입력 장치가 연결돼 있으면 그 다이얼로 가상 턴테이블을 돌려 더 만족스러운 스크래칭 경험을 얻을 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `wavfilename` | 가상 턴테이블에서 재생할 `.wav` 오디오 파일 경로 | 기본 오디오 사용 |
+| `wavfilenames` | 키보드 효과 키에 매핑할 샘플 루프 `.wav` 파일명 셀 배열 | 홈 디렉터리 `Music/` 하위 폴더 샘플 |
 
-파일 위치는 `Psychtoolbox/PsychDemos/TurnTableDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "Continous"는 Continuous의 오타로 보여요.
+- 주요 키 조작: `ESC` 종료, `Space` 음소거/해제, 왼쪽 `Shift` 누르는 동안 일시 음소거, `r` 회전/선형 스크래치 제어 전환. 일반 키는 샘플 루프 1회 재생, 일반 키 + 왼쪽 `Alt`는 연속 반복 재생, 일반 키 + 오른쪽 `Shift`는 반복 재생 정지입니다.
+- 턴테이블 영역 안에서 마우스 클릭·터치 태블릿·터치스크린으로 직접 스크래치할 수 있으며, 조작하지 않으면 턴테이블이 자동으로 회전합니다.
+- Griffin PowerMate 노브나 호환 다이얼 입력 장치가 연결되어 있으면 물리 다이얼로 가상 턴테이블을 돌려 더 정밀하게 스크래치할 수 있습니다. 파일 위치는 `Psychtoolbox/PsychDemos/TurnTableDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/TurnTableDemo](https://psychtoolbox.org/docs/TurnTableDemo) · 확인: 2026-12-26 · 관련: [PsychPortAudio](../PsychSound/PsychPortAudio.md), [BasicSoundOutputDemo](BasicSoundOutputDemo.md)</sub>

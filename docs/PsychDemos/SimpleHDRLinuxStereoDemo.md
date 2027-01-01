@@ -1,17 +1,25 @@
 # SimpleHDRLinuxStereoDemo — Linux HDR 스테레오 표시 데모
 
-- 원문: https://psychtoolbox.org/docs/SimpleHDRLinuxStereoDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+Linux와 X11 환경의 호환 HDR 스테레오 디스플레이에서 고동적범위(HDR) 이미지를 불러와 입체로 표시하는 데모입니다. 아무 키나 누르면 종료합니다.
 
-사용법: `SimpleHDRLinuxStereoDemo([imfilename])`
+## 자주 쓰는 예시
 
-호환되는 HDR 스테레오 디스플레이 구성에서 HDR 이미지를 불러와 보여 줘요. 아무 키나 누르면 데모가 종료돼요.
+```matlab
+SimpleHDRLinuxStereoDemo;                % MATLAB 번들 기본 HDR 데모 이미지 표시
+SimpleHDRLinuxStereoDemo('office.hdr');  % 지정한 RGBE .hdr 이미지 파일 표시
+```
 
-`imfilename`은 불러올 HDR 이미지의 선택 파일명이에요. 생략하면 Matlab에 번들된 표준 HDR 데모 이미지를 불러오고, 기본 데모 이미지가 없으면 중단돼요. 현재는 `.hdr` RGBE 이미지만 지원해요.
+## 인자 한눈에 보기
 
-설명은 SimpleHDRDemo를 보라고 해요. 같은 데모이지만 Linux 전용 PsychImaging 태스크인 PsychImaging('AddTask', 'General', 'UseStaticHDRHack', hdrMeta)로 켜는 특수 Linux 해킹을 통해 Linux와 X11에서 입체로 표시해요. 설명과 배경 정보, 설정 안내는 PsychImaging 도움말의 UseStaticHDRHack 절을 보라고 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `imfilename` | 불러올 HDR 이미지 파일 경로(현재 `.hdr` RGBE 형식만 지원) | MATLAB 번들 기본 HDR 데모 이미지(없으면 중단) |
 
-파일 위치는 `Psychtoolbox/PsychDemos/SimpleHDRLinuxStereoDemo.m`이에요.
+## 주의할 점
 
-[역주] 원문의 "same demos" 복수형 표기는 원문 표기로 보여요. `hdrMeta` 인자의 의미는 원문에 설명이 없어 미확인이에요.
+- 기본 동작과 설명은 `SimpleHDRDemo`와 같지만, Linux 전용 `PsychImaging('AddTask', 'General', 'UseStaticHDRHack', hdrMeta)` 태스크로 Linux·X11 환경의 스테레오 HDR 출력을 활성화합니다.
+- 배경 정보와 상세 설정 방법은 `help PsychImaging`의 `UseStaticHDRHack` 절과 `SimpleHDRDemo` 문서를 참고합니다.
+- 파일 위치는 `Psychtoolbox/PsychDemos/SimpleHDRLinuxStereoDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SimpleHDRLinuxStereoDemo](https://psychtoolbox.org/docs/SimpleHDRLinuxStereoDemo) · 확인: 2026-12-26 · 관련: [SimpleHDRDemo](SimpleHDRDemo.md), [PsychImaging](../PsychImaging.md), [PsychHDR](../PsychGLImageProcessing/PsychHDR.md), [HDRViewer](HDRViewer.md)</sub>
