@@ -1,17 +1,33 @@
-# MakeTextureTimingTest — 텍스처 생성·업로드·그리기 시간 테스트
+# MakeTextureTimingTest — Texture 생성·업로드·그리기 소요 시간 테스트
 
-- 원문: https://psychtoolbox.org/docs/MakeTextureTimingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+지정한 크기·채널 수·정밀도의 Texture를 생성(`MakeTexture`), GPU 업로드(`PreloadTextures`), 그리기(`DrawTexture`)하는 데 걸리는 평균 소요 시간을 측정하는 벤치마크 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-MakeTextureTimingTest([screenid=max][,width=1024][,height=1024][,channels=4][,nSamples=100][,preload=1][,specialFlags=0][,precision=0]);
+MakeTextureTimingTest;                                            % 기본 1024x1024 RGBA Texture 생성·업로드 측정
+screenNumber = max(Screen('Screens'));
+MakeTextureTimingTest(screenNumber, 1024, 1024, 3, 100, 2, 4, 0); % 평면 저장(specialFlags=4)으로 그리기까지 측정
 ```
 
-특정 `width` x `height` 크기와 `channels` 색 채널(1=휘도, 2=휘도+알파, 3=RGB, 4=RGBA)을 가진 텍스처의 생성 시간을 테스트해요. `preload==1`이면 텍스처 업로드 속도도, `preload==2`이면 그리기 속도도 측정해요. `specialFlags`는 텍스처 생성에 쓰며, 특히 값 4는 평면 텍스처 저장을 사용해 상황에 따라 더 빠를 수 있어요. `precision`은 0(8비트 정수), -1(8비트 정수지만 uint8이 아닌 double() 입력에서 생성), 1(16bpc 부동소수점 또는 폴백으로 16비트 부호 있는 정수), 2(32bpc 부동소수점)예요. `nSamples`개 샘플로 평균 시간을 계산해요.
+## 인자 한눈에 보기
 
-모든 파라미터는 선택 사항이에요. 기본값은 너비 x 높이 1024 x 1024, 채널 4(RGBA), screenid는 최대 id, 샘플 100개, 미리 올리되 그리지 않음, 표준 저장, 8비트 uint 입력에서 8비트 정수 정밀도예요. 평균 지속 시간을 보여 줘요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screenid` | 테스트를 실행할 화면 번호 | 가장 큰 번호의 화면 |
+| `width` | Texture 가로 크기(픽셀) | `1024` |
+| `height` | Texture 세로 크기(픽셀) | `1024` |
+| `channels` | 색 채널 수 (`1`: 휘도, `2`: 휘도+Alpha, `3`: RGB, `4`: RGBA) | `4` |
+| `nSamples` | 평균 소요 시간 계산에 사용할 반복 샘플 수 | `100` |
+| `preload` | 측정 범위 (`0`: 생성만, `1`: GPU 업로드까지, `2`: 업로드 및 그리기까지) | `1` |
+| `specialFlags` | `MakeTexture` 특수 플래그 (`4`: 평면 Texture 저장, 조건에 따라 속도 향상) | `0` |
+| `precision` | 정밀도 (`0`: `uint8` 기반 8비트 정수, `-1`: `double` 기반 8비트 정수, `1`: 16 bpc 부동소수점/부호 있는 정수, `2`: 32 bpc 부동소수점) | `0` |
 
-각 실행마다 `Screen('MakeTexture')`로 새 텍스처를 만들고, 그래픽 카드에 미리 올려 그 측면도 측정한 뒤 텍스처를 다시 삭제해요. 이 테스트는 텍스처 관리 시간의 최악 또는 상한 숫자를 줘요. 비슷한 크기 텍스처 처리는 내부 최적화 때문에 더 빠른 경우가 많아요.
+## 주의할 점
 
-원본 파일은 `Psychtoolbox/PsychTests/MakeTextureTimingTest.m`이에요.
+- 매 반복마다 `Screen('MakeTexture')`로 새 Texture를 만들고 GPU에 업로드한 뒤 삭제하므로, 비슷한 크기 Texture를 재사용하는 실제 실험보다 보수적인 최악(상한) 소요 시간을 보여 줍니다.
+- `specialFlags = 4`(평면 Texture 저장)나 `uint8` 입력(`precision = 0`)과 `double` 입력(`precision = -1`)의 처리 속도 차이를 비교할 때 유용합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/MakeTextureTimingTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/MakeTextureTimingTest](https://psychtoolbox.org/docs/MakeTextureTimingTest) · 확인: 2026-12-25 · 관련: [MakeTexture](../Screen/MakeTexture.md), [PreloadTextures](../Screen/PreloadTextures.md), [DrawTexture](../Screen/DrawTexture.md), [DrawingIntoTexturesTest](DrawingIntoTexturesTest.md), [TextureChannelsTest](TextureChannelsTest.md)</sub>

@@ -1,31 +1,26 @@
-# GetSecsTest — 시스템 타이밍 하드웨어 신뢰성 테스트
+# GetSecsTest — Windows 시스템 타이밍 하드웨어 신뢰성 테스트
 
-- 원문: https://psychtoolbox.org/docs/GetSecsTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+Microsoft Windows 환경에서 시스템 시계와 타이밍 하드웨어가 `GetSecs`, `WaitSecs`, `Screen('Flip')`, `PsychPortAudio` 자극 타이밍에 적합하게 동작하는지 검증하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-GetSecsTest([n=100000])
+GetSecsTest;               % 기본 100,000개 샘플로 타이밍 하드웨어 신뢰성 점검
+sampleCount = 200000;
+GetSecsTest(sampleCount);  % 샘플 수를 늘려 더 정밀하게 테스트 실행
 ```
 
-이 테스트는 Microsoft Windows 전용이에요. 시스템 타이밍 하드웨어의 신뢰성을 테스트해요. 시스템 시계가 올바르게 동작하는지, 즉 `GetSecs()`, `WaitSecs()`, `Screen('Flip')`과 자극 시작 시점 타이밍·시계 조회용 PsychPortAudio 함수가 올바르게 동작할지 알아내려 해요.
+## 인자 한눈에 보기
 
-선택 파라미터 `n`은 각 테스트 실행에 쓸 샘플 수를 지정해요. 수가 클수록 실행 시간은 길지만 결과 정확도는 높아요. 기본값은 100000개 샘플이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `n` | 각 테스트 블록에 사용할 시간 샘플 수 (클수록 정확하지만 실행 시간이 길어짐) | `100000` |
 
-테스트는 여러 데이터 그림을 보여주지만 Matlab 명령 창에 출력되는 결과에 집중하라고 해요. 그 결과가 괜찮게 들리면 그림은 아마 무시해도 돼요.
+## 주의할 점
 
-테스트는 타이밍 하드웨어를 구동해요. `GetSecs`에 시간을 반복해서 묻는 루프에서 시간 샘플을 `n`개 가져와요. `GetSecs`는 대안 하드웨어 시계의 시간 판독값도 제공하는 특수 디버그 모드로 쓰여요. 샘플링 후 스크립트는 보통 쓰는 고정밀 타이머의 타임스탬프와 저정밀 기준 타이머에서 가져온 샘플을 비교해요. 잘 동작하는 시스템의 이상적인 세계에서는 두 타이머가 대략 같은 시간 판독값을 제공해야 해요. 두 시계 사이의 고정 오프셋은 정상이에요. 둘 다 시스템 부팅이나 리셋부터 시간을 세지만 시스템 시작 시 약간의 오프셋을 두고 시작하기 때문이에요. 천천히 표류하는 오프셋은 낮은 품질 하드웨어에서 드물지 않으며, 표류가 작으면 괜찮다고 봐요. 중요한 건 두 시계 모두에서 시간이 단조롭게 증가하고, 두 시계의 경과 시간 비율이 거의 같아야 한다는 거예요. 고정밀 타이머가 보고한 경과 시간을 저정밀 타이머가 보고한 경과 시간으로 나누면 1.0에 매우 가까운 비율이 나와야 해요. 테스트는 규칙적인 저정밀 타이머 틱, Matlab 실행을 여러 초 `pause()`하는 것이 시계에 걱정스러운 방식으로 영향을 주는지(예: 시간 느려짐), 멀티코어 컴퓨터의 여러 CPU 코어 사이를 빠르게 전환하는 것이 시간 불일치(예: 시간 거꾸로 감)를 일으키는지도 확인해요.
+- Microsoft Windows 전용 테스트입니다(최신 Linux 배포판과 macOS에는 알려진 해당 시계 문제가 없음). 고정밀 타이머와 저정밀 기준 타이머의 단조 증가 여부, 경과 시간 비율(1.0 근접), `pause()` 대기 및 멀티코어 CPU 코어 전환 시 시계 역행·불일치 여부를 점검합니다.
+- PTB의 하드웨어 오류 우회 패치를 켠 일반 모드와 끈 모드를 차례로 실행하며, 여러 그래프가 열리더라도 MATLAB 명령 창 출력 결과를 우선 확인합니다. 실행 중 명령 창에 타이머 관련 `CRITICAL-WARNING` 메시지가 나타나면 반드시 원인을 점검해야 합니다.
+- 전원 관리·백그라운드 프로그램·네트워크 트래픽 등에 따라 거짓 음성(false negative)이 발생할 수 있으므로, 문제 해결 팁은 [Psychtoolbox Wiki FAQ](https://psychtoolbox.org/wikka.php?wakka=FaqGetSecsTestFails)를 참고합니다. 파일 위치는 `Psychtoolbox/PsychTests/GetSecsTest.m`입니다.
 
-테스트는 먼저 PTB 타이밍이 깨진 하드웨어용 수정 몇 가지를 적용하는 "normal mode"에서 시행 블록을 실행해요. 그다음 그 수정을 끄고 다시 테스트해, 그런 특수 우회 방법이 없던 이전 PTB 버전이 해당 시스템에서 어떻게 동작했는지 평가해요.
-
-이 테스트는 100% 확실하지 않으며 이론적으로 'false negatives'가 있을 수 있다고 해요. 시계 문제 상당수는 시스템 전원 관리 동작과 관련 있고, 전원 관리는 Matlab과 병렬로 실행되는 다른 애플리케이션, 네트워크 트래픽, 시스템에 연결된 하드웨어 등 온갖 요인의 영향을 받기 때문이에요. 시계 문제에 대해 배우면서 테스트를 개선하려 한다고 해요.
-
-2007년 11월 26일 'beta' 이후 PTB 릴리스부터 PTB는 타이머 문제를 더 찾기 위한 런타임 확인 몇 가지도 수행해요. 이 확인은 스크립트가 실행되는 동안 항상 수행되므로, 스크립트 실행 중 Matlab 프롬프트에 타이머 문제에 대한 "CRITICAL-WARNING" 메시지가 보이면 진지하게 받아들이라고 해요.
-
-시계 문제가 있을 수 있는 시스템 구성, 배경 정보, 문제 해결 팁에 대한 더 많은(최신) 정보는 Psychtoolbox Wiki FAQ 절, 특히 https://psychtoolbox.org/wikka.php?wakka=FaqGetSecsTestFails 를 방문하라고 해요.
-
-참고로 현재 최근 Linux 배포판을 실행하는 PC 하드웨어나 MacOS/X를 실행하는 Apple Macintosh 컴퓨터에는 타이머와 시계에 알려진 문제가 없다고 해요. 그래서 이 테스트의 첫 버전은 MS-Windows만을 대상으로 해요.
-
-원본 파일은 `Psychtoolbox/PsychTests/GetSecsTest.m`이에요.
-
-[역주] 원문은 "your systems timing hardware", "your systems clock", "100% water-proof", "take them serious", "Btw."로 적어요. system's, watertight에 가까운 표현, seriously, By the way의 표기예요.
+---
+<sub>출처: [psychtoolbox.org/docs/GetSecsTest](https://psychtoolbox.org/docs/GetSecsTest) · 확인: 2026-12-25 · 관련: [GetSecs](../PsychBasic/GetSecs.md), [WaitSecs](../PsychBasic/WaitSecs.md), [Flip](../Screen/Flip.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md), [VBLSyncTest](VBLSyncTest.md)</sub>

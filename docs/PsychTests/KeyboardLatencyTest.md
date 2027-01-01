@@ -1,33 +1,30 @@
-# KeyboardLatencyTest — 입력 장치 지연 측정
+# KeyboardLatencyTest — 음향 트리거 기반 입력 장치 지연 측정 테스트
 
-- 원문: https://psychtoolbox.org/docs/KeyboardLatencyTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+`PsychPortAudio`로 마이크의 키 타격음을 고정밀 캡처해 기준 시각으로 삼고, 키보드·마우스·반응 버튼 박스·터치 장치의 입력 지연과 변동성을 측정하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-KeyboardLatencyTest([triggerlevel=0.01][,modality=0][,submode][,portString][,audioDevice])
+KeyboardLatencyTest;             % 기본 마이크·키보드(modality=0) 입력 지연 측정
+KeyboardLatencyTest(0.02, 1);    % 트리거 임계값 0.02로 마우스(modality=1) 지연 측정
+KeyboardLatencyTest(0.01, 3, 0); % USTC RTBox(modality=3) ClockRatio 보정 포함 측정
 ```
 
-PsychPortAudio()로 높은 타이밍 정밀도의 소리 캡처를 이용해 여러 반응 입력 장치의 지연, 타이밍 정확도, 변동성을 재요. 대상은 키보드, 키패드, 마우스, 조이스틱 같은 다른 HID 장치, 여러 반응 버튼 박스, 일부 특이한 반응 장치예요.
+## 인자 한눈에 보기
 
-스크립트가 지시할 때마다 테스트 중인 입력 장치의 키를, 연결된 마이크가 버튼이나 키를 치는 소리를 녹음할 수 있을 만큼 세고 크게 쳐요. 이 소리는 코드가 "실제" 버튼 누름 시각으로 타임스탬프를 찍어요. 표준 입력 장치 조회로 얻은 타임스탬프를 이 기준과 비교하고, 차이를 장치 지연으로 계산해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `triggerlevel` | 키 타격음 녹음 트리거로 인식할 마이크 진폭 임계값 | `0.01` |
+| `modality` | 측정 장치 종류 (`0`: 키보드, `1`: 마우스, `2`: `KbTriggerWait` HID, `3`/`4`: USTC RTBox, `5`: Cedrus RB-x30, `6`: PST, `7`: CMU, `8`: Bitwhacker, `9`: fORP, `10`: 터치 장치) | `0` |
+| `submode` | 모드별 세부 설정 (`2`: `KbName` 키코드/버튼 번호, `3`/`4`: `0`=ClockRatio 보정/`1`=보정 생략/`2`=사후 타임스탬프 생략, `6~9`: `1`=FTDI 최적화) | 모드별 기본값 (`modality=2` 키보드는 SPACE) |
+| `portString` | 장치 인덱스(macOS/Linux 키보드, Linux 마우스, `modality=2` HID, `modality=10` 터치 장치) 또는 시리얼 포트 경로 | 자동 감지 / 기본 장치 |
+| `audioDevice` | 소리 캡처에 사용할 사운드 카드 장치 인덱스 | 녹음 가능 장치 자동 선택 |
 
-소리는 기본 녹음 장치에서 캡처하며, 진폭이 `triggerlevel`을 넘을 때까지 기다려요.
+## 주의할 점
 
-`modality` 플래그는 키보드(0, 기본값)와 마우스(1) 중 하나를 골라요. `portString`으로는 일부 시스템(OS/X와 Linux)에서 테스트할 키보드를 고를 수 있고, Linux에서는 테스트할 마우스도 고를 수 있지만 다른 시스템에서는 안 돼요.
+- `modality = 2`에서 키보드가 아닌 HID 장치를 테스트할 때는 `submode`에 실제 존재하는 키·버튼 번호를 반드시 지정해야 합니다. 존재하지 않는 번호를 지정하면 중단할 방법이 없어 MATLAB/Octave가 무한 대기 상태에 빠집니다.
+- `modality = 4`는 이전 `modality = 3` 호출로 열린 RTBox 연결을 재사용해 재보정 없이 반복 측정합니다. `modality = 10`(터치)은 일부 OS에서 표시된 온스크린 창 안쪽을 터치해야 입력이 등록됩니다.
+- 음향 트리거 특성상 마이크 품질과 오디오 하드웨어에 따른 측정 불확실성이 존재하지만, 키보드·마우스에 내재한 지연 수준을 실측 파악하는 데 유용합니다. 파일 위치는 `Psychtoolbox/PsychTests/KeyboardLatencyTest.m`입니다.
 
-`modality`가 2이면 KbTriggerWait() 함수로 키보드, 키패드, 마우스, 다른 HID 장치를 조회해요. `submode`는 키보드에서 테스트할 키의 KbName() keyCode를 지정하고, 기본값은 SPACE 키예요. 다른 장치에서는 키나 버튼 번호를 `submode`에 반드시 지정해야 해요. 존재하지 않는 키나 버튼 번호를 지정하면 함수를 중단할 방법도, 존재하지 않는 키나 버튼을 누를 방법도 없어 Matlab이나 Octave가 무한히 멈춰요. 선택 인자 `portString`은 테스트할 장치의 deviceIndex를 지정하고, 생략하면 기본 키보드를 테스트해요.
-
-`modality`가 3이면 연결된 경우 USTC RTBox 반응 시간 버튼 박스용 PsychRTBox() 드라이버를 테스트해요. 4로 설정해도 그 박스를 테스트하지만 연결을 열지는 않아요. 즉 `modality` 3으로 이전에 이 함수를 호출해 박스가 이미 열려 있다고 가정해요. 이렇게 하면 박스를 다시 보정하지 않고 테스트를 여러 번 반복할 수 있어요. 선택 인자 `submode` 플래그는 박스 테스트 방식을 골라요. 0이면 정확한 실시간 타임스탬프를 제공하고 드리프트 보정을 테스트하기 위해 'ClockRatio' 보정을 수행해요. 1이면 이를 건너뛰어 실시간 타임스탬프에 클록 드리프트가 나타나고 사후 타임스탬프만 어느 정도 정확해요. 2이면 사후 타임스탬프 수집을 건너뛰어요.
-
-`modality`가 5이면 Cedrus의 RB-x30 반응 패드를, 6이면 PST 시리얼 반응 버튼 박스를, 7이면 CMU 시리얼 반응 버튼 박스를, 8이면 Bitwhacker 에뮬레이션 반응 버튼 박스를, 9이면 프로그램 모드 0의 fORP 시리얼 반응 버튼 박스를 실행해요. 6부터 9까지는 `submode`를 1로 설정하면 FTDI 시리얼-USB 변환기에 맞게 최적화해요.
-
-`modality`가 10이면 터치스크린이나 터치패드 같은 터치 입력 장치의 타이밍을 재요. `portString`으로는 GetTouchDeviceIndices()로 열거된 특정 터치 입력 장치를 고를 수 있고, 기본값으로는 처음 감지된 터치스크린이나 터치패드를 써요. 일부 운영체제에서는 표시된 온스크린 창 안에서 터치스크린이나 터치패드를 쳐야 해요. 그 시스템에서는 온스크린 창 밖의 터치를 등록하지 않기 때문이에요.
-
-선택 인자 `portString`은 시리얼 포트로 연결된 반응 장치에 연결할 시리얼 포트를 정하는 데도 쓸 수 있어요. 기본값으로는 적절한 시리얼 포트를 자동 감지하지만, 잘못된 감지를 이 방식으로 덮어쓸 수 있어요.
-
-선택 인자 `audioDevice`로는 소리 캡처에 쓸 사운드 카드의 장치 인덱스를 지정할 수 있어요. 사운드 카드가 여러 개 설치된 경우에 써요. 기본값으로는 소리 캡처가 가능한 사운드 장치를 자동 선택해요.
-
-이 측정 방식은 정확한 타이밍에 상당한 불확실성이 있지만, 좋은 마이크와 적절한 조정, 좋은 사운드 하드웨어가 있으면 너무 빗나가지는 않는다고 해요. 최소한 키보드와 마우스에 내재한 지연을 대략 느낄 수 있어요.
-
-[역주] 원문에는 Specifiying 오타와, USTC RTBox를 붙여 쓴 USTCRTBOX 표기가 있어요.
+---
+<sub>출처: [psychtoolbox.org/docs/KeyboardLatencyTest](https://psychtoolbox.org/docs/KeyboardLatencyTest) · 확인: 2026-12-25 · 관련: [PsychPortAudio](../PsychSound/PsychPortAudio.md), [KbTriggerWait](../PsychBasic/KbTriggerWait.md), [KbName](../PsychBasic/KbName.md), [PsychRTBox](../PsychHardware/PsychRTBox.md), [GetTouchDeviceIndices](../PsychHardware/GetTouchDeviceIndices.md), [HIDIntervalTest](HIDIntervalTest.md)</sub>

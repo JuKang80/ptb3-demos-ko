@@ -1,27 +1,28 @@
-# HighColorPrecisionDrawingTest — GPU 그리기 수치 정밀도 테스트
+# HighColorPrecisionDrawingTest — GPU 2D 그리기 수치 정밀도 테스트
 
-- 원문: https://psychtoolbox.org/docs/HighColorPrecisionDrawingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+2D 도형·Texture·Alpha 블렌딩 결과를 프레임버퍼에서 다시 읽어 배정밀도 기대값과 비교함으로써 GPU의 최대 색 오차와 유효 비트 깊이를 평가하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-HighColorPrecisionDrawingTest([testconfig][, maxdepth][, testblocks][, plotit=0])
+HighColorPrecisionDrawingTest;                      % 기본 설정으로 전체 정밀도 테스트 실행
+HighColorPrecisionDrawingTest([], 16, [1 2 3], 1);  % 최대 16비트, 1~3번 블록만 실행하고 오차 그래프 표시
 ```
 
-그래픽 카드(GPU)의 수치 그리기 정밀도를 테스트해요. 잘 정의된 색으로 2D 그리기 기본 도형을 그린 뒤 프레임버퍼 내용을 읽어 와, 배정밀도로 계산한 기대 결과와 비교해요. MATLAB 코드는 실제 GPU보다 높은 정밀도로 동작하는 이상적인 GPU를 흉내 내요. 테스트한 각 픽셀 위치에서 기대값과 실제값의 차이를 구해 최대 오차를 저장하고, 그 값에서 오차가 무시할 수준이 되는 출력 장치의 최대 비트 깊이도 도출해요.
+## 인자 한눈에 보기
 
-실제 결과는 테스트 정밀도 범위, 프레임버퍼 정밀도, 알파 블렌딩 모드, 텍스처 필터링 모드, PTB 동작 모드, 운영체제 같은 조건에 따라 달라져요. 그래서 인자로 정확한 테스트 조건을 지정할 수 있고, 결과는 그 구성에서만 유효해요. 하드웨어와 OS 조합이 특정 시각 자극에 맞는지 평가하려면 자극 제시 스크립트와 가깝게 맞춘 구성을 골라야 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `testconfig` | `[색클램핑, 프레임버퍼, 텍스처정밀도, 샘플러, 필터]` 벡터 (색클램핑 `-1/0/1`, 프레임버퍼 `0~4`, 텍스처 `0~2`, 샘플러 `0~2`, 필터 `0/1`) | PTB 최고 정밀도 자동 선택(`색클램핑=0` 기준) |
+| `maxdepth` | 검증할 최대 비트 깊이 (구현상 상한 약 18비트) | `16` |
+| `testblocks` | 실행할 테스트 블록 번호 벡터 (`1`: clearcolor, `2`: 2D 도형, `3`: 배치·DrawTexture·감마, `4`: globalAlpha/modulateColor, `5`: Alpha 블렌딩, `6`: 텍스트) | 전체 블록 실행 |
+| `plotit` | `1`이면 의미 있는 테스트마다 오차 그래프 출력 | `0` (그래프 출력 안 함) |
 
-테스트 자체는 현재 베타 단계예요. 테스트하지 않은 하드웨어·OS 조합에서는 실제보다 낮은 정밀도 숫자가 나올 수 있으니, 결과를 맹신하지 말고 상식적으로 판단하라고 원문이 경고해요.
+## 주의할 점
 
-선택 파라미터는 이래요. `testconfig`는 프레임버퍼와 PTB 구성을 정하는 벡터예요. 색 클램핑은 -1(셰이더로 클램핑 없는 고해상도), 0(클램핑 없는 고해상도), 1(클램핑)이고 기본값은 0으로, PTB가 가장 높은 정밀도의 동작 모드를 자동 선택해요. 프레임버퍼는 0부터 4까지로 8bpc 고정, 16bpc 부동소수점, 32bpc 부동소수점, 알파 블렌딩이 켜져 있으면 가능할 때 32bpc 부동소수점 아니면 16bpc, 16bpc 고정소수점(ATI 하드웨어 전용)이에요. 텍스처 정밀도는 0(8bpc 고정), 1(16bpc 부동소수점), 2(32bpc 부동소수점)이고, 샘플러는 0(하드웨어), 1(PTB 자동), 2(PTB 셰이더), 필터는 0(최근접 이웃), 1(이중선형 필터링)이에요.
+- 결과는 프레임버퍼 정밀도, Alpha 블렌딩, Texture 필터링, OS·드라이버 조합에 크게 달라지므로 실제 자극 스크립트와 유사한 `testconfig`로 평가해야 합니다. 테스트 자체가 베타 단계여서 미검증 하드웨어·OS 조합에서는 실제보다 낮은 정밀도가 보고될 수 있습니다(5번 Alpha 블렌딩은 개발 중, 6번 텍스트 색 정밀도는 8비트 256단계 고정).
+- 전체 블록을 모두 실행하면 수십 분에서 1시간 이상 소요될 수 있으므로 필요한 `testblocks`만 골라 실행하는 편이 실용적이며, 실행 중 왼쪽 마우스 버튼을 길게 누르면 현재 테스트를 중단할 수 있습니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/HighColorPrecisionDrawingTest.m`입니다.
 
-`maxdepth`는 하드웨어를 테스트할 최대 정밀도로 기본값은 16비트이고 현재 구현상 약 18비트로 제한돼요. GPU가 그보다 높은 정밀도를 제공해도 테스트는 `maxdepth`까지만 확인해요. `testblocks`는 수행할 테스트 벡터로, 기본값은 전부 수행하며 각 테스트는 왼쪽 마우스 버튼을 한동안 누르고 있으면 중단할 수 있어요. 전부 수행하면 수십 분에서 한 시간 넘게 걸릴 수 있어 일부만 지정할 수 있어요.
-
-현재 구현된 테스트 케이스는 이래요. 1은 선택한 `clearcolor`로 프레임버퍼를 지우는 정밀도, 2는 `FillRect`·`FrameRect`·`FillOval`·`FrameOval`·`DrawLine` 같은 Screen 2D 그리기 명령의 정밀도, 3은 `DrawDots`·`DrawLines` 같은 배치 그리기 명령과 `DrawTexture`, 이미징 파이프라인의 내장 감마 보정 정밀도, 4는 `globalAlpha`나 `modulateColor`로 텍스처 픽셀 값을 조절할 때의 정밀도, 5는 알파 블렌딩 정밀도(미완성·개발 중), 6은 텍스트 그리기 색 정밀도(현재 8비트 256단계 고정)예요.
-
-`plotit`을 1로 두면 의미 있는 테스트 뒤에 오차 그래프를 출력하고, 기본값에서는 그래프를 그리지 않아요.
-
-원본 파일은 `Psychtoolbox/PsychTests/HighColorPrecisionDrawingTest.m`이에요.
-
-[역주] 원문은 "exptected", "behaviour", "doesnt’", "Plese"로 적어요. expected, behavior, doesn't, Please의 표기 차이예요.
+---
+<sub>출처: [psychtoolbox.org/docs/HighColorPrecisionDrawingTest](https://psychtoolbox.org/docs/HighColorPrecisionDrawingTest) · 확인: 2026-12-25 · 관련: [FloatTexturePrecisionTest](FloatTexturePrecisionTest.md), [DrawingIntoTexturesTest](DrawingIntoTexturesTest.md), [FillRect](../Screen/FillRect.md), [DrawTexture](../Screen/DrawTexture.md), [BlendFunction](../Screen/BlendFunction.md)</sub>
