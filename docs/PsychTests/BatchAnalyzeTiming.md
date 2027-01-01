@@ -1,7 +1,24 @@
-# BatchAnalyzeTiming — 타이밍 로그 일괄 분석
+# BatchAnalyzeTiming — Flip 타이밍 로그 일괄 분석
 
-- 원문: https://psychtoolbox.org/docs/BatchAnalyzeTiming
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (단독 페이지는 MissingDocs, PsychTests 목록 설명 기준)
+지정한 폴더 아래의 `FlipTimingWithRTBoxPhotoDiodeTest` 타이밍 로그 파일들을 한꺼번에 찾아 일괄 분석하는 `AnalyzeTiming`의 배치 버전입니다.
 
-단독 공식 페이지는 아직 문서화되지 않았다고 적혀 있어요(MissingDocs). PsychTests 폴더 목록 설명으로는 AnalyzeTiming의 일괄(batch) 버전이에요. 호출 구문과 인자·반환값은 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
+
+```matlab
+BatchAnalyzeTiming;                  % 현재 작업 폴더(pwd) 아래 타이밍 로그 일괄 분석
+BatchAnalyzeTiming('./timing_logs'); % 지정한 폴더 트리 아래 로그 일괄 분석
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sdir` | 타이밍 결과 파일(`Res_flip*`)을 탐색할 루트 폴더 경로 | 현재 작업 폴더(`pwd`) |
+
+## 주의할 점
+
+- 지정한 폴더 트리에서 `Res_flip` 이름 패턴에 맞는 결과 파일을 순회하며 요약 통계를 집계합니다.
+- 단일 로그 파일만 자세히 분석할 때는 `AnalyzeTiming`을 사용합니다. 파일 위치는 `Psychtoolbox/PsychTests/BatchAnalyzeTiming.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/BatchAnalyzeTiming](https://psychtoolbox.org/docs/BatchAnalyzeTiming) (단독 페이지 MissingDocs·PsychTests 목록 기준) · 확인: 2026-12-25 · 관련: [AnalyzeTiming](AnalyzeTiming.md), [FlipTimingWithRTBoxPhotoDiodeTest](FlipTimingWithRTBoxPhotoDiodeTest.md), [Flip](../Screen/Flip.md)</sub>

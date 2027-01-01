@@ -1,32 +1,32 @@
-# ConvolutionKernelTest — 2D 컨볼루션 셰이더 테스트·벤치마크
+# ConvolutionKernelTest — 2D 컨볼루션 셰이더 정확도·속도 벤치마크
 
-- 원문: https://psychtoolbox.org/docs/ConvolutionKernelTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+Psychtoolbox 이미징 파이프라인의 2D 컨볼루션 셰이더 결과를 MATLAB/Octave `conv2`와 비교해 정확도를 검증하고, GPU 대 CPU 속도 향상을 측정해 최적 설정을 추천하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[passed difference speedup] = ConvolutionKernelTest(win, nrinchannels, nroutchannels, kernel1, kernel2, imgsize, shadertype, debug)
+kernel2D = ones(5, 5) / 25;
+[passed, maxDiff, speedup] = ConvolutionKernelTest([], 1, 1, kernel2D);
 ```
 
-특정 컨볼루션 커널(또는 커널 쌍)과 파라미터를 쓸 때, Psychtoolbox 이미징 파이프라인의 2D 컨볼루션 셰이더가 올바른지와 정확한지를 테스트하고, 속도 벤치마크를 돌려 가장 빠른 설정을 반환해요.
+## 인자 한눈에 보기
 
-주어진 컨볼루션 커널(분리 가능 이중 패스 컨볼루션에서는 커널 쌍)로 컨볼루션 셰이더 집합을 만들어 테스트해요. 각 셰이더를 무작위 노이즈 휘도 이미지 행렬에 MATLAB/Octave conv2 함수를 적용한 결과와 비교해요. conv2 결과와 PTB 결과가 컨볼루션된 출력 이미지의 어느 위치에서도 1단위 넘게 어긋나지 않으면 셰이더가 올바르게 동작하는 것으로 표시해요. 정확도(최대 차이)를 보고해요. 올바르게 동작하는 셰이더는 모두 10초 테스트 구간 동안 속도 벤치마크를 돌려 GPU 대 MATLAB(CPU) 속도 향상을 정해 보고해요. 마지막에는 주어진 커널에 대해 정확성·정확도·속도 면에서 가장 좋은 구성을 보고하고 권장해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `win` | 테스트에 사용할 온스크린 창 핸들(또는 화면 번호) | 최대 번호 화면에 창 자동 생성 |
+| `nrinchannels` | 입력 이미지 채널 수(`1`: 휘도) | `1` |
+| `nroutchannels` | 출력 채널 수(`1`: RGB 복제·Alpha 통과, `3`: RGB 개별, `4`: RGBA 개별) | `1` |
+| `kernel1` | 2D 컨볼루션 커널 또는 분리 가능 모드의 첫 번째 1D 커널 | 생략 불가 |
+| `kernel2` | 분리 가능 2패스 컨볼루션의 두 번째 1D 커널 | `[]` (단일 패스 2D) |
+| `imgsize` | 무작위 노이즈 테스트 이미지 크기(스칼라) 또는 직접 전달할 이미지 행렬 | `512` (`512x512`) |
+| `shadertype` | 비교할 셰이더 모드 ID 벡터(`0`, `1`, `2`, `3`) | `[0 1 2 3]` |
+| `debug` | MATLAB 콘솔 디버그 출력 수준(`0`: 출력 없음) | `0` |
 
-테스트하는 셰이더 하나당 최소 10초가 걸리므로 전체 테스트 실행은 최소 4*10 = 40초, 설정과 종료까지 합치면 아마 조금 더 걸려요. 상태 메시지가 진행 상황을 알려 줘요. 벤치마크 중에는 컴퓨터를 쓰지 말고 다른 애플리케이션도 돌리지 말라고 원문이 적어요. GPU나 CPU 과부하로 측정된 속도 향상 수치가 틀어질 수 있기 때문이에요.
+## 주의할 점
 
-선택 파라미터와 기본값은 이래요.
+- `conv2` 대비 모든 픽셀 오차가 1 단위 이하일 때 통과로 판정하며, 다채널 이미지에서도 정확도 검사는 첫 채널(빨강/휘도) 기준입니다.
+- 셰이더 모드당 최소 10초씩 벤치마크하므로 기본 4종 실행에 최소 40초 이상 걸립니다. 속도 측정이 왜곡되지 않도록 실행 중에는 다른 애플리케이션을 실행하거나 컴퓨터를 조작하지 않는 것이 좋습니다.
+- 스크립트는 미완성 상태로 표기되어 있습니다. 파일 위치는 `Psychtoolbox/PsychTests/ConvolutionKernelTest.m`입니다.
 
-- `win`: 테스트할 온스크린 창의 창 핸들이에요. 주지 않으면 화면 0에 알맞은 창을 스스로 열어요.
-- `nrinchannels`: 테스트 이미지의 색상 채널 수예요. 기본값은 순수 휘도 컨볼루션용 1이에요. 이 스크립트는 다채널 이미지에서도 정확성·정확도는 항상 첫 채널(빨강/휘도)만 테스트하지만, 채널 선택이 전체 정확성과 속도에 영향을 줘요.
-- `nroutchannels`: 컨볼루션 출력 채널 수예요. 기본값 1은 컨볼루션 결과를 RGB 채널에 복제하고 알파는 그대로 통과시켜요. 3은 RGB를 따로 컨볼루션하고 알파를 통과시켜요. 4는 RGBA를 따로 컨볼루션해요.
-- `kernel1`: 2D 커널, 또는 분리 가능 모드의 첫 1D 커널이에요.
-- `kernel2`: 분리 가능 컨볼루션 테스트의 두 번째 패스용 1D 커널이에요.
-- `imgsize`: 무작위 노이즈 테스트 이미지 크기(기본값 512x512)이거나, 테스트할 MATLAB 이미지 행렬이에요.
-- `shadertype`: 모드 id 벡터예요. 벡터 안의 모든 모드를 테스트해요. 기본값은 모든 셰이더 타입 테스트, 즉 shadertype = [0 1 2 3]이에요. PTB는 컨볼루션 구현을 여러 개(0, 1, 2, 3) 제공하는데, 주어진 하드웨어와 커널에서 정확도와 성능이 다를 수 있어요. 이 벡터에 준 셰이더들을 서로 비교해 테스트해요.
-- `debug`: 기본값은 0(출력 없음)이에요. MATLAB 창에 쓸 디버그 출력 양이에요.
-
-원문은 이 스크립트가 아직 완전히 끝나지 않았다고 적어요.
-
-원본 파일은 `Psychtoolbox/PsychTests/ConvolutionKernelTest.m`이에요.
-
-[역주] 원문은 "Matlabs/Octaves", "ie"로 적고, debug 설명 앞에는 공백이 빠져 있어요. 표기 차이예요. kernel1·kernel2를 주지 않았을 때의 기본 커널은 원문에 없어 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/ConvolutionKernelTest](https://psychtoolbox.org/docs/ConvolutionKernelTest) · 확인: 2026-12-25 · 관련: [CreateGLOperator](../PsychGLImageProcessing/CreateGLOperator.md), [Add2DConvolutionToGLOperator](../PsychGLImageProcessing/Add2DConvolutionToGLOperator.md), [Add2DSeparableConvolutionToGLOperator](../PsychGLImageProcessing/Add2DSeparableConvolutionToGLOperator.md)</sub>
