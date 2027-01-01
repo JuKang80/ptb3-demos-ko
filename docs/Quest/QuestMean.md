@@ -1,5 +1,7 @@
 # QuestMean — 사후 PDF 평균으로 QUEST 역치 추정치 계산
 
+> 📘 원문 번역본: [QuestMean — 원문 충실 번역](../../docs-full-ko/Quest/QuestMean.md)
+
 QUEST 구조체의 사후 확률밀도함수(posterior PDF) 평균을 계산해 현재 역치 추정치를 반환합니다.
 
 ## 자주 쓰는 예시

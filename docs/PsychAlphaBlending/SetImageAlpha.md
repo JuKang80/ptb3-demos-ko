@@ -1,5 +1,7 @@
 # SetImageAlpha — 이미지 행렬의 알파 평면 일괄 설정
 
+> 📘 원문 번역본: [SetImageAlpha — 원문 충실 번역](../../docs-full-ko/PsychAlphaBlending/SetImageAlpha.md)
+
 입력 이미지 행렬의 알파(4번째) 평면을 지정한 `alpha` 값으로 설정한 RGBA 이미지 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

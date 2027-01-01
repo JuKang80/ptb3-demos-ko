@@ -236,7 +236,7 @@
 
 ## 공식 문서 원문 충실 한국어 번역 (`docs-full-ko/`)
 
-기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **262개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
+기존 요약 가이드(`docs/`)와 분리하여, 공식 `psychtoolbox.org/docs/` 페이지의 모든 문단·옵션·매개변수·반환값·주의사항·관련 항목을 **요약·생략 없이 원문 구조 그대로** 옮기는 원문 충실 번역 트랙입니다. (Issue #53 · 현재 **274개** 문서 완료, `docs/` 요약본과 1:1 상호 링크 연결)
 
 | 원문 번역본 (`docs-full-ko/`) | 요약본 (`docs/`) | 대상 함수 |
 |---|---|---|
@@ -502,6 +502,18 @@
 | [`docs-full-ko/PsychAlphaBlending/MaskImageIn.md`](docs-full-ko/PsychAlphaBlending/MaskImageIn.md) | [`docs/PsychAlphaBlending/MaskImageIn.md`](docs/PsychAlphaBlending/MaskImageIn.md) | `MaskImageIn` |
 | [`docs-full-ko/PsychAlphaBlending/MaskImageOut.md`](docs-full-ko/PsychAlphaBlending/MaskImageOut.md) | [`docs/PsychAlphaBlending/MaskImageOut.md`](docs/PsychAlphaBlending/MaskImageOut.md) | `MaskImageOut` |
 | [`docs-full-ko/PsychAlphaBlending/SetDestinationAlpha.md`](docs-full-ko/PsychAlphaBlending/SetDestinationAlpha.md) | [`docs/PsychAlphaBlending/SetDestinationAlpha.md`](docs/PsychAlphaBlending/SetDestinationAlpha.md) | `SetDestinationAlpha` |
+| [`docs-full-ko/PsychAlphaBlending/SetImageAlpha.md`](docs-full-ko/PsychAlphaBlending/SetImageAlpha.md) | [`docs/PsychAlphaBlending/SetImageAlpha.md`](docs/PsychAlphaBlending/SetImageAlpha.md) | `SetImageAlpha` |
+| [`docs-full-ko/PsychAlphaBlending/SetSourceAlpha.md`](docs-full-ko/PsychAlphaBlending/SetSourceAlpha.md) | [`docs/PsychAlphaBlending/SetSourceAlpha.md`](docs/PsychAlphaBlending/SetSourceAlpha.md) | `SetSourceAlpha` |
+| [`docs-full-ko/Quest/QuestBetaAnalysis.md`](docs-full-ko/Quest/QuestBetaAnalysis.md) | [`docs/Quest/QuestBetaAnalysis.md`](docs/Quest/QuestBetaAnalysis.md) | `QuestBetaAnalysis` |
+| [`docs-full-ko/Quest/QuestCreate.md`](docs-full-ko/Quest/QuestCreate.md) | [`docs/Quest/QuestCreate.md`](docs/Quest/QuestCreate.md) | `QuestCreate` |
+| [`docs-full-ko/Quest/QuestDemo.md`](docs-full-ko/Quest/QuestDemo.md) | [`docs/Quest/QuestDemo.md`](docs/Quest/QuestDemo.md) | `QuestDemo` |
+| [`docs-full-ko/Quest/QuestMean.md`](docs-full-ko/Quest/QuestMean.md) | [`docs/Quest/QuestMean.md`](docs/Quest/QuestMean.md) | `QuestMean` |
+| [`docs-full-ko/Quest/QuestMode.md`](docs-full-ko/Quest/QuestMode.md) | [`docs/Quest/QuestMode.md`](docs/Quest/QuestMode.md) | `QuestMode` |
+| [`docs-full-ko/Quest/QuestP.md`](docs-full-ko/Quest/QuestP.md) | [`docs/Quest/QuestP.md`](docs/Quest/QuestP.md) | `QuestP` |
+| [`docs-full-ko/Quest/QuestPdf.md`](docs-full-ko/Quest/QuestPdf.md) | [`docs/Quest/QuestPdf.md`](docs/Quest/QuestPdf.md) | `QuestPdf` |
+| [`docs-full-ko/Quest/QuestQuantile.md`](docs-full-ko/Quest/QuestQuantile.md) | [`docs/Quest/QuestQuantile.md`](docs/Quest/QuestQuantile.md) | `QuestQuantile` |
+| [`docs-full-ko/Quest/QuestRecompute.md`](docs-full-ko/Quest/QuestRecompute.md) | [`docs/Quest/QuestRecompute.md`](docs/Quest/QuestRecompute.md) | `QuestRecompute` |
+| [`docs-full-ko/Quest/QuestSd.md`](docs-full-ko/Quest/QuestSd.md) | [`docs/Quest/QuestSd.md`](docs/Quest/QuestSd.md) | `QuestSd` |
 
 ### 핵심 입문 가이드 바로가기
 

@@ -1,5 +1,7 @@
 # QuestSd — 사후 PDF 표준편차로 역치 추정 불확실성 계산
 
+> 📘 원문 번역본: [QuestSd — 원문 충실 번역](../../docs-full-ko/Quest/QuestSd.md)
+
 QUEST 구조체의 사후 확률밀도함수(posterior PDF)에서 역치 추정치의 표준편차(`sd`)를 계산해 반환합니다.
 
 ## 자주 쓰는 예시
