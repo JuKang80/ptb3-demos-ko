@@ -1,15 +1,23 @@
-# FillPolyTest — Screen('FillPoly') 오목 다각형 테스트
+# FillPolyTest — Screen('FillPoly') 오목 다각형 감지·렌더링 테스트
 
-- 원문: https://psychtoolbox.org/docs/FillPolyTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('FillPoly')`가 오목(concave) 다각형을 올바르게 감지해 정확히 채우고 있는지와 렌더링 속도를 확인하는 테스트 함수입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. Screen('FillPoly')의 속도와 정확성을 테스트해요.
+## 자주 쓰는 예시
 
-FillPoly는 볼록 다각형과 오목 다각형을 모두 그리지만 처리 방식이 달라요. 볼록 다각형은 GL_POLYGON으로 빠르게 그리고, 오목 다각형은 GLU 테셀레이터(tesselator)로 느리게 그려요.
+```matlab
+FillPolyTest;  % 나비(Butterfly) 모양 오목 다각형 렌더링 정확도·속도 테스트
+```
 
-이 테스트는 "나비(Butterfly)" 모양 오목 다각형을 그려서 FillPoly가 오목함을 제대로 감지하고 그리는지 확인해요. 오목함을 감지하지 못하면 GL_POLYGON을 쓰게 되고, 그러면 오목 다각형이 잘못 그려져요.
+## 인자 한눈에 보기
 
-[역주] 원문 한 곳에 FillPoly가 `FillPolly`로 적혀 있어요. 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자 없이 오목 다각형 테스트를 실행 | — |
 
-원본 파일은 `Psychtoolbox/PsychTests/FillPolyTest.m`이에요.
+## 주의할 점
+
+- `Screen('FillPoly')`는 볼록 다각형을 `GL_POLYGON`으로 빠르게 그리고, 오목 다각형은 GLU 테셀레이터(tessellator)를 거쳐 상대적으로 느리게 그립니다.
+- 테스트에서 나비 모양 오목 다각형이 비정상적으로 채워진다면 오목성 감지에 실패해 `GL_POLYGON` 경로로 잘못 그려졌다는 뜻입니다. 파일 위치는 `Psychtoolbox/PsychTests/FillPolyTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/FillPolyTest](https://psychtoolbox.org/docs/FillPolyTest) · 확인: 2026-12-26 · 관련: [FillPoly](../Screen/FillPoly.md), [FramePoly](../Screen/FramePoly.md), [DrawingStuffTest](DrawingStuffTest.md)</sub>

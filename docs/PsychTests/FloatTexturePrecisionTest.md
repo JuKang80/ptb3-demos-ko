@@ -1,13 +1,23 @@
-# FloatTexturePrecisionTest — 부동소수점 텍스처 정밀도 테스트
+# FloatTexturePrecisionTest — 16bpc 부동소수점 Texture 유효 정밀도 테스트
 
-- 원문: https://psychtoolbox.org/docs/FloatTexturePrecisionTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문은 원문에 없어 미확인)
+16bpc 부동소수점 Texture의 유효 정밀도(부호 없는 11비트, 부호 있는 12비트 수준)를 32bpc 기준 Texture와 비교해 시각적으로 확인하는 테스트 함수입니다.
 
-PsychTests 목록 설명으로는 부동소수점 16bpc 텍스처의 유효 정밀도를 테스트해요.
+## 자주 쓰는 예시
 
-단독 페이지 본문은 "11 Bit ohne sign, 12 Bit mit sign." 한 줄만 있어요. 부호 없이 11비트, 부호 있으면 12비트라는 뜻이에요.
+```matlab
+FloatTexturePrecisionTest;  % 16bpc vs 32bpc Texture 정밀도 차이 시각화 테스트 실행
+```
 
-원본 파일은 `Psychtoolbox/PsychTests/FloatTexturePrecisionTest.m`이에요.
+## 인자 한눈에 보기
 
-[역주] 단독 페이지 본문이 독일어 한 줄뿐이라, 테스트 절차와 호출 구문은 미확인으로 남겨요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 인자 없이 호출하며 내부에서 `imagingmode = 0`으로 고정해 실행 | — |
+
+## 주의할 점
+
+- 16bpc 부동소수점 Texture와 32bpc 기준 Texture의 차이를 GLSL 셰이더(`ColorCodeDifferenceImageShader`)로 색상 코딩해 화면에 표시하며, 아무 키나 누르면 종료됩니다.
+- 공식 문서 원문에는 부호 없음 11비트·부호 있음 12비트 정밀도 메모만 수록되어 있습니다. 파일 위치는 `Psychtoolbox/PsychTests/FloatTexturePrecisionTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/FloatTexturePrecisionTest](https://psychtoolbox.org/docs/FloatTexturePrecisionTest) · 확인: 2026-12-25 · 관련: [MakeTexture](../Screen/MakeTexture.md), [DriftTexturePrecisionTest](DriftTexturePrecisionTest.md), [DrawingIntoTexturesTest](DrawingIntoTexturesTest.md)</sub>

@@ -1,13 +1,23 @@
-# FitWeibullYNTest — 예/아니오 데이터에 Weibull 맞추기 테스트
+# FitWeibullYNTest — 예/아니오 데이터 Weibull 적합 테스트
 
-- 원문: https://psychtoolbox.org/docs/FitWeibullYNTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+예/아니오(YN) 응답 데이터에 Weibull 정신물리 함수를 적합하는 기능을 간단히 검증하는 테스트 스크립트입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. YN(예/아니오) 데이터에 Weibull 함수를 맞추는 능력을 간단히 테스트해요. 바탕이 되는 루틴은 Optimization Toolbox가 필요해요.
+## 자주 쓰는 예시
 
-[역주] 원문 본문 첫머리 표기는 FitWeibYNTest로, 페이지 이름 FitWeibullYNTest와 달라요.
+```matlab
+FitWeibullYNTest;  % 인자 없이 스크립트로 실행
+```
 
-원문 이력에는 2/5/97에 dhb가 주석을 추가했다고 적혀 있어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/FitWeibullYNTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 스크립트 형태로 실행되며 별도 입력 인자를 받지 않음 | — |
+
+## 주의할 점
+
+- 내부 적합 루틴이 MATLAB Optimization Toolbox에 의존하므로, 해당 툴박스가 설치된 환경에서 실행해야 합니다.
+- 실제 데이터 적합에 사용하는 함수 규약은 `FitWeibYN` 문서를 참고합니다. 파일 위치는 `Psychtoolbox/PsychTests/FitWeibullYNTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/FitWeibullYNTest](https://psychtoolbox.org/docs/FitWeibullYNTest) · 확인: 2026-12-26 · 관련: [FitWeibYN](../Psychometric/FitWeibYN.md), [ComputeWeibYN](../Psychometric/ComputeWeibYN.md), [FitCumNormYNTest](FitCumNormYNTest.md)</sub>
