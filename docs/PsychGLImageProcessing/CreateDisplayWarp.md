@@ -1,5 +1,7 @@
 # CreateDisplayWarp — 캘리브레이션 파일로 기하학 왜곡 보정 워프 구조체 생성
 
+> 📘 원문 번역본: [CreateDisplayWarp — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateDisplayWarp.md)
+
 디스플레이 기하학 캘리브레이션 파일(`calibfilename`)을 읽어 지정한 온스크린 창에 적용할 기하학 워프(warp) 구조체를 생성하는 내부 도우미 함수입니다.
 
 ## 자주 쓰는 예시

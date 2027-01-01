@@ -1,5 +1,7 @@
 # AddImageUndistortionToGLOperator — GLOperator에 기하학 왜곡 보정 추가
 
+> 📘 원문 번역본: [AddImageUndistortionToGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/AddImageUndistortionToGLOperator.md)
+
 기하학적으로 왜곡된 텍스처나 오프스크린 창 이미지를 보정할 수 있도록 `GLOperator`에 왜곡 보정 연산을 추가합니다.
 
 ## 자주 쓰는 예시

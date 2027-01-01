@@ -1,5 +1,7 @@
 # NormalROC — 두 정규분포의 ROC 곡선 해석적 생성
 
+> 📘 원문 번역본: [NormalROC — 원문 충실 번역](../../docs-full-ko/Psychometric/NormalROC.md)
+
 신호와 잡음 정규분포의 평균·분산과 로그 의사결정 기준 벡터 `logbetas`를 받아 `log(l(x)) > logbetas` 영역을 해석적으로 풀어 ROC 곡선 좌표를 계산합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # CountSlotsInGLOperator — GLOperator의 처리 슬롯 개수 조회
 
+> 📘 원문 번역본: [CountSlotsInGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CountSlotsInGLOperator.md)
+
 지정한 `GLOperator`에 등록된 개별 이미지 처리 연산(슬롯)의 개수를 반환합니다.
 
 ## 자주 쓰는 예시

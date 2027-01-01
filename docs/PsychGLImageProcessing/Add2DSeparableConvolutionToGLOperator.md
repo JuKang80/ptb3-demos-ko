@@ -1,5 +1,7 @@
 # Add2DSeparableConvolutionToGLOperator — GLOperator에 분리형 2D 컨볼루션 필터 추가
 
+> 📘 원문 번역본: [Add2DSeparableConvolutionToGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/Add2DSeparableConvolutionToGLOperator.md)
+
 `GLOperator`에 두 개의 1D 커널(`kernel1`, `kernel2`)을 순차 적용하는 분리형(separable) 2D 컨볼루션 연산을 추가합니다.
 
 ## 자주 쓰는 예시
