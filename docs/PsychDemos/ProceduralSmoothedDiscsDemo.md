@@ -1,11 +1,24 @@
-# ProceduralSmoothedDiscsDemo — 절차적 셰이더로 부드러운 가장자리 원판 다수 그리기
+# ProceduralSmoothedDiscsDemo — 절차적 부드러운 원판 다수 일괄 그리기
 
-- 원문: https://psychtoolbox.org/docs/ProceduralSmoothedDiscsDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌
+`Screen('DrawTextures')`와 절차적 셰이더를 사용해 가장자리가 부드러운 원판 여러 개를 화면 가득 빠르게 그리는 데모입니다.
 
-ProceduralSmoothedDiscsDemo는 원판이 가득한 수족관 같은 화면을 보여 주는 데모예요. 소속 폴더는 PsychDemos예요. 사용법은 `ProceduralSmoothedDiscsDemo([ndiscs=200])`이고, `ndiscs`의 기본값은 200이에요.
+## 자주 쓰는 예시
 
-`Screen('DrawTextures')` 명령으로 비슷한 이미지를 한꺼번에 빠르게 그리는 방법을 보여 주며, 이 경우 그 대상은 가장자리가 부드러운 원판이에요. 원판의 움직임·종료 방법 등 나머지 동작은 원문에 적혀 있지 않아 미확인이에요.
+```matlab
+ProceduralSmoothedDiscsDemo;       % 기본 200개 부드러운 원판 일괄 그리기
+ProceduralSmoothedDiscsDemo(500);  % 원판 개수를 500개로 늘려 실행
+```
 
-파일 위치는 `Psychtoolbox/PsychDemos/ProceduralSmoothedDiscsDemo.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ndiscs` | 한 화면에 일괄로 그릴 부드러운 원판 개수 | `200` |
+
+## 주의할 점
+
+- 비슷한 자극을 대량으로 그릴 때 `Screen('DrawTextures')` 일괄 호출로 렌더링 성능을 높이는 패턴을 시연합니다.
+- 원판들에 추가 마스크를 씌우는 예제는 `ProceduralSmoothedDiscMaskDemo`를 참고하며, 파일 위치는 `Psychtoolbox/PsychDemos/ProceduralSmoothedDiscsDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ProceduralSmoothedDiscsDemo](https://psychtoolbox.org/docs/ProceduralSmoothedDiscsDemo) · 확인: 2026-12-26 · 관련: [CreateProceduralSmoothedDisc](../PsychGLImageProcessing/CreateProceduralSmoothedDisc.md), [ProceduralSmoothedDiscMaskDemo](ProceduralSmoothedDiscMaskDemo.md), [DrawTextures](../Screen/DrawTextures.md)</sub>

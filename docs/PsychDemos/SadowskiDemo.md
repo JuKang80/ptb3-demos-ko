@@ -1,13 +1,24 @@
-# SadowskiDemo — 사도프스키 색 잔상 착시
+# SadowskiDemo — 사도프스키 색 잔상 착시 데모
 
-- 원문: https://psychtoolbox.org/docs/SadowskiDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+지정한 이미지로 사도프스키(Sadowski) 색 잔상 착시를 시연하는 데모입니다. 색 순응 이미지의 중앙 응시 십자가를 바라본 뒤 키를 누르면 그레이스케일 검사 이미지가 나타나며, 아무 키나 눌러 순응을 반복하거나 `Esc` 키로 종료합니다.
 
-호출 구문은 `SadowskiDemo([imgName])`이에요. 지정한 이미지 파일 `imgName`으로 사도프스키(Sadowski) 착시를 보여 주고, `imgName`을 생략하면 기본 이미지를 써요. 기본 이미지가 무엇인지는 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-데모는 먼저 색 순응 이미지를 보여 줘요. 화면 가운데의 응시 십자가를 응시한 뒤 키를 누르면, 그레이스케일만 있는 검사 이미지를 보여 줘요. 아무 키나 누르면 순응 단계를 반복하고, ESCape 키를 누르면 데모를 끝내요. 왼쪽 방향키를 누르면 휘도 이미지 대신 흰색 검사 패치를 보여 줘요.
+```matlab
+SadowskiDemo;                % 기본 번들 이미지로 색 잔상 착시 데모 실행
+SadowskiDemo('sample.jpg');  % 지정한 이미지 파일로 색 잔상 착시 데모 실행
+```
 
-[역주] 원문은 문장 시작의 if를 소문자로 적고, will be show처럼 문법이 어긋난 표현을 써요. PsychDemos 목록 설명은 사도프스키 색 잔상 효과를 보여 준다고 적어요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychDemos/SadowskiDemo.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `imgName` | 색 잔상 착시에 사용할 이미지 파일 경로 | 기본 이미지(`konijntjes1024x768.jpg`) |
+
+## 주의할 점
+
+- 순응 단계에서 화면 중앙의 응시 십자가를 충분히 응시한 뒤 키를 눌러야 그레이스케일 검사 이미지에서 색 잔상 착시가 또렷하게 나타납니다.
+- 왼쪽 방향키를 누르면 휘도 검사 이미지 대신 흰색 검사 패치를 표시하며, `Esc` 키를 누르면 종료합니다. 파일 위치는 `Psychtoolbox/PsychDemos/SadowskiDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SadowskiDemo](https://psychtoolbox.org/docs/SadowskiDemo) · 확인: 2026-12-26 · 관련: [OpenWindow](../Screen/OpenWindow.md), [MakeTexture](../Screen/MakeTexture.md), [DrawTexture](../Screen/DrawTexture.md)</sub>
