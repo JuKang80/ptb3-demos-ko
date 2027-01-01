@@ -1,25 +1,28 @@
-# GraphicsDisplaySyncAcrossDualHeadsTestLinux — 두 디스플레이 헤드 간 동기화 테스트(Linux)
+# GraphicsDisplaySyncAcrossDualHeadsTestLinux — Linux 듀얼 헤드 동기화 테스트
 
-- 원문: https://psychtoolbox.org/docs/GraphicsDisplaySyncAcrossDualHeadsTestLinux
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+Linux 환경에서 지정한 화면의 처음 두 디스플레이 헤드 간 스캔아웃·새로고침 주기 동기화를 측정하고, 지원 AMD GPU에서 헤드 동기화를 시험하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-GraphicsDisplaySyncAcrossDualHeadsTestLinux([screenids][, nrtrials=6000][, syncmethod=0])
+GraphicsDisplaySyncAcrossDualHeadsTestLinux;                         % 최대 화면 번호의 두 헤드 동기화 측정
+screenNumber = max(Screen('Screens'));
+GraphicsDisplaySyncAcrossDualHeadsTestLinux(screenNumber, 6000, 1);  % 구형 AMD GPU에서 헤드 동기화 시도
 ```
 
-화면 `screenids`에 있는 처음 두 디스플레이 헤드의 스캔아웃/새로고침 주기 간 동기성을 테스트해요. `screenids`를 생략하면 id가 최대인 화면의 두 헤드를 테스트해요. 약 1ms 샘플링 간격으로 샘플 패스를 수행하며, `nrtrials` 기본값은 6000개 샘플이에요.
+## 인자 한눈에 보기
 
-각 샘플은 각 디스플레이 헤드에서 현재 래스터빔 위치를 조회하는 것으로 이뤄져요. 끝에서는 두 헤드의 샘플을 비교를 위해 서로 대비해 그려요. Intel 그래픽, RaspberryPi, DCN 디스플레이 엔진이 있는 현대 AMD GPU처럼 빔 위치 조회 지원이 없는 그래픽 카드에서는 대신 vblank 종료 타임스탬프를 수집해 비교를 위해 서로 대비해 그려요. 이 경우 `nrtrials`를 생략하면 기본 지속 시간은 대략 10초 실행 시간이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screenids` | 처음 두 디스플레이 헤드를 테스트할 X-Screen 번호 | 가장 큰 번호의 화면 |
+| `nrtrials` | 약 1 ms 간격 샘플링 횟수 (빔 위치 미지원 GPU에서는 생략 시 약 10초 실행) | `6000` (빔 위치 미지원 GPU는 약 10초) |
+| `syncmethod` | 헤드 동기화 시도 방식 (`0`: 측정만, `1`: 구형 DCE 기반 AMD GPU 동기화 시도, `2`: 실험적 비-AMD 방식) | `0` |
 
-DCE 디스플레이 엔진이 있는 구형 AMD GPU(AMD Radeon Vega 및 이전)에서는 다음이 적용돼요.
+## 주의할 점
 
-선택 파라미터 `syncmethod`를 1로 설정하면, 'ScreenToHead' 매핑(`Screen('Preference','ScreenToHead',…)` 참조)이 해당 구성에 맞게 제대로 설정돼 있는 경우 AMD 그래픽 카드의 모든 디스플레이 헤드를 동기화하려 해요. 단일 x-screen 구성에서는 항상 그렇지만, 다중 x-screen 구성에서는 조정이 자주 필요해요.
+- Intel GPU, Raspberry Pi, DCN 디스플레이 엔진 기반 최신 AMD GPU처럼 래스터 빔 위치 조회를 지원하지 않는 카드에서는 대신 vblank 종료 타임스탬프를 수집해 비교합니다.
+- `syncmethod = 1`은 DCE 디스플레이 엔진 기반 구형 AMD GPU(Radeon Vega 및 이전)에서 `Screen('Preference', 'ScreenToHead', ...)` 매핑이 해당 구성에 맞게 설정된 경우에 동작합니다(단일 X-Screen은 기본 충족, 다중 X-Screen은 조정 필요). `syncmethod = 2`는 극히 실험적이며 실사용 시 실패가 보장되므로 사용하지 마세요.
+- 그래프 해석 방법은 명령 창에 출력되는 도움말 텍스트를 참고합니다. 파일 위치는 `Psychtoolbox/PsychTests/GraphicsDisplaySyncAcrossDualHeadsTestLinux.m`입니다.
 
-`syncmethod` 2는 AMD가 아닌 그래픽 카드용으로도 구현돼 있지만, 이 구현은 너무 실험적이라 실제로는 처참히 실패할 게 보장되므로 시도하지 말라고 해요.
-
-그림을 해석하는 법은 명령 창에 출력되는 도움말 텍스트가 알려준다고 해요.
-
-원본 파일은 `Psychtoolbox/PsychTests/GraphicsDisplaySyncAcrossDualHeadsTestLinux.m`이에요.
-
-[역주] 원문은 "synchronizity", 본문에서 "`nrtrial` sample passes", "roughly 1 msecs", "modern AMD gpu's", "older AMD gpu's"로 적어요. synchronicity, nrtrials, milliseconds, GPUs의 표기예요.
+---
+<sub>출처: [psychtoolbox.org/docs/GraphicsDisplaySyncAcrossDualHeadsTestLinux](https://psychtoolbox.org/docs/GraphicsDisplaySyncAcrossDualHeadsTestLinux) · 확인: 2026-12-25 · 관련: [GraphicsDisplaySyncAcrossDualHeadsTest](GraphicsDisplaySyncAcrossDualHeadsTest.md), [Preference](../Screen/Preference.md), [BeampositionTest](BeampositionTest.md), [VBLSyncTest](VBLSyncTest.md)</sub>
