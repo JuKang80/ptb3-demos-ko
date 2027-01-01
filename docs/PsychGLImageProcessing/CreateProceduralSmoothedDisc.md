@@ -1,5 +1,7 @@
 # CreateProceduralSmoothedDisc — 경계가 부드러운 원판 프로시저럴 텍스처 생성
 
+> 📘 원문 번역본: [CreateProceduralSmoothedDisc — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateProceduralSmoothedDisc.md)
+
 가장자리가 부드럽게 처리된 원판(smoothed disc) 자극 또는 반전 마스크를 GPU에서 빠르게 그리는 프로시저럴 텍스처를 생성합니다.
 
 ## 자주 쓰는 예시

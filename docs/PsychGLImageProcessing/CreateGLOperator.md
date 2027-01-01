@@ -1,5 +1,7 @@
 # CreateGLOperator — GPU 이미지 처리 연산자(GLOperator) 생성
 
+> 📘 원문 번역본: [CreateGLOperator — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateGLOperator.md)
+
 `Screen('TransformTexture')`의 `transformProxy` 인자로 넘겨 텍스처에 GPU 이미지 처리를 적용할 `GLOperator` 핸들을 생성합니다.
 
 ## 자주 쓰는 예시

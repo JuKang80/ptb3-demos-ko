@@ -1,5 +1,7 @@
 # CreateSinglePassImageProcessingShader — DrawTexture용 단일 패스 이미지 처리 셰이더 생성
 
+> 📘 원문 번역본: [CreateSinglePassImageProcessingShader — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/CreateSinglePassImageProcessingShader.md)
+
 `Screen('DrawTexture')`에 바로 연결해 배경색 마스킹이나 4채널 가중 합산 같은 단일 패스 이미지 처리를 수행하는 GLSL 셰이더를 생성합니다.
 
 ## 자주 쓰는 예시

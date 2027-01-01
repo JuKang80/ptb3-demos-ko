@@ -1,5 +1,7 @@
 # DisplayUndistortionBVL — 3차 다항식 기반 권장 대화형 기하학 왜곡 보정
 
+> 📘 원문 번역본: [DisplayUndistortionBVL — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionBVL.md)
+
 UC Berkeley Banks Vision Lab(BVL)의 2차원 3차 다항식 피팅 방식을 사용해 디스플레이의 기하학 왜곡을 대화형으로 보정하고 캘리브레이션 파일을 생성합니다.
 
 ## 자주 쓰는 예시
