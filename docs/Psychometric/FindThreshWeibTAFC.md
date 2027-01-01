@@ -1,5 +1,7 @@
 # FindThreshWeibTAFC — TAFC Weibull 함수에서 역치 계산
 
+> 📘 원문 번역본: [FindThreshWeibTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/FindThreshWeibTAFC.md)
+
 2AFC(TAFC) Weibull 심리측정 함수(`ComputeWeibTAFC`)를 역으로 풀어 지정한 정답 확률 `pCorrect`에 해당하는 자극 역치를 구합니다.
 
 ## 자주 쓰는 예시

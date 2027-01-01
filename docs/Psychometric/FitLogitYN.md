@@ -1,5 +1,7 @@
 # FitLogitYN — Yes-No 데이터에 로지스틱 함수 적합 및 50% 역치 계산
 
+> 📘 원문 번역본: [FitLogitYN — 원문 충실 번역](../../docs-full-ko/Psychometric/FitLogitYN.md)
+
 Yes-No 실험의 응답 횟수 데이터(`inputs`, `nYes`, `nNo`)에 로지스틱 함수 `pYes = 1 / (1 + 10^-(a*inputs + b))`를 해석적으로 적합하고 50% 역치까지 함께 구합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # FitLogistic — 로짓 변환 회귀로 로지스틱 함수 적합
 
+> 📘 원문 번역본: [FitLogistic — 원문 충실 번역](../../docs-full-ko/Psychometric/FitLogistic.md)
+
 데이터 쌍 `(x, y)`를 로짓 좌표 `log10((1 - y) ./ y)`로 선형 변환한 뒤 최소제곱 회귀로 로지스틱 함수 `y = 1 / (1 + 10^-(a*x + b))`의 매개변수 `a`, `b`를 빠르게 추정합니다.
 
 ## 자주 쓰는 예시

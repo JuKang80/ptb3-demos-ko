@@ -1,5 +1,7 @@
 # FindEpsWeibTAFC — TAFC Weibull 목표 정답률의 QUEST epsilon 계산
 
+> 📘 원문 번역본: [FindEpsWeibTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/FindEpsWeibTAFC.md)
+
 2AFC(TAFC) Weibull 심리측정 함수(`gamma = 0.5`, `delta = 0`)에서 특정 정답률 `pCorrect`에 해당하는 로그 오프셋 `epsilon`을 계산합니다. 주로 QUEST 적응 계단법과 함께 사용합니다.
 
 ## 자주 쓰는 예시

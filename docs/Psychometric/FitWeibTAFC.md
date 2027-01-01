@@ -1,5 +1,7 @@
 # FitWeibTAFC — TAFC 데이터에 Weibull 심리측정 함수 최대우도 적합
 
+> 📘 원문 번역본: [FitWeibTAFC — 원문 충실 번역](../../docs-full-ko/Psychometric/FitWeibTAFC.md)
+
 2AFC(TAFC) 실험 데이터에 Weibull 함수의 `alpha`와 `beta`를 최대우도법(MLE)으로 동시 적합하고 92% 정답 역치를 계산합니다.
 
 ## 자주 쓰는 예시

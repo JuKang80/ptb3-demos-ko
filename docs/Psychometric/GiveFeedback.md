@@ -1,5 +1,7 @@
 # GiveFeedback — 정오답 청각 비프 피드백 재생
 
+> 📘 원문 번역본: [GiveFeedback — 원문 충실 번역](../../docs-full-ko/Psychometric/GiveFeedback.md)
+
 참가자 응답의 정오 여부에 따라 `Snd`로 짧은 비프음을 재생합니다. 정답(`true` / 0이 아닌 값)이면 1회, 오답(`false` / `0`)이면 0.1초 간격으로 2회 울리고 재생이 끝날 때까지 대기합니다.
 
 ## 자주 쓰는 예시
