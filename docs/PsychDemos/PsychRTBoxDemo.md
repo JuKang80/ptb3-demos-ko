@@ -1,17 +1,25 @@
-# PsychRTBoxDemo — RTBox 반응시간 상자 데모
+# PsychRTBoxDemo — RTBox 반응시간 버튼 상자 기본 데모
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBoxDemo
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`PsychRTBox` 함수로 고정밀 응답 장치인 "USTC - RTBox"를 제어하는 기본 사용법 데모입니다. 실시간 버튼 조회를 확인한 뒤 삐 소리에 반응하는 4시행 반응시간 과제를 사후 타임스탬프 수집 방식과 시행 내 실시간 보정 방식으로 각각 시연합니다.
 
-`PsychRTBoxDemo`
+## 자주 쓰는 예시
 
-RTBox 반응시간 상자의 기본 사용법과 기능을 보여 주는 PsychDemos 데모예요. PsychRTBox 함수로 "USTC - RTBox" 반응시간 상자를 제어하고 쓰는 기본을 보여 주는데, 이 상자는 높은 타이밍 정확도로 참가자 반응을 수집하는 응답 버튼 상자예요.
+```matlab
+PsychRTBoxDemo;   % USB에 연결된 RTBox 기본 테스트 및 4시행 반응시간 데모 실행
+help PsychRTBox;  % PsychRTBox 드라이버 세부 명령어 확인
+```
 
-호환되는 상자가 컴퓨터 USB 포트 중 하나에 연결돼 있어야 하고, FTDI Serial-Over-USB 드라이버가 제대로 설치·구성돼 있어야 해요. 그렇지 않으면 데모가 시작에 실패해요. 여기서는 가장 기본적인 파라미터 설정으로 가장 기본적인 동작만 보여 주고, 고급 기능은 다른 데모에서 더 자세히 소개한다고 해요.
+## 인자 한눈에 보기
 
-먼저 기본 실시간 버튼 조회를 테스트하고 보여 줘요. 그다음 가짜 반응시간 실험을 4시행 돌리는데, 삐 소리에 반응해 상자 버튼을 최대한 빨리 누르면 반응시간이 측정돼요. 버튼 이벤트 타임스탬프를 사후에 가져오는 방법도 보여 주는데, 이 방법은 빠르고 정확하지만 세션이 끝난 뒤에야 결과를 주므로 프로그래밍이 다소 어색하게 느껴질 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 호출 인자 없이 기본 설정으로 실행 | — |
 
-그다음 같은 반응시간 실험을 다시 돌리며, 이번에는 실험 세션 중 각 시행 안에서 버튼 타임스탬프를 "실시간"으로 가져오는 다른 방법을 써요. 이 방법도 정확하지만 시행마다 약 0.5초 걸리는 보정 절차가 있어 각 시행 진행이 조금 느려져요. 모든 명령의 자세한 설명은 PsychRTBox 드라이버의 "help PsychRTBox" 온라인 도움말을 보라고 안내해요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychDemos/PsychRTBoxDemo.m`이에요.
+- 호환되는 RTBox 장치가 컴퓨터 USB 포트에 연결되어 있고 FTDI Serial-Over-USB 드라이버가 정상 설치·구성되어 있어야 하며, 그렇지 않으면 시작에 실패합니다.
+- 사후 수집 방식은 빠르고 정확하지만 세션 종료 후 결과를 받아야 하고, 시행 내 실시간 타임스탬프 수집 방식은 정확한 대신 시행마다 약 0.5초의 보정 시간이 추가됩니다.
+- 고급 기능은 다른 RTBox 데모와 `help PsychRTBox`를 참고하며, 파일 위치는 `Psychtoolbox/PsychDemos/PsychRTBoxDemo.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBoxDemo](https://psychtoolbox.org/docs/PsychRTBoxDemo) · 확인: 2026-12-26 · 관련: [PsychRTBox](../PsychHardware/PsychRTBox.md), [PsychRTBox-BoxSecs](../PsychHardware/PsychRTBox-BoxSecs.md), [PsychRTBox-ButtonDown](../PsychHardware/PsychRTBox-ButtonDown.md)</sub>

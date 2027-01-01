@@ -1,29 +1,26 @@
 # PsychGPGPU — GPGPU 컴퓨팅 지원 폴더
 
-- 원문: https://psychtoolbox.org/docs/PsychGPGPU
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문
+자극 제시 중 병렬 연산을 GPU로 가속하기 위한 범용 그래픽 처리 장치(GPGPU) 지원 함수 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며, CUDA/GPUmat과 OpenGL/Psychtoolbox 간 데이터 전송 도우미와 빌드 스크립트를 안내합니다.
 
-범용 그래픽 처리 장치(GPGPU) 컴퓨팅 지원 폴더예요.
+## 자주 쓰는 예시
 
-자극 제시 맥락에서 계산 작업을 가속하려고 대규모 병렬 컴퓨팅 하드웨어, 주로 현대 GPU를 쓰는 함수들이 들어 있어요. 계산 하드웨어는 NVidia CUDA나 크로스플랫폼·크로스벤더 API인 OpenCL 같은 컴퓨팅 API로 제어해요.
+```matlab
+help PsychGPGPU;        % GPGPU 지원 함수 및 요구 사항 확인
+help GPUTypeFromToGL;   % CUDA/GPUmat과 OpenGL 간 데이터 전송 함수 확인
+help GPGPUDemos;        % 관련 GPGPU 데모 목록 확인
+```
 
-2013년 4월 기준 현재 초기 구현은 64비트 Matlab용 무료 오픈소스 GPUmat 툴킷과 함께 CUDA 계산 가능 NVidia GPU만 지원해요. GNU/Octave와 OpenCL 기반 시스템 같은 다른 GPU·컴퓨팅 툴킷 지원은 이후 릴리스에서 이어질 예정이에요. 현재는 64비트 Matlab만 지원해요. 32비트 지원도 제공할 수는 있지만 수요가 많지 않을 것으로 봐 당분간 제공하지 않아요.
+## 인자 한눈에 보기
 
-요구 사항:
-1. CUDA 계산 능력을 갖춘 NVidia GPU. OpenGL 3/4 가능 GPU로, GeForce-8000 시리즈 이후예요.
-2. NVidia에서 무료로 내려받을 수 있는 CUDA SDK 버전 5.0 이상: https://developer.nvidia.com/cuda-downloads
-3. SourceForge의 Matlab용 무료 오픈소스 GPUmat 툴박스: http://sourceforge.net/projects/gpumat
-4. Linux나 Windows용 64비트 Matlab. macOS는 Apple이 최근 운영체제에서 NVidia GPU 지원을 걷어내 지원하지 않아요. 원문은 이를 두고 "because why not, right?"라고 덧붙여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(함수 아님)* | GPGPU 지원 함수와 MEX 파일이 들어 있는 폴더 개요(`Contents.m`)로 직접 호출하는 함수가 아님 | — |
 
-데모는 Psychtoolbox/PsychDemos/GPGPUDemos 폴더에서 찾을 수 있어요.
+## 주의할 점
 
-이 폴더에는 GPU 컴퓨팅 지원 함수가 들어 있어요:
-- GPUTypeFromToGL: CUDA/GPUmat 데이터형과 OpenGL/Psychtoolbox 사이에서 데이터를 효율적으로 전송하는 도우미 함수예요.
-- memcpyCudaOpenGL.cpp: memcpyCudaOpenGL mex 파일의 소스 코드예요.
-- makememcpyCudaOpenGL.m: CUDA 5.0 SDK에 대해 mex 파일을 빌드하는 스크립트예요.
-- memcpyCudaOpenGL.mex*: 64비트 Matlab용 mex 파일이에요.
+- Linux 또는 Windows의 **64비트 MATLAB**에서만 동작하며(32비트 MATLAB과 NVIDIA GPU 지원이 제거된 macOS는 미지원), OpenGL 3/4 지원 CUDA NVIDIA GPU(GeForce 8000 이상), CUDA SDK 5.0 이상([developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads)), MATLAB용 GPUmat 툴박스([sourceforge.net/projects/gpumat](https://sourceforge.net/projects/gpumat))가 필요합니다.
+- 수록 항목은 `GPUTypeFromToGL`(CUDA/GPUmat–OpenGL 고속 데이터 전송), `memcpyCudaOpenGL.cpp`/`.mex*`(64비트 MEX), `makememcpyCudaOpenGL.m`(CUDA 5.0 빌드 스크립트)이며 데모는 `Psychtoolbox/PsychDemos/GPGPUDemos`에 있습니다.
+- 파일 위치는 `Psychtoolbox/PsychGPGPU/Contents.m`입니다.
 
-파일 위치는 `Psychtoolbox/PsychGPGPU/Contents.m`이에요.
-
-[역주] 원문의 "suppport" 오타와 "NVidia"·"api's"·"gpus" 표기는 원문 표기로 보여요. 정식 표기는 NVIDIA예요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychGPGPU](https://psychtoolbox.org/docs/PsychGPGPU) · 확인: 2026-12-26 · 관련: [GPGPUDemos](GPGPUDemos.md), [GPUTypeFromToGL](GPUTypeFromToGL.md)</sub>
