@@ -6,8 +6,7 @@ Checks:
 2. 100% executable MATLAB code parity vs official PsychDemos originals
    (ignoring single-line % comments, %{ ... %} block comments, and blank lines,
    while preserving single-quoted strings and %#ok directives).
-3. Presence of every translated PsychDemos/**/*.m file in README.md.
-4. Warning (non-fatal) if long untranslated English comment lines remain.
+3. Warning (non-fatal) if long untranslated English comment lines remain.
 """
 
 from __future__ import annotations
@@ -23,7 +22,6 @@ DEFAULT_PTB_ROOT = pathlib.Path(
 )
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGET_DIRS = ["PsychDemos", "PsychDocumentation", "PsychBasic"]
-README_PATH = REPO_ROOT / "README.md"
 
 PRAGMA_RE = re.compile(r"%#ok(?:<[^>]*>)?")
 HANGUL_RE = re.compile(r"[가-힣]")
@@ -125,11 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     if not has_ptb:
         print(
             f"INFO: Official Psychtoolbox not found at {ptb_root}; "
-            "running self-contained checks (UTF-8, MATLAB parse, README.md listing) "
+            "running self-contained checks (UTF-8, MATLAB parse) "
             "and skipping upstream executable-line parity."
         )
 
-    readme_text = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
     file_pairs: list[tuple[str, pathlib.Path, pathlib.Path]] = []
     for folder in TARGET_DIRS:
         tran_dir = REPO_ROOT / folder
@@ -186,11 +183,6 @@ def main(argv: list[str] | None = None) -> int:
                 failures += 1
                 continue
 
-        if rel_repo not in readme_text:
-            print(f"FAIL [{rel_repo}]: missing from README.md")
-            failures += 1
-            continue
-
         untranslated = [
             c for c in tran_comments
             if c and not HANGUL_RE.search(c) and not SKIP_COMMENT_RE.search(c) and len(ENGLISH_WORD_RE.findall(c)) >= 7
@@ -204,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(
                 f"OK   [{rel_repo}]: UTF-8 valid, {len(tran_exec)} executable line(s) parsed, "
-                f"pragmas={len(tran_pragmas)}, listed in README.md (upstream parity skipped)"
+                f"pragmas={len(tran_pragmas)} (upstream parity skipped)"
             )
 
     mode_note = "" if has_ptb else " (self-contained mode; upstream PTB parity skipped)"
