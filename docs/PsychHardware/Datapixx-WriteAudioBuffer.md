@@ -1,5 +1,7 @@
 # Datapixx('WriteAudioBuffer') — 오디오 파형 버퍼 다운로드
 
+> 📘 원문 번역본: [Datapixx('WriteAudioBuffer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-WriteAudioBuffer.md)
+
 호스트 PC에서 Datapixx 내부 RAM 파형 버퍼로 모노·스테레오 오디오 데이터를 전송합니다.
 
 ## 자주 쓰는 예시

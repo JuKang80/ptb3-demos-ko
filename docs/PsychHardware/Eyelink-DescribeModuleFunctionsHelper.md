@@ -1,5 +1,7 @@
 # Eyelink('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
+> 📘 원문 번역본: [Eyelink('DescribeModuleFunctionsHelper') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-DescribeModuleFunctionsHelper.md)
+
 `Eyelink` 모듈이 지원하는 전체 하위 명령 이름 목록이나 특정 하위 명령의 도움말 텍스트를 셀 배열로 반환합니다.
 
 ## 자주 쓰는 예시

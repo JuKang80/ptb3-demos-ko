@@ -1,5 +1,7 @@
 # Datapixx('RegWrRd') — 레지스터 캐시 즉시 쓰고 스냅샷 다시 읽기
 
+> 📘 원문 번역본: [Datapixx('RegWrRd') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-RegWrRd.md)
+
 로컬 레지스터 캐시의 변경을 USB로 Datapixx에 즉시 쓴 뒤, 장치 레지스터의 최신 스냅샷을 로컬 캐시로 다시 읽어오는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DatapixxToolbox — VPixx DATAPixx 하드웨어 툴박스 개요
 
+> 📘 원문 번역본: [DatapixxToolbox — 원문 충실 번역](../../docs-full-ko/PsychHardware/DatapixxToolbox.md)
+
 VPixx Technologies의 DATAPixx 시각과학용 데이터 수집·그래픽 하드웨어를 MATLAB/Octave에서 제어하는 툴박스 개요입니다.
 
 ## 자주 쓰는 예시

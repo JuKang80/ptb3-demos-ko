@@ -1,5 +1,7 @@
 # Datapixx('IsPropixx') — PROPixx 프로젝터 여부 조회
 
+> 📘 원문 번역본: [Datapixx('IsPropixx') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-IsPropixx.md)
+
 현재 연결된 장치가 PROPixx 컨트롤러가 아닌 PROPixx 프로젝터 본체인지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

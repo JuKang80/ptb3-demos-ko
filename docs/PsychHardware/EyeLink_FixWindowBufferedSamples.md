@@ -1,5 +1,7 @@
 # EyeLink_FixWindowBufferedSamples — 버퍼 샘플 고정 창 판정 데모
 
+> 📘 원문 번역본: [EyeLink_FixWindowBufferedSamples — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyeLink_FixWindowBufferedSamples.md)
+
 EyeLink 버퍼에서 온라인 시선 샘플을 연속으로 읽어 시선이 중앙 사각 창 안에 500ms 머무르면 이미지를 제시하는 시선 연동 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('GetVideoLine') — 최상단 비디오 래스터 라인 픽셀 읽기
 
+> 📘 원문 번역본: [Datapixx('GetVideoLine') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetVideoLine.md)
+
 가장 최근 비디오 프레임의 맨 위 래스터 라인 픽셀 값을 Datapixx 내부 라인 버퍼에서 로컬 호스트로 읽어오는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetPropixx3DCrosstalk') — PROPixx 3D 양안 크로스토크 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixx3DCrosstalk') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixx3DCrosstalk.md)
+
 PROPixx 3D에서 관측된 왼쪽·오른쪽 눈 크로스토크 비율을 설정해 반대쪽 눈 이미지에서 해당 비율만큼 빼 줍니다.
 
 ## 자주 쓰는 예시

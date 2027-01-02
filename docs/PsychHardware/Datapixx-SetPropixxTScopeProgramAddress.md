@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxTScopeProgramAddress') — T-Scope 프로그램 주소 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxTScopeProgramAddress') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxTScopeProgramAddress.md)
+
 세 번째 T-Scope 모드(`mode=2`)가 이미지를 제시할 때 사용할 프로그램의 시작 주소를 설정합니다.
 
 ## 자주 쓰는 예시

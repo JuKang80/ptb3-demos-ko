@@ -1,5 +1,7 @@
 # Datapixx('SetMicrophoneSchedule') — 오디오 입력 획득 스케줄 설정
 
+> 📘 원문 번역본: [Datapixx('SetMicrophoneSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetMicrophoneSchedule.md)
+
 마이크 또는 라인 입력 오디오를 자율적으로 수집할 지연, 샘플 레이트, 길이, 채널 모드와 버퍼 구성을 설정합니다.
 
 ## 자주 쓰는 예시

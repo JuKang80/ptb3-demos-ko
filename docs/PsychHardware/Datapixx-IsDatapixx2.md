@@ -1,5 +1,7 @@
 # Datapixx('IsDatapixx2') — DATAPixx2 여부 조회
 
+> 📘 원문 번역본: [Datapixx('IsDatapixx2') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-IsDatapixx2.md)
+
 현재 연결된 장치가 DATAPixx2 디지털 비디오 드라이버인지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

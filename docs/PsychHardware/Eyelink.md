@@ -1,5 +1,7 @@
 # Eyelink — SR-Research EyeLink 제어 메인 MEX 함수
 
+> 📘 원문 번역본: [Eyelink — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink.md)
+
 MATLAB과 Octave에서 SR-Research EyeLink 시선 추적기의 연결, 파일 관리, 캘리브레이션, 시선 기록, 이벤트 전송을 제어하는 메인 MEX 함수입니다.
 
 ## 자주 쓰는 예시

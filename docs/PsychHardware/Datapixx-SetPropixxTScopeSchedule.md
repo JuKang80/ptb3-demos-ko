@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxTScopeSchedule') — T-Scope 재생 스케줄 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxTScopeSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxTScopeSchedule.md)
+
 PROPixx에서 T-Scope 이미지 시퀀스를 재생할 지연, 속도, 길이, 시작 페이지와 페이지 수를 설정합니다.
 
 ## 자주 쓰는 예시

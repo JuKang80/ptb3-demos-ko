@@ -1,5 +1,7 @@
 # Datapixx('SetDinDataOutStrength') — 디지털 입력 핀 출력 구동 강도 설정
 
+> 📘 원문 번역본: [Datapixx('SetDinDataOutStrength') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDinDataOutStrength.md)
+
 출력으로 전환된 DIN 핀(최대 3.3V)의 출력 구동 강도를 0~1 범위로 대략 조절합니다.
 
 ## 자주 쓰는 예시

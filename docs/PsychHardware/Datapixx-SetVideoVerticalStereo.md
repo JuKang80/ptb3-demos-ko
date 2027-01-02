@@ -1,5 +1,7 @@
 # Datapixx('SetVideoVerticalStereo') — 주사율 2배 좌·우 눈 수직 스테레오 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoVerticalStereo') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoVerticalStereo.md)
+
 상·하로 배치된 좌·우 눈 프레임 사이에 수직 동기를 삽입해 주사율(refresh rate)을 2배로 높이고 VESA 스테레오 고글을 자동 구동합니다.
 
 ## 자주 쓰는 예시

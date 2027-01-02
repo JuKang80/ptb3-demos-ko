@@ -1,5 +1,7 @@
 # Datapixx('SetDoutSchedule') — 디지털 출력 스케줄 설정
 
+> 📘 원문 번역본: [Datapixx('SetDoutSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDoutSchedule.md)
+
 "Digital OUT" db-25 커넥터의 DOUT0~DOUT15 비트로 TTL 디지털 출력 파형을 자율 재생할 스케줄을 설정합니다.
 
 ## 자주 쓰는 예시

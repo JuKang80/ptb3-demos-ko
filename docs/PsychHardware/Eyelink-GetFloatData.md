@@ -1,5 +1,7 @@
 # Eyelink('GetFloatData') — 버퍼에서 다음 샘플·이벤트 복사
 
+> 📘 원문 번역본: [Eyelink('GetFloatData') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-GetFloatData.md)
+
 `Eyelink('GetNextDataType')`로 확인한 링크 버퍼의 마지막 항목(샘플 또는 이벤트)을 부동소수점 구조체로 복사해 반환합니다.
 
 ## 자주 쓰는 예시

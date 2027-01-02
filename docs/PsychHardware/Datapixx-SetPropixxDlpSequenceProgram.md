@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxDlpSequenceProgram') — PROPixx DLP 시퀀서 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxDlpSequenceProgram') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxDlpSequenceProgram.md)
+
 비디오 비트 평면이 PROPixx의 LED 광엔진과 DLP 마이크로미러를 구동하는 시퀀서 모드를 선택합니다.
 
 ## 자주 쓰는 예시

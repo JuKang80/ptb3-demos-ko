@@ -1,5 +1,7 @@
 # Eyelink('ButtonStates') — 트래커 버튼 현재 상태 읽기
 
+> 📘 원문 번역본: [Eyelink('ButtonStates') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ButtonStates.md)
+
 EyeLink 트래커에 연결된 모든 버튼의 현재 눌림 상태를 비트마스크 정수로 읽습니다.
 
 ## 자주 쓰는 예시

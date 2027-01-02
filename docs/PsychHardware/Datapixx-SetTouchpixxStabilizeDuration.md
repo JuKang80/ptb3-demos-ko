@@ -1,5 +1,7 @@
 # Datapixx('SetTouchpixxStabilizeDuration') — TOUCHPixx 좌표 안정화 시간 설정
 
+> 📘 원문 번역본: [Datapixx('SetTouchpixxStabilizeDuration') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetTouchpixxStabilizeDuration.md)
+
 `GetTouchpixxCoordinates`가 터치를 인식하기 전에 x·y 좌표가 안정 상태를 유지해야 하는 최소 시간(초)을 설정합니다.
 
 ## 자주 쓰는 예시

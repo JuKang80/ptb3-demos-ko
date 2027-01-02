@@ -1,5 +1,7 @@
 # Eyelink('AcceptTrigger') — 목표 응시 수용 트리거 전송
 
+> 📘 원문 번역본: [Eyelink('AcceptTrigger') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-AcceptTrigger.md)
+
 EyeLink 보정 또는 드리프트 보정 중에 현재 목표 응시(fixation)를 수용하라는 트리거 신호를 트래커로 전송합니다.
 
 ## 자주 쓰는 예시

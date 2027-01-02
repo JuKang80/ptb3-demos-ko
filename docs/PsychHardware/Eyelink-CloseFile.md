@@ -1,5 +1,7 @@
 # Eyelink('CloseFile') — 트래커 EDF 데이터 파일 닫기
 
+> 📘 원문 번역본: [Eyelink('CloseFile') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-CloseFile.md)
+
 EyeLink 트래커 PC 하드디스크에 열려 있는 EDF(EyeLink Data File) 기록 파일을 닫습니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('RegWrVideoSync') — 다음 수직 동기 펄스에서 레지스터 캐시 쓰기
 
+> 📘 원문 번역본: [Datapixx('RegWrVideoSync') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-RegWrVideoSync.md)
+
 다음 비디오 수직 동기 펄스의 앞부분(leading edge)에서 호스트의 로컬 레지스터 캐시 변경을 Datapixx에 쓰도록 예약합니다.
 
 ## 자주 쓰는 예시

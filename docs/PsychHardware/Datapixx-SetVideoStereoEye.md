@@ -1,5 +1,7 @@
 # Datapixx('SetVideoStereoEye') — VESA 스테레오 커넥터 눈 신호 수동 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoStereoEye') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoStereoEye.md)
+
 VESA 스테레오 커넥터가 왼쪽 눈 신호를 낼지 오른쪽 눈 신호를 낼지 수동으로 지정합니다.
 
 ## 자주 쓰는 예시

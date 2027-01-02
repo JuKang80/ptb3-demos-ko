@@ -1,5 +1,7 @@
 # Datapixx('Open') — Datapixx 장치 열기
 
+> 📘 원문 번역본: [Datapixx('Open') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-Open.md)
+
 다른 모든 `Datapixx` 하위 명령을 호출하기 전에 장치 연결을 여는 초기화 명령입니다.
 
 ## 자주 쓰는 예시

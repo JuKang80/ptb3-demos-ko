@@ -1,5 +1,7 @@
 # Datapixx('StopAllSchedules') — 모든 스케줄 일괄 중지
 
+> 📘 원문 번역본: [Datapixx('StopAllSchedules') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StopAllSchedules.md)
+
 실행 중인 DAC·ADC·DOUT·DIN·AUD·AUX·MIC 스케줄을 한 번에 모두 중지하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

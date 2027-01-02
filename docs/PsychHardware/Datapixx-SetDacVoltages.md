@@ -1,5 +1,7 @@
 # Datapixx('SetDacVoltages') — DAC 채널 전압 설정
 
+> 📘 원문 번역본: [Datapixx('SetDacVoltages') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDacVoltages.md)
+
 지정한 DAC 출력 채널들의 전압을 한 번에 설정합니다.
 
 ## 자주 쓰는 예시

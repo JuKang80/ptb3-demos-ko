@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxSoftwareTestPatternLoadPage') — 테스트 패턴을 실을 페이지 정하기
 
+> 📘 원문 번역본: [Datapixx('SetPropixxSoftwareTestPatternLoadPage') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxSoftwareTestPatternLoadPage.md)
+
 테스트 패턴을 DRAM에 직접 실을 현재 대상 페이지를 설정합니다.
 
 ## 자주 쓰는 예시

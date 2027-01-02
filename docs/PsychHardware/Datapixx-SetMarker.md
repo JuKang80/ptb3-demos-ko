@@ -1,5 +1,7 @@
 # Datapixx('SetMarker') — 현재 시간을 마커 레지스터에 래치
 
+> 📘 원문 번역본: [Datapixx('SetMarker') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetMarker.md)
+
 현재 Datapixx 시간 값을 마커 레지스터에 고정(래치)하도록 로컬 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

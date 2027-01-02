@@ -1,5 +1,7 @@
 # Eyelink('EDKVersion') — eyelink_core 라이브러리 버전 조회
 
+> 📘 원문 번역본: [Eyelink('EDKVersion') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-EDKVersion.md)
+
 현재 링크된 EyeLink Developers Kit(`eyelink_core` 라이브러리)의 버전 번호 문자열을 반환합니다.
 
 ## 자주 쓰는 예시

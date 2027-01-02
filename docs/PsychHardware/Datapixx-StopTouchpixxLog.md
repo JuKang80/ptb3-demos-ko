@@ -1,5 +1,7 @@
 # Datapixx('StopTouchpixxLog') — TOUCHPixx 터치 패널 활동 로깅 중지
 
+> 📘 원문 번역본: [Datapixx('StopTouchpixxLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StopTouchpixxLog.md)
+
 실행 중인 TOUCHPixx 터치 패널 활동 로깅을 중지하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

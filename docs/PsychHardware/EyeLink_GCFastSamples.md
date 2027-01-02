@@ -1,5 +1,7 @@
 # EyeLink_GCFastSamples — 빠른 온라인 시선 샘플 데모
 
+> 📘 원문 번역본: [EyeLink_GCFastSamples — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyeLink_GCFastSamples.md)
+
 버퍼 대신 가장 최근 시선 샘플(`NewestFloatSample`)을 온라인으로 읽어 빨간 시선 연동 점을 빠르게 갱신하는 EyeLink 데모입니다.
 
 ## 자주 쓰는 예시

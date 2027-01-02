@@ -1,5 +1,7 @@
 # Datapixx('GetTempCelcius') — 섀시 내부 온도 조회(섭씨)
 
+> 📘 원문 번역본: [Datapixx('GetTempCelcius') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetTempCelcius.md)
+
 Datapixx 섀시 내부 온도를 섭씨(°C) 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

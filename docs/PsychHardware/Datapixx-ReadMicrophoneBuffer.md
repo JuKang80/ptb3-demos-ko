@@ -1,5 +1,7 @@
 # Datapixx('ReadMicrophoneBuffer') — 오디오 입력 버퍼 데이터 읽기
 
+> 📘 원문 번역본: [Datapixx('ReadMicrophoneBuffer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-ReadMicrophoneBuffer.md)
+
 Datapixx 내부 획득 버퍼에 녹음된 오디오 입력 데이터를 로컬 호스트로 올려받는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetAudioSchedule') — 자율 오디오 파형 재생 스케줄 설정
 
+> 📘 원문 번역본: [Datapixx('SetAudioSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetAudioSchedule.md)
+
 오디오 파형을 자율적으로 재생할 지연, 샘플 레이트, 길이, 채널 모드와 버퍼 구성을 설정합니다.
 
 ## 자주 쓰는 예시

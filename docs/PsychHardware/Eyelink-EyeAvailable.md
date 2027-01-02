@@ -1,5 +1,7 @@
 # Eyelink('EyeAvailable') — 추적 중인 눈 데이터 확인
 
+> 📘 원문 번역본: [Eyelink('EyeAvailable') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-EyeAvailable.md)
+
 현재 기록 중인 EyeLink 데이터에서 어느 눈(왼쪽·오른쪽·양안)의 시선 데이터를 사용할 수 있는지 확인합니다.
 
 ## 자주 쓰는 예시

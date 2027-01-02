@@ -1,5 +1,7 @@
 # Datapixx('WritePropixxTScopePages') — T-Scope 이미지 페이지 쓰기
 
+> 📘 원문 번역본: [Datapixx('WritePropixxTScopePages') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-WritePropixxTScopePages.md)
+
 PROPixx T-Scope 모드에서 고속 재생할 이진 이미지 1장 이상을 PROPixx 내부 RAM에 내려받습니다.
 
 ## 자주 쓰는 예시

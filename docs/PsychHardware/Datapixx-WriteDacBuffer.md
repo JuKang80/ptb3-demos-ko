@@ -1,5 +1,7 @@
 # Datapixx('WriteDacBuffer') — DAC 파형 버퍼 다운로드
 
+> 📘 원문 번역본: [Datapixx('WriteDacBuffer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-WriteDacBuffer.md)
+
 호스트 PC에서 Datapixx 내부 RAM 파형 버퍼로 DAC 아날로그 출력 전압 데이터를 전송합니다.
 
 ## 자주 쓰는 예시

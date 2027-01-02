@@ -1,5 +1,7 @@
 # Datapixx('Is5VFault') — +5V 출력 과전류 여부 조회
 
+> 📘 원문 번역본: [Datapixx('Is5VFault') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-Is5VFault.md)
+
 VESA 및 아날로그 I/O 포트의 +5V 전원 핀에서 500mA를 초과하는 과전류 상태가 발생했는지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

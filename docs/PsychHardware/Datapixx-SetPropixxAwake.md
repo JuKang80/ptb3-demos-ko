@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxAwake') — PROPixx 절전 해제
 
+> 📘 원문 번역본: [Datapixx('SetPropixxAwake') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxAwake.md)
+
 PROPixx를 에너지 절약 수면 모드에서 깨웁니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetDacSchedule') — DAC 파형 재생 스케줄 설정
 
+> 📘 원문 번역본: [Datapixx('SetDacSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDacSchedule.md)
+
 DAC 출력 채널로 아날로그 파형을 자율적으로 재생할 지연, 속도, 길이, 채널 목록과 버퍼 구성을 설정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('StartDoutSchedule') — 디지털 출력 스케줄 시작
 
+> 📘 원문 번역본: [Datapixx('StartDoutSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StartDoutSchedule.md)
+
 미리 설정한 디지털 출력 파형 재생 스케줄의 실행을 시작하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

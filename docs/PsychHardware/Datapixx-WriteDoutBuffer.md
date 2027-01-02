@@ -1,5 +1,7 @@
 # Datapixx('WriteDoutBuffer') — 디지털 출력 파형 버퍼 쓰기
 
+> 📘 원문 번역본: [Datapixx('WriteDoutBuffer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-WriteDoutBuffer.md)
+
 호스트 PC에서 Datapixx 내부 RAM 디지털 파형 버퍼로 트리거 시퀀스 및 임의 디지털 출력 파형을 전송합니다.
 
 ## 자주 쓰는 예시

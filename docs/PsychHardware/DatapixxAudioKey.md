@@ -1,5 +1,7 @@
 # DatapixxAudioKey — DataPixx 오디오 키/보이스 키 드라이버
 
+> 📘 원문 번역본: [DatapixxAudioKey — 원문 충실 번역](../../docs-full-ko/PsychHardware/DatapixxAudioKey.md)
+
 Datapixx에서 오디오를 녹음하면서 시각 자극 Flip과 동기화하고, 음성 반응 시작 시점을 정밀하게 타임스탬프로 기록하는 프로토타입 보이스 키(Voice Key) 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetVideoStereoVesaWaveform') — VESA 3D 커넥터 파형 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoStereoVesaWaveform') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoStereoVesaWaveform.md)
+
 DATAPixx VESA 3D 커넥터에서 3D 고글 이미터로 내보낼 구동 파형 종류를 선택합니다.
 
 ## 자주 쓰는 예시

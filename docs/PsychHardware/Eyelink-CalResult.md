@@ -1,5 +1,7 @@
 # Eyelink('CalResult') — 교정·드리프트 보정 완료 여부 확인
 
+> 📘 원문 번역본: [Eyelink('CalResult') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-CalResult.md)
+
 진행 중인 교정(calibration) 또는 드리프트 보정이 완료되었는지 확인하고 결과 상수를 반환합니다.
 
 ## 자주 쓰는 예시

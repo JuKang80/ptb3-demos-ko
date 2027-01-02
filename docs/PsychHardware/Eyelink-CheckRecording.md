@@ -1,5 +1,7 @@
 # Eyelink('CheckRecording') — 시선 기록 진행 상태 확인
 
+> 📘 원문 번역본: [Eyelink('CheckRecording') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-CheckRecording.md)
+
 EyeLink 트래커가 정상적으로 데이터를 기록 중인지 확인하고, 기록이 중단되었으면 오류 코드를 반환합니다.
 
 ## 자주 쓰는 예시

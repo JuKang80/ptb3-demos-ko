@@ -1,5 +1,7 @@
 # EyeLink_BufferedFixUpdateEvents — 버퍼 FIXUPDATE 이벤트 시선 연동 데모
 
+> 📘 원문 번역본: [EyeLink_BufferedFixUpdateEvents — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyeLink_BufferedFixUpdateEvents.md)
+
 EyeLink 버퍼에서 일정 간격(기본 50ms)으로 전달되는 `FIXUPDATE` 이벤트를 읽어 고정 평균 좌표로 시선 연동 점을 갱신하는 데모 스크립트입니다.
 
 ## 자주 쓰는 예시

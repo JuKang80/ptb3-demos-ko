@@ -1,5 +1,7 @@
 # Datapixx('IsReady') — Datapixx 열림·사용 가능 여부 조회
 
+> 📘 원문 번역본: [Datapixx('IsReady') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-IsReady.md)
+
 Datapixx 장치가 성공적으로 열려 명령을 실행할 수 있는 상태인지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

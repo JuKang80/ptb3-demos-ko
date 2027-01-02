@@ -1,5 +1,7 @@
 # Datapixx('GetTime') — Datapixx 전원 경과 시간 조회
 
+> 📘 원문 번역본: [Datapixx('GetTime') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetTime.md)
+
 Datapixx 전원이 켜진 뒤 경과한 시간을 배정밀도(double) 초 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Eyelink('CalMessage') — 보정·검증 결과 메시지 조회
 
+> 📘 원문 번역본: [Eyelink('CalMessage') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-CalMessage.md)
+
 마지막 보정(calibration), 검증(validation), 또는 드리프트 보정 결과에 첨부된 텍스트 메시지를 반환합니다.
 
 ## 자주 쓰는 예시

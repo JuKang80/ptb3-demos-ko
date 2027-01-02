@@ -1,5 +1,7 @@
 # Datapixx('StartTouchpixxLog') — TOUCHPixx 터치 패널 활동 로깅 시작
 
+> 📘 원문 번역본: [Datapixx('StartTouchpixxLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StartTouchpixxLog.md)
+
 TOUCHPixx 터치 패널의 눌림·이동·해제 좌표와 타임태그를 로그 버퍼에 기록하기 시작합니다.
 
 ## 자주 쓰는 예시

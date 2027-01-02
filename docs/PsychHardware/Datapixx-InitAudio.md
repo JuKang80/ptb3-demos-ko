@@ -1,5 +1,7 @@
 # Datapixx('InitAudio') — 오디오·마이크 초기 상태 설정
 
+> 📘 원문 번역본: [Datapixx('InitAudio') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-InitAudio.md)
+
 오디오 출력 및 마이크 입력 하위 시스템을 사용하기 전에 초기 상태로 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시
