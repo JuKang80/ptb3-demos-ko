@@ -1,5 +1,7 @@
 # tcpip_feval — 원격 기계에서 함수 실행 요청 보내기
 
+> 📘 원문 번역본: [tcpip_feval — 원문 충실 번역](../../docs-full-ko/PsychHardware/tcpip_feval.md)
+
 - 원문: https://psychtoolbox.org/docs/tcpip_feval
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성

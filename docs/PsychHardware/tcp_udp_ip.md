@@ -1,5 +1,7 @@
 # tcp_udp_ip — 네트워크 통신·원격 MATLAB 제어 폴더 개요
 
+> 📘 원문 번역본: [tcp_udp_ip — 원문 충실 번역](../../docs-full-ko/PsychHardware/tcp_udp_ip.md)
+
 - 원문: https://psychtoolbox.org/docs/tcp_udp_ip
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (구성 파일 목록 포함)

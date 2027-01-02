@@ -1,5 +1,7 @@
 # PsychVRToolbox — 가상현실 장치 폴더 개요
 
+> 📘 원문 번역본: [PsychVRToolbox — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychVRToolbox.md)
+
 - 원문: https://psychtoolbox.org/docs/PsychVRToolbox
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성

@@ -1,5 +1,7 @@
 # XOrgConfSelector — 적용할 X11 설정 파일 선택 (Linux)
 
+> 📘 원문 번역본: [XOrgConfSelector — 원문 충실 번역](../../docs-full-ko/PsychHardware/XOrgConfSelector.md)
+
 - 원문: https://psychtoolbox.org/docs/XOrgConfSelector
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성

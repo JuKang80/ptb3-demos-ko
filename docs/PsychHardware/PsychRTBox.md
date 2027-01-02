@@ -1,5 +1,7 @@
 # PsychRTBox — USTC RTBox 반응 시간 버튼 박스 드라이버
 
+> 📘 원문 번역본: [PsychRTBox — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychRTBox.md)
+
 - 원문: https://psychtoolbox.org/docs/PsychRTBox
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성

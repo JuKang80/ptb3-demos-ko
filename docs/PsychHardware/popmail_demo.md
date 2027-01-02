@@ -1,5 +1,7 @@
 # popmail_demo — POP 메일 서버에서 메일 읽는 데모
 
+> 📘 원문 번역본: [popmail_demo — 원문 충실 번역](../../docs-full-ko/PsychHardware/popmail_demo.md)
+
 - 원문: https://psychtoolbox.org/docs/popmail_demo
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성

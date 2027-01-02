@@ -1,5 +1,7 @@
 # tcpip_close — 열린 tcpip 연결 닫기
 
+> 📘 원문 번역본: [tcpip_close — 원문 충실 번역](../../docs-full-ko/PsychHardware/tcpip_close.md)
+
 - 원문: https://psychtoolbox.org/docs/tcpip_close
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성

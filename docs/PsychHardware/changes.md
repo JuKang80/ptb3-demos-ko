@@ -1,5 +1,7 @@
 # changes — EyelinkToolbox 변경 이력 (구본)
 
+> 📘 원문 번역본: [changes — 원문 충실 번역](../../docs-full-ko/PsychHardware/changes.md)
+
 - 원문: https://psychtoolbox.org/docs/changes
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (버전별 항목 요약)

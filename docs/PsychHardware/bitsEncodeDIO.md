@@ -1,5 +1,7 @@
 # bitsEncodeDIO — 화면 프레임에 동기화된 DIO 쓰기 인코딩
 
+> 📘 원문 번역본: [bitsEncodeDIO — 원문 충실 번역](../../docs-full-ko/PsychHardware/bitsEncodeDIO.md)
+
 - 원문: https://psychtoolbox.org/docs/bitsEncodeDIO
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)

@@ -1,5 +1,7 @@
 # iViewXToolbox — SMI 아이트래커 제어 폴더 개요
 
+> 📘 원문 번역본: [iViewXToolbox — 원문 충실 번역](../../docs-full-ko/PsychHardware/iViewXToolbox.md)
+
 - 원문: https://psychtoolbox.org/docs/iViewXToolbox
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (폴더 소개 전문 수준)
