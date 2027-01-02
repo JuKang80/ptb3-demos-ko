@@ -1,5 +1,7 @@
 # alSource3f — OpenAL 음원 부동소수점 3성분 속성 설정
 
+> 📘 원문 번역본: [alSource3f — 원문 충실 번역](../../docs-full-ko/PsychSound/alSource3f.md)
+
 OpenAL 음원(`sid`)의 3D 위치(`AL.POSITION`)·이동 속도(`AL.VELOCITY`)·지향 방향(`AL.DIRECTION`) 등 3성분 부동소수점 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

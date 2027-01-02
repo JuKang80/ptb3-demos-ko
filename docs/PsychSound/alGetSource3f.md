@@ -1,5 +1,7 @@
 # alGetSource3f — OpenAL 음원 부동소수점 3성분 속성 조회
 
+> 📘 원문 번역본: [alGetSource3f — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetSource3f.md)
+
 OpenAL 음원(`sid`)의 위치·속도·지향 방향처럼 부동소수점 3개 값으로 구성된 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

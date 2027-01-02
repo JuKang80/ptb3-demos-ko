@@ -1,5 +1,7 @@
 # alIsExtensionPresent — OpenAL 확장 기능 지원 여부 확인
 
+> 📘 원문 번역본: [alIsExtensionPresent — 원문 충실 번역](../../docs-full-ko/PsychSound/alIsExtensionPresent.md)
+
 지정한 이름(`extname`)의 OpenAL 확장 기능이 현재 OpenAL 구현에서 지원되는지 불리언 값(`r`)으로 확인하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

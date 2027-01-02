@@ -1,5 +1,7 @@
 # alGetListener3f — OpenAL 리스너 부동소수점 3성분 속성 조회
 
+> 📘 원문 번역본: [alGetListener3f — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetListener3f.md)
+
 OpenAL 리스너(청자)의 위치나 속도처럼 부동소수점 3개 값으로 구성된 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

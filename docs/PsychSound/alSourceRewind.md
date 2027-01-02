@@ -1,5 +1,7 @@
 # alSourceRewind — OpenAL 음원 재생 위치 초기화
 
+> 📘 원문 번역본: [alSourceRewind — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourceRewind.md)
+
 OpenAL 음원(`sid`)을 초기(`AL.INITIAL`) 상태로 되돌리고 재생 위치를 오디오 시작으로 되감는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

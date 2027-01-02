@@ -1,5 +1,7 @@
 # alGetString — OpenAL 열거값 문자열 조회
 
+> 📘 원문 번역본: [alGetString — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetString.md)
+
 지정한 OpenAL 열거값(`enum`)에 해당하는 설명 문자열(`s`)을 조회하는 MOAL 인터페이스 함수입니다. 버전·렌더러·벤더·확장 목록이나 오류 코드 이름을 확인할 때 사용합니다.
 
 ## 자주 쓰는 예시

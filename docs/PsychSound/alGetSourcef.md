@@ -1,5 +1,7 @@
 # alGetSourcef — OpenAL 음원 단일 부동소수점 속성 조회
 
+> 📘 원문 번역본: [alGetSourcef — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetSourcef.md)
+
 OpenAL 음원(`sid`)의 게인(`AL.GAIN`)·피치(`AL.PITCH`)·재생 시간 오프셋(`AL.SEC_OFFSET`) 등 단일 부동소수점 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

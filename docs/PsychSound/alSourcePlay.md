@@ -1,5 +1,7 @@
 # alSourcePlay — OpenAL 음원 재생 시작·재개
 
+> 📘 원문 번역본: [alSourcePlay — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcePlay.md)
+
 OpenAL 음원(`sid`)을 재생(`AL.PLAYING`) 상태로 전환해 버퍼에 연결된 오디오를 출력하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

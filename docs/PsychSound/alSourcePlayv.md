@@ -1,5 +1,7 @@
 # alSourcePlayv — 여러 OpenAL 음원 동시 재생
 
+> 📘 원문 번역본: [alSourcePlayv — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcePlayv.md)
+
 여러 OpenAL 음원(`sids`)을 한 번의 호출로 동시에 재생(`AL.PLAYING`) 상태로 전환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

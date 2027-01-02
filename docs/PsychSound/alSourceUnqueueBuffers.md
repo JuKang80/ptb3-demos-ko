@@ -1,5 +1,7 @@
 # alSourceUnqueueBuffers — OpenAL 음원 큐에서 완료 버퍼 제거
 
+> 📘 원문 번역본: [alSourceUnqueueBuffers — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourceUnqueueBuffers.md)
+
 OpenAL 음원(`sid`)의 재생 대기열(queue)에서 재생이 끝난 오디오 버퍼를 지정한 개수(`numEntries`)만큼 분리하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alSourceRewindv — 여러 OpenAL 음원 동시 되감기
 
+> 📘 원문 번역본: [alSourceRewindv — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourceRewindv.md)
+
 여러 OpenAL 음원(`sids`)을 한 번의 호출로 동시에 초기(`AL.INITIAL`) 상태로 되돌려 재생 위치를 처음으로 되감는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alIsEnabled — OpenAL 기능 활성화 여부 확인
 
+> 📘 원문 번역본: [alIsEnabled — 원문 충실 번역](../../docs-full-ko/PsychSound/alIsEnabled.md)
+
 지정한 OpenAL 기능(`capability`)이 현재 활성화되어 있는지 불리언 값(`r`)으로 확인하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

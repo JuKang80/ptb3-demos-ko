@@ -1,5 +1,7 @@
 # alSourcef — OpenAL 음원 단일 부동소수점 속성 설정
 
+> 📘 원문 번역본: [alSourcef — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcef.md)
+
 OpenAL 음원(`sid`)의 음량(`AL.GAIN`)·재생 피치(`AL.PITCH`)·거리 감쇠 계수(`AL.ROLLOFF_FACTOR`) 등 단일 부동소수점 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

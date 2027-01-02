@@ -1,5 +1,7 @@
 # alSourcePausev — 여러 OpenAL 음원 동시 일시 정지
 
+> 📘 원문 번역본: [alSourcePausev — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcePausev.md)
+
 재생 중인 여러 OpenAL 음원(`sids`)을 한 번의 호출로 동시에 일시 정지(`AL.PAUSED`) 상태로 전환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

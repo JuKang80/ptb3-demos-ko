@@ -1,5 +1,7 @@
 # alGetSourceiv — OpenAL 음원 정수 벡터 속성 조회
 
+> 📘 원문 번역본: [alGetSourceiv — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetSourceiv.md)
+
 OpenAL 음원(`sid`)의 위치(`AL.POSITION`)·속도(`AL.VELOCITY`)·지향 방향(`AL.DIRECTION`) 등 정수 속성(`param`)을 `int32` 벡터(`values`)로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시
