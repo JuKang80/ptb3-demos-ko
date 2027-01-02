@@ -1,5 +1,7 @@
 # GraphicsDisplaySyncAcrossDualHeadsTest — 두 디스플레이 헤드 간 동기화 테스트
 
+> 📘 원문 번역본: [GraphicsDisplaySyncAcrossDualHeadsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/GraphicsDisplaySyncAcrossDualHeadsTest.md)
+
 두 디스플레이 헤드(`screenids(1)`과 `screenids(2)`)의 스캔아웃(scanout) 및 새로고침 주기 동기화 상태를 측정하고 그래프로 비교하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

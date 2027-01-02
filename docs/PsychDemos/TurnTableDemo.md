@@ -1,5 +1,7 @@
 # TurnTableDemo — 가상 턴테이블 DJ 데모
 
+> 📘 원문 번역본: [TurnTableDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/TurnTableDemo.md)
+
 마우스·터치스크린·다이얼 장치로 오디오를 스크래치하고 키보드 효과 키로 샘플 루프를 트리거하는 가상 DJ 턴테이블 데모입니다.
 
 ## 자주 쓰는 예시

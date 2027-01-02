@@ -1,5 +1,7 @@
 # VideoRecordingDemo — 비디오 캡처·무비 파일 기록 데모
 
+> 📘 원문 번역본: [VideoRecordingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoRecordingDemo.md)
+
 기본 비디오 소스와 선택적 오디오 소스를 지정한 코덱으로 인코딩해 무비 파일로 저장하는 데모입니다. 기록 중 실시간 미리보기를 제공하며 아무 키나 누르면 기록을 종료합니다.
 
 ## 자주 쓰는 예시

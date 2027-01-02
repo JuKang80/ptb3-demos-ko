@@ -1,5 +1,7 @@
 # DrawingStuffTest — 기본 도형 그리기 명령 동작 테스트
 
+> 📘 원문 번역본: [DrawingStuffTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DrawingStuffTest.md)
+
 macOS(OS X) 환경에서 `Screen('FrameRect')`, `Screen('DrawLine')`, `Screen('FillPoly')`, `Screen('FramePoly')` 4가지 기본 도형 그리기 명령이 정상 동작하는지 실행해 보는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

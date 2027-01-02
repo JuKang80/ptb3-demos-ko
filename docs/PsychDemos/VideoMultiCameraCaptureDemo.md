@@ -1,5 +1,7 @@
 # VideoMultiCameraCaptureDemo — 다중 카메라 동시 캡처 데모
 
+> 📘 원문 번역본: [VideoMultiCameraCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoMultiCameraCaptureDemo.md)
+
 컴퓨터에 연결된 여러 카메라에서 동시에 영상을 캡처해 각각의 Psychtoolbox 창에 표시하고, 필요하면 카메라별 무비 파일로 기록하는 데모입니다. `ESC` 키를 누르거나 10분이 지나면 종료합니다.
 
 ## 자주 쓰는 예시

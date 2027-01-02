@@ -1,5 +1,7 @@
 # DaqTest — USB-1208FS Daq Toolbox 종합 평가 테스트
 
+> 📘 원문 번역본: [DaqTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DaqTest.md)
+
 Measurement Computing USB-1208FS USB 데이터 수집 장치(DAQ)와 통신하는 Daq Toolbox 및 펌웨어의 전체 기능을 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

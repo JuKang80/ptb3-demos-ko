@@ -1,5 +1,7 @@
 # VideoCaptureToMatlabDemo — 비디오를 MATLAB 행렬로 캡처하는 데모
 
+> 📘 원문 번역본: [VideoCaptureToMatlabDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoCaptureToMatlabDemo.md)
+
 카메라 영상을 Psychtoolbox Texture 대신 원시 이미지 행렬(`rawImage`)로 직접 캡처해 MATLAB/Octave 표준 `figure` 창에 `imshow`로 표시하는 최소 데모입니다. 아무 키나 누르거나 600초가 지나면 종료합니다.
 
 ## 자주 쓰는 예시

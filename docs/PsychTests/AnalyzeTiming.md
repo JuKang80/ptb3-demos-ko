@@ -1,5 +1,7 @@
 # AnalyzeTiming — Flip 타이밍 로그 분석
 
+> 📘 원문 번역본: [AnalyzeTiming — 원문 충실 번역](../../docs-full-ko/PsychTests/AnalyzeTiming.md)
+
 `FlipTimingWithRTBoxPhotoDiodeTest`가 저장한 타이밍 측정 결과 파일(`.mat`)을 불러와 `Flip` 오차와 프레임 누락을 분석하고 그래프로 표시하는 함수입니다.
 
 ## 자주 쓰는 예시

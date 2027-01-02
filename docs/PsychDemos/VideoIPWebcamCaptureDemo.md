@@ -1,5 +1,7 @@
 # VideoIPWebcamCaptureDemo — Android IPWebcam·로컬 루프백 캡처 데모
 
+> 📘 원문 번역본: [VideoIPWebcamCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoIPWebcamCaptureDemo.md)
+
 Android IPWebcam 앱의 네트워크 스트림이나 로컬 GStreamer 스크린캐스트 루프백 소스를 내장 비디오 캡처 엔진으로 받아 Psychtoolbox 창에 표시·기록하는 데모입니다. `ESC` 키로 종료합니다.
 
 ## 자주 쓰는 예시

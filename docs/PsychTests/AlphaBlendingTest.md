@@ -1,5 +1,7 @@
 # AlphaBlendingTest — OpenGL Alpha 블렌딩 통합 테스트
 
+> 📘 원문 번역본: [AlphaBlendingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AlphaBlendingTest.md)
+
 `Screen('PutImage')`로 화면에 그린 뒤 `Screen('GetImage')`로 읽어 온 픽셀 값을 MATLAB 예측값과 비교해 OpenGL Alpha 블렌딩을 종합 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

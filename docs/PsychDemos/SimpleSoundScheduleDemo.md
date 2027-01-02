@@ -1,5 +1,7 @@
 # SimpleSoundScheduleDemo — 소리 스케줄 간단 데모
 
+> 📘 원문 번역본: [SimpleSoundScheduleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SimpleSoundScheduleDemo.md)
+
 `PsychPortAudio` 소리 스케줄 기능으로 트리거 이벤트 이후 정해진 시각(예: 5초, 10초, 15초 뒤)에 1초짜리 삐 소리 시퀀스를 재생하는 기본 데모입니다.
 
 ## 자주 쓰는 예시

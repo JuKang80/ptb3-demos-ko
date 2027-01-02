@@ -1,5 +1,7 @@
 # GraphicsDisplaySyncAcrossDualHeadsTestLinux — Linux 듀얼 헤드 동기화 테스트
 
+> 📘 원문 번역본: [GraphicsDisplaySyncAcrossDualHeadsTestLinux — 원문 충실 번역](../../docs-full-ko/PsychTests/GraphicsDisplaySyncAcrossDualHeadsTestLinux.md)
+
 Linux 환경에서 지정한 화면의 처음 두 디스플레이 헤드 간 스캔아웃·새로고침 주기 동기화를 측정하고, 지원 AMD GPU에서 헤드 동기화를 시험하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

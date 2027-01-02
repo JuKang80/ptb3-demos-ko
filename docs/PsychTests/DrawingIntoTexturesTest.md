@@ -1,5 +1,7 @@
 # DrawingIntoTexturesTest — Texture 대상 직접 그리기 테스트
 
+> 📘 원문 번역본: [DrawingIntoTexturesTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DrawingIntoTexturesTest.md)
+
 Texture를 오프스크린 창처럼 취급해 그 위에 텍스트 등 그래픽을 직접 그릴 수 있는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

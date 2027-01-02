@@ -1,5 +1,7 @@
 # CLUTMappingBugTest — 소프트웨어 CLUT 매핑 회귀 테스트
 
+> 📘 원문 번역본: [CLUTMappingBugTest — 원문 충실 번역](../../docs-full-ko/PsychTests/CLUTMappingBugTest.md)
+
 부동소수점 색상을 소프트웨어 CLUT 인덱스로 변환할 때 반올림 오류로 잘못된 항목이 선택되던 2017년 5월 PTB 릴리스 버그가 수정되었는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

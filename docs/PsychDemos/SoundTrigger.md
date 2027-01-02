@@ -1,5 +1,7 @@
 # SoundTrigger — 구형 PsychSound 비동기 녹음·캡처 데모
 
+> 📘 원문 번역본: [SoundTrigger — 원문 충실 번역](../../docs-full-ko/PsychDemos/SoundTrigger.md)
+
 구형 `PsychSound()` 함수의 비동기 소리 녹음과 내부 링 버퍼 캡처 방식을 보여 주는 `PsychObsolete` 소속 테스트·데모입니다.
 
 ## 자주 쓰는 예시

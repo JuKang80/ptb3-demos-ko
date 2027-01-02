@@ -1,5 +1,7 @@
 # CIEConeFundamentalsFieldSizeTest — 10도 초과 시야 크기 CIE 공식 거동 테스트
 
+> 📘 원문 번역본: [CIEConeFundamentalsFieldSizeTest — 원문 충실 번역](../../docs-full-ko/PsychTests/CIEConeFundamentalsFieldSizeTest.md)
+
 CIE 원뿔 기본함수 표준의 10도 상한을 넘는 큰 시야 크기에서 황반 색소 밀도, 색소 광학 밀도, 색대응함수(CMF) 공식이 어떻게 거동하는지 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

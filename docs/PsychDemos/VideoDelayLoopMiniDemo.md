@@ -1,5 +1,7 @@
 # VideoDelayLoopMiniDemo — 지연 시각 피드백 데모
 
+> 📘 원문 번역본: [VideoDelayLoopMiniDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoDelayLoopMiniDemo.md)
+
 `PsychVideoDelayLoop` 함수로 카메라 영상을 지정한 프레임 수만큼 지연시켜 디스플레이에 되돌려 주는 시각 피드백 최소 데모입니다. 초기 보정 후 지정한 시간 동안 피드백을 제공하고 종료합니다.
 
 ## 자주 쓰는 예시

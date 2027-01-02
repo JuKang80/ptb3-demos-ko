@@ -1,5 +1,7 @@
 # FloatTexturePrecisionTest — 16bpc 부동소수점 Texture 유효 정밀도 테스트
 
+> 📘 원문 번역본: [FloatTexturePrecisionTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FloatTexturePrecisionTest.md)
+
 16bpc 부동소수점 Texture의 유효 정밀도(부호 없는 11비트, 부호 있는 12비트 수준)를 32bpc 기준 Texture와 비교해 시각적으로 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

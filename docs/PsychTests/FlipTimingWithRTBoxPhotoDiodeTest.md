@@ -1,5 +1,7 @@
 # FlipTimingWithRTBoxPhotoDiodeTest — RTBox·포토다이오드 기반 Flip 타이밍 검증
 
+> 📘 원문 번역본: [FlipTimingWithRTBoxPhotoDiodeTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FlipTimingWithRTBoxPhotoDiodeTest.md)
+
 다양한 CPU·GPU 부하와 동작 모드에서 시각 자극 시작 시점의 타이밍 정확도와 `Flip` 타임스탬프 정밀도를 외부 광학·트리거 측정 장치로 검증하는 벤치마크 함수입니다.
 
 ## 자주 쓰는 예시

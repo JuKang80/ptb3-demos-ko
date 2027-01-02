@@ -1,5 +1,7 @@
 # FitCumNormYNTest — 예/아니오 데이터 누적 정규분포 적합 테스트
 
+> 📘 원문 번역본: [FitCumNormYNTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FitCumNormYNTest.md)
+
 예/아니오(yes-no) 정신물리학 응답 데이터에 누적 정규분포(cumulative normal) 함수를 적합하는 루틴의 동작을 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

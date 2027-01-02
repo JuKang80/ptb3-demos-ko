@@ -1,5 +1,7 @@
 # FitConeFundamentalsTest — 광색소 노모그램으로 CIE 원뿔 기본함수 적합 탐색
 
+> 📘 원문 번역본: [FitConeFundamentalsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FitConeFundamentalsTest.md)
+
 최대 흡수 파장(`lambdaMax`)을 변화시키며 여러 광색소 노모그램(nomogram) 흡광도로 CIE 원뿔 기본함수(cone fundamentals)를 얼마나 잘 적합할 수 있는지 탐색하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

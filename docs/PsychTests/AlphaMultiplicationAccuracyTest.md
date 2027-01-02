@@ -1,5 +1,7 @@
 # AlphaMultiplicationAccuracyTest — Alpha 곱셈 중간값 정확도 측정
 
+> 📘 원문 번역본: [AlphaMultiplicationAccuracyTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AlphaMultiplicationAccuracyTest.md)
+
 OpenGL Alpha 블렌딩 곱셈 결과를 MATLAB 배정밀도 부동소수점 시뮬레이션과 비교해 0과 1 사이 중간 Alpha 값의 최대 오차와 반올림 방식을 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

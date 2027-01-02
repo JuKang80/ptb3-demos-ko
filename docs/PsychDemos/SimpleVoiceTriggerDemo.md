@@ -1,5 +1,7 @@
 # SimpleVoiceTriggerDemo — 음성 트리거 데모
 
+> 📘 원문 번역본: [SimpleVoiceTriggerDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SimpleVoiceTriggerDemo.md)
+
 `PsychPortAudio`로 음성 입력 진폭이 임계치를 넘는 시점을 감지해 음성 반응시간(voice trigger)을 측정하는 기본 데모입니다.
 
 ## 자주 쓰는 예시

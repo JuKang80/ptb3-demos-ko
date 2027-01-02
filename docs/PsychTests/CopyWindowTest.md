@@ -1,5 +1,7 @@
 # CopyWindowTest — Screen('CopyWindow') 경로별 정확성 테스트
 
+> 📘 원문 번역본: [CopyWindowTest — 원문 충실 번역](../../docs-full-ko/PsychTests/CopyWindowTest.md)
+
 오프스크린 창과 온스크린 창 사이의 4가지 `Screen('CopyWindow')` 복사 경로에서 사각형 영역이 5x5 격자로 정확히 복제되는지 육안 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

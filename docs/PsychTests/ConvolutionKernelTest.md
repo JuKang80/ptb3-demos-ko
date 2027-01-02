@@ -1,5 +1,7 @@
 # ConvolutionKernelTest — 2D 컨볼루션 셰이더 정확도·속도 벤치마크
 
+> 📘 원문 번역본: [ConvolutionKernelTest — 원문 충실 번역](../../docs-full-ko/PsychTests/ConvolutionKernelTest.md)
+
 Psychtoolbox 이미징 파이프라인의 2D 컨볼루션 셰이더 결과를 MATLAB/Octave `conv2`와 비교해 정확도를 검증하고, GPU 대 CPU 속도 향상을 측정해 최적 설정을 추천하는 함수입니다.
 
 ## 자주 쓰는 예시

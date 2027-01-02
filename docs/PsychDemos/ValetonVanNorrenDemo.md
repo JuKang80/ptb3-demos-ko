@@ -1,5 +1,7 @@
 # ValetonVanNorrenDemo — Valeton/Van Norren 원추 적응 모형 데모
 
+> 📘 원문 번역본: [ValetonVanNorrenDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ValetonVanNorrenDemo.md)
+
 Valeton/Van Norren(1983) 원추 세포 적응 모형 계산을 시연하는 스크립트 데모입니다.
 
 ## 자주 쓰는 예시

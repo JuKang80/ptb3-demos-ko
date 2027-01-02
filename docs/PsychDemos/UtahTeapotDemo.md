@@ -1,5 +1,7 @@
 # UtahTeapotDemo — MATLAB-OpenGL 3D 유타 주전자 데모
 
+> 📘 원문 번역본: [UtahTeapotDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/UtahTeapotDemo.md)
+
 MATLAB-OpenGL 툴박스와 Psychtoolbox를 함께 사용해 조명이 적용된 3D 유타 주전자(Utah Teapot)를 무작위로 회전시켜 그리는 기본 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # VideoCaptureDemo — 내장 비디오 캡처 엔진 기본 데모
 
+> 📘 원문 번역본: [VideoCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoCaptureDemo.md)
+
 내장 비디오 캡처 엔진으로 첫 번째 지원 카메라 영상을 Psychtoolbox 창에 실시간 표시하는 기본 데모입니다. 화면 왼쪽 위에 각 프레임의 타임코드와 프레임 간격을 표시하며 `ESC` 키로 종료합니다.
 
 ## 자주 쓰는 예시

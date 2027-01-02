@@ -1,5 +1,7 @@
 # SpinningMovieCube — 동영상 텍스처 3D 큐브 데모
 
+> 📘 원문 번역본: [SpinningMovieCube — 원문 충실 번역](../../docs-full-ko/PsychDemos/SpinningMovieCube.md)
+
 OpenGL 명령과 Psychtoolbox 동영상 재생 함수를 결합해, 6면에 QuickTime 동영상이 재생되는 회전 3D 큐브를 보여 주는 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

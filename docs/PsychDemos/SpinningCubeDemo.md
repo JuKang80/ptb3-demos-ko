@@ -1,5 +1,7 @@
 # SpinningCubeDemo — MATLAB-OpenGL 3D 회전 큐브 데모
 
+> 📘 원문 번역본: [SpinningCubeDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SpinningCubeDemo.md)
+
 MATLAB-OpenGL 툴박스와 Psychtoolbox를 함께 사용해 6면에 이진 Texture를 입힌 3D 회전 큐브를 애니메이션하는 기본 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # FrameSequentialStereoTest — 프레임 순차 스테레오 제시 순서·타이밍 테스트
 
+> 📘 원문 번역본: [FrameSequentialStereoTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FrameSequentialStereoTest.md)
+
 프레임 순차(frame-sequential) 스테레오 모드에서 그래픽 하드웨어가 `Screen('Flip')` 버퍼 스왑을 왼쪽·오른쪽 스테레오 버퍼에 어떻게 동기화하는지 화면 색 변화로 지각 판별하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

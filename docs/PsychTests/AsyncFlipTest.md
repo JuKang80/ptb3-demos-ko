@@ -1,5 +1,7 @@
 # AsyncFlipTest — 비동기 Flip 스트레스 테스트·벤치마크
 
+> 📘 원문 번역본: [AsyncFlipTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AsyncFlipTest.md)
+
 모의 그리기 부하 환경에서 비동기 `Flip`의 신뢰성과 타이밍 거동을 테스트하고, 측정된 타이밍 지표를 그래프로 확인하는 벤치마크 함수입니다.
 
 ## 자주 쓰는 예시

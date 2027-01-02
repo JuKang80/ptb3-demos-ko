@@ -1,5 +1,7 @@
 # DrawTextFontSwitchSpeedTest — 텍스트 폰트 설정 전환 속도 벤치마크
 
+> 📘 원문 번역본: [DrawTextFontSwitchSpeedTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DrawTextFontSwitchSpeedTest.md)
+
 `Screen('DrawText')` 호출 사이에 텍스트 크기·스타일·폰트 패밀리를 번갈아 전환할 때의 그리기 속도를 기준선(설정 고정)과 비교 측정하는 벤치마크 함수입니다.
 
 ## 자주 쓰는 예시

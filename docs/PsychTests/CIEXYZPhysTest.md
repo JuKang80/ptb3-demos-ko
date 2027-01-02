@@ -1,5 +1,7 @@
 # CIEXYZPhysTest — CIE 생리 기반 XYZ 색대응함수 테스트
 
+> 📘 원문 번역본: [CIEXYZPhysTest — 원문 충실 번역](../../docs-full-ko/PsychTests/CIEXYZPhysTest.md)
+
 CIE 생리 기반(Physiologically based) XYZ 색대응함수 데이터의 파장 샘플링 일관성과 성질을 검증하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시
