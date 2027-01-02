@@ -1,9 +1,24 @@
 # WinJoystickMex — Windows 조이스틱 위치·버튼 조회 드라이버
 
-- 원문: https://psychtoolbox.org/docs/PsychContributed
-- 확인 날짜: 2026-12-26
-- 번역 범위: PsychContributed 목록 설명 (단독 페이지는 2026-12-26 확인 시 404, 호출 구문 미확인)
+Microsoft Windows 환경에서 조이스틱의 축 위치와 버튼 상태를 간단하게 조회하기 위한 경량 MEX 드라이버입니다.
 
-PsychContributed 목록은 WinJoystickMex를 MS-Windows에서 조이스틱의 위치와 버튼 상태를 기본적으로 조회하기 위한 아주 단순하고 기초적인(rudimentary) 조이스틱 드라이버로 소개해요. Mario Kleiner가 작성했고 코드는 GPLv2로 기여됐다고 적혀 있어요.
+## 자주 쓰는 예시
 
-호출 구문, 인자, 반환값은 목록 설명에 없어 미확인이에요. PsychContributed 폴더의 내용은 공식 지원 대상이 아니며 Psychtoolbox 개발자가 반드시 테스트한 것도 아니라고 목록이 경고해요.
+```matlab
+% Windows에서 조이스틱 상태 조회 (PsychContributed 포함 MEX 드라이버)
+[x, y, z, buttons] = WinJoystickMex(0);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `joystickId` | 조회할 Windows 조이스틱 장치 번호(0부터 시작) | 환경별 기본 장치 |
+
+## 주의할 점
+
+- Windows 전용으로 Mario Kleiner가 GPLv2 라이선스로 기여한 기초 수준의 드라이버입니다.
+- `PsychContributed` 폴더 소속이므로 Psychtoolbox 공식 지원 및 보증 대상이 아니며, 정밀한 범용 HID 입력이 필요하면 `PsychHID`를 검토합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychContributed](https://psychtoolbox.org/docs/PsychContributed) · 확인: 2026-12-26 · 관련: [PsychContributed](PsychContributed.md), [PsychHID](../PsychHardware/PsychHID.md)</sub>

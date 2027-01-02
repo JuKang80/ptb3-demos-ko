@@ -1,13 +1,27 @@
-# PsychRTBox('BoxSecs') — 박스 시간 기준 이벤트 가져오기
+# PsychRTBox('BoxSecs') — 박스 시계 기준 이벤트 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+`PsychRTBox('GetSecs')`와 동일한 방식으로 이벤트를 조회하되, 호스트 `GetSecs` 시간으로 변환하지 않은 RTBox 내부 시계 원본 타임스탬프를 반환하는 명령입니다.
 
-`[boxtime, event] = PsychRTBox('BoxSecs', ...);`
+## 자주 쓰는 예시
 
-'GetSecs'와 같은 선택 입력 인자를 받는 조회 명령의 변형으로, 타임스탬프를 GetSecs 시간으로 다시 맞추지 않고 박스 시계의 원본 시간으로 돌려줘요. 그 밖의 동작은 'GetSecs'와 같아요.
+```matlab
+[boxTime, events] = PsychRTBox('BoxSecs', boxHandle, 0.1);
+[relTime, events] = PsychRTBox('light', boxHandle, 0.1);  % 빛 트리거 기준 상대 시각
+```
 
-원문은 이 변형들을 한데 묶어 설명해요. 트리거 이벤트 기준 상대 시간으로 타임스탬프를 돌려주는 형태도 있는데, 어떤 이벤트가 트리거인지 지정하면 모든 이벤트의 타임스탬프가 그 트리거 이벤트 시간 기준 차이값으로 표현돼요. 어떤 이벤트든 트리거가 될 수 있고, 인자 형식은 'BoxSecs'와 같아요. 예를 들어 `PsychRTBox('serial', ...)`은 지난 조회 이후 처음 일어난 전자 입력 포트 트리거 신호 기준 상대 시간을, `PsychRTBox('light', ...)`은 포토다이오드 빛 펄스 기준 상대 시간을, `PsychRTBox('1')`은 1번 버튼 누름 기준 상대 시간을 돌려줘요.
+## 인자 한눈에 보기
 
-[역주] 원문은 `'serial'` 예시를 "a electronic input port trigger signal"이라고 적었어요. 문법상 an이 맞는 자리이고, 'serial'이 전자 입력 포트 트리거를 가리키는지도 'SerialTrigger' 설명과 어긋나 보여 미확인으로 남겨요. 또 "occurence"는 occurrence의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `interTimeout` | 새 이벤트가 없을 때 대기할 간격(초) | `0.1` |
+| `maxTimeout` | 전체 조회 대기 상한(초) | `interTimeout` |
+| `maxItems` | 반환할 최대 이벤트 개수 | `inf` |
+
+## 주의할 점
+
+- `'BoxSecs'` 대신 `'light'`, `'serial'`, `'1'` 같은 트리거 이벤트 이름을 명령으로 전달하면 해당 첫 트리거 시점 기준 상대 타임스탬프를 반환합니다.
+- 세션 동안 `BoxSecs` 원본 타임스탬프를 모아 두었다가 실험 종료 시 `PsychRTBox('BoxsecsToGetsecs')`로 변환하면 가장 높은 시계 매핑 정확도를 얻을 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('GetSecs')](PsychRTBox-GetSecs.md), [PsychRTBox('BoxsecsToGetsecs')](PsychRTBox-BoxsecsToGetsecs.md)</sub>

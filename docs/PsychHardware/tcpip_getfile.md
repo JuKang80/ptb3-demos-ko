@@ -1,17 +1,25 @@
-# tcpip_getfile — tcpip으로 파일 받아 저장하기
+# tcpip_getfile — tcpip 연결로 파일 수신·저장
 
 > 📘 원문 번역본: [tcpip_getfile — 원문 충실 번역](../../docs-full-ko/PsychHardware/tcpip_getfile.md)
 
-- 원문: https://psychtoolbox.org/docs/tcpip_getfile
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+원격 측에서 `tcpip_sendfile`로 전송한 파일을 `tcpip` 전용 프로토콜로 네트워크에서 수신해 지정한 파일 이름으로 로컬 디스크에 저장하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-ret = tcpip_getfile(ip_fid,name)
+ret = tcpip_getfile(fid, 'received_data.mat');
 ```
 
-ip_fid는 tcpip 채널의 파일 id이고, name은 저장할 파일 이름이며, ret는 반환값이에요.
-[역주] ret 값의 의미는 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
 
-tcpip으로 네트워크를 통해 파일을 받아요. 이 시스템용 자체 프로토콜을 쓴다고 해요. 원문은 "Using a own protocol for this system. se tcpip_sendfile()"이라고 적어요.
-[역주] a own은 an own의 문법 오류로, se는 see의 오타로 보여요. 보내는 쪽은 tcpip_sendfile이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ip_fid` | 열려 있는 `tcpip` 연결 핸들 | 필수 |
+| `name` | 수신한 데이터를 저장할 로컬 파일 이름 문자열 | 필수 |
+
+## 주의할 점
+
+- 자체 프로토콜을 사용하므로 송신 측에서 반드시 짝 함수인 `tcpip_sendfile`로 전송해야 정상 수신됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/tcpip_getfile](https://psychtoolbox.org/docs/tcpip_getfile) · 확인: 2026-12-24 · 관련: [tcpip](tcpip.md), [tcpip_sendfile](tcpip_sendfile.md), [tcpip_open](tcpip_open.md)</sub>

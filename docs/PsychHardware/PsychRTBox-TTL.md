@@ -1,13 +1,25 @@
 # PsychRTBox('TTL') — DB-25 포트로 TTL 이벤트 코드 전송
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox의 DB-25 포트를 통해 EEG·외부 장비용 TTL 이벤트 코드를 출력하고 전송 시각과 불확실성 상한을 반환하는 명령입니다.
 
-`[timeSent, confidence] = PsychRTBox('TTL' [, handle] [, eventCode=1]);`
+## 자주 쓰는 예시
 
-DB-25 포트로 TTL을 보내요. 8번 핀이 비트 0이에요. 두 번째 입력인 이벤트 코드 `eventCode`는 생략하면 기본값 1이고, 박스 버전 5 미만에서는 4비트(0~15), 이후 버전에서는 8비트(0~255)예요. `'0011'` 같은 동등한 이진 문자열도 쓸 수 있어요.
+```matlab
+[timeSent, confidence] = PsychRTBox('TTL', boxHandle, 12);      % 정수 코드 전송
+[timeSent, confidence] = PsychRTBox('TTL', boxHandle, '0011');  % 이진 문자열 전송
+```
 
-선택 반환값 `timeSent`는 TTL 갱신이 수행된 시각이고, `confidence`는 `timeSent` 불확실성의 상한이에요. TTL 펄스의 폭(지속 시간)은 `PsychRTBox('TTLWidth')` 명령으로 정해요.
+## 인자 한눈에 보기
 
-이 함수는 EEG 이벤트 코드를 지원하는 v3.0 이후 RTBox에서만 지원해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `eventCode` | 출력할 이벤트 코드(v5 미만 4비트 `0`~`15`, v5+ 8비트 `0`~`255`, 또는 이진 문자열) | `1` |
+
+## 주의할 점
+
+- EEG 이벤트 코드를 지원하는 v3.0 이후 RTBox에서만 동작하며, DB-25 8번 핀이 최하위 비트(비트 0)에 해당합니다.
+- 펄스 지속 시간은 `PsychRTBox('TTLWidth')`, 휴지 극성은 `PsychRTBox('TTLResting')`으로 제어합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('TTLWidth')](PsychRTBox-TTLWidth.md), [PsychRTBox('TTLResting')](PsychRTBox-TTLResting.md)</sub>

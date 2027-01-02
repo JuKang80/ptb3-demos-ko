@@ -1,13 +1,22 @@
 # PsychVRHMD('GetClientRenderingParameters') — 클라이언트 렌더링 파라미터 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`SetupRenderingParameters`가 계산한 눈별 권장 클라이언트 렌더버퍼 크기(`bufferSize`), 이미징 파이프라인 플래그(`imagingFlags`), 스테레오 모드(`stereoMode`)를 반환하는 명령입니다.
 
-`[bufferSize, imagingFlags, stereoMode] = PsychVRHMD('GetClientRenderingParameters', hmd);`
+## 자주 쓰는 예시
 
-HMD 렌더링을 위해 눈별 클라이언트 렌더버퍼의 권장 픽셀 크기 `bufferSize = [width, height]`를 가져와요. `PsychVRHMD('SetupRenderingParameters', hmd)`가 앞서 계산한 파라미터를 반환해요.
+```matlab
+[bufferSize, imagingFlags, stereoMode] = PsychVRHMD('GetClientRenderingParameters', hmd);
+```
 
-`Screen` 이미징 파이프라인 설정에 필요한 이미징 모드 플래그 `imagingFlags`와 파이프라인에 필요한 `stereoMode`도 반환해요.
+## 인자 한눈에 보기
 
-이 함수는 보통 `PsychImaging()`이 호출하므로 사용자가 직접 다룰 필요는 없어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- 일반적으로 `PsychImaging()`이 온스크린 창을 구성할 때 내부적으로 자동 호출하므로 일반 실험 스크립트에서 직접 호출할 필요는 거의 없습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychVRHMD('SetupRenderingParameters')](PsychVRHMD-SetupRenderingParameters.md), [PsychVRHMD('GetPanelFitterParameters')](PsychVRHMD-GetPanelFitterParameters.md)</sub>

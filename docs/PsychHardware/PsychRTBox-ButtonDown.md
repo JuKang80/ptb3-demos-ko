@@ -1,17 +1,24 @@
 # PsychRTBox('ButtonDown') — 현재 버튼 상태 즉시 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox의 전체 또는 지정한 응답 버튼의 현재 눌림 상태를 디바운스 없이 즉시 조회해 논리 벡터(`1`=눌림, `0`=뗌)로 반환하는 명령입니다.
 
-`buttonState = PsychRTBox('ButtonDown' [, handle] [, whichButtons]);`
+## 자주 쓰는 예시
 
-박스 `handle`의 모든 응답 버튼, 또는 선택 인자 `whichButtons`로 지정한 일부 버튼의 현재 상태를 보고해요. 예를 들어 `whichButtons = {'1', '4'}`로 주면 1번과 4번 버튼만 검사해요. `buttonState`는 눌린 버튼마다 1, 뗀 버튼마다 0이 들어 있는 벡터예요.
+```matlab
+buttonState = PsychRTBox('ButtonDown', boxHandle, {'1', '4'});
+```
 
-이 조회는 가능한 한 즉각적이고 "실시간"에 가까워요. 보고되는 상태는 버튼 디바운싱을 거치지 않은 측정된 원본 상태예요.
+## 인자 한눈에 보기
 
-보통은 타임스탬프가 붙은 버튼 상태를 조회하는 `PsychRTBox('GetSecs', ...)` 계열 함수를 쓰는 편이 나아요. 그쪽이 보통 이 방법만큼 빠르고, 상태를 조회한 시점의 타임스탬프까지 제공해요. 반면 이 함수는 조회가 얼마나 최신인지 알려 주지 않아요. 다만 응답 구간 밖에서, 예를 들어 박스를 'Stop'해 둔 상태에서 타임스탬프 없이 단순히 버튼을 확인할 때는 선택지가 될 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `whichButtons` | 검사할 버튼 이름 셀 배열(예: `{'1', '4'}`) | 모든 버튼 검사 |
 
-USB 버스 설계 때문에 조회 결과는 운영체제와 드라이버 설정에 따라 실제 상태보다 최대 16~21ms 낡을 수 있어요.
+## 주의할 점
 
-[역주] 원문의 "ans"는 and의 오타예요. 예시의 변수명 `whichButton`(단수)과 인자명 `whichButtons`(복수) 표기가 서로 달라요.
+- 소프트웨어 디바운싱이 적용되지 않고 타임스탬프도 제공하지 않으며, USB 버스 특성상 실제 상태보다 최대 16~21 ms 지연된 값일 수 있습니다.
+- 정밀 반응시간 측정에는 `PsychRTBox('GetSecs')`를 사용하고, `'ButtonDown'`은 박스가 정지(`'Stop'`)된 비반응 구간에서 단순 상태를 확인할 때 활용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('WaitButtonDown')](PsychRTBox-WaitButtonDown.md), [PsychRTBox('GetSecs')](PsychRTBox-GetSecs.md)</sub>

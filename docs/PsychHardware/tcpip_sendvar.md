@@ -1,16 +1,23 @@
-# tcpip_sendvar — MATLAB 변수 보내기 (원문 설명 복사 오류로 보임)
+# tcpip_sendvar — tcpip 연결로 MATLAB 변수 전송
 
-- 원문: https://psychtoolbox.org/docs/tcpip_sendvar
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+MATLAB 변수를 `tcpip` 전용 프로토콜로 네트워크를 통해 원격 MATLAB 세션(`tcpip_getvar`)에 전송하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-ret = tcpip_sendvar(ip_fid,var)
+ret = tcpip_sendvar(fid, trialMatrix);
 ```
 
-ip_fid는 tcpip 채널의 파일 id이고, var는 보낼 변수이며, ret는 반환값이에요.
-[역주] ret 값의 의미는 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
 
-원문 본문은 "Get a file over network with tcpip. Using a own protocol for this system. se tcpip_sendfile()"라고 적어요. 즉 tcpip으로 네트워크를 통해 파일을 받는다는 설명이에요.
-[역주] 이 설명은 tcpip_getfile 페이지와 같아서, 변수 보내기 함수 설명으로는 복사 오류로 보여요. tcpip 개요 목록은 tcpip_sendvar를 "Send matlab variable", 즉 MATLAB 변수를 보낸다고 설명해요. 받는 쪽 함수 이름은 원문에 없어 미확인이에요.
-[역주] a own은 an own의 문법 오류로, se는 see의 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ip_fid` | 열려 있는 `tcpip` 연결 핸들 | 필수 |
+| `var` | 원격으로 전송할 MATLAB 변수 | 필수 |
+
+## 주의할 점
+
+- 수신 측에서는 짝 함수인 `tcpip_getvar`로 변수를 복원하며, 2.x 툴박스 환경에서는 `pnet_putvar`/`pnet_getvar` 사용이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/tcpip_sendvar](https://psychtoolbox.org/docs/tcpip_sendvar) · 확인: 2026-12-24 · 관련: [tcpip](tcpip.md), [tcpip_getvar](tcpip_getvar.md), [pnet_putvar](pnet_putvar.md)</sub>

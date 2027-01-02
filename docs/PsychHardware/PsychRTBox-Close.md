@@ -1,11 +1,22 @@
-# PsychRTBox('Close') — 박스 연결 닫기
+# PsychRTBox('Close') — 특정 RTBox 연결 닫기
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+지정한 RTBox 장치 핸들의 연결을 닫고 할당된 드라이버 자원을 해제하는 명령입니다.
 
-`PsychRTBox('Close', handle);`
+## 자주 쓰는 예시
 
-특정 박스 `handle`과의 연결을 닫고 관련된 모든 자원을 해제해요.
+```matlab
+PsychRTBox('Close', boxHandle);
+```
 
-[역주] 원문은 "ressources"로 resources의 오타를 적어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychRTBox('Open')`으로 얻은 RTBox 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- 열려 있는 모든 박스를 한 번에 정리하고 드라이버를 초기화하려면 `PsychRTBox('CloseAll')`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('Open')](PsychRTBox-Open.md), [PsychRTBox('CloseAll')](PsychRTBox-CloseAll.md)</sub>

@@ -1,17 +1,25 @@
-# tcpip_write — 연결로 배열 보내기
+# tcpip_write — tcpip 연결로 임의 타입 배열 전송
 
-- 원문: https://psychtoolbox.org/docs/tcpip_write
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (예제 포함)
+열린 `tcpip` 연결을 통해 문자열 또는 숫자 배열(`double`, `uint16` 등)을 네트워크 바이트 순서로 전송하고, 전송에 실패해 남은 미전송 문자를 반환하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-unsent = tcpip_write(fid, arg2, arg3, ...)
-unsent = tcpip_write(str, arg2, ...)
+unsent = tcpip_write(fid, 'Hello World!');
+unsent = tcpip_write(fid, double(23), uint16([1 3 0 1024]));
 ```
 
-`fid`는 `tcpip_open`이 반환한 파일 id 번호예요. 뒤의 인자들은 연결로 보낼 임의 타입 배열이에요. 첫 인자가 char 배열이면 마지막으로 사용한 fid(현재 연결)를 쓰고, 그 경우 char 배열은 `str=''`일 수도 있어요. 반환값 `unsent`는 보내지 못한 문자가 담긴 문자열이고, 성공하면 빈 char 배열이 반환돼요.
+## 인자 한눈에 보기
 
-모든 변수는 원래 데이터 타입 그대로, 다만 네트워크 바이트 순서로 보내져요. char 배열은 matlab char 하나당 데이터 바이트 하나로 보내져요. 첫 인자가 스칼라 double이면 파일 id로 써요. 보통은 모든 문자가 보내지지만, 문제가 있으면 일부만 보내지거나 전혀 보내지지 않고, 보내지 못한 문자가 반환돼요. tcpip 툴박스 버전 1.0에서 1.1로 바뀐 동작이라고 적혀 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `fid` | `tcpip_open` 등이 반환한 스칼라 연결 핸들(첫 인자가 `char`이면 마지막 사용 연결에 전송) | 마지막 사용 연결 |
+| `arg2, arg3, ...` | 전송할 임의 데이터 타입의 문자열·숫자 배열 | 1개 이상 필수 |
 
-예제로는 double 값 `V=23`을 네트워크 바이트 순서로 보내기, `'Hello World!'` 문자열을 바이트 배열로 보내기, `uint16([1 3 0 1024])` 네 값을 네트워크 바이트 순서로 보내기가 있어요.
-[역주] 원문은 "arg2, arg2 Arrays of any type to send throw", "Chould be str=''", "usent charecters", "if their is trouble", "non sent characters is returned"라고 적어요. arg2 중복은 arg2, arg3 등으로, throw는 through, Chould는 Could, usent는 unsent, charecters는 characters, their는 there의 오타로 보여요.
+## 주의할 점
+
+- `char` 배열은 문자 1개당 1바이트로, 숫자 배열은 원래 타입 크기를 유지하되 네트워크 바이트 순서로 변환되어 전송됩니다.
+- 모든 데이터가 정상 전송되면 빈 `char` 배열을 반환하며, 통신 문제가 생기면 보내지 못한 나머지 문자를 `unsent`로 돌려줍니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/tcpip_write](https://psychtoolbox.org/docs/tcpip_write) · 확인: 2026-12-24 · 관련: [tcpip](tcpip.md), [tcpip_open](tcpip_open.md), [tcpip_read](tcpip_read.md), [tcpip_status](tcpip_status.md)</sub>

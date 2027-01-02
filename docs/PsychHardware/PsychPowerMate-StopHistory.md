@@ -1,9 +1,23 @@
-# PsychPowerMate('StopHistory') — 기록 중지 (Linux 전용)
+# PsychPowerMate('StopHistory') — 배경 기록 중지 (Linux 전용)
 
-- 원문: https://psychtoolbox.org/docs/PsychPowerMate
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+배경에서 진행 중인 PowerMate 버튼 및 노브 회전 이벤트 기록을 중지하는 Linux 전용 명령입니다.
 
-`PsychPowerMate('StopHistory', handle);`
+## 자주 쓰는 예시
 
-노브 누름과 노브 움직임 기록을 중지해요. `StartHistory`로 기록을 재개하거나, `clearHistory=1` 플래그를 세운 `StartHistory`로 옛 데이터를 버리고 새 기록을 시작할 수 있어요.
+```matlab
+PsychPowerMate('StopHistory', handle);
+history = PsychPowerMate('GetHistory', handle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychPowerMate('Open')`으로 연 PowerMate 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- 중지 후 `StartHistory`를 호출해 이어서 기록하거나, `clearHistory=1`로 기존 데이터를 비우고 새로 기록을 시작할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPowerMate](https://psychtoolbox.org/docs/PsychPowerMate) · 확인: 2026-12-25 · 관련: [PsychPowerMate](PsychPowerMate.md), [PsychPowerMate('StartHistory')](PsychPowerMate-StartHistory.md), [PsychPowerMate('GetHistory')](PsychPowerMate-GetHistory.md)</sub>

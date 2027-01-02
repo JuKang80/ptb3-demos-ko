@@ -1,9 +1,23 @@
-# PsychVRHMD('SetAutoClose') — HMD 자동 닫힘 모드 설정
+# PsychVRHMD('SetAutoClose') — 창 종료 시 HMD 자동 닫힘 모드 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+HMD 표시용 온스크린 창이 닫힐 때 해당 HMD나 드라이버 전체를 자동으로 닫을지 여부를 설정하는 명령입니다.
 
-`PsychVRHMD('SetAutoClose', hmd, mode);`
+## 자주 쓰는 예시
 
-핸들 `hmd`인 HMD의 자동 닫힘(autoclose) 모드를 설정해요. `mode` 0(기본값)은 특별한 동작을 하지 않아요. 1은 HMD에 표시하는 온스크린 창이 닫힐 때 그 HMD를 닫아요. 2는 1과 같지만 열려 있는 모든 HMD를 닫고 드라이버와 런타임 전체를 종료하는 완전한 정리를 해요.
+```matlab
+PsychVRHMD('SetAutoClose', hmd, 1);  % 창이 닫힐 때 해당 HMD 자동 닫기
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+| `mode` | `0`=자동 닫힘 없음(기본), `1`=창 종료 시 해당 HMD 닫기, `2`=모든 HMD 닫기 및 드라이버·런타임 종료 | 필수 (`0`이 초기 기본값) |
+
+## 주의할 점
+
+- 실험 중 오류가 나 `sca`로 창이 닫힐 때 HMD 자원 누수를 막으려면 `mode`를 `1` 또는 `2`로 설정해 두는 것이 편리합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychVRHMD('Close')](PsychVRHMD-Close.md)</sub>

@@ -1,11 +1,23 @@
-# PsychPowerMate('StartHistory') — 기록 시작 (Linux 전용)
+# PsychPowerMate('StartHistory') — 배경 기록 시작 (Linux 전용)
 
-- 원문: https://psychtoolbox.org/docs/PsychPowerMate
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+PowerMate의 버튼 누름·놓임과 노브 회전 이벤트를 배경에서 자동 기록하기 시작하는 Linux 전용 명령입니다.
 
-`PsychPowerMate('StartHistory', handle [, clearHistory=0]);`
+## 자주 쓰는 예시
 
-노브 누름과 노브 움직임 기록을 배경에서 기록하기 시작해요. 선택 인자 `clearHistory` 플래그가 1이면 새 기록을 시작하기 전에 현재 기록을 지우고 버려요.
+```matlab
+PsychPowerMate('StartHistory', handle, 1);  % 기존 기록을 지우고 새로 기록 시작
+```
 
-[역주] 이 명령부터 `GetHistorySize`까지는 메인 페이지에서 Linux에서만 지원한다고 구분돼 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychPowerMate('Open')`으로 연 PowerMate 장치 핸들 | 필수 |
+| `clearHistory` | `1`이면 기록 시작 전 기존 버퍼 내용을 삭제 | `0` |
+
+## 주의할 점
+
+- Linux에서만 지원되며, 수집한 데이터는 `PsychPowerMate('GetHistory', handle)`로 조회하고 `StopHistory`로 중단합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPowerMate](https://psychtoolbox.org/docs/PsychPowerMate) · 확인: 2026-12-25 · 관련: [PsychPowerMate](PsychPowerMate.md), [PsychPowerMate('StopHistory')](PsychPowerMate-StopHistory.md), [PsychPowerMate('GetHistory')](PsychPowerMate-GetHistory.md), [PsychPowerMate('GetHistorySize')](PsychPowerMate-GetHistorySize.md)</sub>

@@ -1,27 +1,27 @@
-# PsychRTBox('GetSecs') — 기록된 이벤트 가져오기
+# PsychRTBox('GetSecs') — 기록된 이벤트와 호스트 타임스탬프 가져오기
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox 내부 버퍼에 기록된 버튼·트리거 이벤트를 호스트 `GetSecs` 시간(`time`), 이벤트 이름(`event`), 박스 원본 시간(`boxtime`)으로 읽어 오는 명령입니다.
 
-`[time, event, boxtime] = PsychRTBox('GetSecs' [, handle] [, interTimeout=0.1] [, maxTimeout=interTimeout] [, maxItems=inf]);`
+## 자주 쓰는 예시
 
-박스 `handle`에서 기록된 이벤트를 가져와요. 기본값으로는 검사 구간 안에 도착해 있는 이벤트를 가능한 만큼 모두 돌려주고, 선택 인자 `maxItems`로 원하는 이벤트 개수를 정할 수 있어요.
+```matlab
+[eventTimes, events, boxTimes] = PsychRTBox('GetSecs', boxHandle, 0.1, 2.0, 1);
+```
 
-대기 중인 이벤트가 없으면 기본값으로 최대 0.1초까지 이벤트 도착을 기다려요. 이 `interTimeout` 구간은 양수(0 아님) 인자로 바꿀 수 있어요. `interTimeout`초 안에 새 이벤트가 나타나지 않으면 함수가 돌아오고, 뭔가 나타나면 반환 마감 시간이 그만큼 연장돼요. 응답 구간에 절대 상한을 두려면 `maxTimeout` 인자를 설정하면 되며, 생략하면 `interTimeout`이 기본값이에요.
+## 인자 한눈에 보기
 
-박스가 이벤트를 감지한 뒤 컴퓨터가 받는 데까지 최대 16~32ms 걸릴 수 있으니, 타임아웃 값을 너무 작게 잡지 않는 게 좋아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `interTimeout` | 새 이벤트가 없을 때 대기할 시간(초, 0보다 큰 양수) | `0.1` |
+| `maxTimeout` | 이벤트가 이어질 때 전체 대기 상한(초) | `interTimeout` |
+| `maxItems` | 수집할 최대 이벤트 개수 | `inf` |
 
-함수는 `time`에 타임스탬프 배열을, `event`에 대응하는 이벤트 이름 배열을 돌려줘요. 예를 들어 `event(1)`은 처음 감지된 이벤트가 무엇인지(예: 버튼 1이 눌렸으면 `'1'`), `time(1)`은 그 일이 언제 일어났는지를 알려줘요. `time`은 호스트 시계 시간, 즉 GetSecs() 시간으로 표현돼요. 지난 호출 이후 대기 중인 이벤트가 없으면 빈 벡터가 돌아와요. 추가로 `boxtime` 벡터에는 같은 타임스탬프가 박스 시계 시간으로 들어 있어요.
+## 주의할 점
 
-기본 이벤트 이름은 다음과 같아요.
+- 기본 이벤트 이름은 `'1'`~`'4'`(누름), `'1up'`~`'4up'`(뗌), `'pulse'`, `'light'`, `'tr'`(펌웨어 v3.0+), `'serial'`이며, 대기 이벤트가 없으면 빈 벡터를 반환합니다.
+- 박스가 감지한 이벤트가 USB를 거쳐 PC에 도착하기까지 최대 16~32 ms 걸릴 수 있으므로 타임아웃을 지나치게 짧게 잡지 않습니다.
+- 반환된 `time`은 `Screen('Flip')`, `PsychPortAudio`, `KbCheck`와 같은 `GetSecs` 기준이므로 반응시간을 바로 차감 계산할 수 있습니다.
 
-- `'1'`~`'4'` — 1~4번 버튼 눌림, `'1up'`~`'4up'` — 1~4번 버튼 뗌.
-- `'pulse'` — 전자 펄스 입력 포트로 전자 펄스 수신.
-- `'light'` — 빛 입력 포트에 연결된 포토다이오드로 빛 펄스 수신.
-- `'tr'` — 스캐너 트리거 "TR" 수신(DB-9 포트 7번 핀의 TTL 입력). 펌웨어 버전 3.0 이후 박스에서만 지원해요.
-- `'serial'` — USB-Serial 포트로 소프트웨어 트리거 신호 수신.
-
-[역주] 원문은 `'serial'` 설명에서 이 신호를 `PsychRTBox('Trigger')` 소프트웨어 트리거라고 적었지만, 아래 'SerialTrigger' 명령 설명과 이름이 달라요. 어느 표기가 맞는지는 미확인으로 남겨요.
-
-버튼과 이벤트 이름이 마음에 들지 않으면 'ButtonNames' 명령으로 임의의 이름을 붙일 수 있어요. 보고되는 타임스탬프는 호스트 시계 시간이라 GetSecs, Screen('Flip'), PsychPortAudio, KbCheck, KbWait 등이 돌려주는 타임스탬프와 같은 단위여서, 청각 자극·시각 자극·그 밖의 이벤트에 대한 반응 시간을 바로 계산할 수 있어요. 타임스탬프 정확도와 최적 정확도를 얻는 요령은 'SyncClocks'와 'ClockRatio' 도움말을 보라고 원문이 안내해요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('BoxSecs')](PsychRTBox-BoxSecs.md), [PsychRTBox('ButtonNames')](PsychRTBox-ButtonNames.md), [PsychRTBox('SyncClocks')](PsychRTBox-SyncClocks.md)</sub>

@@ -1,17 +1,24 @@
-# PsychRTBox('ClockRatio') — 시계 드리프트 보정
+# PsychRTBox('ClockRatio') — 호스트·박스 시계 드리프트 보정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+호스트 `GetSecs` 시계와 RTBox 내부 시계의 속도 차이(`clockRatio`)를 측정·보정하여 이후 타임스탬프 계산에 자동 반영하는 명령입니다.
 
-`clockRatio = PsychRTBox('ClockRatio' [, handle] [, durationSecs]);`
+## 자주 쓰는 예시
 
-컴퓨터의 GetSecs 호스트 시계와 박스 `handle` 내부 시계 사이의 시계 드리프트 보정을 수행해요. 보정은 최대 `durationSecs`까지로 제한되며 생략하면 기본값은 60초예요. 계산한 `clockRatio`를 돌려주고 이후 모든 연산에 써요.
+```matlab
+clockRatio = PsychRTBox('ClockRatio', boxHandle, 30);  % 최대 30초간 시계 드리프트 보정
+```
 
-제조 오차와 환경 요인 때문에 두 시계가 정확히 같은 속도로 가는 일은 없어요. 그래서 긴 실험 세션 동안 컴퓨터 시계와 박스 시계가 서서히 어긋나 이벤트 타임스탬프가 부정확해져요. 이 보정 루틴은 시계를 돌려 속도 차이로 생기는 드리프트를 계산하고, 그 드리프트(= clockRatio)로 보고되는 모든 타임스탬프를 고쳐 반응시간 연구에 필요한 정확도를 제공해요.
+## 인자 한눈에 보기
 
-`clockRatio` 값은 박스 시계가 1초를 재는 동안 GetSecs 시간이 몇 초 흐르는지를 말해요. 이상적으로는 1, 즉 두 시계 속도가 같아요. 더 현실적인 예로 1.000009라면 컴퓨터 시계가 박스 시계보다 9마이크로초 빠르게 가서, 실험이 1초 지날 때마다 드리프트 오차가 9마이크로초씩 쌓여요. 모든 보정과 마찬가지로 측정·보정 오차가 있어 완벽하지 않으므로, 성공한 뒤에도 긴 세션에서는 타임스탬프에 오차가 조금씩 쌓여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `durationSecs` | 시계 드리프트 측정 최대 시간(초) | `60` |
 
-대처법으로 원문은 네 가지를 들어요. (a) 이 함수에서 긴 보정 시간을 쓰고 실험 시간은 적당히 짧게 하기, (b) 큰 시행 블록 뒤마다, 예컨대 참가자가 쉬는 동안 몇 분마다 반복하기, (c) 짧은 시행 블록 뒤마다 또는 시행마다 PsychRTBox('SyncClocks')를 써서 최고 정확도 얻기, (d) 세션 동안 드리프트를 신경 쓰지 않고 박스 시계 형식으로 타임스탬프를 모아 뒀다가 세션 끝에 PsychRTBox('BoxsecsToGetsecs')로 컴퓨터 GetSecs 시간으로 다시 매핑하기예요. 마지막 방법은 프로그래밍과 데이터 정리에 더 신경 써야 하지만 가장 정확한 타임스탬프를 제공한다고 해요.
+## 주의할 점
 
-[역주] 원문은 "successfull"로 successful의 오타를 적어요.
+- `clockRatio`는 박스 시계 1초당 흐르는 `GetSecs` 초 수이며 이상값은 `1`입니다(예: `1.000009`는 초당 9 µs 드리프트).
+- 장시간 실험에서는 작은 측정 오차가 누적되므로 블록 휴식마다 재보정하거나, 시행마다 `'SyncClocks'`를 호출하거나, `'BoxSecs'`로 수집 후 세션 끝에 `'BoxsecsToGetsecs'`로 변환하는 전략을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('SyncClocks')](PsychRTBox-SyncClocks.md), [PsychRTBox('BoxsecsToGetsecs')](PsychRTBox-BoxsecsToGetsecs.md)</sub>

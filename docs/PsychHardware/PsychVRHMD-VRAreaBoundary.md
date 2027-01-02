@@ -1,15 +1,24 @@
-# PsychVRHMD('VRAreaBoundary') — VR 플레이 영역 경계 시각화 요청·범위 반환
+# PsychVRHMD('VRAreaBoundary') — VR 플레이 영역 경계 시각화 및 좌표 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+VR 플레이 영역 경계 마커 표시를 요청하고 현재 표시 상태(`isVisible`)와 바닥 투영 경계 좌표 행렬(`playAreaBounds`, `OuterAreaBounds`)을 반환하는 명령입니다.
 
-`[isVisible, playAreaBounds, OuterAreaBounds] = PsychVRHMD('VRAreaBoundary', hmd [, requestVisible]);`
+## 자주 쓰는 예시
 
-`hmd`의 VR 플레이 영역 경계 시각화를 요청하고 현재 범위를 반환해요. `requestVisible` 1은 경계 영역 마커 표시 요청, 0은 표시 요청 안 함이에요.
+```matlab
+[isVisible, playAreaBounds, outerAreaBounds] = PsychVRHMD('VRAreaBoundary', hmd, 1);
+```
 
-영역 경계 표시를 드라이버가 제어할 수 있는지는 사용 중인 VR 드라이버에 크게 좌우돼요. 대부분의 드라이버는 이 플래그를 무시해요. 특정 드라이버의 동작은 PsychOculusVR1 같은 드라이버별 도움말을 봐야 해요. 일부 드라이버나 하드웨어 구성은 VR 영역 경계를 전혀 지원하지 않아 빈 경계를 반환할 수 있어요.
+## 인자 한눈에 보기
 
-`isVisible`에는 VR 영역 경계의 현재 표시 상태가 반환돼요. `playAreaBounds`는 플레이 영역 경계를 정의하는 3×n 행렬로, 각 열이 정의점 하나의 [x;y;z] 좌표예요. 연속된 점을 선분으로 이으면 바닥에 투영된 경계가 정의돼요. 점은 시계 방향으로 나열돼요. 빈 반환값은 플레이 영역이 아직 정의되지 않았다는 뜻이에요. `OuterAreaBounds`는 바깥 영역 경계를 같은 방식으로 정의해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+| `requestVisible` | `1`=경계 마커 표시 요청, `0`=표시 요청 안 함 | 현재 상태·좌표만 조회 |
 
-[역주] 원문에 "behaviour"(영국식 표기)와 "clock-wise" 표기가 있어요.
+## 주의할 점
+
+- 경계 행렬은 `3×n` 크기이며 각 열이 시계 방향 순서의 `[x; y; z]` 꼭짓점 좌표입니다(플레이 영역 미정의 또는 미지원 시 빈 행렬 반환).
+- 대부분 드라이버는 `requestVisible` 플래그를 무시하므로 지원 여부는 `PsychOculusVR1` 등 개별 드라이버 문서를 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychOculusVR1](PsychVRToolbox/PsychOculusVR1.md)</sub>

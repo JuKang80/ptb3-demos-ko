@@ -1,9 +1,23 @@
-# VideoToolbox — EyelinkToolbox 인용 문헌에 등장하는 소프트웨어(언급 기준)
+# VideoToolbox — 시각 정신물리학 C 소프트웨어 라이브러리 (참고 문헌)
 
-- 원문: https://psychtoolbox.org/docs/EyelinkToolbox (EyelinkToolbox 개요 인용 문헌 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (개요 설명 재구성)
+`EyelinkToolbox` 개요의 참고 문헌(Pelli, 1997, *The VideoToolbox software for visual psychophysics: Transforming numbers into movies*)에 인용된 고전 시각 정신물리학 소프트웨어입니다.
 
-EyelinkToolbox 개요의 인용 문헌 목록에는 Pelli(1997)의 "The VideoToolbox software for visual psychophysics: Transforming numbers into movies"가 실려 있어요. VideoToolbox 자체의 기능 설명이나 호출 구문은 이 개요에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 개요 원문은 ceate, avaible, useable 같은 오타를 포함해요.
+```matlab
+% EyelinkToolbox 개요 및 관련 인용 정보 확인
+help EyelinkToolbox;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(참고 문헌 항목)* | Psychtoolbox의 전신·배경이 된 Pelli(1997) 시각 정신물리학 C 라이브러리 | — |
+
+## 주의할 점
+
+- MATLAB에서 직접 호출하는 Psychtoolbox 함수가 아니며, 현대 시각 실험 구현에는 Psychtoolbox의 `Screen`과 `EyelinkToolbox` 함수를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkToolbox](https://psychtoolbox.org/docs/EyelinkToolbox) · 확인: 2026-12-26 · 관련: [EyelinkToolbox](EyelinkToolbox.md), [Overview](../Overview.md)</sub>

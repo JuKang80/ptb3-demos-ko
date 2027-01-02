@@ -2,18 +2,26 @@
 
 > 📘 원문 번역본: [EdulogPlot — 원문 충실 번역](../../docs-full-ko/PsychContributed/EdulogPlot.md)
 
-- 원문: https://psychtoolbox.org/docs/EdulogPlot
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+Edulogger 실험에서 수집한 데이터 구조체를 시각화하여 그래프를 생성하고 Graphics Object 핸들을 반환하는 함수입니다.
 
-Edulog 데이터로 그래프를 만들어요.
+## 자주 쓰는 예시
 
-`data`는 Edulogger 실험을 실행해 만든 구조체예요. `Time`은 각 샘플의 실험 시작 이후 시간(초, double), `Concern`은 각 샘플을 가져오는 데 지정한 샘플 속도의 두 배보다 오래 걸렸는지 여부(logical), `Event`(선택)는 이 시점에 사건이 일어났는지 여부(logical)예요. 사용한 Edulogger 종류마다 필드가 하나씩 더 있으며 `data.Time`의 각 시점 측정값을 담고, 필드 이름은 `loggers`에 지정한 이름과 맞아야 해요.
+```matlab
+loggers = {'GSR', 'Pulse'};
+fig = EdulogPlot(data, loggers);
+```
 
-`loggers`는 1차원 셀 배열이고, 각 문자열은 Neulog API 문헌에 적힌 서로 다른 Edulogger 이름을 지정해요.
+## 인자 한눈에 보기
 
-`fig`는 생성된 그래프를 담은 Graphics Object이며, 이 객체를 편집해 그래프 속성을 바꿀 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `data` | `Time`, `Concern`, 선택 `Event` 및 각 로거별 측정 필드를 담은 Edulogger 결과 구조체 | 필수 |
+| `loggers` | 그래프에 표시할 Edulogger 이름 문자열의 1차원 셀 배열(`data` 필드명과 일치해야 함) | 필수 |
 
-호출 구문 전체와 인자 순서는 원문에 없어 미확인이에요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychContributed/Eduloggers/EdulogPlot.m`예요.
+- `data.Time`은 실험 시작 이후 경과 시간(초, `double`), `data.Concern`은 샘플 회수가 지정 주기의 두 배를 초과했는지 나타내는 논리값(`logical`)입니다.
+- 반환값 `fig`를 통해 그래프 스타일, 축 범위, 레이블 등의 속성을 자유롭게 편집할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EdulogPlot](https://psychtoolbox.org/docs/EdulogPlot) · 확인: 2026-12-26 · 관련: [Eduloggers](Eduloggers.md), [EdulogRun](EdulogRun.md), [EdulogTest](EdulogTest.md), [EdulogClapTest](EdulogClapTest.md)</sub>

@@ -1,11 +1,22 @@
 # PsychVRHMD('GetPanelFitterParameters') — 패널 피터 필요 여부 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+HMD 출력을 위해 맞춤형 패널 피터(panel fitter) 이미징 태스크가 필요한지 여부를 `1` 또는 `0`으로 반환하는 명령입니다.
 
-`needPanelFitter = PsychVRHMD('GetPanelFitterParameters', hmd);`
+## 자주 쓰는 예시
 
-맞춤형 패널 피터(panel fitter) 태스크가 필요하면 `needPanelFitter`가 1이고, `PsychVRHMD('GetClientRenderingParameters', hmd)`의 `bufferSize`가 온스크린 창의 clientRect 크기를 정의해요. 패널 피터가 필요 없으면 0이에요.
+```matlab
+needPanelFitter = PsychVRHMD('GetPanelFitterParameters', hmd);
+```
 
-[역주] 원문 "a custom panel fitter tasks"는 tasks가 단수 취급과 어긋나는 표기예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- `needPanelFitter`가 `1`이면 `PsychVRHMD('GetClientRenderingParameters', hmd)`가 반환하는 `bufferSize`가 온스크린 창의 `clientRect` 크기를 정의합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychVRHMD('GetClientRenderingParameters')](PsychVRHMD-GetClientRenderingParameters.md)</sub>

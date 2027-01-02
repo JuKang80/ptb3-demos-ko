@@ -1,9 +1,23 @@
-# USB-1024LS — Daq 폴더 대상 여부 미검증 장치(언급 기준)
+# USB-1024LS — Daq 폴더 호환 후보 USB-1024LS 장치
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`PsychHardware`의 `Daq` 툴박스에서 제어 가능성으로 언급되는 Measurement Computing USB-1024LS 디지털 I/O 장치 항목입니다.
 
-PsychHardware 목록은 Daq 폴더가 1024LS도 제어할지 모르며, 이 장치는 검증되지 않았다고 적어요. 실제 지원 여부는 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 원문은 GetGamepadIndices 설명에서 gampads, XOrgConfSelector 설명에서 A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+% Daq 장치 인덱스 검색으로 연결된 장치 확인
+daqIndex = DaqDeviceIndex;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(하드웨어 장치 항목)* | 별도 함수가 아니며 `Daq` 계열 함수로 제어 가능성 확인 | — |
+
+## 주의할 점
+
+- 공식 목록에서도 USB-1024LS는 동작이 검증되지 않은 후보 장치로 명시되므로 실제 실험 투입 전 `Daq` 함수 동작을 직접 점검해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [Daq](Daq.md), [DaqDeviceIndex](DaqDeviceIndex.md), [USB-1208FS](USB-1208FS.md)</sub>

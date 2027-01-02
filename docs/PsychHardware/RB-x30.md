@@ -1,9 +1,24 @@
-# RB-x30 — Cedrus 반응 박스 계열(언급 기준)
+# RB-x30 — Cedrus RB-x30 반응 버튼 박스 계열
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`PsychHardware`에서 `CedrusResponseBox` 드라이버가 지원하는 Cedrus 사의 RB-x30(RB-530, RB-730, RB-830 등) XID 프로토콜 반응 버튼 박스 계열입니다.
 
-PsychHardware 목록의 CedrusResponseBox 항목은 Cedrus의 RB-x30 반응 박스를 지원한다고 설명해요. RB-x30 자체의 세부 사양은 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 원문은 GetGamepadIndices 설명에서 gampads, XOrgConfSelector 설명에서 A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+boxHandle = CedrusResponseBox('Open', 'COM3');
+evt = CedrusResponseBox('WaitButtonPress', boxHandle);
+CedrusResponseBox('Close', boxHandle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(하드웨어 장치 항목)* | 별도 함수가 아니며 `CedrusResponseBox` 인터페이스를 통해 제어 | — |
+
+## 주의할 점
+
+- 세부 연결 절차, 포트 지정 및 타이밍 주의 사항은 `CedrusResponseBox` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('Open')](CedrusResponseBox-Open.md), [CedrusResponseBox('WaitButtonPress')](CedrusResponseBox-WaitButtonPress.md)</sub>

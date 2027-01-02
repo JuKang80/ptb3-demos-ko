@@ -1,32 +1,25 @@
-# udp_send_demo — UDP로 double 수열을 보내는 데모
+# udp_send_demo — UDP 패킷으로 double 수열 전송 데모
 
-- 원문: https://psychtoolbox.org/docs/udp_send_demo
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+MATLAB 수식 문자열을 평가해 생성한 숫자 배열(`double` 수열 등)을 네트워크 바이트 순서의 UDP 패킷으로 로컬 또는 원격 호스트에 전송하는 데모 스크립트입니다.
 
-네트워크 바이트 순서의 double 수열을 로컬 또는 원격 호스트로 보내는 데모예요. 원문은 "sends a squence of doubles"라고 적어요.
-[역주] squence는 sequence의 오타예요.
+## 자주 쓰는 예시
 
 ```matlab
-UDP_SEND_DEMO
-UDP_SEND_DEMO function_string
-UDP_SEND_DEMO function_string hostname
-UDP_SEND_DEMO function_string hostname portnumber
+udp_send_demo;  % 기본값 sin(0:0.1:6)을 localhost:3333으로 전송
+udp_send_demo('sin(0:0.1:50)./(0:0.1:50)', '127.0.0.1', 33333);
 ```
 
-## 기본값
+## 인자 한눈에 보기
 
-- function_string: 기본값은 sin(0:0.1:6)으로, 평가돼 네트워크 바이트 순서 double 수열(또는 생성된 데이터 타입)로 전송돼요.
-- hostname: 기본값은 localhost이며, 패킷을 다른 호스트로 보내려면 어떤 호스트 이름이든 쓸 수 있어요. 원문은 "if you whant to send the packet to an other host"라고 적어요.
-[역주] whant는 want의 오타예요.
-- portnumber: 기본값은 3333이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `function_string` | 평가하여 전송할 수열을 생성하는 MATLAB 식 문자열 | `'sin(0:0.1:6)'` |
+| `hostname` | UDP 패킷을 보낼 목적지 호스트 이름 또는 IP 주소 | `'localhost'` |
+| `portnumber` | 목적지 UDP 포트 번호 | `3333` |
 
-udp 패킷을 만들고 숫자로 채워 어떤 호스트·udp 포트로든 전송하는 방법을 보여 주는 게 목적이에요. 원문은 "how a udp packat can be created"라고 적어요.
-[역주] packat은 packet의 오타예요. 숫자 패킷을 받아 그리는 udp_plotter_demo와 함께 쓰라고 해요. 원문은 "receives and plott the packets"라고 적어요.
-[역주] plott는 plots의 오표기로 보여요.
+## 주의할 점
 
-## 예시
+- 수신 측에서 `udp_plotter_demo`를 동일 포트로 먼저 실행해 두면 전송한 수열이 즉시 그래프로 그려집니다.
 
-```matlab
-udp_send_demo sin(0:0.1:50)./(0:0.1:50) plotterhost 33333
-```
+---
+<sub>출처: [psychtoolbox.org/docs/udp_send_demo](https://psychtoolbox.org/docs/udp_send_demo) · 확인: 2026-12-24 · 관련: [udp_plotter_demo](udp_plotter_demo.md), [pnet](pnet.md), [tcp_udp_ip](tcp_udp_ip.md)</sub>

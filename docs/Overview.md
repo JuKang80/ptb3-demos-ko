@@ -1,25 +1,28 @@
 # Overview — Psychtoolbox란 무엇인가
 
-- 원문: https://psychtoolbox.org/overview.html
-- 확인 날짜: 2026-12-22
-- 번역 범위: 핵심 발췌·설명 재구성 (전문 번역 아님)
+MATLAB과 Octave에서 하드웨어 수준의 정밀 타이밍으로 시각·청각 자극을 생성·제시하고 참가자 반응을 수집할 수 있도록 지원하는 정신물리학·신경과학 실험 도구 상자입니다.
 
-## 한 줄 요약
-Psychtoolbox는 MATLAB/Octave에 "하드웨어를 정밀하게 제어하는 능력"을 붙여 주는 도구 상자예요. 자극을 소프트웨어로 정확히 지정하고, 제시 시점을 하드웨어 수준으로 통제하려는 실험을 위해 만들어졌어요.
+## 자주 쓰는 예시
 
-## 왜 필요한가
-컴퓨터 화면으로 시각 자극을 제시하면 자극을 코드로 정확히 기술할 수 있어요. 문제는 언어 선택이에요. C 같은 저수준 언어는 하드웨어 제어가 되지만 개발이 느리고, MATLAB 같은 해석 언어는 개발이 빠르지만 정밀한 자극 제시에 필요한 하드웨어 접근이 기본으로 없어요. Psychtoolbox는 그 빈틈을 메워요.
+```matlab
+PsychDefaultSetup(2);
+screenNumber = max(Screen('Screens'));
+[window, windowRect] = PsychImaging('OpenWindow', screenNumber, 0.5);
+vbl = Screen('Flip', window);
+sca;
+```
 
-## 핵심 기능
-- 프레임버퍼와 색상 룩업 테이블(CLUT)에 직접 접근
-- 수직 귀선(vertical retrace)에 동기화
-- 1밀리초 이하(sub-millisecond) 타이밍 지원
-- OpenGL 명령 직접 사용
-- 영상 재생·캡처, 저지연 오디오, 하드웨어 트리거
-- 일반 입력 장치와 특수 입력 장치로 참가자 반응 수집
-- 색 공간 변환, QUEST 역치 추정 같은 보조 루틴
+## 인자 한눈에 보기
 
-## 처음 쓰는 사람이 배우는 세 가지
-원문은 초심자가 동시에 세 가지를 배운다고 짚어요. MATLAB 자체, 자극을 만들고 반응을 재는 법, 실험을 조직하는 법이에요. 셋은 겹치는 부분이 거의 없어서, 포함된 데모(PsychDemos)가 흔한 작업의 본보기가 돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(개요 문서)* | Psychtoolbox의 설계 목적과 핵심 기능을 소개하는 안내 페이지 | — |
 
-[역주] 원문의 다운로드 수·인용 수 같은 통계는 2006~2018년 기준의 오래된 수치라 현재 값으로 읽으면 안 돼요. 원문 자체도 "15년 전에 쓴 글"이라는 농담을 포함하고 있어요.
+## 주의할 점
+
+- C 같은 저수준 언어의 하드웨어 제어 능력(프레임버퍼·CLUT 접근, VBL 동기화, 1 ms 미만 타이밍, OpenGL 직접 호출)과 MATLAB/Octave의 빠른 프로토타이핑 장점을 결합합니다.
+- 영상 재생·캡처, 저지연 오디오, 하드웨어 트리거, 일반·특수 입력 장치 제어, 색 공간 변환 및 QUEST 역치 추정 루틴을 함께 제공합니다.
+- 처음 시작할 때는 MATLAB 문법, 자극·반응 제어, 실험 흐름 구성을 동시에 익혀야 하므로 `PsychDemos`의 예제 스크립트를 참고하는 것이 효율적입니다.
+
+---
+<sub>출처: [psychtoolbox.org/overview.html](https://psychtoolbox.org/overview.html) · 확인: 2026-12-22 · 관련: [PsychImaging](PsychImaging.md), [SyncTrouble](SyncTrouble.md), [OpenWindow](Screen/OpenWindow.md), [Flip](Screen/Flip.md)</sub>

@@ -1,13 +1,26 @@
-# XOrgConfCreator — X11 설정 파일 자동 생성 도우미 (Linux)
+# XOrgConfCreator — Linux X11 디스플레이 설정 파일 자동 생성 도우미
 
 > 📘 원문 번역본: [XOrgConfCreator — 원문 충실 번역](../../docs-full-ko/PsychHardware/XOrgConfCreator.md)
 
-- 원문: https://psychtoolbox.org/docs/XOrgConfCreator
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+Linux 시스템의 그래픽 카드와 연결된 디스플레이 구성을 대화식으로 분석해, 멀티 X-Screen·동기화 설정 등이 반영된 `xorg.conf` 파일을 자동 생성하는 설정 도우미입니다.
 
-`XOrgConfCreator([expertmode=0])` — X11 설정 파일을 자동으로 만들어요. 시스템의 그래픽 카드와 디스플레이 구성을 분석하고, 디스플레이를 어떻게 구성할지 질문한 뒤, 다음 로그아웃→로그인 사이클이나 재부팅 후 원하는 방식으로 디스플레이가 설정되도록 설정 파일을 생성하는 설치 도우미예요.
+## 자주 쓰는 예시
 
-파일은 기본적으로 XOrgConfSelector 보조 스크립트가 찾아 적용할 수 있는 설정 디렉터리에 저장돼요. 활성 그래픽 카드가 여러 개인 시스템은 아직 제대로 다루지 못하므로, 일반적인 단일 그래픽 카드 구성이나 활성 카드가 하나인 하이브리드 그래픽 노트북 전용이에요. 쓸 만한 디스플레이를 모두 감지·처리하려면 도우미를 실행할 때 전부 연결되고 활성 상태여야 해요.
+```matlab
+XOrgConfCreator;      % 일반 대화식 X11 설정 파일 생성
+XOrgConfCreator(1);   % 개발자 디버깅용 고급 옵션 포함 실행
+```
 
-expertmode는 선택 인자로, 1로 두면 개발자 디버깅용 추가 옵션이 켜져요. 일반 사용자에게는 대부분 쓸모없거나 골치 아픈 옵션이라 기본값은 0(끔)이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `expertmode` | `1`이면 개발자 디버깅용 추가 옵션 활성화 | `0` (일반 모드) |
+
+## 주의할 점
+
+- 사용할 모든 디스플레이를 연결하고 활성화한 상태에서 실행해야 정상 감지되며, 활성 GPU가 여러 개인 다중 카드 구성은 지원하지 않습니다.
+- 생성된 설정 파일은 `PsychtoolboxConfigDir` 하위에 저장되며, 실제 적용은 `XOrgConfSelector`로 선택한 뒤 로그아웃·재로그인 또는 재부팅해야 반영됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/XOrgConfCreator](https://psychtoolbox.org/docs/XOrgConfCreator) · 확인: 2026-12-23 · 관련: [XOrgConfSelector](XOrgConfSelector.md), [SyncTrouble](../SyncTrouble.md)</sub>

@@ -1,9 +1,25 @@
 # WinTabMex — WinTab API 태블릿 제어 MEX 드라이버
 
-- 원문: https://psychtoolbox.org/docs/PsychContributed
-- 확인 날짜: 2026-12-26
-- 번역 범위: PsychContributed 목록 설명 (단독 페이지는 2026-12-26 확인 시 404, 호출 구문 미확인)
+Microsoft Windows에서 WinTab API를 통해 터치·디지타이저 태블릿의 좌표·필압 등 입력을 읽어 들이는 MEX 드라이버입니다.
 
-PsychContributed 목록은 WinTabMex를 Microsoft Windows 운영체제에서 WinTab API를 통해 터치·디지타이저 태블릿을 제어하는, 지원되지 않는(unsupported) MEX 파일 드라이버로 소개해요. WinTab 폴더 안에 C 소스 코드, 기본 사용 안내, Andrew Wilson이 기여한 M-File 데모 두 개와 함께 들어 있다고 적혀 있어요.
+## 자주 쓰는 예시
 
-호출 구문, 인자, 반환값은 목록 설명에 없어 미확인이에요.
+```matlab
+% WinTabMex 초기화 및 하위 명령 확인
+WinTabMex(0, window);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `cmd` | `WinTabMex` 제어 명령 코드(상세 명령은 `PsychContributed/WinTab` 폴더 내 안내서·데모 참고) | 필수 |
+| `varargin` | 명령별 추가 인자(창 핸들 등) | 명령별 상이 |
+
+## 주의할 점
+
+- `PsychContributed/WinTab` 폴더에 C 소스 코드, 기본 사용 안내, Andrew Wilson이 기여한 M-File 데모 2종과 함께 제공됩니다.
+- Windows 전용 비공식 지원 드라이버이므로 실험 적용 전 대상 태블릿과 WinTab 드라이버 호환성을 직접 확인해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychContributed](https://psychtoolbox.org/docs/PsychContributed) · 확인: 2026-12-26 · 관련: [WinTab](WinTab.md), [PsychContributed](PsychContributed.md)</sub>

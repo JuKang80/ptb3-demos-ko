@@ -1,16 +1,27 @@
-# bitsGoggles — Bits+ 디지털 출력으로 FE1 고글 구동
+# bitsGoggles — Bits+ 디지털 출력으로 FE1 셔터 고글 구동
 
 > 📘 원문 번역본: [bitsGoggles — 원문 충실 번역](../../docs-full-ko/PsychHardware/bitsGoggles.md)
 
-- 원문: https://psychtoolbox.org/docs/bitsGoggles
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+Bits+/Bits# 디지털 출력 4·5번 비트에 연결된 CRS FE1 셔터 고글의 좌·우 셔터 개폐 상태를 즉시 적용하거나 T-Lock 이미지 행렬로 반환하는 함수입니다.
 
-`[encodedDIOdata] = bitsGoggles(left, right [, window])`
+## 자주 쓰는 예시
 
-Bits+, Bits# 등의 디지털 출력 4번과 5번 비트에 연결된 FE1 고글을 구동해요. `left`와 `right`는 왼쪽과 오른쪽 고글 셔터의 원하는 상태로, 0이면 고글이 열리고 1이면 닫혀요.
+```matlab
+bitsGoggles(0, 1, window);                % 왼쪽 열고 오른쪽 닫은 뒤 즉시 Flip
+tlockImg = bitsGoggles(1, 0);             % PutImage/DrawTexture용 T-Lock 행렬만 생성
+```
 
-`window`를 주고 반환값 `encodedDIOdata`를 받지 않으면, 제어 코드가 프레임버퍼에 그려지고 Flip이 수행돼요. 반대로 `encodedDIOdata`를 받으면 `window`는 쓰이지 않고, 필요한 T-Lock 코드가 이미지 행렬로 반환돼 `Screen('PutImage')`나 `Screen('DrawTexture')`에 쓸 수 있어요.
-[역주] 원문은 이 이미지 행렬을 "a image matrix"로 적어 관사가 어긋나 있어요. 뜻은 이미지 행렬이에요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychHardware/BitsPlusToolbox/bitsGoggles.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `left` | 왼쪽 고글 셔터 상태(`0`=열림, `1`=닫힘) | 필수 |
+| `right` | 오른쪽 고글 셔터 상태(`0`=열림, `1`=닫힘) | 필수 |
+| `window` | 제어 코드를 직접 그려 Flip할 온스크린 창 핸들 | 반환값 `encodedDIOdata`만 생성 시 불필요 |
+
+## 주의할 점
+
+- 반환값 `encodedDIOdata`를 받지 않고 `window`를 전달하면 프레임버퍼에 직접 그려 즉시 `Flip`하며, 반환값을 받으면 `window`를 사용하지 않고 `Screen('PutImage')`·`Screen('DrawTexture')`용 이미지 행렬만 돌려줍니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/bitsGoggles](https://psychtoolbox.org/docs/bitsGoggles) · 확인: 2026-12-26 · 관련: [bitsEncodeDIO](bitsEncodeDIO.md), [BitsLutStereoDemo](BitsLutStereoDemo.md), [BitsPlusPlus](../PsychGLImageProcessing/BitsPlusPlus.md)</sub>

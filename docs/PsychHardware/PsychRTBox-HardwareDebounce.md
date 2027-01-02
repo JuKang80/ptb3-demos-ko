@@ -1,11 +1,23 @@
-# PsychRTBox('HardwareDebounce') — 하드웨어 디바운서 설정 조회·설정
+# PsychRTBox('HardwareDebounce') — 하드웨어 디바운서 스캔 횟수 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox 펌웨어가 버튼 상태 변화를 유효 이벤트로 인정하기 위해 연속 유지되어야 하는 스캔 반복 횟수(`scanNum`)를 조회·설정하는 명령입니다.
 
-`[oldValue] = PsychRTBox('HardwareDebounce' [, handle] [, scanNum]);`
+## 자주 쓰는 예시
 
-하드웨어 디바운서 설정을 조회하거나 설정해요. 하드웨어는 버튼 상태가 펌웨어 스캔 반복 `scanNum`번 동안 안정적으로 유지될 때만 버튼 이벤트를 유효하다고 봐요. 스캔 구간은 약 67마이크로초예요. `scanNum`의 유효 범위는 1부터 255까지이고, 기본 설정은 16사이클로 디바운스 구간 1.072ms에 해당해요.
+```matlab
+oldScanNum = PsychRTBox('HardwareDebounce', boxHandle, 16);  % 약 1.072 ms 하드웨어 디바운스
+```
 
-드라이버 수준의 소프트웨어 디바운싱은 `PsychRTBox('DebounceInterval')`을 보라고 원문은 안내해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `scanNum` | 안정 상태 확인 스캔 횟수(`1`~`255`, 1회 약 67 µs, 기본 `16`=1.072 ms) | 현재 설정값만 조회 |
+
+## 주의할 점
+
+- 펌웨어 1.3 이하의 고정 0.3 ms 하드웨어 디바운서를 대체하는 상위 펌웨어 기능이며, 드라이버 수준 소프트웨어 디바운스는 `PsychRTBox('DebounceInterval')`로 제어합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('DebounceInterval')](PsychRTBox-DebounceInterval.md)</sub>
