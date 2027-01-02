@@ -1,5 +1,7 @@
 # alGetListener3i — OpenAL 리스너 정수 3성분 속성 조회
 
+> 📘 원문 번역본: [alGetListener3i — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetListener3i.md)
+
 OpenAL 리스너(청자)의 위치나 속도처럼 3개 값으로 구성된 속성(`param`)을 `int32` 스칼라 3개로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

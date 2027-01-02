@@ -1,5 +1,7 @@
 # alSourceQueueBuffers — OpenAL 음원 큐에 오디오 버퍼 추가
 
+> 📘 원문 번역본: [alSourceQueueBuffers — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourceQueueBuffers.md)
+
 OpenAL 음원(`sid`)의 재생 대기열(queue)에 하나 이상의 오디오 버퍼(`bids`)를 순서대로 추가하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

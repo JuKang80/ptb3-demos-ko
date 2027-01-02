@@ -1,5 +1,7 @@
 # alSourceStop — OpenAL 음원 재생 정지
 
+> 📘 원문 번역본: [alSourceStop — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourceStop.md)
+
 OpenAL 음원(`sid`)의 재생을 멈추고 정지(`AL.STOPPED`) 상태로 전환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

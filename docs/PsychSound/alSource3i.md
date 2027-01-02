@@ -1,5 +1,7 @@
 # alSource3i — OpenAL 음원 정수 3성분 속성 설정
 
+> 📘 원문 번역본: [alSource3i — 원문 충실 번역](../../docs-full-ko/PsychSound/alSource3i.md)
+
 OpenAL 음원(`sid`)의 3D 위치(`AL.POSITION`)·이동 속도(`AL.VELOCITY`)·지향 방향(`AL.DIRECTION`) 등 3성분 속성(`param`)을 정수 3개로 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

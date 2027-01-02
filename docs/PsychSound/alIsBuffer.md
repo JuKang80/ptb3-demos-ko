@@ -1,5 +1,7 @@
 # alIsBuffer — OpenAL 버퍼 ID 유효성 확인
 
+> 📘 원문 번역본: [alIsBuffer — 원문 충실 번역](../../docs-full-ko/PsychSound/alIsBuffer.md)
+
 지정한 ID(`bid`)가 현재 유효한 OpenAL 오디오 버퍼인지 판별해 불리언 값(`r`)으로 반환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

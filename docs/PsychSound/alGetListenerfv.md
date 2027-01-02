@@ -1,5 +1,7 @@
 # alGetListenerfv — OpenAL 리스너 부동소수점 벡터 속성 조회
 
+> 📘 원문 번역본: [alGetListenerfv — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetListenerfv.md)
+
 OpenAL 리스너(청자)의 방향(`AL.ORIENTATION`)·위치(`AL.POSITION`)·속도(`AL.VELOCITY`) 등 부동소수점 속성(`param`)을 벡터(`values`)로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

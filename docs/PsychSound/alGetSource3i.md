@@ -1,5 +1,7 @@
 # alGetSource3i — OpenAL 음원 정수 3성분 속성 조회
 
+> 📘 원문 번역본: [alGetSource3i — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetSource3i.md)
+
 OpenAL 음원(`sid`)의 위치·속도·지향 방향 등 3개 값으로 구성된 속성(`param`)을 `int32` 스칼라 3개로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

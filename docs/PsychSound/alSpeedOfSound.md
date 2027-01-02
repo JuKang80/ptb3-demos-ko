@@ -1,5 +1,7 @@
 # alSpeedOfSound — OpenAL 도플러 계산용 음속 설정
 
+> 📘 원문 번역본: [alSpeedOfSound — 원문 충실 번역](../../docs-full-ko/PsychSound/alSpeedOfSound.md)
+
 OpenAL 3D 오디오의 도플러 효과 계산에 사용되는 매질 내 음속(`value`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

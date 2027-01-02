@@ -1,5 +1,7 @@
 # alIsSource — OpenAL 음원 ID 유효성 확인
 
+> 📘 원문 번역본: [alIsSource — 원문 충실 번역](../../docs-full-ko/PsychSound/alIsSource.md)
+
 지정한 ID(`sid`)가 현재 유효한 OpenAL 음원인지 판별해 불리언 값(`r`)으로 반환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alGetSourcei — OpenAL 음원 단일 정수 속성 조회
 
+> 📘 원문 번역본: [alGetSourcei — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetSourcei.md)
+
 OpenAL 음원(`sid`)의 재생 상태(`AL.SOURCE_STATE`)·연결된 버퍼(`AL.BUFFER`)·반복 여부(`AL.LOOPING`) 등 단일 정수 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

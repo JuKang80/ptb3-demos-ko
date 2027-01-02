@@ -1,5 +1,7 @@
 # alListenerf — OpenAL 리스너 단일 부동소수점 속성 설정
 
+> 📘 원문 번역본: [alListenerf — 원문 충실 번역](../../docs-full-ko/PsychSound/alListenerf.md)
+
 OpenAL 리스너(청자)의 마스터 게인(`AL.GAIN`) 등 단일 부동소수점 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

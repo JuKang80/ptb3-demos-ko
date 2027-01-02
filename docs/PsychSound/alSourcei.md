@@ -1,5 +1,7 @@
 # alSourcei — OpenAL 음원 단일 정수 속성 설정
 
+> 📘 원문 번역본: [alSourcei — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcei.md)
+
 OpenAL 음원(`sid`)의 버퍼 연결(`AL.BUFFER`)·반복 재생(`AL.LOOPING`)·상대 좌표 모드(`AL.SOURCE_RELATIVE`) 등 단일 정수 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

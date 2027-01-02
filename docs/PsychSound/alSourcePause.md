@@ -1,5 +1,7 @@
 # alSourcePause — OpenAL 음원 재생 일시 정지
 
+> 📘 원문 번역본: [alSourcePause — 원문 충실 번역](../../docs-full-ko/PsychSound/alSourcePause.md)
+
 재생 중인 OpenAL 음원(`sid`)을 현재 위치에서 일시 정지(`AL.PAUSED`) 상태로 전환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시
