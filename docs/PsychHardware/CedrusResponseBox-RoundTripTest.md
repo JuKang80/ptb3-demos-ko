@@ -1,11 +1,25 @@
-# CedrusResponseBox('RoundTripTest') — 왕복 지연 측정
+# CedrusResponseBox('RoundTripTest') — 시리얼 왕복 지연 100회 측정
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+PTB와 반응 박스 사이에서 데이터를 100회 왕복 전송하여 통신 지연 표본 벡터(초 단위, ms 해상도)를 반환하는 진단용 하위 명령입니다.
 
-`roundtrip = CedrusResponseBox('RoundTripTest', handle)`
+## 자주 쓰는 예시
 
-박스의 왕복 테스트를 100회 시행해요. 데이터를 PTB와 박스 사이에서 100번 주고받으며 지연을 재고(초 단위, 밀리초 해상도), 모든 표본 벡터를 `roundtrip`으로 반환해 평가와 디버깅에 써요. 측정된 지연은 `GetBaseTimer` 하위 명령의 지연 보정에도 쓰여요. 다만 반응 박스 연결을 열 때 왕복 테스트가 자동으로 수행되므로 이 명령이 필요한 경우는 드물어요.
+```matlab
+roundtrip = CedrusResponseBox('RoundTripTest', boxHandle);
+fprintf('왕복 지연 중앙값: %.2f ms (표준편차: %.2f ms)\n', ...
+    median(roundtrip) * 1000, std(roundtrip) * 1000);
+```
 
-주의: 이 명령은 조회 전에 큐에 대기 중인 이벤트를 자동으로 전부 버려요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CedrusResponseBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+
+## 주의할 점
+
+- `CedrusResponseBox('Open')` 호출 시 왕복 지연 측정이 자동으로 실행되므로 일반 실험 코드에서는 별도로 부를 일이 드뭅니다.
+- 측정 결과는 `GetBaseTimer`의 시리얼 지연 보정에 활용되며, 실행 전에 큐에 남아 있던 버튼 이벤트는 모두 삭제됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('GetBaseTimer')](CedrusResponseBox-GetBaseTimer.md), [CedrusResponseBox('GetDeviceInfo')](CedrusResponseBox-GetDeviceInfo.md)</sub>

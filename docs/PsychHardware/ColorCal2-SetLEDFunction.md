@@ -1,13 +1,24 @@
-# ColorCal2('SetLEDFunction') — 트리거 때 LED 동작 정하기
+# ColorCal2('SetLEDFunction') — 트리거 시 LED 자동 점등 설정
 
-- 원문: https://psychtoolbox.org/docs/ColorCal2
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 하위 명령 설명, 단독 페이지 미확인)
+ColorCal2에 트리거 신호가 발생할 때 본체 LED를 자동으로 켤지 여부를 비휘발성 메모리에 설정하는 하위 명령입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-ColorCal2('SetLEDFunction', ledFunction);
+ColorCal2('SetLEDFunction', 0);  % 트리거 발생 시 LED 동작 끄기(암실 측정용)
+ColorCal2('SetLEDFunction', 1);  % 트리거 발생 시 LED 동작 켜기
 ```
 
-트리거 신호가 생길 때 LED를 켤지 정해요. 추가 인자는 0 또는 1 하나이며, 0이면 트리거 때 LED가 동작하지 않고 1이면 동작해요. 이 상태는 비휘발성 메모리에 저장돼 전원을 껐다 켜도 유지돼요.
+## 인자 한눈에 보기
 
-Windows에서는 지원하지 않고 Linux·macOS에서만 되며, macOS에서는 서드파티 libusb-1.0.dylib가 필요해요. 반환값은 원문에 적혀 있지 않아 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ledFunction` | `0`=트리거 시 LED 동작 안 함, `1`=트리거 시 LED 동작함 | 필수 |
+
+## 주의할 점
+
+- 설정값은 장치의 비휘발성 메모리에 저장되어 전원을 껐다 켜도 유지됩니다.
+- Windows에서는 지원하지 않으며 Linux와 macOS에서만 동작합니다(macOS는 서드파티 `libusb-1.0.dylib` 필요).
+
+---
+<sub>출처: [psychtoolbox.org/docs/ColorCal2](https://psychtoolbox.org/docs/ColorCal2) · 확인: 2026-12-24 · 관련: [ColorCal2](ColorCal2.md), [ColorCal2('LEDOn')](ColorCal2-LEDOn.md), [ColorCal2('LEDOff')](ColorCal2-LEDOff.md), [ColorCal2('SetTriggerThreshold')](ColorCal2-SetTriggerThreshold.md)</sub>

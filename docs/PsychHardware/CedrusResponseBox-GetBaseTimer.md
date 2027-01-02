@@ -1,17 +1,27 @@
-# CedrusResponseBox('GetBaseTimer') — 박스 기본 타이머 조회
+# CedrusResponseBox('GetBaseTimer') — 반응 박스 기본 타이머 조회
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+반응 박스의 내장 기본 타이머 시각과 이를 `GetSecs` 기준으로 환산한 타임스탬프를 조회하는 하위 명령입니다.
 
-`evt = CedrusResponseBox('GetBaseTimer', handle [, nSamples=1])`
+## 자주 쓰는 예시
 
-박스의 기본 타이머 현재 시각을 조회해요. 반환값은 초 단위이고 해상도는 밀리초예요. `evt.basetimer`는 타이머 시각으로, 시리얼 링크 수신 지연이 보정됐을 수 있어요. `evt.ptbreceivetime`는 데이터를 받은 시점에 PTB의 `GetSecs()`로 찍은 타임스탬프예요. `evt.ptbtime`은 기본 타이머 시각을 PTB `GetSecs` 시간으로 변환한 값인데, 변환이 가능할 때만 있고 불가능하면 이 필드 자체가 없어요.
+```matlab
+timerEvt = CedrusResponseBox('GetBaseTimer', boxHandle);
+clockDiff = timerEvt.ptbreceivetime - timerEvt.ptbtime;  % 수신 시각과 변환 시각 차이 점검
+samples = CedrusResponseBox('GetBaseTimer', boxHandle, 10);  % 10회 반복 측정(셀 배열)
+```
 
-모든 게 정상이면 `evt.ptbreceivetime`와 `evt.ptbtime`은 크게 다르지 않아야 해요. 차이가 크면 박스 연결에 타이밍 문제가 있거나, 컴퓨터 타이머 또는 tox의 하드웨어 타이머에 문제가 있거나, 두 타이머 사이에 상당한 시계 드리프트가 있다는 뜻이에요. 어느 경우든 반응 타이머 측정 등이 문제가 돼요.
+## 인자 한눈에 보기
 
-[역주] 원문의 "tox"는 box의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CedrusResponseBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+| `nSamples` | 반복 측정 횟수(`2` 이상이면 `nSamples` 길이의 셀 배열 반환) | `1` |
 
-주의: 이 명령은 타이머 조회를 하기 전에 큐에 대기 중인 이벤트를 자동으로 전부 버려요.
+## 주의할 점
 
-선택 인자 `nSamples`로 PTB 타이머와 반응 박스 타이머를 여러 번 재도록 지정할 수 있어요. 1보다 큰 값을 주면 원소가 `nSamples`개인 셀 배열이 반환되고, 각 원소가 측정 1회에 대응해요. 예를 들어 PTB 타이머와 박스 타이머가 서로 드리프트하는지 확인할 때 써요.
+- 반환 구조체에는 `basetimer`(초 단위, ms 해상도), `ptbreceivetime`(수신 시점 `GetSecs`), 변환 가능 시 `ptbtime`(`GetSecs` 환산 시각)이 담깁니다.
+- `ptbreceivetime`과 `ptbtime`의 차이가 크면 시리얼 연결 타이밍 문제나 시계 드리프트가 발생한 상태이므로 반응시간 측정을 점검합니다.
+- 타이머 조회 직전에 큐에 대기 중이던 모든 버튼 이벤트가 자동으로 삭제됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('GetBoxTimerSlope')](CedrusResponseBox-GetBoxTimerSlope.md), [CedrusResponseBox('RoundTripTest')](CedrusResponseBox-RoundTripTest.md)</sub>

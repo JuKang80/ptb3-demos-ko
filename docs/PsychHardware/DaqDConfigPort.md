@@ -1,17 +1,28 @@
-# DaqDConfigPort — 디지털 포트 방향 설정
+# DaqDConfigPort — 디지털 포트 입출력 방향 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqDConfigPort
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+USB Daq 장치의 디지털 입출력(DIO) 포트 전체를 출력(`0`) 또는 입력(`1`) 방향으로 설정하는 함수입니다.
 
-USB-1208FS의 디지털 포트를 설정해요. DIO 포트의 방향을 입력 또는 출력으로 정하는 명령이에요.
+## 자주 쓰는 예시
 
-인자는 장치 인덱스(`DeviceIndex`), 포트(`port`), 방향(`direction`)으로 설명돼요. `DeviceIndex`는 `PsychHID('Devices')`가 반환한 배열에서 원하는 USB-1208FS 장치의 인터페이스 0에 해당하는 작은 정수예요. USB-1208FS에서는 `port` 0이 포트 A, 1이 포트 B이고, `direction` 0은 출력, 1은 입력이에요.
+```matlab
+daqDevice = DaqFind;
+DaqDConfigPort(daqDevice, 0, 0);  % USB-1208FS 포트 A를 출력(0)으로 설정
+DaqDConfigPort(daqDevice, 1, 1);  % USB-1208FS 포트 B를 입력(1)으로 설정
+```
 
-USB-1608FS는 포트가 하나뿐이라 두 번째 인자는 의미가 없어요. 인자를 세 개 전달해도 장치가 1608FS이면 두 번째 인자는 무시돼요.
+## 인자 한눈에 보기
 
-USB-1024LS에는 포트가 세 개 있어요. 1은 포트 A, 4는 포트 B, 10은 포트 C예요. 포트 C 값 10은 하위 부분 8과 상위 부분 2의 합이에요. 원문은 포트 A나 B를 출력으로 쓰고 포트 C 전체를 입력으로 쓰는 구성이 잘 동작하는 것으로 검증됐다고 적어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 Daq 장치(인터페이스 0) 인덱스 | 필수 |
+| `port` | 포트 번호(1208FS: `0`=포트 A, `1`=포트 B / 1024LS: `1`=A, `4`=B, `10`=C / 1608FS: 무시됨) | 필수 |
+| `direction` | 포트 방향(`0`=출력, `1`=입력) | 필수 |
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHidTest.
+## 주의할 점
 
-[역주] 원문의 같이 보기에는 `PsychHidTest`라고 적혀 있어요. 다른 Daq 문서에서는 보통 `PsychHIDTest`로 표기하므로 대소문자 표기가 어긋난 것으로 보여요.
+- USB-1608FS는 DIO 포트가 하나뿐이므로 `port` 인자를 전달해도 자동으로 무시됩니다.
+- USB-1024LS의 포트 C 번호 `10`은 하위 4비트(`8`)와 상위 4비트(`2`)를 합한 값이며, 포트 A·B 출력 및 포트 C 전체 입력 구성이 검증되어 있습니다.
+- USB-1608FS에서 포트 내 개별 비트별로 방향을 지정하려면 `DaqDConfigPortBit`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqDConfigPort](https://psychtoolbox.org/docs/DaqDConfigPort) · 확인: 2026-12-23 · 관련: [DaqDConfigPortBit](DaqDConfigPortBit.md), [DaqDIn](DaqDIn.md), [DaqDOut](DaqDOut.md), [Daq](Daq.md), [DaqPins](DaqPins.md)</sub>
