@@ -1,5 +1,7 @@
 # DrawDots3DDemo — OpenGL 3D 점 그리기 및 GPU 속도 비교 데모
 
+> 📘 원문 번역본: [DrawDots3DDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawDots3DDemo.md)
+
 OpenGL 3D 모드에서 `moglDrawDots3D()`로 3D 점 필드를 렌더링하고, CPU 계산·GLSL 버텍스 셰이더·GPU VRAM 디스플레이 리스트의 속도 차이를 비교하는 데모입니다. 균일 분포 3D 점, 회전하는 Utah Teapot과 10,000개 입자 분수, 20초×3단계 속도 벤치마크, 워프 비행까지 4개 하위 데모로 구성됩니다.
 
 ## 자주 쓰는 예시

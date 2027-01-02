@@ -1,5 +1,7 @@
 # DrawFormattedText2Demo — 서식 있는 텍스트 정렬·변환 데모
 
+> 📘 원문 번역본: [DrawFormattedText2Demo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawFormattedText2Demo.md)
+
 `DrawFormattedText2`를 활용해 텍스트의 가로·세로 정렬, 중앙 배치, 자동 줄바꿈, 기하 변환, 단어별 경계 상자(bounding box) 계산을 단계별로 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

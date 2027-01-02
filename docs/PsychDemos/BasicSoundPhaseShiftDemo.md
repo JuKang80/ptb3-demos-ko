@@ -1,5 +1,7 @@
 # BasicSoundPhaseShiftDemo — 위상 이동 사인파 실시간 재생 데모
 
+> 📘 원문 번역본: [BasicSoundPhaseShiftDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicSoundPhaseShiftDemo.md)
+
 `PsychPortAudio`의 실시간 2채널 가중 믹싱으로 사인파와 90도 위상 이동 코사인파를 합성해, 위상을 동적으로 바꿀 때 불연속 잡음 없이 위상 이동 파형을 재생하는 데모입니다.
 
 ## 자주 쓰는 예시

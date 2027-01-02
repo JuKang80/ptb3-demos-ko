@@ -1,5 +1,7 @@
 # ContrastModulatedNoiseTheClumsyStyleDemo — 구형 GPU용 대비 변조 노이즈 데모
 
+> 📘 원문 번역본: [ContrastModulatedNoiseTheClumsyStyleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ContrastModulatedNoiseTheClumsyStyleDemo.md)
+
 이미징 파이프라인을 지원하지 않는 구형 그래픽 하드웨어에서 다중 패스 `Alpha` 블렌딩으로 대비가 실시간 변조되는 노이즈 패치를 그리는 데모입니다.
 
 ## 자주 쓰는 예시

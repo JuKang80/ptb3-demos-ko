@@ -1,5 +1,7 @@
 # BubbleDemo — 시선 중심 버블 디스플레이 데모
 
+> 📘 원문 번역본: [BubbleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BubbleDemo.md)
+
 OpenGL Alpha 블렌딩과 공간 가우시안 가중 마스크(`Aperture`)를 사용해 응시 영역(중심와) 이미지와 주변부 이미지를 GPU에서 부드럽게 합성하는 버블 디스플레이 데모입니다.
 
 ## 자주 쓰는 예시

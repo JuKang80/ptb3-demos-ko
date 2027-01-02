@@ -1,5 +1,7 @@
 # ArcDemo — FillArc·FrameArc 파이 차트 그리기 데모
 
+> 📘 원문 번역본: [ArcDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ArcDemo.md)
+
 `Screen('FillArc')`와 호 윤곽선 그리기를 이용해 세 가지 색의 호로 파이 차트를 만들고, 다른 호로 일부를 덮는 과정을 시연하는 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # BasicSoundScheduleDemo — 오디오 스케줄·사전 버퍼 기본 데모
 
+> 📘 원문 번역본: [BasicSoundScheduleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicSoundScheduleDemo.md)
+
 `PsychPortAudio`에서 여러 오디오 버퍼를 미리 메모리에 올려 두고, 재생목록 형태의 오디오 스케줄로 소리 시퀀스를 예약하거나 재생 중 동적으로 추가하는 방법을 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

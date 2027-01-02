@@ -1,5 +1,7 @@
 # DKLDemo — DKL 색 공간 변환 및 등휘도 평면 데모
 
+> 📘 원문 번역본: [DKLDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DKLDemo.md)
+
 DKL(Derrington-Krauskopf-Lennie) 색 공간 루틴을 시연하며, MATLAB 그림 창에 DKL 등휘도 평면 이미지를 그리고 원추 대비 좌표를 DKL 좌표로 변환하는 예제를 보여 주는 스크립트입니다.
 
 ## 자주 쓰는 예시

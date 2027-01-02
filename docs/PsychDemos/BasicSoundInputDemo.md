@@ -1,5 +1,7 @@
 # BasicSoundInputDemo — PsychPortAudio 오디오 녹음 기본 데모
 
+> 📘 원문 번역본: [BasicSoundInputDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicSoundInputDemo.md)
+
 `PsychPortAudio`로 기본 입력 장치에서 소리를 녹음하고, 캡처 중 파형을 MATLAB 그림 창에 그린 뒤 녹음이 끝나면 기본 출력 장치로 재생하는 기본 데모입니다.
 
 ## 자주 쓰는 예시

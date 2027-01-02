@@ -1,5 +1,7 @@
 # BasicSoundChannelHoppingDemo — 다채널 오디오 출력 순회 데모
 
+> 📘 원문 번역본: [BasicSoundChannelHoppingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicSoundChannelHoppingDemo.md)
+
 다채널 사운드카드를 마스터로 열고 오디오 슬레이브 장치를 이용해 각 출력 채널(스피커)에 모노 비프음을 차례로 재생하는 데모입니다.
 
 ## 자주 쓰는 예시

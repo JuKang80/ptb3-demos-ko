@@ -1,5 +1,7 @@
 # DrawFormattedTextDemo — 서식 있는 텍스트 그리기 기본 데모
 
+> 📘 원문 번역본: [DrawFormattedTextDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawFormattedTextDemo.md)
+
 `DrawFormattedText`로 여러 줄 텍스트를 가로·세로 중앙에 맞추고 줄바꿈을 적용하며 텍스트 경계 상자(bounding box)를 계산하는 방법을 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DelayedSoundFeedbackDemo — 지연 제어 오디오 피드백 데모
 
+> 📘 원문 번역본: [DelayedSoundFeedbackDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DelayedSoundFeedbackDemo.md)
+
 `PsychPortAudio`로 기본 녹음 장치에서 소리를 캡처한 뒤 지정한 지연 시간만큼 늦춰 기본 출력 장치로 재생하는 지연 오디오 피드백 데모입니다.
 
 ## 자주 쓰는 예시

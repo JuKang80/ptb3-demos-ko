@@ -1,5 +1,7 @@
 # alcGetIntegerv — OpenAL 컨텍스트(ALC) 정수 데이터 조회
 
+> 📘 원문 번역본: [alcGetIntegerv — 원문 충실 번역](../../docs-full-ko/PsychSound/alcGetIntegerv.md)
+
 현재 활성 OpenAL 디바이스의 ALC 열거형 상수(`enum`)에 해당하는 정수 데이터 버퍼를 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시
