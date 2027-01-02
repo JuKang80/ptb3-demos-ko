@@ -1,5 +1,7 @@
 # PlayDualMoviesDemo — 동영상 두 개 병렬 재생 데모
 
+> 📘 원문 번역본: [PlayDualMoviesDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/PlayDualMoviesDemo.md)
+
 `PlayMoviesDemo`와 유사한 구조로 동영상 두 개를 병렬로 동시에 재생하는 `MovieDemos` 예제입니다. 자동 비동기 재생으로 영상과 소리를 동기화하며, 각 동영상은 끝까지 재생된 뒤 되감겨 반복 재생됩니다.
 
 ## 자주 쓰는 예시

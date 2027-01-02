@@ -1,5 +1,7 @@
 # MorphDemo — moglmorpher 3D 모양 모핑·렌더링 데모
 
+> 📘 원문 번역본: [MorphDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MorphDemo.md)
+
 `moglmorpher`를 사용해 OBJ 파일에서 불러온 두 3D 모양을 사인 함수 시간 경과에 따라 서로에게로 연속 모핑·렌더링하는 데모입니다. 텍스처 적용, 메시 버텍스·와이어프레임·표면 법선 벡터 시각화, 예비 스테레오 렌더링 옵션을 함께 시험할 수 있습니다.
 
 ## 자주 쓰는 예시

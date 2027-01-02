@@ -1,5 +1,7 @@
 # ImagingStereoDemo — 이미징 파이프라인 입체 자극 데모
 
+> 📘 원문 번역본: [ImagingStereoDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ImagingStereoDemo.md)
+
 Psychtoolbox 이미징 파이프라인을 활성화해 다양한 입체(stereo) 표시 모드로 3D 자극을 제시하는 데모입니다. 애너글리프, 프레임 순차, 이중 디스플레이, 인터리브, VR HMD까지 주요 입체 표시 방식을 시연합니다.
 
 ## 자주 쓰는 예시

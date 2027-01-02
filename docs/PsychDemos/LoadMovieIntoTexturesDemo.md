@@ -1,5 +1,7 @@
 # LoadMovieIntoTexturesDemo — 동영상을 텍스처로 미리 불러오는 데모
 
+> 📘 원문 번역본: [LoadMovieIntoTexturesDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/LoadMovieIntoTexturesDemo.md)
+
 시행 시작 전에 동영상 전체를 표준 Psychtoolbox `Texture`로 미리 불러온 뒤 원하는 순서와 속도로 정밀하게 제시하는 데모입니다. 동영상 형식·코덱별 로딩 및 표시 성능을 벤치마크하는 모드도 제공합니다.
 
 ## 자주 쓰는 예시

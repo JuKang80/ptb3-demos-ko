@@ -1,5 +1,7 @@
 # ProceduralSmoothedDiscMaskDemo — 부드러운 원판 마스크 안의 원판 일괄 그리기
 
+> 📘 원문 번역본: [ProceduralSmoothedDiscMaskDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralSmoothedDiscMaskDemo.md)
+
 `Screen('DrawTextures')`와 절차적 셰이더를 결합해 가장자리가 부드러운 원판 수백 개를 가운데 원판 마스크 영역 안에 일괄 렌더링하는 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # NewFastFilteredNoiseDemo — GLSL 셰이더 실시간 노이즈 필터링 데모
 
+> 📘 원문 번역본: [NewFastFilteredNoiseDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/NewFastFilteredNoiseDemo.md)
+
 GLSL 프래그먼트 셰이더로 무작위 노이즈 패치를 실시간 생성·필터링해 화면에 그리는 데모입니다. 필터 종류, 커널 크기, 패치 크기, 배율 등 부하 조건을 바꿔 가며 시스템의 그래픽 성능을 벤치마크할 수 있습니다.
 
 ## 자주 쓰는 예시

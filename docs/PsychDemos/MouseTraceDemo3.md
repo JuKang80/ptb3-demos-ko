@@ -1,5 +1,7 @@
 # MouseTraceDemo3 — 다중 마우스 동시 그리기 데모
 
+> 📘 원문 번역본: [MouseTraceDemo3 — 원문 충실 번역](../../docs-full-ko/PsychDemos/MouseTraceDemo3.md)
+
 Linux의 Multi-Pointer-X(MPX)를 활용해 여러 대의 마우스나 포인팅 장치로 여러 사용자가 화면에 동시에 곡선을 그리는 데모입니다. `MouseTraceDemo2`에서 파생된 다중 포인터 확장 버전입니다.
 
 ## 자주 쓰는 예시

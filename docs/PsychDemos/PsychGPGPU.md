@@ -1,5 +1,7 @@
 # PsychGPGPU — GPGPU 컴퓨팅 지원 폴더
 
+> 📘 원문 번역본: [PsychGPGPU — 원문 충실 번역](../../docs-full-ko/PsychDemos/PsychGPGPU.md)
+
 자극 제시 중 병렬 연산을 GPU로 가속하기 위한 범용 그래픽 처리 장치(GPGPU) 지원 함수 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며, CUDA/GPUmat과 OpenGL/Psychtoolbox 간 데이터 전송 도우미와 빌드 스크립트를 안내합니다.
 
 ## 자주 쓰는 예시

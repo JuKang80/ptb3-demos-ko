@@ -1,5 +1,7 @@
 # ProceduralGaborDemo — 절차적 텍스처로 Gabor 패치 빠르게 그리기
 
+> 📘 원문 번역본: [ProceduralGaborDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralGaborDemo.md)
+
 미리 만든 이미지 `Texture` 대신 GPU의 절차적 GLSL 셰이더로 Gabor 패치를 실시간 계산·렌더링하는 데모입니다. 단순 표시뿐 아니라 최대 그리기 속도 벤치마크와 MATLAB 기준 코드 대비 수치 정확도 검증 기능까지 제공합니다.
 
 ## 자주 쓰는 예시

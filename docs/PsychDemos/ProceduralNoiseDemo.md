@@ -1,5 +1,7 @@
 # ProceduralNoiseDemo — 절차적 셰이더 노이즈 패치 그리기·벤치마크
 
+> 📘 원문 번역본: [ProceduralNoiseDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralNoiseDemo.md)
+
 GPU에서 실행되는 절차적 GLSL 텍스처 셰이더로 노이즈 패치를 빠르게 생성해 그리는 데모입니다. 속도 벤치마크와 노이즈 픽셀 분포 히스토그램 정확성 테스트를 함께 제공합니다.
 
 ## 자주 쓰는 예시

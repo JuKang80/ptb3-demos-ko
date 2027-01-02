@@ -1,5 +1,7 @@
 # ProceduralSmoothedApertureSineGratingDemo — 절차적 부드러운 Aperture 사인파 격자 데모
 
+> 📘 원문 번역본: [ProceduralSmoothedApertureSineGratingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralSmoothedApertureSineGratingDemo.md)
+
 GPU 절차적 GLSL 셰이더를 이용해 가장자리가 부드러운 Aperture가 적용된 사인파 격자(sine grating)를 빠르게 그리는 데모입니다.
 
 ## 자주 쓰는 예시

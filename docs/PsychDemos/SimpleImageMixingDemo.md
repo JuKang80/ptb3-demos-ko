@@ -1,5 +1,7 @@
 # SimpleImageMixingDemo — 셰이더로 두 이미지 모핑하기
 
+> 📘 원문 번역본: [SimpleImageMixingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SimpleImageMixingDemo.md)
+
 균일하지 않은 Alpha(투명도) 마스크와 셰이더를 사용해 두 이미지·Texture를 앞뒤로 모핑하는 간단한 데모입니다.
 
 ## 자주 쓰는 예시

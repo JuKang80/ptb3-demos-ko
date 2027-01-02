@@ -1,5 +1,7 @@
 # MultiTouchMinimalDemo — 멀티터치 터치스크린 기본 데모
 
+> 📘 원문 번역본: [MultiTouchMinimalDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MultiTouchMinimalDemo.md)
+
 멀티터치 터치스크린이나 터치패드의 기본 터치 입력을 받아 화면에 색상 도형으로 실시간 표시하는 최소 구성 데모입니다. 접촉 모양·압력 시각화 없이 핵심 터치 추적 흐름만 보여 주며, `Esc` 키를 누르면 종료합니다.
 
 ## 자주 쓰는 예시

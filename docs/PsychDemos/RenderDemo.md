@@ -1,5 +1,7 @@
 # RenderDemo — CIE xyY 색 패치 보정 렌더링 4단계 데모
 
+> 📘 원문 번역본: [RenderDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/RenderDemo.md)
+
 보정 파일(`cal`)을 바탕으로 원하는 CIE `xyY` 좌표의 균일한 색 패치를 생성·표시하는 보정 인터페이스를 4단계로 보여 주는 데모입니다. 순수 MATLAB 감마 보정(데모 1)과 역감마 CLUT 선형화(데모 2)에서 시작해 GPU 하드웨어 가속 `XYZ`·`xyY` 자동 변환(데모 3·4)까지 단계별로 시연합니다.
 
 ## 자주 쓰는 예시

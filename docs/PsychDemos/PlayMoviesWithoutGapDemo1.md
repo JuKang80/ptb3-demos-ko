@@ -1,5 +1,7 @@
 # PlayMoviesWithoutGapDemo1 — 비동기 사전 로딩 무끊김 동영상 연속 재생 1
 
+> 📘 원문 번역본: [PlayMoviesWithoutGapDemo1 — 원문 충실 번역](../../docs-full-ko/PsychDemos/PlayMoviesWithoutGapDemo1.md)
+
 여러 동영상을 차례로 연속 재생하면서 동영상 간 전환 공백을 최소화하는 데모입니다. 현재 동영상(`i`)을 재생하는 동안 다음 동영상(`i+1`)을 백그라운드에서 비동기 사전 로딩해 전환 지연을 줄이며, `Esc` 키로 종료합니다.
 
 ## 자주 쓰는 예시

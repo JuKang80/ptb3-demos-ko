@@ -1,5 +1,7 @@
 # MouseTraceDemo — 마우스 궤적 그리기 기본 데모
 
+> 📘 원문 번역본: [MouseTraceDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MouseTraceDemo.md)
+
 화면에서 마우스 움직임을 추적해 곡선(윤곽)을 그리는 기본 데모입니다. `GetMouse`로 마우스 좌표를 읽어 화면에 궤적을 표시하는 가장 단순한 예시를 보여 줍니다.
 
 ## 자주 쓰는 예시

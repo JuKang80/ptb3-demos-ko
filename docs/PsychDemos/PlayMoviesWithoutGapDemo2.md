@@ -1,5 +1,7 @@
 # PlayMoviesWithoutGapDemo2 — 단일 객체 무끊김 동영상 연속 재생 2
 
+> 📘 원문 번역본: [PlayMoviesWithoutGapDemo2 — 원문 충실 번역](../../docs-full-ko/PsychDemos/PlayMoviesWithoutGapDemo2.md)
+
 단 하나의 `movie` 객체와 백그라운드 비동기 사전 로딩을 사용해 여러 동영상을 유의미한 지연 없이 매끄럽게 연속 재생하는 고급 데모입니다. 와일드카드 패턴에 일치하는 동영상을 차례로 재생하며 `Esc` 키로 종료합니다.
 
 ## 자주 쓰는 예시

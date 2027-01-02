@@ -1,5 +1,7 @@
 # PsychRTBoxDemo — RTBox 반응시간 버튼 상자 기본 데모
 
+> 📘 원문 번역본: [PsychRTBoxDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/PsychRTBoxDemo.md)
+
 `PsychRTBox` 함수로 고정밀 응답 장치인 "USTC - RTBox"를 제어하는 기본 사용법 데모입니다. 실시간 버튼 조회를 확인한 뒤 삐 소리에 반응하는 4시행 반응시간 과제를 사후 타임스탬프 수집 방식과 시행 내 실시간 보정 방식으로 각각 시연합니다.
 
 ## 자주 쓰는 예시

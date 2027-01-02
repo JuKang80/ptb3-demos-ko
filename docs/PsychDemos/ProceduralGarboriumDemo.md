@@ -1,5 +1,7 @@
 # ProceduralGarboriumDemo — 절차적 셰이더 Gabor 패치 수백 개 일괄 그리기
 
+> 📘 원문 번역본: [ProceduralGarboriumDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralGarboriumDemo.md)
+
 `CreateProceduralGabor()`와 `Screen('DrawTextures')`를 결합해 위치·크기·방향·위상·종횡비가 실시간으로 변하는 수백 개의 Gabor 패치를 한 번에 그리는 데모입니다. Alpha 블렌딩과 이미징 파이프라인으로 겹치는 패치의 수학적으로 정확한 선형 중첩을 시연하며 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

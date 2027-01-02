@@ -1,5 +1,7 @@
 # NomogramDemo — 광수용체 노모그램 모양 비교 데모
 
+> 📘 원문 번역본: [NomogramDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/NomogramDemo.md)
+
 여러 광수용체 노모그램(photoreceptor nomogram)의 스펙트럼 모양을 계산해 비교하는 스크립트 데모입니다. Baylor, Dawis, Govardovskii, Lamb 및 Stockman-Sharpe 노모그램의 흡광도(absorbance)와 흡수율(absorptance) 곡선을 함께 그려 비교합니다.
 
 ## 자주 쓰는 예시
