@@ -1,17 +1,28 @@
-# CedrusResponseBox('DefineInputLinesAndLevels') — 입력 라인·수준 정의
+# CedrusResponseBox('DefineInputLinesAndLevels') — 커넥터 입력 라인과 TTL 수준 설정
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+RJ-45 액세서리 커넥터에서 입력으로 사용할 라인을 지정하고, 기본 TTL 논리 수준과 디바운스 시간을 설정하는 하위 명령입니다.
 
-`CedrusResponseBox('DefineInputLinesAndLevels', handle, inputlines, logiclevel, debouncetime)`
+## 자주 쓰는 예시
 
-커넥터에서 어느 라인이 입력인지 정의해요. `inputlines`는 입력 라인의 번호를 담은 벡터이고, 나머지 라인은 모두 출력 라인으로 지정돼요. 예를 들어 inputlines = [0, 2, 4]이면 라인 0, 2, 4가 입력이 되고 남은 라인 1,3,5,6,7이 출력이 돼요. `logiclevel`은 입력 라인의 기본 TTL 수준이 낮음(logiclevel=1)인지 높음(logiclevel=0)인지를 알려줘요. 예를 들어 logiclevel = 1이면 라인이 기본적으로 낮게 당겨져 있어, 수준이 TTL 높음 상태로 올라갈 때 활성 높음 상태를 감지해요. 인자 `debouncetime`은 입력 라인의 디바운스 시간(밀리초)이어야 해요. 입력 라인에서 이벤트가 발생한 뒤 박스는 than 입력 라인의 이후 이벤트를 `debouncetime`밀리초 동안 전부 무시해요.
+```matlab
+inputLines = [0, 2, 4];  % 0, 2, 4번은 입력, 나머지(1,3,5,6,7)는 출력
+CedrusResponseBox('SetConnectorMode', boxHandle, 'GeneralPurpose');
+CedrusResponseBox('DefineInputLinesAndLevels', boxHandle, inputLines, 1, 20);
+```
 
-[역주] 원문의 "than"은 that의 오타로 보여요.
+## 인자 한눈에 보기
 
-이는 XiD 명령 'a4', 'a50', 'a51', 그리고 'a6'에 대응해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CedrusResponseBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+| `inputlines` | 입력으로 지정할 라인 번호 벡터(나머지 라인은 자동으로 출력 지정) | 필수 |
+| `logiclevel` | 기본 TTL 수준(`1`=기본 Low/상승 시 활성, `0`=기본 High/하강 시 활성) | 필수 |
+| `debouncetime` | 입력 이벤트 발생 후 후속 이벤트를 무시할 디바운스 시간(ms) | 필수 |
 
-[역주] 원문은 이 프로토콜을 앞부분에서는 XID, 이 항목에서는 XiD로 표기해요.
+## 주의할 점
 
-이 명령은 커넥터가 `'GeneralPurpose'`로 설정됐을 때만 유효해요.
+- 액세서리 커넥터 모드가 `'GeneralPurpose'`로 설정되어 있을 때만 유효합니다.
+- 내부적으로 XID 명령 `'a4'`, `'a50'`, `'a51'`, `'a6'`에 대응하며, `inputlines`에 포함되지 않은 라인(0~7 중 나머지)은 모두 출력 라인으로 전환됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('SetConnectorMode')](CedrusResponseBox-SetConnectorMode.md), [CedrusResponseBox('ReadInputLines')](CedrusResponseBox-ReadInputLines.md), [CedrusResponseBox('SetOutputLineLevels')](CedrusResponseBox-SetOutputLineLevels.md)</sub>

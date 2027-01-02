@@ -1,11 +1,25 @@
-# CedrusResponseBox('GetDeviceInfo') — 장치 정보 조회
+# CedrusResponseBox('GetDeviceInfo') — 반응 박스 모델·타이밍 정보 조회
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+연결된 Cedrus 반응 박스의 모델명, 펌웨어 버전, 포트 이름 및 왕복 지연 등 타이밍 진단 정보를 구조체로 반환하는 하위 명령입니다.
 
-`dev = CedrusResponseBox('GetDeviceInfo', handle)`
+## 자주 쓰는 예시
 
-조회한 장치 정보를 구조체 `dev`로 반환해요. `dev.Name`은 장치 이름, `dev.VersionMajor`·`dev.VersionMinor`는 펌웨어 개정 번호, `dev.productId`는 `Lumina`·`VoiceKey`·`RB response pad` 같은 장치 종류, `dev.modelId`는 `RB-530`·`RB-730`·`RB-830`·`RB-834` 같은 하위 모델, `dev.port`는 Open에 넘긴 포트 이름이에요.
+```matlab
+devInfo = CedrusResponseBox('GetDeviceInfo', boxHandle);
+fprintf('모델: %s (포트: %s)\n', devInfo.modelId, devInfo.port);
+fprintf('왕복 지연 중앙값: %.2f ms\n', devInfo.roundtriptime * 1000);
+```
 
-타이밍 진단값도 들어 있어요. `dev.roundtriptime`은 왕복 지연 추정치의 중앙값(초), `dev.roundtripstddev`는 그 표준편차(초), `dev.rttresetdelay`는 반응시간 타이머 리셋 순서의 길이(초)예요. -1이나 0은 보통 정보를 쓸 수 없다는 뜻이고, `rttresetdelay`가 3 ms를 넘으면 측정 시간을 믿기 어려울 수 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CedrusResponseBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+
+## 주의할 점
+
+- 주요 필드는 `Name`, `VersionMajor`, `VersionMinor`, `productId`(`'Lumina'`, `'VoiceKey'`, `'RB response pad'` 등), `modelId`(`'RB-530'`~`'RB-834'` 등), `port`입니다.
+- 타이밍 진단 필드(`roundtriptime`, `roundtripstddev`, `rttresetdelay`, 초 단위)가 `-1` 또는 `0`이면 정보를 사용할 수 없는 상태이며, `rttresetdelay`가 `3 ms`를 넘으면 타이머 측정 신뢰도가 떨어집니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('Open')](CedrusResponseBox-Open.md), [CedrusResponseBox('RoundTripTest')](CedrusResponseBox-RoundTripTest.md)</sub>

@@ -1,23 +1,29 @@
-# DaqALoadQueue — 채널/게인 큐 로드
+# DaqALoadQueue — 아날로그 입력 채널·게인 큐 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqALoadQueue
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (변경 이력은 제외)
+USB-1208FS·USB-1608FS의 아날로그 입력 스캔에 사용할 채널 순서와 채널별 게인(전압 범위) 큐를 장치에 적재하는 함수입니다.
 
-`err = DaqALoadQueue(DeviceIndex, channel, range)` 형태로 써요. USB-1208FS는 임의 순서의 아날로그 입력 채널을 각각 임의의 게인 설정으로 스캔할 수 있고, DaqALoadQueue로 그 순서를 지정해요.
+## 자주 쓰는 예시
 
-`DeviceIndex`는 `PsychHID('Devices')`가 반환한 배열에서 원하는 USB-1208FS 장치의 인터페이스 0에 해당하는 작은 정수예요.
+```matlab
+daqDevice = DaqFind;
+channels = [0, 1, 8];         % USB-1208FS 차동 채널 0, 1 및 단일 종단 채널 0
+ranges = [2, 3, 0];           % 채널별 게인 코드(0~7)
+err = DaqALoadQueue(daqDevice, channels, ranges);
+```
 
-`channel`은 길이 1~8의 벡터로, 값 0~15가 단일 종단 또는 차동 측정을 골라요. 0~3은 0-1, 2-3, 4-5, 6-7 차동, 4~7은 1-0, 3-2, 5-4, 7-6 차동, 8~15는 0~7 단일 종단이에요.
+## 인자 한눈에 보기
 
-`range`는 같은 길이의 벡터로 값 0~7이 대응 채널의 게인(전압 범위)을 정해요. 단, 채널이 7보다 크면 달라요. 단일 종단 입력은 범위가 항상 ±10 V라서, 단일 종단 측정에 0이 아닌 range를 설정하려 하면 무시돼요. 차동 측정(채널 0~7)의 매핑은 0=1배(±20 V), 1=2배(±10 V), 2=4배(±5 V), 3=5배(±4 V), 4=8배(±2.5 V), 5=10배(±2 V), 6=16배(±1.25 V), 7=20배(±1 V)예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 Daq 장치(인터페이스 0) 인덱스 | 필수 |
+| `channel` | 채널 번호 벡터(1208FS: 길이 1~8, 값 `0`~`7` 차동·`8`~`15` 단일 종단 / 1608FS: `0`~`7` 단일 종단) | 필수 |
+| `range` | `channel`과 같은 길이의 게인 코드 벡터(`0`~`7`; 1208FS 차동 ±20V~±1V, 1608FS ±10V~±0.3125V) | 필수 |
 
-USB-1608FS에서는 `DeviceIndex`의 의미가 같지만 `channel`이 조금 달라요. 1608FS는 단일 종단 입력만 정의돼 채널이 0~7뿐이에요. 게인 큐를 로드할 때는 8개 채널 전부 로드해야 하고, AInScan은 게인 큐로 검사할 채널을 정할 수 없어요. 1208(그리고 아마 1408)처럼 임의 순서 채널 스캔이 안 돼요. 장치에 현재 게인 큐 상태를 물어볼 방법도 없어 보여요.
+## 주의할 점
 
-그래서 두 장치 동작을 최대한 비슷하게 유지하려고, 중복만 없으면 임의의 채널/게인 쌍을 넘길 수 있게 했고, 함수는 다른 채널의 게인을 건드리지 않으려 해요. 안전하려면 8개 채널 전부 게인을 지정하는 편이 좋아요. 장치에 게인 큐 설정을 물어볼 수 없어 환경설정 파일을 쓰는데, 여러 계정이 장치를 쓰거나 장치가 다른 컴퓨터에 붙으면 지정하지 않은 게인이 바뀔 수 있어요.
+- USB-1208FS의 단일 종단 채널(`8`~`15`)은 범위가 항상 ±10V로 고정되어 `range` 설정이 무시됩니다.
+- USB-1608FS는 하드웨어상 8개 채널 전체 게인을 한꺼번에 적재해야 하며 임의 순서 스캔을 지원하지 않으므로, 중복 없는 채널 목록을 넘기되 가능하면 8개 채널 전체의 게인을 명시하는 것이 안전합니다.
+- `DaqAInScan`은 기본적으로 스캔 직전에 `DaqALoadQueue`를 자동 호출합니다(`options.sendChannelRange = 1`).
 
-1608의 `range`는 개념은 같지만 숫자가 달라요. 0=1배(±10 V), 1=2배(±5 V), 2=4배(±2.5 V), 3=5배(±2 V), 4=8배(±1.25 V), 5=10배(±1 V), 6=16배(±0.625 V), 7=32배(±0.3125 V)예요.
-
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHidTest, DaqAIn, DaqAInScan, DaqAInScanBegin.
-
-[역주] 같이 보기 목록의 "PsychHidTest"는 다른 문서의 "PsychHIDTest"와 대소문자가 달라요.
+---
+<sub>출처: [psychtoolbox.org/docs/DaqALoadQueue](https://psychtoolbox.org/docs/DaqALoadQueue) · 확인: 2026-12-23 · 관련: [DaqAInScan](DaqAInScan.md), [DaqAInScanBegin](DaqAInScanBegin.md), [DaqAIn](DaqAIn.md), [Daq](Daq.md), [DaqFunctions](DaqFunctions.md)</sub>

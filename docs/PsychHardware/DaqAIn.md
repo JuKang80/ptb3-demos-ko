@@ -1,21 +1,29 @@
-# DaqAIn — 아날로그 입력 전압 읽기
+# DaqAIn — 아날로그 입력 채널 전압 1회 읽기
 
-- 원문: https://psychtoolbox.org/docs/DaqAIn
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+USB-1208FS·USB-1608FS의 지정한 아날로그 입력 채널에서 현재 전압(V)을 1회 측정해 반환하는 함수입니다.
 
-아날로그 입력을 읽어요. 반환값 `v`는 볼트 단위로 측정한 전압이며, 데이터를 받지 못하면 `NaN`이에요.
+## 자주 쓰는 예시
 
-`DeviceIndex`는 `PsychHID('Devices')`가 반환한 배열에서 원하는 Daq 장치의 인터페이스 0에 해당하는 작은 정수예요.
+```matlab
+daqDevice = DaqFind;
+voltage = DaqAIn(daqDevice, 8, 0);        % USB-1208FS 단일 종단 입력 0번(±10V) 읽기
+diffVolt = DaqAIn(daqDevice, 0, 2);       % USB-1208FS 차동 입력 0-1(±5V) 읽기
+```
 
-USB-1208FS에서 `channel`은 0부터 15까지이며 단일 종단(single-ended) 또는 차동(differential) 측정을 골라요. 채널 0~3은 각각 0-1, 2-3, 4-5, 6-7 차동 측정이고, 채널 4~7은 각각 1-0, 3-2, 5-4, 7-6 차동 측정이에요. 채널 8~15는 각각 입력 0~7의 단일 종단 측정이에요.
+## 인자 한눈에 보기
 
-`range`는 0부터 7까지이며 게인, 즉 전압 범위를 정해요. USB-1208FS의 단일 종단 측정(채널 8~15)은 범위가 항상 ±10V예요. 0이 아닌 범위를 설정하려 하면 보통 포화가 일어나므로, 이 함수에서 범위를 설정해도 아무 효과가 없어요. 차동 측정(채널 0~7)에서는 `range` 0이 게인 1배(±20V), 1이 2배(±10V), 2가 4배(±5V), 3이 5배(±4V), 4가 8배(±2.5V), 5가 10배(±2V), 6이 16배(±1.25V), 7이 20배(±1V)예요. USB-1208FS에서는 `DoNotCalibrate`가 아무 효과가 없어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 Daq 장치(인터페이스 0) 인덱스 | 필수 |
+| `channel` | 측정 채널 번호(1208FS: `0`~`7` 차동, `8`~`15` 단일 종단 / 1608FS: `0`~`7` 단일 종단) | 필수 |
+| `range` | 게인·전압 범위 코드 `0`~`7`(1208FS 차동: ±20V~±1V, 단일 종단은 항상 ±10V / 1608FS: ±10V~±0.3125V) | 필수 |
+| `DoNotCalibrate` | USB-1608FS 전용; `1`이면 `DaqCalibrateAIn` 보정값 미적용(`0` 권장) | `0` |
 
-USB-1608FS에서는 단일 종단 입력만 정의돼 있어 `channel`은 0부터 7까지의 정수예요. 원문은 게인이 네 가지 값으로만 제한된다는 매뉴얼 설명을 무시하라고 적어요. `range` 0은 게인 1배(±10V), 1은 2배(±5V), 2는 4배(±2.5V), 3은 5배(±2V), 4는 8배(±1.25V), 5는 10배(±1V), 6은 16배(±0.625V), 7은 32배(±0.3125V)예요.
+## 주의할 점
 
-USB-1608FS에서 `DoNotCalibrate`는 0 또는 1이에요. 0이 아니면 보정 측정에서 얻은 정보를 사용하지 않아요(DaqCalibrateAIn 참조). 사용자가 호출할 때는 보통 항상 0이어야 하며 기본값도 0이에요. 이 플래그는 보정 데이터를 얻기 위해 만들었어요. 그렇지 않으면 이후 보정 측정이 이미 맞춘 값에 다시 맞추는 일이 돼요.
+- 데이터를 받지 못하면 `NaN`을 반환합니다.
+- USB-1208FS의 단일 종단 측정(채널 `8`~`15`)은 전압 범위가 ±10V로 고정되어 `range` 값이 무시되며, `DoNotCalibrate`도 효과가 없습니다.
+- USB-1608FS에서 일반 측정 시에는 `DoNotCalibrate`를 기본값 `0`으로 유지합니다(`1`은 보정 데이터 수집용).
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest, DaqDeviceIndex, DaqDIn, DaqDOut, DaqAIn, DaqAOut, DaqAInScan, DaqAOutScan.
-
-[역주] 원문 이력에는 “Retry on no-date received”라고 적혀 있어요. 문맥상 `no-data`의 오타로 보여요. 같이 보기 목록에는 이 문서 자신인 `DaqAIn`도 들어 있어 자기 참조로 보여요.
+---
+<sub>출처: [psychtoolbox.org/docs/DaqAIn](https://psychtoolbox.org/docs/DaqAIn) · 확인: 2026-12-23 · 관련: [Daq](Daq.md), [DaqAInScan](DaqAInScan.md), [DaqCalibrateAIn](DaqCalibrateAIn.md), [DaqALoadQueue](DaqALoadQueue.md), [DaqAOut](DaqAOut.md)</sub>

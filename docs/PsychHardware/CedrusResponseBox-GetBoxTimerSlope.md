@@ -1,9 +1,25 @@
-# CedrusResponseBox('GetBoxTimerSlope') — 박스 타이머 드리프트 비율 계산
+# CedrusResponseBox('GetBoxTimerSlope') — 박스·컴퓨터 시계 드리프트 비율 계산
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+반응 박스 시계와 컴퓨터 `GetSecs` 시계 사이의 진행 속도 비율(드리프트 기울기)을 계산하는 하위 명령입니다.
 
-`slope = CedrusResponseBox('GetBoxTimerSlope', handle)`
+## 자주 쓰는 예시
 
-컴퓨터 시계와 장치 시계 사이의 기울기(드리프트)를 계산해요. `slope`는 박스 시간으로 1초가 "지날" 때마다 컴퓨터에서 `GetSecs` 시간으로 몇 초가 "지나는지"를 알려줘요. 장치를 열 때 드라이버가 장치 기본 타이머에서 타임스탬프를 하나 찍어 두고, 이 함수가 타임스탬프를 하나 더 찍어 차이의 비율을 계산해요. `CedrusResponseBox('Open')` 뒤에 이 함수를 부르기까지 오래 기다릴수록 시계 드리프트 추정이 정확해져요.
+```matlab
+boxHandle = CedrusResponseBox('Open', 'COM3');
+WaitSecs(10);                                              % 경과 시간이 길수록 정확도 향상
+timerSlope = CedrusResponseBox('GetBoxTimerSlope', boxHandle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CedrusResponseBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+
+## 주의할 점
+
+- 반환값 `slope`는 박스 시간으로 1초가 지날 때 컴퓨터 `GetSecs` 시간으로 몇 초가 흐르는지를 나타냅니다.
+- `CedrusResponseBox('Open')` 시점에 기록한 기준 타임스탬프와 현재 타임스탬프의 비율로 계산하므로, `Open` 이후 충분히 시간이 지난 뒤 호출할수록 드리프트 추정치가 정확해집니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('GetBaseTimer')](CedrusResponseBox-GetBaseTimer.md), [CedrusResponseBox('Open')](CedrusResponseBox-Open.md)</sub>

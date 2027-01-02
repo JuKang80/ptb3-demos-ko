@@ -1,9 +1,25 @@
-# ColorCal — CRS ColorCal-II 장치(언급 기준)
+# ColorCal — CRS ColorCal-II 색 측정기 항목
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 설명 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`PsychHardware`에서 Cambridge Research Systems(CRS)의 ColorCal-II 색도계를 가리키는 장치 항목으로, 실제 제어는 `ColorCal2` 인터페이스를 통해 수행합니다.
 
-PsychHardware 목록은 ColorCal2를 CRS ColorCal-II 장치의 인터페이스라고 설명해요. ColorCal이라는 이름 자체의 별도 설명이나 호출 구문은 이 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 장치 이름은 ColorCal-II로, 함수 이름은 ColorCal2로 적혀 있어요.
+```matlab
+colorMatrix = ColorCal2('ReadColorMatrix');  % 장치 보정 행렬 읽기
+rawXYZ = ColorCal2('MeasureXYZ');            % 현재 빛의 삼자극값 측정
+xyz = colorMatrix(1:3, :) * [rawXYZ.x; rawXYZ.y; rawXYZ.z];
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(별도 함수 아님)* | ColorCal-II 제어 시 `ColorCal2(command, ...)` 또는 `CMCheckInit(7)`을 사용 | — |
+
+## 주의할 점
+
+- 공식 문서 목록에서 장치 이름은 ColorCal-II, 실제 MATLAB 인터페이스 함수 이름은 `ColorCal2`로 구분됩니다.
+- 상위 호환 측정 유틸리티(`CMCheckInit`, `MeasXYZ`, `CMClose`)와 함께 사용하거나 `ColorCal2` 하위 명령을 직접 호출해 제어합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [ColorCal2](ColorCal2.md), [CRS](CRS.md), [CMCheckInit](CMCheckInit.md), [CMClose](CMClose.md)</sub>

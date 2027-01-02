@@ -1,13 +1,27 @@
-# CedrusResponseBox('Open') — Cedrus 반응 박스 열기
+# CedrusResponseBox('Open') — Cedrus 반응 박스 시리얼 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/CedrusResponseBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+지정한 시리얼 포트에 연결된 Cedrus 반응 박스를 초기화하고, 이후 하위 명령에 전달할 장치 핸들을 반환하는 하위 명령입니다.
 
-`handle = CedrusResponseBox('Open', port [, lowbaudrate])`
+## 자주 쓰는 예시
 
-이름으로 지정한 시리얼 포트 `port`에 연결된 호환 반응 박스를 열어요. 포트 이름은 운영체제마다 달라서 Windows는 `COM2`, macOS는 `/dev/cu.usbserial-XXXXX`, Linux는 `/dev/ttyS0`나 `/dev/ttyUSB0` 같은 형태예요. 연결과 초기화·검사가 끝나면 다른 하위 명령에 쓸 장치 `handle`을 반환해요.
+```matlab
+% OS별 포트 예시: Windows 'COM3', macOS '/dev/cu.usbserial-XXXXX', Linux '/dev/ttyUSB0'
+boxHandle = CedrusResponseBox('Open', 'COM3');
+devInfo = CedrusResponseBox('GetDeviceInfo', boxHandle);
+CedrusResponseBox('Close', boxHandle);
+```
 
-기본 전송 속도는 115200 Baud이고 박스의 DIP 스위치가 모두 `down` 위치여야 해요. 선택 인자 `lowbaudrate`를 1로 주면 여는 시점에 56 kBaud로 낮춰요. 통신 드라이버는 기본으로 Psychtoolbox의 IOPort를 써요(`ptb_cedrus_drivertype = 2`).
+## 인자 한눈에 보기
 
-[역주] 원문의 `accross`는 across의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `port` | 반응 박스가 연결된 시리얼 포트 이름 문자열 | 필수 |
+| `lowbaudrate` | `1`이면 전송 속도를 `56 kBaud`로 낮춤(`0`이면 `115200 Baud`) | `0` (`115200 Baud`) |
+
+## 주의할 점
+
+- 기본 `115200 Baud` 통신을 사용하려면 반응 박스 본체의 DIP 스위치가 모두 `down` 위치에 있어야 합니다.
+- 내부적으로 `IOPort` 드라이버를 기본 사용하며 연결 시 왕복 지연 테스트를 자동으로 수행하므로, 실행 시간이 길어 실험 시작 시 한 번만 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CedrusResponseBox](https://psychtoolbox.org/docs/CedrusResponseBox) · 확인: 2026-12-25 · 관련: [CedrusResponseBox](CedrusResponseBox.md), [CedrusResponseBox('Close')](CedrusResponseBox-Close.md), [CedrusResponseBox('CloseAll')](CedrusResponseBox-CloseAll.md), [IOPort](IOPort.md)</sub>

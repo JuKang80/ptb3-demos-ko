@@ -1,13 +1,26 @@
-# DaqCalibrateAIn — 아날로그 입력 채널 보정
+# DaqCalibrateAIn — USB-1608FS 아날로그 입력 채널 자동 보정
 
-- 원문: https://psychtoolbox.org/docs/DaqCalibrateAIn
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (이력 부분은 요약)
+장치 내장 보정 출력 단자(17번 핀)의 기준 전압을 측정해 USB-1608FS 아날로그 입력 채널의 게인별 보정 데이터를 생성·저장하는 함수입니다.
 
-구문: `DaqCalibrateAIn(DeviceID, AnalogChannel)` — [역주] 원문 구문 표기가 `(DeviceID](AnalogChannel))`처럼 괄호가 어긋나 있어요. 인자 순서는 DeviceID, AnalogChannel로 읽어요.
+## 자주 쓰는 예시
 
-보정 핀의 출력을 측정해 장치 `DeviceID`의 입력 `AnalogChannel`을 보정하는 함수예요. USB-1608FS용으로 작성됐고, 1208FS용으로 쉽게 고칠 수는 있지만 그 장치는 출력 수준이 두 가지뿐이라 덜 유용하다고 해요.
+```matlab
+daqDevice = DaqFind;
+DaqCalibrateAIn(daqDevice, 0);      % 채널 0 보정(1번 핀을 17번 보정 핀에 연결 후 실행)
+DaqCalibrateAIn(daqDevice, 0:3);    % 여러 채널을 벡터로 지정해 순차 보정
+```
 
-1608FS에서는 보정 단자의 출력들과 아날로그 채널의 게인 설정을 차례로 돌며, DaqAIn·DaqAInScan 같은 다른 함수가 돌려주는 숫자의 해석에 영향을 주는 보정값을 만들어요. `AnalogChannel`은 벡터(0:7 범위)로 줘서 여러 채널을 한 번에 보정할 수 있어요. 기본 채널은 0이고, `DeviceID` 인자를 안 주면 DaqFind를 실행해 장치가 하나뿐인지 확인해요.
+## 인자 한눈에 보기
 
-채널을 보정하려면 해당 핀을 17번 핀에 연결해요. 채널 0은 1번 핀을 17번에, 채널 1은 3번 핀을 17번에, 채널 2는 5번 핀을… 하는 식의 패턴이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceID` | Daq 장치 인덱스(생략 시 `DaqFind`로 단일 장치 자동 탐색) | `DaqFind` 결과 |
+| `AnalogChannel` | 보정할 아날로그 입력 채널 번호 또는 벡터(`0`~`7`) | `0` |
+
+## 주의할 점
+
+- 실행 전에 보정할 아날로그 입력 핀을 17번 보정 출력 핀에 물리적으로 연결해야 합니다(채널 0→1번 핀, 채널 1→3번 핀, 채널 2→5번 핀 순).
+- 주로 USB-1608FS용으로 작성되었으며, 저장된 보정값은 이후 `DaqAIn`과 `DaqAInScan`의 전압 환산에 자동 반영됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqCalibrateAIn](https://psychtoolbox.org/docs/DaqCalibrateAIn) · 확인: 2026-12-23 · 관련: [DaqAIn](DaqAIn.md), [DaqAInScan](DaqAInScan.md), [DaqSetCal](DaqSetCal.md), [DaqPins](DaqPins.md), [DaqFind](DaqFind.md)</sub>

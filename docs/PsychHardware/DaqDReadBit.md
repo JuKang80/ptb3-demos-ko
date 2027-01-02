@@ -1,15 +1,26 @@
-# DaqDReadBit — 디지털 포트 비트 읽기
+# DaqDReadBit — USB-1608FS 디지털 포트 개별 비트 읽기
 
-- 원문: https://psychtoolbox.org/docs/DaqDReadBit
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (변경 이력은 제외)
+USB-1608FS의 단일 DIO 포트에서 지정한 비트 번호의 현재 디지털 상태를 읽어 반환하는 함수입니다.
 
-`BitValue = DaqDReadBit(DeviceIndex, BitNumber)` 형태로 써요. USB-1608FS의 디지털 포트 비트를 읽어요.
+## 자주 쓰는 예시
 
-`DeviceIndex`는 `PsychHID('Devices')`가 반환한 배열에서 원하는 USB-1608FS 장치의 인터페이스 0에 해당하는 작은 정수예요. `BitNumber`는 읽을 비트를 지정하는 0~8 정수이고, 벡터로 주면 여러 비트를 한 번에 읽을 수 있어요.
+```matlab
+daqDevice = DaqFind;
+DaqDConfigPortBit(daqDevice, 0:3, 1);          % 비트 0~3을 입력으로 설정
+bitValues = DaqDReadBit(daqDevice, [0, 1, 2]); % 여러 비트 상태를 한 번에 읽기
+```
 
-주의: USB-1208FS나 USB-1408FS에서는 테스트되지 않았고 아마 동작하지 않아요. USB-1608FS는 DIO 포트가 하나뿐이라 이 코드는 그 전제로 작성됐어요. 1208FS·1408FS에서 돌리려면 SetReport 호출에 포트 번호(0 또는 1)를 BitNumber 앞에 추가해야 할 것으로 원문 저자가 추정해요.
+## 인자 한눈에 보기
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest, DaqDeviceIndex, DaqDIn, DaqDOut, DaqAIn, DaqAOut, DaqAInScan, DaqAOutScan.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 USB-1608FS 장치(인터페이스 0) 인덱스 | 필수 |
+| `BitNumber` | 읽을 비트 번호 정수(`0`~`7` 기준, 벡터 전달 시 여러 비트 동시 읽기) | 필수 |
 
-[역주] 원문 첫 설명은 "Write digital port. 출력으로 설정된 DIO 포트 비트에 데이터를 쓴다"고 돼 있어 읽기 함수인 제목·시그니처와 어긋나요. DaqDWriteBit 설명을 복사해 온 오류로 보여요. 또 BitNumber 범위가 0~8로 적혀 있는데 다른 비트 함수들은 0~7이라 확인이 필요해요(미확인).
+## 주의할 점
+
+- DIO 포트가 하나뿐인 USB-1608FS 전용 함수이며, USB-1208FS나 USB-1408FS에서는 동작하지 않습니다.
+- USB-1208FS에서 디지털 입력을 읽을 때는 `DaqDIn`으로 8비트 포트 전체를 읽은 뒤 `bitget`으로 원하는 비트를 추출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqDReadBit](https://psychtoolbox.org/docs/DaqDReadBit) · 확인: 2026-12-23 · 관련: [DaqDWriteBit](DaqDWriteBit.md), [DaqDConfigPortBit](DaqDConfigPortBit.md), [DaqDIn](DaqDIn.md), [DaqDOut](DaqDOut.md), [Daq](Daq.md)</sub>

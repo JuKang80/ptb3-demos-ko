@@ -1,11 +1,25 @@
-# ColorCal2('LEDOff') — LED 끄기
+# ColorCal2('LEDOff') — ColorCal2 본체 LED 끄기
 
-- 원문: https://psychtoolbox.org/docs/ColorCal2
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 하위 명령 설명, 단독 페이지 미확인)
+ColorCal2 장치 본체의 LED 표시등을 끄는 하위 명령입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-ColorCal2('LEDOff');
+ColorCal2('LEDOn');
+WaitSecs(0.5);
+ColorCal2('LEDOff');  % 측정 전 불필요한 빛 간섭을 막기 위해 LED 끄기
 ```
 
-LED를 꺼요. Windows에서는 지원하지 않고 Linux·macOS에서만 되며, macOS에서는 서드파티 libusb-1.0.dylib가 필요해요. 반환값은 원문에 적혀 있지 않아 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'LEDOff'`만 전달 | — |
+
+## 주의할 점
+
+- Windows에서는 지원하지 않으며 Linux와 macOS에서만 동작합니다(macOS는 서드파티 `libusb-1.0.dylib` 필요).
+- 트리거 신호에 따른 자동 LED 동작을 영구 변경하려면 `SetLEDFunction`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ColorCal2](https://psychtoolbox.org/docs/ColorCal2) · 확인: 2026-12-24 · 관련: [ColorCal2](ColorCal2.md), [ColorCal2('LEDOn')](ColorCal2-LEDOn.md), [ColorCal2('SetLEDFunction')](ColorCal2-SetLEDFunction.md)</sub>

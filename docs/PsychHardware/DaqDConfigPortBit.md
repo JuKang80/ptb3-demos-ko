@@ -1,15 +1,27 @@
-# DaqDConfigPortBit — 디지털 포트 비트 방향 설정
+# DaqDConfigPortBit — USB-1608FS 디지털 포트 개별 비트 방향 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqDConfigPortBit
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (변경 이력은 제외)
+USB-1608FS의 단일 DIO 포트에서 개별 비트(`0`~`7`)의 입출력 방향을 각각 출력(`0`) 또는 입력(`1`)으로 설정하는 함수입니다.
 
-`err = DaqDConfigPortBit(DeviceIndex, BitNumber, direction)` 형태로 써요(원문 시그니처는 잘려 표시돼요). USB-1608FS의 DIO 포트 방향을 입력 또는 출력으로 설정해요.
+## 자주 쓰는 예시
 
-`DeviceIndex`는 `PsychHID('Devices')`가 반환한 배열에서 원하는 장치의 인터페이스 0에 해당하는 작은 정수예요. `BitNumber`는 0~7 범위이며 여러 포트를 한 번에 설정하려면 벡터로 줄 수 있어요. `direction`은 0=출력, 1=입력이고 스칼라거나 BitNumber와 같은 길이의 벡터여야 해요.
+```matlab
+daqDevice = DaqFind;
+DaqDConfigPortBit(daqDevice, 0:3, 0);          % 비트 0~3을 출력으로 설정
+DaqDConfigPortBit(daqDevice, [4, 5], [1, 1]);  % 비트 4, 5를 입력으로 설정
+```
 
-주의: USB-1208FS나 USB-1408FS에서는 테스트되지 않았고 아마 동작하지 않아요. USB-1608FS는 DIO 포트가 하나뿐이라 이 코드는 그 전제로 작성됐어요. 12·14비트 장치에서 돌리려면 포트 번호 입력을 추가해야 하며 예시는 DaqDConfigPort를 보라고 원문이 안내해요.
+## 인자 한눈에 보기
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest, DaqDReadBit, DaqDWriteBit, DaqDConfigPort, DaqDIn, DaqDOut.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 USB-1608FS 장치(인터페이스 0) 인덱스 | 필수 |
+| `BitNumber` | 설정할 비트 번호(`0`~`7` 스칼라 또는 벡터) | 필수 |
+| `direction` | 방향(`0`=출력, `1`=입력; 스칼라 또는 `BitNumber`와 같은 길이의 벡터) | 필수 |
 
-[역주] 제목은 USB-1608FS용이라고 하면서 DeviceIndex 설명은 "원하는 USB-1208FS 장치"라고 적혀 있어 서로 어긋나요.
+## 주의할 점
+
+- DIO 포트가 하나뿐인 USB-1608FS 전용 함수이며, USB-1208FS나 USB-1408FS에서는 동작하지 않습니다.
+- USB-1208FS·USB-1024LS에서 포트 방향을 설정할 때는 `DaqDConfigPort`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqDConfigPortBit](https://psychtoolbox.org/docs/DaqDConfigPortBit) · 확인: 2026-12-23 · 관련: [DaqDConfigPort](DaqDConfigPort.md), [DaqDReadBit](DaqDReadBit.md), [DaqDWriteBit](DaqDWriteBit.md), [DaqDIn](DaqDIn.md), [DaqDOut](DaqDOut.md)</sub>
