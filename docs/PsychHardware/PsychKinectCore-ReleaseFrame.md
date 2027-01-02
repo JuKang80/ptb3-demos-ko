@@ -1,5 +1,7 @@
 # PsychKinectCore('ReleaseFrame') — 현재 프레임을 버퍼 큐로 반환
 
+> 📘 원문 번역본: [PsychKinectCore('ReleaseFrame') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-ReleaseFrame.md)
+
 `GrabFrame`으로 꺼낸 현재 Kinect 프레임의 점유를 끝내고 내부 버퍼 큐로 되돌려 해제합니다.
 
 ## 자주 쓰는 예시

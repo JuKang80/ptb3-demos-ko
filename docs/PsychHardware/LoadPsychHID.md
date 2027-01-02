@@ -1,5 +1,7 @@
 # LoadPsychHID — MS-Windows에서 PsychHID 불러오기
 
+> 📘 원문 번역본: [LoadPsychHID — 원문 충실 번역](../../docs-full-ko/PsychHardware/LoadPsychHID.md)
+
 MS-Windows 환경에서 `PsychHID` 모듈을 강제로 링크하고 메모리에 불러오는 도우미 함수입니다.
 
 ## 자주 쓰는 예시

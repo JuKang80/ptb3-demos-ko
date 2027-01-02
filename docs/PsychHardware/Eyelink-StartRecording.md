@@ -1,5 +1,7 @@
 # Eyelink('StartRecording') — 시선 데이터 기록 시작
 
+> 📘 원문 번역본: [Eyelink('StartRecording') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-StartRecording.md)
+
 EyeLink 트래커의 EDF 파일 기록과 링크 실시간 데이터 스트리밍을 시작합니다.
 
 ## 자주 쓰는 예시

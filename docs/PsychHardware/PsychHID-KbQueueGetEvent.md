@@ -1,5 +1,7 @@
 # PsychHID('KbQueueGetEvent') — 큐에서 개별 입력 이벤트 꺼내기
 
+> 📘 원문 번역본: [PsychHID('KbQueueGetEvent') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueGetEvent.md)
+
 HID 입력 이벤트 큐에서 가장 오래된 이벤트 1개를 구조체로 꺼내고, 큐에 남은 이벤트 개수를 함께 반환합니다.
 
 ## 자주 쓰는 예시

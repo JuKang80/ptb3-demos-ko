@@ -1,5 +1,7 @@
 # LegacyXOrgConfCreator — 구형 X 서버용 X11 설정 파일 자동 생성
 
+> 📘 원문 번역본: [LegacyXOrgConfCreator — 원문 충실 번역](../../docs-full-ko/PsychHardware/LegacyXOrgConfCreator.md)
+
 X-Server 1.20 이하, Mesa 21.x 이하, Linux 5.14 이하 구형 환경에서 그래픽 카드와 디스플레이 구성을 분석해 `xorg.conf` 파일을 대화형으로 생성하는 도구입니다.
 
 ## 자주 쓰는 예시

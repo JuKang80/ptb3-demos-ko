@@ -1,5 +1,7 @@
 # IOPort — 범용 포트 입출력 드라이버 개요
 
+> 📘 원문 번역본: [IOPort — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort.md)
+
 시리얼 포트(USB-시리얼 포함) 등 입출력 하드웨어를 크로스플랫폼으로 정밀하게 제어하는 Psychtoolbox MEX 드라이버입니다.
 
 ## 자주 쓰는 예시

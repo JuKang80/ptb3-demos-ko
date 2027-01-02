@@ -1,5 +1,7 @@
 # GetTouchDeviceInfo — 터치 입력 장치 상세 정보 조회
 
+> 📘 원문 번역본: [GetTouchDeviceInfo — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetTouchDeviceInfo.md)
+
 지정한 터치 장치(`deviceIndex`)의 최대 동시 터치 수, 장치 유형, 원시 valuator 매핑 정보를 구조체로 반환합니다.
 
 ## 자주 쓰는 예시

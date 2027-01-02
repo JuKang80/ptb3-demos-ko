@@ -1,5 +1,7 @@
 # PsychHID('KbQueueCheck') — 키보드 이벤트 큐 상태 확인
 
+> 📘 원문 번역본: [PsychHID('KbQueueCheck') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueCheck.md)
+
 지정한 HID 입력 장치의 이벤트 큐에 누적된 키·버튼 누름 및 뗌 기록을 확인합니다.
 
 ## 자주 쓰는 예시

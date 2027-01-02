@@ -1,5 +1,7 @@
 # Eyelink('NewestFloatSample') — 최신 float 시선 샘플 가져오기
 
+> 📘 원문 번역본: [Eyelink('NewestFloatSample') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-NewestFloatSample.md)
+
 트래커에서 가장 최근에 수신한 float 시선 샘플의 복사본을 구조체로 반환합니다.
 
 ## 자주 쓰는 예시

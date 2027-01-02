@@ -1,5 +1,7 @@
 # GetTouchDeviceIndices — 터치스크린·터치패드 장치 인덱스 조회
 
+> 📘 원문 번역본: [GetTouchDeviceIndices — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetTouchDeviceIndices.md)
+
 `TouchQueueCreate` 등 `TouchXXX` 함수에서 사용할 터치스크린·태블릿·터치패드 장치 인덱스와 제품명·상세 정보를 반환합니다.
 
 ## 자주 쓰는 예시

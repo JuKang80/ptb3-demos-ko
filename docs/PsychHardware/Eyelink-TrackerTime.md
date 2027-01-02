@@ -1,5 +1,7 @@
 # Eyelink('TrackerTime') — 현재 트래커 시간 조회
 
+> 📘 원문 번역본: [Eyelink('TrackerTime') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-TrackerTime.md)
+
 트래커 애플리케이션이 시작된 이후 경과한 현재 트래커 시간을 초 단위로 반환합니다.
 
 ## 자주 쓰는 예시

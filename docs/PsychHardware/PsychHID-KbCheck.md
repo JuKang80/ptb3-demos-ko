@@ -1,5 +1,7 @@
 # PsychHID('KbCheck') — 저수준 HID 키 상태 스캔
 
+> 📘 원문 번역본: [PsychHID('KbCheck') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbCheck.md)
+
 키보드, 키패드, 버튼이 있는 USB HID 장치의 키 상태를 저수준에서 스캔해 논리값 벡터로 반환합니다.
 
 ## 자주 쓰는 예시

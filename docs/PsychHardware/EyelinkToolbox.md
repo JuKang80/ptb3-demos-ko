@@ -1,5 +1,7 @@
 # EyelinkToolbox — SR-Research EyeLink 시선 추적 툴박스 개요
 
+> 📘 원문 번역본: [EyelinkToolbox — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkToolbox.md)
+
 MATLAB과 Octave 환경에서 Psychtoolbox 그래픽·사운드 기능과 함께 SR-Research EyeLink 아이트래커를 제어하는 통합 툴박스입니다.
 
 ## 자주 쓰는 예시

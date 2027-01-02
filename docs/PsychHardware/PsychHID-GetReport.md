@@ -1,5 +1,7 @@
 # PsychHID('GetReport') — USB HID 리포트 가져오기
 
+> 📘 원문 번역본: [PsychHID('GetReport') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-GetReport.md)
+
 지정한 USB HID 장치에서 입력(input) 또는 기능(feature) 리포트를 읽어 `uint8` 벡터로 반환합니다.
 
 ## 자주 쓰는 예시

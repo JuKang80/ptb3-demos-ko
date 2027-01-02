@@ -1,5 +1,7 @@
 # PsychKinect — Microsoft Kinect 깊이 카메라 고수준 드라이버
 
+> 📘 원문 번역본: [PsychKinect — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinect.md)
+
 `PsychKinectCore` MEX 드라이버를 감싸 Microsoft Kinect의 컬러(640x480 RGB8, 최대 30fps) 및 깊이 센서 데이터를 3차원 점 구름·메시 객체(`kobject`)로 다루는 고수준 드라이버입니다.
 
 ## 자주 쓰는 예시

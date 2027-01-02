@@ -1,5 +1,7 @@
 # FORPCheck — fORP 버튼 눌림 상태 즉시 확인
 
+> 📘 원문 번역본: [FORPCheck — 원문 충실 번역](../../docs-full-ko/PsychHardware/FORPCheck.md)
+
 Current Designs fORP 장치(HH-5-CYL 기준)에서 현재 눌려 있는 버튼과 확인 시각을 `KbCheck`처럼 즉시 조회합니다.
 
 ## 자주 쓰는 예시

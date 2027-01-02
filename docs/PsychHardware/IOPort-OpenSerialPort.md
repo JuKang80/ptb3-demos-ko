@@ -1,5 +1,7 @@
 # IOPort('OpenSerialPort') — 시리얼 포트 열기
 
+> 📘 원문 번역본: [IOPort('OpenSerialPort') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-OpenSerialPort.md)
+
 시리얼 포트(USB-시리얼 포함) 장치를 열고 통신에 사용할 핸들을 반환합니다.
 
 ## 자주 쓰는 예시

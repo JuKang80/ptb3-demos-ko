@@ -1,5 +1,7 @@
 # EyelinkBasic — EyelinkToolbox 핵심 함수 폴더
 
+> 📘 원문 번역본: [EyelinkBasic — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkBasic.md)
+
 `Eyelink` MEX 파일과 트래커 설정·드리프트 보정·기본값 초기화 등 EyelinkToolbox의 필수 핵심 함수를 모아 둔 폴더 개요입니다.
 
 ## 자주 쓰는 예시

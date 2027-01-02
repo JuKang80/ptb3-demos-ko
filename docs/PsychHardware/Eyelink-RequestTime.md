@@ -1,5 +1,7 @@
 # Eyelink('RequestTime') — 트래커 시간 갱신 요청 보내기
 
+> 📘 원문 번역본: [Eyelink('RequestTime') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-RequestTime.md)
+
 트래커에 현재 시간 정보 갱신을 요청하는 신호를 전송합니다.
 
 ## 자주 쓰는 예시

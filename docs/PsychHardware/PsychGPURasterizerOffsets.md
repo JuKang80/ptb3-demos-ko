@@ -1,5 +1,7 @@
 # PsychGPURasterizerOffsets — GPU 공간 배치 오차 검사
 
+> 📘 원문 번역본: [PsychGPURasterizerOffsets — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychGPURasterizerOffsets.md)
+
 GPU가 OpenGL 래스터·정점 그리기 명령을 지정한 픽셀 위치에 정확히 배치하는지 검사하고, 오차가 있으면 경고를 출력하며 교정 오프셋을 반환합니다.
 
 ## 자주 쓰는 예시

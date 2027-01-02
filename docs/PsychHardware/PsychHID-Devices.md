@@ -1,5 +1,7 @@
 # PsychHID('Devices') — 연결된 USB HID 장치 목록 조회
 
+> 📘 원문 번역본: [PsychHID('Devices') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-Devices.md)
+
 시스템에 연결된 USB HID 장치들의 속성 정보를 구조체 배열로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychHID — USB HID 및 저수준 USB 장치 통신 드라이버
 
+> 📘 원문 번역본: [PsychHID — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID.md)
+
 USB HID 규격 장치(키보드, 마우스, 조이스틱, 데이터 수집 장치 등)와 `libusb-1.0` 기반 저수준 USB 전송(컨트롤·벌크·인터럽트)을 제어하는 MEX 드라이버입니다.
 
 ## 자주 쓰는 예시

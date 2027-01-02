@@ -1,5 +1,7 @@
 # PsychKinectCore('GetDepthImage') — 캡처 프레임의 깊이 이미지 반환
 
+> 📘 원문 번역본: [PsychKinectCore('GetDepthImage') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-GetDepthImage.md)
+
 `GrabFrame`으로 가져온 현재 Kinect 프레임의 깊이(depth) 데이터를 지정한 형식으로 반환합니다.
 
 ## 자주 쓰는 예시

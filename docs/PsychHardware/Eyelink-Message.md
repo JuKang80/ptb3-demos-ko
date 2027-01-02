@@ -1,5 +1,7 @@
 # Eyelink('Message') — EDF 파일에 이벤트 메시지 기록
 
+> 📘 원문 번역본: [Eyelink('Message') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-Message.md)
+
 `printf()` 형식 문자열로 EyeLink 링크 메시지를 전송해 EDF 데이터 파일에 타임스탬프가 찍힌 이벤트 마커를 남깁니다.
 
 ## 자주 쓰는 예시

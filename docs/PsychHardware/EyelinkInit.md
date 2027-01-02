@@ -1,5 +1,7 @@
 # EyelinkInit — EyeLink 시스템 및 연결 간편 초기화
 
+> 📘 원문 번역본: [EyelinkInit — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkInit.md)
+
 EyeLink 트래커 연결을 초기화하고, 실제 연결 실패 시 더미(dummy) 모드 전환과 디스플레이 콜백 등록을 한 번에 처리하는 래퍼 함수입니다.
 
 ## 자주 쓰는 예시

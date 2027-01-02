@@ -1,5 +1,7 @@
 # Eyelink('SendFile') — 디스플레이 PC에서 트래커로 파일 전송
 
+> 📘 원문 번역본: [Eyelink('SendFile') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-SendFile.md)
+
 Display PC의 로컬 파일(이미지·동영상 등)을 Host PC(아이트래커)로 업로드합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # GCBufferedEvents — 버퍼 이벤트 기반 시선 연동 데모 폴더
 
+> 📘 원문 번역본: [GCBufferedEvents — 원문 충실 번역](../../docs-full-ko/PsychHardware/GCBufferedEvents.md)
+
 파싱된 EyeLink 시선 이벤트(사카드 종료·응시 업데이트)를 버퍼에서 읽어 화면을 갱신하는 SR-Research 시선 연동 데모 폴더입니다.
 
 ## 자주 쓰는 예시

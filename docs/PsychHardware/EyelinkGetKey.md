@@ -1,5 +1,7 @@
 # EyelinkGetKey — EyeLink 설정용 키보드 입력 읽기
 
+> 📘 원문 번역본: [EyelinkGetKey — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkGetKey.md)
+
 트래커 설정·캘리브레이션 루틴에서 사용할 키 입력을 읽고, 마지막 호출 시각을 `el.getkeytime`에 갱신합니다.
 
 ## 자주 쓰는 예시

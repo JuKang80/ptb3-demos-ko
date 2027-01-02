@@ -1,5 +1,7 @@
 # Eyelink('ReceiveFile') — 트래커에서 EDF 데이터 파일 전송받기
 
+> 📘 원문 번역본: [Eyelink('ReceiveFile') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ReceiveFile.md)
+
 Host PC(트래커 컴퓨터)에 저장된 EDF 데이터 파일을 Display PC(실험용 로컬 컴퓨터)로 가져옵니다.
 
 ## 자주 쓰는 예시

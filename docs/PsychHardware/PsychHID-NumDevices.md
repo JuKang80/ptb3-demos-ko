@@ -1,5 +1,7 @@
 # PsychHID('NumDevices') — 연결된 USB HID 장치 수 조회
 
+> 📘 원문 번역본: [PsychHID('NumDevices') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-NumDevices.md)
+
 현재 컴퓨터에 연결된 USB HID 장치의 총 개수를 반환합니다.
 
 ## 자주 쓰는 예시

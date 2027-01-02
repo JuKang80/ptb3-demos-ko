@@ -1,5 +1,7 @@
 # PsychHID('KbQueueRelease') — 입력 이벤트 큐 자원 해제
 
+> 📘 원문 번역본: [PsychHID('KbQueueRelease') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueRelease.md)
+
 `PsychHID('KbQueueCreate')`로 할당한 입력 이벤트 큐와 관련 시스템 자원을 해제합니다.
 
 ## 자주 쓰는 예시

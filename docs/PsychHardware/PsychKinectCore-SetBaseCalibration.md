@@ -1,5 +1,7 @@
 # PsychKinectCore('SetBaseCalibration') — 카메라 보정 행렬 설정·조회
 
+> 📘 원문 번역본: [PsychKinectCore('SetBaseCalibration') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-SetBaseCalibration.md)
+
 Kinect 원본 센서 데이터에서 3차원 장면을 복원하는 데 필요한 깊이·컬러 카메라의 내부·외부 보정 파라미터를 설정하고 이전 설정값을 반환합니다.
 
 ## 자주 쓰는 예시

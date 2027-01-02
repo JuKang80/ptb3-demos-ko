@@ -1,5 +1,7 @@
 # PsychOculusVRCore('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('DescribeModuleFunctionsHelper') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-DescribeModuleFunctionsHelper.md)
+
 `PsychOculusVRCore` MEX 모듈이 지원하는 모든 하위 명령 이름 목록이나 특정 하위 명령의 상세 도움말 문자열을 셀 배열로 반환합니다.
 
 ## 자주 쓰는 예시

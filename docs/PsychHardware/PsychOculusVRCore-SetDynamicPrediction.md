@@ -1,5 +1,7 @@
 # PsychOculusVRCore('SetDynamicPrediction') — 동적 헤드 예측 모드 설정
 
+> 📘 원문 번역본: [PsychOculusVRCore('SetDynamicPrediction') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-SetDynamicPrediction.md)
+
 지정한 Oculus 장치의 동적 예측(dynamic prediction) 모드를 켜거나 끄고 이전 설정값을 반환합니다.
 
 ## 자주 쓰는 예시

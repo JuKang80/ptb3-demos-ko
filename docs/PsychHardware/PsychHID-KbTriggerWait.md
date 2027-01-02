@@ -1,5 +1,7 @@
 # PsychHID('KbTriggerWait') — 저수준 트리거 키 대기(직접 호출 금지)
 
+> 📘 원문 번역본: [PsychHID('KbTriggerWait') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbTriggerWait.md)
+
 키보드·키패드·버튼 HID 장치에서 지정한 트리거 키가 눌릴 때까지 기다리는 저수준 내부 명령입니다.
 
 ## 자주 쓰는 예시

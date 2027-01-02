@@ -1,5 +1,7 @@
 # MeasXYZ — 색 측정기로 XYZ 삼자극값 측정
 
+> 📘 원문 번역본: [MeasXYZ — 원문 충실 번역](../../docs-full-ko/PsychHardware/MeasXYZ.md)
+
 연결된 색도계·분광복사계로 디스플레이의 CIE XYZ 삼자극 좌표(휘도 단위 `cd/m^2`)를 측정합니다.
 
 ## 자주 쓰는 예시

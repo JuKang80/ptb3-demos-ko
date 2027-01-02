@@ -1,5 +1,7 @@
 # PsychHID('KbQueueFlush') — 키보드 이벤트 큐 비우기
 
+> 📘 원문 번역본: [PsychHID('KbQueueFlush') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueFlush.md)
+
 입력 이벤트 큐에 쌓여 있는 채점(scored)·미채점(unscored) 이벤트를 비우고, 비우기 전에 들어 있던 이벤트 개수를 반환합니다.
 
 ## 자주 쓰는 예시

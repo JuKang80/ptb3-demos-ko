@@ -1,5 +1,7 @@
 # Eyelink('Initialize') — Eyelink 및 이더넷 연결 초기화
 
+> 📘 원문 번역본: [Eyelink('Initialize') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-Initialize.md)
+
 EyeLink 라이브러리와 이더넷 통신을 초기화하고 트래커와의 실제 연결을 엽니다.
 
 ## 자주 쓰는 예시

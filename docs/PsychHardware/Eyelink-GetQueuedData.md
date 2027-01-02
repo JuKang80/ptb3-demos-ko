@@ -1,5 +1,7 @@
 # Eyelink('GetQueuedData') — 링크 큐의 샘플·이벤트 일괄 추출
 
+> 📘 원문 번역본: [Eyelink('GetQueuedData') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-GetQueuedData.md)
+
 EyeLink 링크 큐에 쌓인 모든 샘플과 이벤트를 열 단위 double 행렬로 한꺼번에 꺼냅니다.
 
 ## 자주 쓰는 예시

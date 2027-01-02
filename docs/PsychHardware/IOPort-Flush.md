@@ -1,5 +1,7 @@
 # IOPort('Flush') — 쓰기 대기 데이터 전송 완료 대기
 
+> 📘 원문 번역본: [IOPort('Flush') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-Flush.md)
+
 지정한 `IOPort` 장치의 출력 버퍼에 대기 중인 데이터를 모두 내보내고(flush) 전송이 완전히 끝날 때까지 기다립니다.
 
 ## 자주 쓰는 예시

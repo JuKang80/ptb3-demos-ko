@@ -1,5 +1,7 @@
 # PsychOculusVRCore('Start') — 머리 방향·위치 추적 시작
 
+> 📘 원문 번역본: [PsychOculusVRCore('Start') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-Start.md)
+
 지정한 Oculus 장치에서 머리 방향(orientation) 및 위치(position) 트래킹 동작을 시작합니다.
 
 ## 자주 쓰는 예시

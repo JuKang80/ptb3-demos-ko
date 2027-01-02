@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetCount') — 연결된 Oculus HMD 개수 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetCount') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetCount.md)
+
 현재 시스템에 연결되어 감지된 Oculus HMD 장치의 총 개수를 반환합니다.
 
 ## 자주 쓰는 예시

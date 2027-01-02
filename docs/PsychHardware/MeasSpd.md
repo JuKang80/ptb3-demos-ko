@@ -1,5 +1,7 @@
 # MeasSpd — 색 측정기로 분광 전력 분포 측정
 
+> 📘 원문 번역본: [MeasSpd — 원문 충실 번역](../../docs-full-ko/PsychHardware/MeasSpd.md)
+
 분광복사계(spectroradiometer)에서 원시 분광 데이터를 측정하고 지정한 파장 샘플링 벡터 `S`에 맞춰 스플라인 보간해 반환합니다.
 
 ## 자주 쓰는 예시

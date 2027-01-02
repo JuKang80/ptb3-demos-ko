@@ -1,5 +1,7 @@
 # Eyelink('SetAddress') — 트래커 컴퓨터 IP 주소 설정
 
+> 📘 원문 번역본: [Eyelink('SetAddress') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-SetAddress.md)
+
 연결할 EyeLink Host PC의 IP 주소를 기본값 외의 주소로 지정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychHID('USBClaimInterface') — USB 인터페이스 점유
 
+> 📘 원문 번역본: [PsychHID('USBClaimInterface') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-USBClaimInterface.md)
+
 저수준 USB 엔드포인트 전송을 수행할 수 있도록 지정한 USB 인터페이스를 점유(claim)합니다.
 
 ## 자주 쓰는 예시

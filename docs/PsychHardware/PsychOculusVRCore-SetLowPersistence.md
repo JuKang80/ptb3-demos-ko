@@ -1,5 +1,7 @@
 # PsychOculusVRCore('SetLowPersistence') — OLED 저잔상(Low Persistence) 모드 설정
 
+> 📘 원문 번역본: [PsychOculusVRCore('SetLowPersistence') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-SetLowPersistence.md)
+
 지정한 Oculus 장치 디스플레이 패널의 저잔상(low persistence) 모드를 켜거나 끄고 이전 설정값을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychKinectCore('Close') — Kinect 장치 연결 닫기
 
+> 📘 원문 번역본: [PsychKinectCore('Close') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-Close.md)
+
 핸들로 지정한 Microsoft Kinect 장치와의 연결을 닫고 자원을 해제합니다.
 
 ## 자주 쓰는 예시

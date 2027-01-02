@@ -1,5 +1,7 @@
 # EyelinkDoDriftCorrection — 시행 전 드리프트 보정 실행
 
+> 📘 원문 번역본: [EyelinkDoDriftCorrection — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkDoDriftCorrection.md)
+
 시행을 시작하기 전에 EyeLink 드리프트 보정(drift correction) 타깃을 제시하고 시선 오프셋을 보정합니다.
 
 ## 자주 쓰는 예시

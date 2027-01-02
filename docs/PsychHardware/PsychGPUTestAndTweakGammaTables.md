@@ -1,5 +1,7 @@
 # PsychGPUTestAndTweakGammaTables — GPU 감마 테이블 검사·자동 조정
 
+> 📘 원문 번역본: [PsychGPUTestAndTweakGammaTables — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychGPUTestAndTweakGammaTables.md)
+
 CRS Bits#이나 VPixx DataPixx/ViewPixx/ProPixx 같은 고정밀 디스플레이 장치에서 프레임버퍼 픽셀이 변형 없이 그대로 통과(identity passthrough)하도록 GPU 감마 테이블을 실측·최적화합니다.
 
 ## 자주 쓰는 예시

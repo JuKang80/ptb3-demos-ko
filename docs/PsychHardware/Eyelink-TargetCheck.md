@@ -1,5 +1,7 @@
 # Eyelink('TargetCheck') — 캘리브레이션 목표 위치 조회
 
+> 📘 원문 번역본: [Eyelink('TargetCheck') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-TargetCheck.md)
+
 캘리브레이션 또는 드리프트 보정 중 현재 표시해야 할 목표(target)의 화면 픽셀 좌표와 표시 여부를 가져옵니다.
 
 ## 자주 쓰는 예시

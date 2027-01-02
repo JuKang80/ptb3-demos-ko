@@ -1,5 +1,7 @@
 # IOPort('Purge') — 읽기·쓰기 대기 데이터 버리기
 
+> 📘 원문 번역본: [IOPort('Purge') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-Purge.md)
+
 지정한 `IOPort` 장치의 입력·출력 버퍼에 대기 중인 미처리 데이터를 모두 폐기(purge)합니다.
 
 ## 자주 쓰는 예시

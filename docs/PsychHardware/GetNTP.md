@@ -1,5 +1,7 @@
 # GetNTP — pnet 기반 경량 NTP 서버 시간 조회
 
+> 📘 원문 번역본: [GetNTP — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetNTP.md)
+
 `pnet` UDP 소켓으로 네트워크 NTP 서버에 질의해 4점 타임스탬프, 네트워크 지연(`delay`), 왕복 시간(`rtt`)을 반환합니다.
 
 ## 자주 쓰는 예시

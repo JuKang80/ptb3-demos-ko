@@ -1,5 +1,7 @@
 # PsychHID('OpenUSBDevice') — 범용 USB 장치 열기
 
+> 📘 원문 번역본: [PsychHID('OpenUSBDevice') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-OpenUSBDevice.md)
+
 제조사 벤더 ID(`vendorID`)와 장치 ID(`deviceID`)로 범용 USB 장치를 열고 저수준 USB 전송용 핸들을 반환합니다.
 
 ## 자주 쓰는 예시

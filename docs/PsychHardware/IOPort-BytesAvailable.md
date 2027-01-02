@@ -1,5 +1,7 @@
 # IOPort('BytesAvailable') — 포트에서 읽을 수 있는 바이트 수 조회
 
+> 📘 원문 번역본: [IOPort('BytesAvailable') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-BytesAvailable.md)
+
 열려 있는 `IOPort` 입출력 장치의 수신 버퍼에 현재 대기 중인 데이터 바이트 수를 반환합니다.
 
 ## 자주 쓰는 예시

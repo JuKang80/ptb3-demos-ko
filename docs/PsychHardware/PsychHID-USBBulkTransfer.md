@@ -1,5 +1,7 @@
 # PsychHID('USBBulkTransfer') — 동기식 USB 벌크 전송
 
+> 📘 원문 번역본: [PsychHID('USBBulkTransfer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-USBBulkTransfer.md)
+
 범용 USB 장치의 벌크(bulk) 엔드포인트를 통해 동기식으로 데이터를 송신하거나 수신합니다.
 
 ## 자주 쓰는 예시

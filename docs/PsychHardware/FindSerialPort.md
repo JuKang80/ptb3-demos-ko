@@ -1,5 +1,7 @@
 # FindSerialPort — 연결된 시리얼 포트 장치 이름 자동 탐색
 
+> 📘 원문 번역본: [FindSerialPort — 원문 충실 번역](../../docs-full-ko/PsychHardware/FindSerialPort.md)
+
 지정한 패턴이나 내장 기본 이름 목록으로 시스템에 연결된 시리얼 포트를 찾아 `IOPort`용 장치 문자열을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychHID('SetReport') — USB HID 리포트 보내기
 
+> 📘 원문 번역본: [PsychHID('SetReport') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-SetReport.md)
+
 지정한 USB HID 장치로 출력(output) 또는 기능(feature) 리포트를 전송합니다.
 
 ## 자주 쓰는 예시

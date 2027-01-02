@@ -1,5 +1,7 @@
 # IOPort('Verbosity') — 메시지 출력 수준 설정
 
+> 📘 원문 번역본: [IOPort('Verbosity') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-Verbosity.md)
+
 `IOPort`의 오류·경고·상태 메시지 출력 상세도(verbosity)를 조회하거나 변경합니다.
 
 ## 자주 쓰는 예시

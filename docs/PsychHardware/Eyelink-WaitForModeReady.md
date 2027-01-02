@@ -1,5 +1,7 @@
 # Eyelink('WaitForModeReady') — 트래커 모드 전환 완료 대기
 
+> 📘 원문 번역본: [Eyelink('WaitForModeReady') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-WaitForModeReady.md)
+
 EyeLink 트래커에 모드 변경 명령을 보낸 뒤 실제 전환이 완료될 때까지 지정 시간 동안 대기합니다.
 
 ## 자주 쓰는 예시

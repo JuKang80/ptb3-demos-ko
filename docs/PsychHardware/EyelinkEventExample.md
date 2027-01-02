@@ -1,5 +1,7 @@
 # EyelinkEventExample — 시선 이벤트 기반 색상 변화 데모
 
+> 📘 원문 번역본: [EyelinkEventExample — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkEventExample.md)
+
 EyeLink 파싱 이벤트를 실시간으로 읽어 참가자가 대상 물체를 응시할 때 색이 바뀌고, 시선이 벗어나면 원래 색으로 복원되는 짧은 데모입니다.
 
 ## 자주 쓰는 예시

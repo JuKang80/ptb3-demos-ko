@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetUndistortionParameters') — 광학 왜곡 보정 파라미터 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetUndistortionParameters') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetUndistortionParameters.md)
+
 지정한 Oculus 장치와 눈의 렌즈 기하 왜곡 보정(undistortion) 메시·UV 변환·눈 오프셋 파라미터를 반환합니다.
 
 ## 자주 쓰는 예시

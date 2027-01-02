@@ -1,5 +1,7 @@
 # OptiCAL — CRS OptiCAL 휘도계 인터페이스
 
+> 📘 원문 번역본: [OptiCAL — 원문 충실 번역](../../docs-full-ko/PsychHardware/OptiCAL.md)
+
 `IOPort`를 이용해 CRS OptiCAL 휘도계(luminance meter)의 연결, 휘도 측정, 종료를 제어하는 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

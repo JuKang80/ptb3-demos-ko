@@ -1,5 +1,7 @@
 # PsychKinectCore('GrabFrame') — 새 캡처 프레임 폴링·대기
 
+> 📘 원문 번역본: [PsychKinectCore('GrabFrame') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-GrabFrame.md)
+
 Kinect 장치의 내부 버퍼 큐에서 새 캡처 프레임이 도착했는지 폴링하거나 대기해 꺼내며, 이전 프레임은 자동으로 해제합니다.
 
 ## 자주 쓰는 예시

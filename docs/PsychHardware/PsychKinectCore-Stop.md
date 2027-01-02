@@ -1,5 +1,7 @@
 # PsychKinectCore('Stop') — 영상·깊이 캡처 중지
 
+> 📘 원문 번역본: [PsychKinectCore('Stop') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-Stop.md)
+
 실행 중인 Microsoft Kinect 장치의 컬러·깊이 프레임 캡처를 중지합니다.
 
 ## 자주 쓰는 예시

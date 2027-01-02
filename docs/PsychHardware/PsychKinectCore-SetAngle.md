@@ -1,5 +1,7 @@
 # PsychKinectCore('SetAngle') — Kinect 기울기 각도 설정
 
+> 📘 원문 번역본: [PsychKinectCore('SetAngle') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-SetAngle.md)
+
 지정한 Microsoft Kinect 장치의 모터 기울기(tilt) 각도를 도(degree) 단위로 설정합니다.
 
 ## 자주 쓰는 예시

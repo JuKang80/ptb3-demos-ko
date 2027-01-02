@@ -1,5 +1,7 @@
 # PsychHID('ReceiveReports') — HID 리포트 수신·내부 저장 시작
 
+> 📘 원문 번역본: [PsychHID('ReceiveReports') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-ReceiveReports.md)
+
 지정한 USB HID 장치에서 들어오는 리포트를 받아 `PsychHID` 내부 버퍼에 저장하도록 콜백을 활성화하고, OS 버퍼의 대기 리포트를 가져옵니다.
 
 ## 자주 쓰는 예시

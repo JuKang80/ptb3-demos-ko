@@ -1,5 +1,7 @@
 # PsychHID('USBControlTransfer') — USB 컨트롤 전송
 
+> 📘 원문 번역본: [PsychHID('USBControlTransfer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-USBControlTransfer.md)
+
 USB 장치의 컨트롤 엔드포인트를 통해 제어 요청(control transfer)을 송신하거나 응답 데이터를 수신합니다.
 
 ## 자주 쓰는 예시

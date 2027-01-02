@@ -1,5 +1,7 @@
 # PsychHID('NumElements') — HID 요소 개수 조회
 
+> 📘 원문 번역본: [PsychHID('NumElements') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-NumElements.md)
+
 지정한 USB HID 장치에 포함된 입력·출력 요소(element)의 총 개수를 반환합니다.
 
 ## 자주 쓰는 예시

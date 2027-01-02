@@ -1,5 +1,7 @@
 # EyelinkCleanupHelper — 명령 창 문자 출력 복원 도우미
 
+> 📘 원문 번역본: [EyelinkCleanupHelper — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkCleanupHelper.md)
+
 실험 종료나 오류 복구 시 MATLAB 명령 창으로의 문자 출력을 복원하고 `GetChar` 등의 키 입력 차단을 해제하는 정리 도우미입니다.
 
 ## 자주 쓰는 예시

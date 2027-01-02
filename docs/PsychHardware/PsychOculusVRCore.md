@@ -1,5 +1,7 @@
 # PsychOculusVRCore — Oculus VR 하드웨어 저수준 MEX 드라이버
 
+> 📘 원문 번역본: [PsychOculusVRCore — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore.md)
+
 Oculus Rift DK1·DK2 등 클래식 Oculus VR 하드웨어를 제어하는 Psychtoolbox 저수준 MEX 드라이버입니다.
 
 ## 자주 쓰는 예시

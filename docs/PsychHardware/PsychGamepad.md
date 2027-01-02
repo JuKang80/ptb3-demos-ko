@@ -1,5 +1,7 @@
 # PsychGamepad — 게임패드 함수 및 위치 상수 폴더 개요
 
+> 📘 원문 번역본: [PsychGamepad — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychGamepad.md)
+
 USB 게임 컨트롤러 입력을 읽는 `Gamepad` 함수와 아날로그 축(axis)·햇(hat) 스위치 방향 비교용 상수 함수들이 들어 있는 폴더입니다.
 
 ## 자주 쓰는 예시

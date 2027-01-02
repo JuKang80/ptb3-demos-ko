@@ -1,5 +1,7 @@
 # PsychHID('CalibratedState') — 보정된 HID 요소 상태 조회
 
+> 📘 원문 번역본: [PsychHID('CalibratedState') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-CalibratedState.md)
+
 지정한 USB HID 장치 요소의 원시 상태(`RawState`)를 관측된 최소·최대 범위(`calMin`, `calMax`)로 스케일링한 보정 값을 반환합니다.
 
 ## 자주 쓰는 예시

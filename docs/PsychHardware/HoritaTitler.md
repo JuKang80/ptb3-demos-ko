@@ -1,5 +1,7 @@
 # HoritaTitler — HORITA SCT-50 비디오 자막기 시리얼 제어
 
+> 📘 원문 번역본: [HoritaTitler — 원문 충실 번역](../../docs-full-ko/PsychHardware/HoritaTitler.md)
+
 시리얼 포트로 연결된 HORITA SCT-50 비디오 타이틀러(자막기)와 호환 장치에 텍스트·날짜·시간 오버레이 명령을 전송합니다.
 
 ## 자주 쓰는 예시
