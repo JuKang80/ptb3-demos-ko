@@ -1,7 +1,23 @@
-# Datapixx('GetFirmwareRev') — 펌웨어 리비전 조회
+# Datapixx('GetFirmwareRev') — Datapixx 펌웨어 리비전 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetFirmwareRev
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+연결된 Datapixx 장치에 설치된 펌웨어 리비전을 반환하는 하위 명령입니다.
 
-`firmwareRev = Datapixx('GetFirmwareRev')` — Datapixx 펌웨어 리비전을 반환해요. 반환값 형식은 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
+
+```matlab
+Datapixx('Open');
+firmwareRev = Datapixx('GetFirmwareRev');  % 설치된 펌웨어 리비전 조회
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `firmwareRev` *(반환)* | Datapixx 펌웨어 리비전 | — |
+
+## 주의할 점
+
+- 특정 하위 기능(예: PROPixx T-Scope, GCD 등)의 지원 여부를 점검하거나 실험 환경 로그를 남길 때 `GetRamSize` 등과 함께 기록해 두면 유용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetFirmwareRev](https://psychtoolbox.org/docs/Datapixx-GetFirmwareRev) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('Open')](Datapixx-Open.md), [Datapixx('GetRamSize')](Datapixx-GetRamSize.md)</sub>

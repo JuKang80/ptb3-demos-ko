@@ -1,11 +1,24 @@
-# Datapixx('RegWr') — 레지스터 캐시 변경을 즉시 쓰기
+# Datapixx('RegWr') — 레지스터 캐시 변경을 장치에 즉시 쓰기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-RegWr
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+호스트 로컬 레지스터 캐시에 쌓인 `Set*`·`Enable*`·`Disable*` 변경 사항을 USB로 Datapixx 장치에 즉시 전송해 반영하는 하위 명령입니다.
 
-`Datapixx('RegWr');`
+## 자주 쓰는 예시
 
-로컬 레지스터 캐시의 변경을 Datapixx에 즉시 쓰는 명령이에요. Datapixx의 Set* 함수는 모두 호스트의 로컬 레지스터 캐시에 빠르게 쓰고, Get* 함수는 모두 이 로컬 레지스터 캐시에서 빠르게 읽어요. `RegWr`는 이렇게 캐시된 레지스터 변경을 USB로 Datapixx에 다시 써요.
+```matlab
+Datapixx('SetDoutValues', 255);  % 로컬 레지스터 캐시에 출력값 기록
+Datapixx('RegWr');               % 캐시 변경을 장치에 즉시 쓰기
+```
 
-같이 보기: `RegWrRd`, `RegWrVideoSync`, `RegWrPixelSync`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'RegWr'`만 전달 | — |
+
+## 주의할 점
+
+- 모든 `Set*` 명령은 호스트의 로컬 캐시에만 빠르게 기록되므로 `RegWr` 계열 명령을 호출해야 실제 하드웨어에 적용됩니다.
+- 변경을 쓴 뒤 장치의 최신 상태(`Get*`용)까지 함께 읽어오려면 `RegWrRd`를, 비디오·픽셀 동기화에 맞추려면 `RegWrVideoSync`·`RegWrPixelSync`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-RegWr](https://psychtoolbox.org/docs/Datapixx-RegWr) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md), [Datapixx('RegWrVideoSync')](Datapixx-RegWrVideoSync.md), [Datapixx('RegWrPixelSync')](Datapixx-RegWrPixelSync.md)</sub>

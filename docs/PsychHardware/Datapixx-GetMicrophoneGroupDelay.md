@@ -1,15 +1,26 @@
-# Datapixx('GetMicrophoneGroupDelay') — 마이크 입력 그룹 지연 조회
+# Datapixx('GetMicrophoneGroupDelay') — 마이크 입력 군지연 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetMicrophoneGroupDelay
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 샘플레이트에서 `MIC IN` 잭에 입력된 전압이 오디오 입력 스케줄에 획득되기까지의 군지연(group delay)을 초 단위로 반환하는 하위 명령입니다.
 
-`delay = Datapixx('GetMicrophoneGroupDelay', sampleRate);`
+## 자주 쓰는 예시
 
-Datapixx Microphone IN 그룹 지연을 초 단위로 반환해요.
+```matlab
+sampleRate = 48000;
+micDelay = Datapixx('GetMicrophoneGroupDelay', sampleRate);  % 입력 군지연(초)
+onsetTime = max(0, 0.1 - micDelay);                          % 수집 시작 시각 보정
+```
 
-이 지연은 DATAPixx의 "MIC IN" 잭에 전압이 나타난 시점부터 오디오 입력 스케줄이 그 전압을 획득하는 시점까지의 시간이에요. CODEC이 동작하는 방식 때문에 이 지연은 샘플레이트에 따라 달라져요. 오디오 획득 타이밍을 가장 정밀하게 맞추려면 `SetMicrophoneSchedule`을 호출하기 전에 이 값을 `scheduleOnset` 인자에서 빼면 돼요.
+## 인자 한눈에 보기
 
-예제는 `DatapixxAudioFeedbackDemo`를 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sampleRate` | 마이크 입력 샘플레이트(Hz) | 필수 |
+| `delay` *(반환)* | `MIC IN` 입력 군지연 시간(초) | — |
 
-같이 보기: `InitAudio`, `SetMicrophoneSchedule`
+## 주의할 점
+
+- CODEC 동작 특성상 군지연은 `sampleRate`에 따라 달라집니다.
+- 오디오 획득 타이밍을 정밀하게 맞추려면 `SetMicrophoneSchedule` 호출 전에 `scheduleOnset` 인자에서 이 값을 빼서 보정합니다(예제: `DatapixxAudioFeedbackDemo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetMicrophoneGroupDelay](https://psychtoolbox.org/docs/Datapixx-GetMicrophoneGroupDelay) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('InitAudio')](Datapixx-InitAudio.md), [Datapixx('SetMicrophoneSchedule')](Datapixx-SetMicrophoneSchedule.md), [Datapixx('GetAudioGroupDelay')](Datapixx-GetAudioGroupDelay.md)</sub>

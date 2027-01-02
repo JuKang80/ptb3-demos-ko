@@ -1,31 +1,31 @@
-# Datapixx('GetAudioStatus') — 오디오 상태 조회
+# Datapixx('GetAudioStatus') — 오디오 재생 상태 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetAudioStatus
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+오디오 파형 재생 스케줄, 좌·우 채널 볼륨, 버퍼 프레임 위치 및 스트리밍 오류 횟수를 담은 구조체를 반환하는 하위 명령입니다.
 
-`status = Datapixx('GetAudioStatus');`
+## 자주 쓰는 예시
 
-다음 오디오 상태 정보를 담은 구조체를 반환해요.
+```matlab
+Datapixx('RegWrRd');
+audioStatus = Datapixx('GetAudioStatus');
+freeFrames = audioStatus.freeBufferFrames;  % 스트리밍 쓰기 가능한 프레임 수
+```
 
-- `scheduleRunning`은 오디오 파형 재생 스케줄이 지금 실행 중이면 1, 멈춰 있으면 0이에요.
-- `scheduleOnset`은 `StartAudioSchedule` 실행부터 첫 오디오 업데이트까지 프로그래밍된 지연(초)이에요.
-- `scheduleRate`는 초당 샘플 수로 나타낸 오디오 샘플레이트예요.
-- `lrMode`는 왼쪽/오른쪽 귀 업데이트 모드예요(자세한 내용은 `SetAudioSchedule`을 보세요).
-- `volumeAudioOutLeft`는 Audio Out 잭으로 라우팅된 왼쪽 채널 볼륨이에요.
-- `volumeAudioOutRight`는 Audio Out 잭으로 라우팅된 오른쪽 채널 볼륨이에요.
-- `volumeSpeakerLeft`는 내부 스피커로 라우팅된 왼쪽 채널 볼륨이에요.
-- `volumeSpeakerRight`는 내부 스피커로 라우팅된 오른쪽 채널 볼륨이에요.
-- `bufferBaseAddress`는 Datapixx 안 파형 데이터 버퍼의 베이스 주소예요.
-- `bufferSize`는 파형 데이터 버퍼의 바이트 수예요.
-- `numBufferFrames`는 `SetAudioSchedule`에서 지정한 파형 데이터 버퍼에 들어가는 전체 오디오 샘플 수예요.
-- `currentWriteFrame`은 다음 스트리밍 `WriteAudioBuffer` 호출이 쓸 버퍼 프레임이에요.
-- `currentReadFrame`은 오디오 송신기가 지금 읽고 있는 버퍼 프레임이에요.
-- `freeBufferFrames` = numBufferFrames - (currentWriteFrame - currentReadFrame)이에요. 스트리밍 오버플로를 일으키지 않고 다음 스트리밍 모드 `WriteAudioBuffer` 호출로 쓸 수 있는 최대 프레임 수예요.
-- `maxScheduleFrames`는 0이 아니면 스케줄을 자동으로 멈추는 `currentReadFrame` 값이에요.
-- `numStreamUnderflows`는 `SetAudioSchedule` 이후 일어난 `WriteAudioBuffer` 스트리밍 언더플로 수예요. 자세한 내용은 `WriteAudioBuffer`를 보세요.
-- `numStreamOverflows`는 `SetAudioSchedule` 이후 일어난 `WriteAudioBuffer` 스트리밍 오버플로 수예요. 자세한 내용은 `WriteAudioBuffer`를 보세요.
+## 인자 한눈에 보기
 
-예제는 `DatapixxSimonGame`, `DatapixxAudio*Demo` 파일들을 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `status` *(반환)* | 오디오 재생·볼륨·버퍼 상태 구조체 | — |
+| `status.scheduleRunning` / `scheduleOnset` / `scheduleRate` / `lrMode` | 재생 실행 중 여부(`1`/`0`), 시작 지연(초), 샘플레이트(샘플/초), 좌·우 채널 업데이트 모드 | — |
+| `status.volumeAudioOutLeft` / `volumeAudioOutRight` | `Audio Out` 잭 왼쪽·오른쪽 채널 볼륨 | — |
+| `status.volumeSpeakerLeft` / `volumeSpeakerRight` | 내부 스피커 왼쪽·오른쪽 채널 볼륨 | — |
+| `status.bufferBaseAddress` / `bufferSize` / `numBufferFrames` | 파형 버퍼 시작 주소, 크기(바이트), 전체 오디오 샘플 수 | — |
+| `status.currentWriteFrame` / `currentReadFrame` / `freeBufferFrames` / `maxScheduleFrames` | 다음 쓰기 프레임, 현재 재생 프레임, 추가 쓰기 가능 프레임 수, 자동 정지 프레임(`0`=무제한) | — |
+| `status.numStreamUnderflows` / `numStreamOverflows` | `SetAudioSchedule` 이후 `WriteAudioBuffer` 스트리밍 언더플로·오버플로 누적 횟수 | — |
 
-같이 보기: `InitAudio`, `SetAudioSchedule`, `StartAudioSchedule`, `StopAudioSchedule`, `WriteAudioBuffer`
+## 주의할 점
+
+- 최신 재생 위치와 `freeBufferFrames`를 읽으려면 직전에 `RegWrRd`를 호출해 로컬 레지스터 캐시를 갱신합니다.
+- 스트리밍 재생 시 다음 `WriteAudioBuffer` 호출은 `audioStatus.freeBufferFrames` 이하로 써야 오버플로를 방지합니다(예제: `DatapixxSimonGame`, `DatapixxAudio*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetAudioStatus](https://psychtoolbox.org/docs/Datapixx-GetAudioStatus) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('InitAudio')](Datapixx-InitAudio.md), [Datapixx('SetAudioSchedule')](Datapixx-SetAudioSchedule.md), [Datapixx('StartAudioSchedule')](Datapixx-StartAudioSchedule.md), [Datapixx('StopAudioSchedule')](Datapixx-StopAudioSchedule.md), [Datapixx('WriteAudioBuffer')](Datapixx-WriteAudioBuffer.md)</sub>

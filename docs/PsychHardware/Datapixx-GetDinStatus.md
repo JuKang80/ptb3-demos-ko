@@ -1,26 +1,28 @@
 # Datapixx('GetDinStatus') — 디지털 입력 상태 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetDinStatus
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+디지털 입력(DIN)의 루프백·입출력 방향·디바운스 설정과 전이 로그 버퍼 상태를 담은 구조체를 반환하는 하위 명령입니다.
 
-`status = Datapixx('GetDinStatus');`
+## 자주 쓰는 예시
 
-다음 디지털 입력 상태 정보를 담은 구조체를 반환해요.
+```matlab
+Datapixx('RegWrRd');
+dinStatus = Datapixx('GetDinStatus');
+newEvents = dinStatus.newLogFrames;  % 아직 읽지 않은 전이 로그 프레임 수
+```
 
-- `doutDinLoopback`은 디지털 입력이 디지털 출력으로 내부 구동되면 1, db-25 커넥터의 실제 입력을 보고하면 0이에요.
-- `dataDirection`은 24비트 중 어느 비트가 출력을 구동하는지 보여 주는 마스크예요.
-- `dataOutStrength`는 `SetDinDataDirection`으로 출력이 활성화된 포트의 구동 강도예요.
-- `debounce`는 디지털 입력이 30밀리초 동안 디바운스되면 1이에요.
-- `logRunning`은 전이 로깅이 현재 활성화돼 있으면 1, 중지됐으면 0이에요.
-- `bufferBaseAddress`는 Datapixx 안 수집 데이터 버퍼의 기준 주소예요.
-- `bufferSize`는 수집 데이터 버퍼의 바이트 수예요.
-- `numBufferFrames`는 수집 데이터 버퍼에 들어가는 전체 샘플 수예요.
-- `currentWriteFrame`은 다음 수집 샘플이 기록될 버퍼 프레임이에요.
-- `currentReadFrame`은 다음 `ReadDinLog` 호출로 읽을 버퍼 프레임이에요.
-- `newLogFrames` = currentWriteFrame - currentReadFrame이에요. 언더플로를 일으키지 않고 다음 `ReadDinLog` 호출로 읽을 수 있는 최대 프레임 수예요.
-- `numLogUnderflows`는 `SetDinLog` 이후 발생한 `ReadDinLog` 언더플로 수예요. 자세한 내용은 `ReadDinLog`를 보세요.
+## 인자 한눈에 보기
 
-예제는 `DatapixxSimonGame`, `DatapixxDin*Demo` 파일들을 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `status` *(반환)* | 디지털 입력 설정 및 로그 버퍼 상태 구조체 | — |
+| `status.doutDinLoopback` / `dataDirection` / `dataOutStrength` / `debounce` | DOUT→DIN 루프백(`1`/`0`), 24비트 출력 방향 마스크, 출력 구동 강도, 30ms 디바운스 여부(`1`/`0`) | — |
+| `status.logRunning` / `bufferBaseAddress` / `bufferSize` / `numBufferFrames` | 전이 로깅 실행 중 여부(`1`/`0`), 로그 버퍼 시작 주소, 크기(바이트), 전체 프레임 수 | — |
+| `status.currentWriteFrame` / `currentReadFrame` / `newLogFrames` / `numLogUnderflows` | 다음 쓰기 프레임, 다음 읽기 프레임, 읽기 가능 프레임 수(`write - read`), `ReadDinLog` 언더플로 누적 횟수 | — |
 
-같이 보기: `SetDinLog`, `StartDinLog`, `StopDinLog`, `ReadDinLog`
+## 주의할 점
+
+- 최신 로그 프레임 수(`newLogFrames`)를 확인하려면 호출 직전에 `RegWrRd`를 실행해야 합니다.
+- `ReadDinLog`에 요청하는 프레임 수가 `dinStatus.newLogFrames`를 초과하면 언더플로가 발생합니다(예제: `DatapixxSimonGame`, `DatapixxDin*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetDinStatus](https://psychtoolbox.org/docs/Datapixx-GetDinStatus) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetDinLog')](Datapixx-SetDinLog.md), [Datapixx('StartDinLog')](Datapixx-StartDinLog.md), [Datapixx('StopDinLog')](Datapixx-StopDinLog.md), [Datapixx('ReadDinLog')](Datapixx-ReadDinLog.md)</sub>

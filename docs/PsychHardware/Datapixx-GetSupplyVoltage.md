@@ -1,9 +1,24 @@
-# Datapixx('GetSupplyVoltage') — 외부 +5V 어댑터 공급 전압 조회
+# Datapixx('GetSupplyVoltage') — +5V 외부 어댑터 공급 전압 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetSupplyVoltage
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+외부 +5V AC 어댑터에서 Datapixx로 공급되는 전압을 볼트(V) 단위로 반환하는 하위 명령입니다.
 
-`supplyVoltage = Datapixx('GetSupplyVoltage')` — 외부 +5V AC 어댑터에서 공급되는 전압을 반환해요. Datapixx가 정상 동작하는 공칭 범위는 4.75–5.25V예요.
+## 자주 쓰는 예시
 
-같이 보기: `GetSupplyCurrent`, `Is5VFault`
+```matlab
+Datapixx('RegWrRd');
+supplyVoltageV = Datapixx('GetSupplyVoltage');  % 공급 전압(V) 조회
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `supplyVoltage` *(반환)* | 외부 +5V AC 어댑터 공급 전압(V) | — |
+
+## 주의할 점
+
+- Datapixx가 정상 동작하는 공칭 전압 범위는 `4.75~5.25V`입니다.
+- 최신 측정값을 읽으려면 직전에 `RegWrRd`를 호출하며, 전류·과전류 이상은 `GetSupplyCurrent`·`Is5VFault`로 함께 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetSupplyVoltage](https://psychtoolbox.org/docs/Datapixx-GetSupplyVoltage) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('GetSupplyCurrent')](Datapixx-GetSupplyCurrent.md), [Datapixx('Is5VFault')](Datapixx-Is5VFault.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>
