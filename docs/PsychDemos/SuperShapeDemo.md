@@ -1,5 +1,7 @@
 # SuperShapeDemo — OpenGL 3D 슈퍼셰이프 데모
 
+> 📘 원문 번역본: [SuperShapeDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SuperShapeDemo.md)
+
 Gielis(2003)의 슈퍼포뮬러(Superformula)로 3D 슈퍼셰이프 메시를 계산해 OpenGL로 렌더링하는 대화형 데모입니다. 커서 키로 회전하고 안내 키로 파라미터를 바꿀 수 있으며 `ESC`로 종료합니다.
 
 ## 자주 쓰는 예시

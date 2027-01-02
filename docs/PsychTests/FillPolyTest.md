@@ -1,5 +1,7 @@
 # FillPolyTest — Screen('FillPoly') 오목 다각형 감지·렌더링 테스트
 
+> 📘 원문 번역본: [FillPolyTest — 원문 충실 번역](../../docs-full-ko/PsychTests/FillPolyTest.md)
+
 `Screen('FillPoly')`가 오목(concave) 다각형을 올바르게 감지해 정확히 채우고 있는지와 렌더링 속도를 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

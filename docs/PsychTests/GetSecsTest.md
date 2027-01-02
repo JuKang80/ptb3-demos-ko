@@ -1,5 +1,7 @@
 # GetSecsTest — Windows 시스템 타이밍 하드웨어 신뢰성 테스트
 
+> 📘 원문 번역본: [GetSecsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/GetSecsTest.md)
+
 Microsoft Windows 환경에서 시스템 시계와 타이밍 하드웨어가 `GetSecs`, `WaitSecs`, `Screen('Flip')`, `PsychPortAudio` 자극 타이밍에 적합하게 동작하는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

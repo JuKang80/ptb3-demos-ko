@@ -1,5 +1,7 @@
 # Color3DLUTTest — 3D CLUT 색 보정 테스트·데모
 
+> 📘 원문 번역본: [Color3DLUTTest — 원문 충실 번역](../../docs-full-ko/PsychTests/Color3DLUTTest.md)
+
 Psychtoolbox 이미징 파이프라인의 3D CLUT 색 보정 사용법을 시연하고, CLUT 크기·해상도 축소에 따른 색 변환 정밀도 변화를 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

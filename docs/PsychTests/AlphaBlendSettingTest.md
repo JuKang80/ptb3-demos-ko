@@ -1,5 +1,7 @@
 # AlphaBlendSettingTest — Alpha 블렌딩 설정 읽기 검증 테스트
 
+> 📘 원문 번역본: [AlphaBlendSettingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AlphaBlendSettingTest.md)
+
 `Screen('BlendFunction')`으로 설정한 Alpha 블렌딩 인자 조합을 다시 조회했을 때 동일한 값이 반환되는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

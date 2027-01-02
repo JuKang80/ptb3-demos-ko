@@ -1,5 +1,7 @@
 # GetCharTest — GetChar 문자 입력 기능 테스트
 
+> 📘 원문 번역본: [GetCharTest — 원문 충실 번역](../../docs-full-ko/PsychTests/GetCharTest.md)
+
 `GetChar` 문자 입력 함수와 관련 문자 이벤트 함수(`CharAvail`, `ListenChar`, `FlushEvents`)의 정상 동작과 실패 가능 구간을 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

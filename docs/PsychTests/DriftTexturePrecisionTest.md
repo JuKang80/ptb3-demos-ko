@@ -1,5 +1,7 @@
 # DriftTexturePrecisionTest — 텍스처 보간 서브픽셀 정밀도 측정
 
+> 📘 원문 번역본: [DriftTexturePrecisionTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DriftTexturePrecisionTest.md)
+
 그래픽 하드웨어의 Texture 좌표 보간기가 느린 서브픽셀 스크롤이나 드리프팅 격자에서 유의미하게 해상할 수 있는 최소 서브텍셀(subtexel) 이동 단계 크기를 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

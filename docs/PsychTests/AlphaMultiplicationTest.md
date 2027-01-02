@@ -1,5 +1,7 @@
 # AlphaMultiplicationTest — Alpha 0·1 곱셈 정밀도 검증 테스트
 
+> 📘 원문 번역본: [AlphaMultiplicationTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AlphaMultiplicationTest.md)
+
 OpenGL이 정확한 결과를 보장하는 Alpha 값 0과 1(`Screen` 기준 0과 255)에 대해 모든 Alpha 블렌딩 모드 조합의 곱셈 정밀도를 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

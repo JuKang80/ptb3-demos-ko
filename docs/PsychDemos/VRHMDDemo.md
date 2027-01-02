@@ -1,5 +1,7 @@
 # VRHMDDemo — VR HMD 기본 설정 데모
 
+> 📘 원문 번역본: [VRHMDDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VRHMDDemo.md)
+
 Oculus Rift DK2 같은 VR HMD를 모노 또는 스테레오 디스플레이로 여는 최소 구성 데모입니다. 정적 2D 테스트 이미지나 스테레오 이미지 쌍을 키 입력이 있을 때까지 표시합니다.
 
 ## 자주 쓰는 예시

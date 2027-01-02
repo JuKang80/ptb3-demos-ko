@@ -1,5 +1,7 @@
 # DeinterlacerTest — 내장 GLSL 실시간 디인터레이스 셰이더 테스트
 
+> 📘 원문 번역본: [DeinterlacerTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DeinterlacerTest.md)
+
 `Screen('MakeTexture')`로 생성한 비디오 Texture를 실시간 디인터레이싱하는 Psychtoolbox 내장 OpenGL GLSL 프래그먼트 셰이더의 동작을 테스트하고 시연하는 함수입니다.
 
 ## 자주 쓰는 예시

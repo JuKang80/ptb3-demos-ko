@@ -1,5 +1,7 @@
 # VRHMDDemo1 — VR 헤드셋 3D 스테레오 표시 데모
 
+> 📘 원문 번역본: [VRHMDDemo1 — 원문 충실 번역](../../docs-full-ko/PsychDemos/VRHMDDemo1.md)
+
 `PsychVRHMD` 드라이버와 MOGL OpenGL로 VR 헤드셋에 헤드 트래킹 기반 3D 스테레오 장면("Happy teapot land")을 표시하는 데모입니다. 아무 키나 누르면 종료하며 프레임별 GPU 처리 시간 차트를 출력합니다.
 
 ## 자주 쓰는 예시

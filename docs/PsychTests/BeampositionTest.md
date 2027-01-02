@@ -1,5 +1,7 @@
 # BeampositionTest — GPU 스캔아웃 빔 위치 조회 테스트
 
+> 📘 원문 번역본: [BeampositionTest — 원문 충실 번역](../../docs-full-ko/PsychTests/BeampositionTest.md)
+
 GPU 스캔아웃 위치(beamposition)를 반복 조회해 톱니파 패턴, 히스토그램, 조회 소요 시간을 그래프로 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

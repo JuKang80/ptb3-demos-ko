@@ -1,5 +1,7 @@
 # BatchAnalyzeTiming — Flip 타이밍 로그 일괄 분석
 
+> 📘 원문 번역본: [BatchAnalyzeTiming — 원문 충실 번역](../../docs-full-ko/PsychTests/BatchAnalyzeTiming.md)
+
 지정한 폴더 아래의 `FlipTimingWithRTBoxPhotoDiodeTest` 타이밍 로그 파일들을 한꺼번에 찾아 일괄 분석하는 `AnalyzeTiming`의 배치 버전입니다.
 
 ## 자주 쓰는 예시

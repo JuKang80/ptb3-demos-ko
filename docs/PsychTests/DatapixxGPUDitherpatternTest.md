@@ -1,5 +1,7 @@
 # DatapixxGPUDitherpatternTest — VPixx·Bits# 기반 GPU 디더링 저수준 진단
 
+> 📘 원문 번역본: [DatapixxGPUDitherpatternTest — 원문 충실 번역](../../docs-full-ko/PsychTests/DatapixxGPUDitherpatternTest.md)
+
 VPixx 장치(Datapixx·ViewPixx·Propixx)나 CRS Bits#의 스캔라인 읽어오기(readback)로 256단계 회색조의 실제 GPU 출력 값을 검사해 GPU 디더링 버그를 저수준에서 진단하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

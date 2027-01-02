@@ -1,5 +1,7 @@
 # CIEConeFundamentalsTest — CIE 원뿔 기본함수 루틴 검증·예시
 
+> 📘 원문 번역본: [CIEConeFundamentalsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/CIEConeFundamentalsTest.md)
+
 CIE 170-1:2006 표준에 따라 원뿔 기본함수(cone fundamentals)를 생성하는 루틴을 검증하고, 하위 광수용체 파라미터에서 기본함수를 재구성하는 사용법을 시연하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

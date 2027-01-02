@@ -1,5 +1,7 @@
 # StereoDemo — 레거시 스테레오 자극 제시 데모
 
+> 📘 원문 번역본: [StereoDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/StereoDemo.md)
+
 OpenGL-Psychtoolbox의 구형(레거시) 스테레오 출력 모드로 양안 입체 자극을 제시하는 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

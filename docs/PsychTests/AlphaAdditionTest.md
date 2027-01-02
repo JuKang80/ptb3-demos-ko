@@ -1,5 +1,7 @@
 # AlphaAdditionTest — Alpha 레이어 덧셈 블렌딩 검증 테스트
 
+> 📘 원문 번역본: [AlphaAdditionTest — 원문 충실 번역](../../docs-full-ko/PsychTests/AlphaAdditionTest.md)
+
 두 Alpha 레이어를 덧셈 블렌딩으로 합성한 결과가 기대값(`AlphaSum`)과 일치하는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

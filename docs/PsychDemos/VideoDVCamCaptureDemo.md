@@ -1,5 +1,7 @@
 # VideoDVCamCaptureDemo — DV 소비자 카메라·맞춤 GStreamer 캡처 데모
 
+> 📘 원문 번역본: [VideoDVCamCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoDVCamCaptureDemo.md)
+
 소비자용 DV FireWire 카메라나 맞춤 GStreamer 소스 bin에서 영상을 캡처해 Psychtoolbox 창에 표시하고, 필요하면 무비 파일로 기록하는 데모입니다. `ESC` 키를 누르면 종료합니다.
 
 ## 자주 쓰는 예시

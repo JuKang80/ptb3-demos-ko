@@ -1,5 +1,7 @@
 # VignettingCorrectionDemo — 디스플레이 비네팅·픽셀별 이득 보정 데모
 
+> 📘 원문 번역본: [VignettingCorrectionDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VignettingCorrectionDemo.md)
+
 프로젝터 렌즈 비네팅이나 평면 패널의 시야각 불균일성처럼 디스플레이의 공간적 휘도·색 편차를 픽셀별 이득 행렬(gain matrix)로 자동 보정하는 디비네팅(devignetting) 데모입니다. 키를 두 번 누르면 종료합니다.
 
 ## 자주 쓰는 예시

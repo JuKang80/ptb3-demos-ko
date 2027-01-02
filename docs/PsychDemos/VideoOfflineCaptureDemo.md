@@ -1,5 +1,7 @@
 # VideoOfflineCaptureDemo — 메모리 캡처 후 Texture 회수 데모
 
+> 📘 원문 번역본: [VideoOfflineCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/VideoOfflineCaptureDemo.md)
+
 내장 GStreamer 비디오 캡처 엔진으로 카메라 영상을 먼저 메모리에 기록한 뒤, 키 입력으로 녹화를 멈추면 저장된 모든 프레임을 Texture로 회수해 표시하는 데모입니다. 재생 중 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시
