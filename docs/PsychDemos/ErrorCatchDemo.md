@@ -1,5 +1,7 @@
 # ErrorCatchDemo — try/catch 오류 복구·화면 정리 예제
 
+> 📘 원문 번역본: [ErrorCatchDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ErrorCatchDemo.md)
+
 실험 스크립트 실행 중 오류가 발생했을 때 `try`/`catch` 블록으로 열린 PTB 창과 화면 설정을 안전하게 복구하는 기본 패턴을 보여 주는 데모입니다. 의도적으로 `error('Oops!')`를 발생시킨 뒤 `catch` 블록에서 `sca`, 화면 설정 복원, `psychrethrow(psychlasterror)` 순으로 오류를 정리·재전달합니다.
 
 ## 자주 쓰는 예시

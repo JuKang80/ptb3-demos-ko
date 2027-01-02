@@ -1,5 +1,7 @@
 # KbDemo — 키보드 폴링 입력 데모
 
+> 📘 원문 번역본: [KbDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/KbDemo.md)
+
 `KbCheck`, `KbWait`, `KbName` 같은 저수준 키보드 폴링 함수로 키 입력을 감지하는 방법을 단계별로 보여 주는 데모입니다. 이벤트 큐 기반인 `GetChar`/`CharAvail`과의 차이점도 함께 비교합니다.
 
 ## 자주 쓰는 예시

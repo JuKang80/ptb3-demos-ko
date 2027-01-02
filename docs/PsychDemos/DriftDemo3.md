@@ -1,5 +1,7 @@
 # DriftDemo3 — 2의 거듭제곱 텍스처 스크롤링 최소 코드 격자 데모
 
+> 📘 원문 번역본: [DriftDemo3 — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftDemo3.md)
+
 너비와 높이가 2의 거듭제곱인 정적 사인 격자 `Texture` 하나를 무한 반복(스크롤링) 모드로 그려 최소한의 코드로 이동 격자를 구현하는 데모입니다. 매 프레임 `Screen('DrawTexture')`의 `srcRect`를 이동시켜 그래픽 하드웨어가 텍스처 패턴을 주기적으로 감싸도록 합니다.
 
 ## 자주 쓰는 예시

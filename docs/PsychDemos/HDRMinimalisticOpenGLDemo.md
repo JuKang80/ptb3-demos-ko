@@ -1,5 +1,7 @@
 # HDRMinimalisticOpenGLDemo — HDR 디스플레이용 3D OpenGL 기본 데모
 
+> 📘 원문 번역본: [HDRMinimalisticOpenGLDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/HDRMinimalisticOpenGLDemo.md)
+
 HDR(High Dynamic Range) 디스플레이에서 MATLAB-OpenGL(`MOGL`) 툴박스로 최소한의 3D 장면과 텍스처 매핑 애니메이션(회전하는 지구)을 렌더링하는 데모입니다. 일반 `MinimalisticOpenGLDemo`에 `PsychImaging` HDR 설정과 HDR용 광원 세기를 추가한 버전입니다.
 
 ## 자주 쓰는 예시

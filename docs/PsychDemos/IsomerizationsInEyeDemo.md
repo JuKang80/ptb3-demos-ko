@@ -1,5 +1,7 @@
 # IsomerizationsInEyeDemo — 사람 눈 광수용체 이성질화 계산 데모
 
+> 📘 원문 번역본: [IsomerizationsInEyeDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/IsomerizationsInEyeDemo.md)
+
 Psychtoolbox 색채·광수용체 루틴을 사용해 사람 눈에서의 광수용체 이성질화(isomerization)율을 계산하는 데모입니다. PR-650 측정 스펙트럼 또는 상대 스펙트럼과 명소시 트롤랜드(photopic troland) 값에서 출발해 계산합니다.
 
 ## 자주 쓰는 예시

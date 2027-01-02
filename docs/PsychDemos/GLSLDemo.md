@@ -1,5 +1,7 @@
 # GLSLDemo — GLSL OpenGL 셰이딩 언어 입문 데모
 
+> 📘 원문 번역본: [GLSLDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GLSLDemo.md)
+
 Psychtoolbox에서 OpenGL 셰이딩 언어(GLSL)로 작성한 버텍스·프래그먼트 셰이더를 불러와 3D 객체에 적용하는 방법을 보여 줍니다. C 문법과 유사한 셰이더 코드를 GPU에서 직접 실행해 조명 모델이나 실시간 이미지 처리를 구현할 수 있습니다.
 
 ## 자주 쓰는 예시

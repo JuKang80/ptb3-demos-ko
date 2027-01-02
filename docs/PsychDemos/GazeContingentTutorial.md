@@ -1,5 +1,7 @@
 # GazeContingentTutorial — 시선 연동 알파 블렌딩 튜토리얼
 
+> 📘 원문 번역본: [GazeContingentTutorial — 원문 충실 번역](../../docs-full-ko/PsychDemos/GazeContingentTutorial.md)
+
 입력 이미지에서 중심와(fovea)용과 주변부(periphery)용 두 이미지를 만들고, 마우스 위치로 시뮬레이션한 시선 중심에 가우시안 마스크를 씌워 OpenGL 알파 블렌딩으로 합성하는 튜토리얼 데모입니다.
 
 ## 자주 쓰는 예시

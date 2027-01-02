@@ -1,5 +1,7 @@
 # FastMaskedNoiseDemo — 원형 조리개로 노이즈 패치 빠르게 그리기 데모
 
+> 📘 원문 번역본: [FastMaskedNoiseDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/FastMaskedNoiseDemo.md)
+
 매 프레임 무작위 노이즈 패치를 실시간 생성해 알파 블렌딩 원형 조리개(aperture)를 통해 빠르게 그리는 데모입니다. 최신 GPU에서는 텍스처 확대와 조리개 마스킹 비용이 거의 없어 마스킹 없는 `FastNoiseDemo`와 거의 동일한 속도로 동작합니다.
 
 ## 자주 쓰는 예시

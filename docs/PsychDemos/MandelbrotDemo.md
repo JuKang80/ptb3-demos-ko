@@ -1,5 +1,7 @@
 # MandelbrotDemo — GPU 셰이더로 만델브로 집합을 그리는 절차적 텍스처 데모
 
+> 📘 원문 번역본: [MandelbrotDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MandelbrotDemo.md)
+
 GLSL 프래그먼트 셰이더를 순수 가상 텍스처(procedural texture)에 연결해 프랙털 만델브로 집합(Mandelbrot set)을 GPU에서 실시간으로 계산·시각화하는 데모입니다. 표준 `Screen('DrawTexture')`의 `sourceRect` 인자로 특정 영역을 확대·탐색하는 절차적 텍스처 활용법을 보여 줍니다.
 
 ## 자주 쓰는 예시

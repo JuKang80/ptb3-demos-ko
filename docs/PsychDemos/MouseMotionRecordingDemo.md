@@ -1,5 +1,7 @@
 # MouseMotionRecordingDemo — KbQueue 기반 마우스 원시 움직임 기록 데모
 
+> 📘 원문 번역본: [MouseMotionRecordingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MouseMotionRecordingDemo.md)
+
 `KbQueue`를 사용해 Linux와 Windows에서 마우스·터치패드의 원시(raw) 움직임 데이터를 기록하는 기본 데모입니다. 포인터 가속(ballistics)이 적용되지 않은 원시 변화량·적분 위치와 커서 위치를 나란히 출력해 비교하며, 일부 OS·장치 조합에서는 마우스 휠 움직임도 함께 표시합니다.
 
 ## 자주 쓰는 예시

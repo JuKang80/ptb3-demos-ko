@@ -1,5 +1,7 @@
 # GratingDemo — 정지 사인파 격자 표시 기본 데모
 
+> 📘 원문 번역본: [GratingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GratingDemo.md)
+
 가우시안 마스크가 적용된 정지 사인파 격자(grating) 자극을 화면에 그리는 가장 기본적인 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # MinimalisticOpenGLDemo — 최소 구성 OpenGL 3D 렌더링 데모
 
+> 📘 원문 번역본: [MinimalisticOpenGLDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MinimalisticOpenGLDemo.md)
+
 MATLAB 스크립트에서 OpenGL 명령으로 기본 3D 도형(공·주전자·원뿔 지붕 상자)과 텍스처가 입혀진 회전 지구 애니메이션을 렌더링하는 최소 구성 데모입니다. `imread`와 `Screen('MakeTexture')`, `Screen('GetOpenGLTexture')`를 조합해 Psychtoolbox 텍스처를 표준 OpenGL 3D 객체에 입히는 흐름을 보여 줍니다.
 
 ## 자주 쓰는 예시

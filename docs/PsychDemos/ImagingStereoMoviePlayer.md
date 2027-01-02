@@ -1,5 +1,7 @@
 # ImagingStereoMoviePlayer — 스테레오·VR·HDR 동영상 플레이어
 
+> 📘 원문 번역본: [ImagingStereoMoviePlayer — 원문 충실 번역](../../docs-full-ko/PsychDemos/ImagingStereoMoviePlayer.md)
+
 좌우(또는 상하) 스테레오 인코딩된 동영상을 이미징 파이프라인으로 재생하는 최소 구성 플레이어입니다. 애너글리프, VR HMD(`stereoMode=103`), HDR-10 동영상 재생까지 지원합니다.
 
 ## 자주 쓰는 예시

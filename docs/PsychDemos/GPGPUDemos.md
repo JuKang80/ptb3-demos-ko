@@ -1,5 +1,7 @@
 # GPGPUDemos — GPGPU 범용 GPU 컴퓨팅 데모 모음
 
+> 📘 원문 번역본: [GPGPUDemos — 원문 충실 번역](../../docs-full-ko/PsychDemos/GPGPUDemos.md)
+
 자극 제시 과정에서 현대 GPU의 대규모 병렬 연산(GPGPU)을 활용하는 Psychtoolbox 데모 폴더(`PsychDemos/GPGPUDemos/`) 안내입니다. 정적 이미지·동영상·실시간 카메라 영상의 GPU 가속 2D-FFT 필터링 예제를 포함합니다.
 
 ## 자주 쓰는 예시

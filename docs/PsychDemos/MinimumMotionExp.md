@@ -1,5 +1,7 @@
 # MinimumMotionExp — 최소 운동 휘도 측정 실험
 
+> 📘 원문 번역본: [MinimumMotionExp — 원문 충실 번역](../../docs-full-ko/PsychDemos/MinimumMotionExp.md)
+
 Anstis와 Cavanagh(1987)의 바람개비형 정현파 최소 운동 자극을 제시해 빨강/초록·파랑/초록·파랑/빨강 형광체 간 등휘도를 측정하는 독립 실행 실험 스크립트입니다. 마우스로 두 형광체의 세기 비율을 조절해 시계·반시계 방향 운동이 역위상 깜빡임으로 전환되는 등휘도점을 빠르고 정밀하게 찾습니다(1 Hz / 1 cpd까지 지원).
 
 ## 자주 쓰는 예시

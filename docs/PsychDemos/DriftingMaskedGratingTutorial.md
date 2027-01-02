@@ -1,5 +1,7 @@
 # DriftingMaskedGratingTutorial — 마스킹된 이동 격자 튜토리얼
 
+> 📘 원문 번역본: [DriftingMaskedGratingTutorial — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftingMaskedGratingTutorial.md)
+
 정적 사인 격자 `Texture` 하나의 부분 영역(`srcRect`)을 매 프레임 이동시켜 애니메이션 격자를 그리는 입문 튜토리얼입니다. 알파 블렌딩 기반 가우시안 투명도 마스크, 회전 그리기, `Screen('Flip')` 프레임 타이밍 제어를 단계별로 시연합니다.
 
 ## 자주 쓰는 예시

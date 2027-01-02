@@ -1,5 +1,7 @@
 # GazeContingentDemo — 시선 연동 중심와·주변부 합성 데모
 
+> 📘 원문 번역본: [GazeContingentDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GazeContingentDemo.md)
+
 입력 이미지로 중심와(fovea)용과 주변부(periphery)용 두 이미지를 만든 뒤, 시선 위치에 맞춘 가우시안 가중치 마스크(조리개)로 OpenGL 알파 블렌딩 합성하는 시선 연동(gaze-contingent) 데모입니다.
 
 ## 자주 쓰는 예시
