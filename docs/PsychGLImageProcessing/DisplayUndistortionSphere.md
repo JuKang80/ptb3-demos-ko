@@ -1,5 +1,7 @@
 # DisplayUndistortionSphere — 구면 스크린 투사용 왜곡 보정 래퍼
 
+> 📘 원문 번역본: [DisplayUndistortionSphere — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionSphere.md)
+
 구면(sphere) 또는 반구면 투사 스크린의 기하학 왜곡 보정 파일을 만들기 위해 내부적으로 `DisplayUndistortionHalfCylinder()`를 호출하는 래퍼 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # SetAnaglyphStereoParameters — 애너글리프 스테레오 채널 게인·모드 실시간 조정
 
+> 📘 원문 번역본: [SetAnaglyphStereoParameters — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/SetAnaglyphStereoParameters.md)
+
 이미징 파이프라인으로 연 애너글리프(anaglyph) 스테레오 창의 좌우안 색상 게인, 휘도 변환 가중치, 반전 모드, 컬러 애너글리프 행렬, 모노스코픽 오버레이를 실행 중에 변경합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychColorCorrection — 이미징 파이프라인 GPU 색·감마 보정 제어
 
+> 📘 원문 번역본: [PsychColorCorrection — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/PsychColorCorrection.md)
+
 PTB 이미징 파이프라인에 내장된 GPU 색·감마 보정 메서드(`SimpleGamma`, `LookupTable`, `LookupTable3D`, `GainMatrix`, `MatrixMultiply4`, `SensorToPrimary`, `xyYToXYZ`, `AnaglyphStereo` 등)를 설정하고 실행 중 매개변수를 변경합니다.
 
 ## 자주 쓰는 예시

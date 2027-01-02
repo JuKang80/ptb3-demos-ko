@@ -1,5 +1,7 @@
 # PsychVideoSwitcher — VideoSwitcher 최대 16비트 휘도 감쇠기 제어
 
+> 📘 원문 번역본: [PsychVideoSwitcher — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/PsychVideoSwitcher.md)
+
 Xiangrui Li 등의 VideoSwitcher 비디오 감쇠기 장치를 제어해 최대 16비트 정밀도 휘도 출력, RGB/휘도 모드 전환, 녹색 채널 TTL 트리거 출력, 보정 LUT 변환을 수행합니다.
 
 ## 자주 쓰는 예시

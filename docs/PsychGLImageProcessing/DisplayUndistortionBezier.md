@@ -1,5 +1,7 @@
 # DisplayUndistortionBezier — 베지에 곡면 기반 대화형 기하학 왜곡 보정
 
+> 📘 원문 번역본: [DisplayUndistortionBezier — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionBezier.md)
+
 마우스와 키보드로 베지에(Bezier/NURBS) 곡면 제어점을 옮겨가며 프로젝터·CRT 디스플레이의 기하학 왜곡 보정 파일을 만드는 대화형 캘리브레이션 도구입니다.
 
 ## 자주 쓰는 예시

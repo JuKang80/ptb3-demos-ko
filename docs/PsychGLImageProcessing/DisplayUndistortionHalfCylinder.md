@@ -1,5 +1,7 @@
 # DisplayUndistortionHalfCylinder — 반원통·구면 스크린 투사용 대화형 왜곡 보정
 
+> 📘 원문 번역본: [DisplayUndistortionHalfCylinder — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionHalfCylinder.md)
+
 평면 이미지를 반원통(half-cylinder) 또는 구면(sphere) 스크린에 투사할 때 발생하는 기하학 왜곡을 대화형으로 보정해 캘리브레이션 파일을 생성합니다.
 
 ## 자주 쓰는 예시

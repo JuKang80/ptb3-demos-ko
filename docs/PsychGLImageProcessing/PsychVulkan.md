@@ -1,5 +1,7 @@
 # PsychVulkan — 특수 디스플레이 작업용 Vulkan API 인터페이스
 
+> 📘 원문 번역본: [PsychVulkan — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/PsychVulkan.md)
+
 Vulkan v1.1 이상을 지원하는 OS 및 그래픽 하드웨어에서 특수 디스플레이·연산 작업을 위해 Khronos Vulkan API 지원 여부를 확인하고 드라이버 디버그 설정을 제어합니다.
 
 ## 자주 쓰는 예시
