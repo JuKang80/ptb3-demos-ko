@@ -1,9 +1,25 @@
-# PsychDataPixx('FastBoxsecsToGetsecs') — Datapixx 시간을 GetSecs 시간으로 빠르게 변환
+# PsychDataPixx('FastBoxsecsToGetsecs') — Datapixx 시간을 GetSecs로 빠르게 변환
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+Datapixx 내부 시계 타임스탬프 `t`를 현재 시계 동기화 정보를 바탕으로 Psychtoolbox `GetSecs` 시간으로 빠르게 변환합니다.
 
-`tgetsecs = PsychDataPixx('FastBoxsecsToGetsecs', t);`
+## 자주 쓰는 예시
 
-Datapixx 시계 시간으로 주어진 타임스탬프 `t`를 Psychtoolbox GetSecs 시간으로 바꿔서 `tgetsecs`로 반환해요. 이 변환은 PsychDataPixx('GetPreciseTime')를 자주 호출할 때만 정확해요. 더 정확한 재매핑이 필요하면 대신 아래 PsychDataPixx('BoxsecsToGetsecs', t)를 쓰라고 안내하는데, 그쪽은 실행에 시간이 더 걸려요.
+```matlab
+PsychDataPixx('GetPreciseTime');
+tGetSecs = PsychDataPixx('FastBoxsecsToGetsecs', boxTime);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `t` | Datapixx 내부 시계 기준 타임스탬프(초) | 필수 |
+| `tgetsecs` *(반환)* | `GetSecs` 기준으로 빠르게 변환된 타임스탬프(초) | — |
+
+## 주의할 점
+
+- `PsychDataPixx('GetPreciseTime')`를 주기적으로 호출해 두 시계를 동기화할 때만 정확도가 유지됩니다.
+- 실행 시간이 다소 걸리더라도 높은 정밀도가 필요하면 `PsychDataPixx('BoxsecsToGetsecs', t)`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('BoxsecsToGetsecs')](PsychDataPixx-BoxsecsToGetsecs.md), [PsychDataPixx('GetPreciseTime')](PsychDataPixx-GetPreciseTime.md)</sub>

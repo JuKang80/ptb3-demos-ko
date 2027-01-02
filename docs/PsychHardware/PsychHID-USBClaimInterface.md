@@ -1,18 +1,25 @@
 # PsychHID('USBClaimInterface') — USB 인터페이스 점유
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-USBClaimInterface
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부)
+저수준 USB 엔드포인트 전송을 수행할 수 있도록 지정한 USB 인터페이스를 점유(claim)합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychHID('USBClaimInterface', usbHandle, interfaceId)
+usbHandle = PsychHID('OpenUSBDevice', vendorID, deviceID);
+PsychHID('USBClaimInterface', usbHandle, 0);
 ```
 
-USB 인터페이스를 점유(claim)해요.
+## 인자 한눈에 보기
 
-이 함수는 인터페이스에 이미 붙어 있을 수 있는 커널 드라이버를 떼어내려고 시도해요. 이 함수로 특정 인터페이스를 먼저 점유하지 않은 상태에서 엔드포인트 데이터 전송(예: USBBulkTransfer나 USBInterruptTransfer)을 요청하면, 인터페이스 번호 0이 기본값으로 자동 점유돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `usbHandle` | `PsychHID('OpenUSBDevice')`로 얻은 USB 장치 핸들 | 필수 |
+| `interfaceId` | 점유할 USB 인터페이스의 `bInterfaceNumber` | 필수 |
 
-`usbHandle`은 인터페이스를 점유할 USB 장치의 핸들이에요. `interfaceId`는 점유할 인터페이스의 bInterfaceNumber예요.
+## 주의할 점
 
-## 같이 보기
-OpenUSBDevice, USBControlTransfer, USBBulkTransfer, USBInterruptTransfer
+- 해당 인터페이스에 이미 붙어 있는 OS 커널 드라이버를 분리(detach)하려는 시도를 수행합니다.
+- 이 명령을 먼저 호출하지 않고 `USBBulkTransfer`나 `USBInterruptTransfer`를 실행하면 인터페이스 `0`이 자동으로 점유됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-USBClaimInterface](https://psychtoolbox.org/docs/PsychHID-USBClaimInterface) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('OpenUSBDevice')](PsychHID-OpenUSBDevice.md), [PsychHID('USBControlTransfer')](PsychHID-USBControlTransfer.md), [PsychHID('USBBulkTransfer')](PsychHID-USBBulkTransfer.md), [PsychHID('USBInterruptTransfer')](PsychHID-USBInterruptTransfer.md)</sub>

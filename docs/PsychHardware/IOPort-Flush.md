@@ -1,17 +1,24 @@
-# IOPort('Flush') — 쓰기 대기 데이터 비우기
+# IOPort('Flush') — 쓰기 대기 데이터 전송 완료 대기
 
-- 원문: https://psychtoolbox.org/docs/IOPort-Flush
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+지정한 `IOPort` 장치의 출력 버퍼에 대기 중인 데이터를 모두 내보내고(flush) 전송이 완전히 끝날 때까지 기다립니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-IOPort('Flush', handle);
+IOPort('Write', portHandle, uint8([65 10]), 0);
+IOPort('Flush', portHandle);
 ```
 
-handle로 지정한 장치에 쓰려고 대기 중인 데이터를 모두 내보내고(flush), 쓰기가 완전히 끝날 때까지 기다려요. 버리는 게 아니라 전송 완료를 보장하는 쪽이에요.
+## 인자 한눈에 보기
 
-원문의 같이 보기는 'Flush'로 자기 자신을 가리켜요.
-[역주] 'Purge' 쪽 같이 보기가 'Flush'인 것과 달리, 이 페이지는 자기 참조라 다른 명령 안내로는 쓸 수 없어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `IOPort('OpenSerialPort')`로 얻은 입출력 포트 장치 핸들 | 필수 |
 
-## 같이 보기
-'Flush' (원문 표기 그대로)
+## 주의할 점
+
+- 데이터를 삭제하지 않고 실제 물리 포트로의 전송 완료를 보장합니다.
+- 아직 읽거나 쓰지 않은 대기 데이터를 폐기하려면 `IOPort('Purge')`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/IOPort-Flush](https://psychtoolbox.org/docs/IOPort-Flush) · 확인: 2026-12-23 · 관련: [IOPort](IOPort.md), [IOPort('Purge')](IOPort-Purge.md), [IOPort('Write'/'Read')](IOPort-Write-Read.md)</sub>

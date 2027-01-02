@@ -1,15 +1,27 @@
-# PsychDataPixx('GetTimestampLog') — 기록한 타임스탬프 전체 가져오기
+# PsychDataPixx('GetTimestampLog') — 기록된 타임스탬프 전체 가져오기
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+지금까지 기록된 모든 시각 자극 시작 시점(onset) 타임스탬프를 `3 x n` 행렬로 한꺼번에 반환합니다.
 
-`log = PsychDataPixx('GetTimestampLog' [, remapPrecise = 0]);`
+## 자주 쓰는 예시
 
-수집한 시각 자극 시작 시점 타임스탬프 전체 기록을 `log` 변수로 가져와요. `log`는 타임스탬프 n개에 대한 3×n 행렬이고, 열 하나가 자극 시작 시점 하나, 즉 기록된 Screen('Flip') 등 호출 하나를 나타내요.
+```matlab
+timestampLog = PsychDataPixx('GetTimestampLog', 1);   % 세션 끝 고정밀 재매핑
+boxTimes = timestampLog(1, :);
+getsecsTimes = timestampLog(2, :);
+flipCounts = timestampLog(3, :);
+```
 
-- `log(1,i)` = Datapixx 내부 시계로 측정한 i번째 타임스탬프예요.
-- `log(2,i)` = Psychtoolbox GetSecs 시계로 측정한 i번째 타임스탬프예요.
-- `log(3,i)` = i번째 샘플의 Flip 일련번호예요.
+## 인자 한눈에 보기
 
-선택 파라미터 `remapPrecise`를 1로 설정하면, 반환 행렬 2행의 GetSecs 타임스탬프를 계산하는 데 비용이 큰 보정 절차를 써요. 그렇지 않으면 싸지만 부정확한 재매핑을 해요. 비용이 큰 절차는 최대 1초까지 걸릴 수 있지만, 정확한 타임스탬프를 위해서는 강력히 권장돼요. 자세한 내용은 아래 'BoxsecsToGetsecs' 함수 설명을 보라고 안내해요. 보통 실험 세션 끝에만 호출해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `remapPrecise` | `1`이면 2행 `GetSecs` 값을 고정밀 보정 절차로 계산, `0`이면 빠른 근사 변환 | `0` |
+| `log` *(반환)* | `3 x n` 행렬(1행: Datapixx 시계, 2행: `GetSecs` 시계, 3행: Flip 일련번호) | — |
+
+## 주의할 점
+
+- `remapPrecise = 1`은 최대 약 1초가 걸리지만 높은 시간 정밀도를 위해 강력히 권장되므로, 보통 실험 세션 종료 직전에 한 번 호출합니다.
+- 로그를 초기화하려면 `PsychDataPixx('ClearTimestampLog')`를 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('LogOnsetTimestamps')](PsychDataPixx-LogOnsetTimestamps.md), [PsychDataPixx('ClearTimestampLog')](PsychDataPixx-ClearTimestampLog.md), [PsychDataPixx('BoxsecsToGetsecs')](PsychDataPixx-BoxsecsToGetsecs.md)</sub>

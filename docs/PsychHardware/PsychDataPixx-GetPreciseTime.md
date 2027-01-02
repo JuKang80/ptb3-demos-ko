@@ -1,15 +1,25 @@
 # PsychDataPixx('GetPreciseTime') — 두 시계 대응 관계와 오차 범위 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+DataPixx 내부 시계와 Psychtoolbox `GetSecs` 시계를 동시에 조회해 대응 시각과 오차 범위(`confidence`)를 반환하고 두 시계를 동기화합니다.
 
-`[getsecs, boxsecs, confidence] = PsychDataPixx('GetPreciseTime');`
+## 자주 쓰는 예시
 
-DataPixx 시계와 GetSecs 시계를 둘 다 조회해서, 어떤 GetSecs 시간 `getsecs`가 어떤 Datapixx 시간 `boxsecs`에 대응하는지, 그리고 그 대응이 얼마나 믿을 만한지를 `confidence`로 계산해요. `confidence`는 두 타임스탬프 사이의 오차 범위예요.
+```matlab
+[getsecsTime, boxTime, confidence] = PsychDataPixx('GetPreciseTime');
+fprintf('시계 동기화 오차 상한: %.4f ms\n', confidence * 1000);
+```
 
-이 함수는 두 시계를 암묵적으로 동기화해서, PsychDataPixx('GetLastOnsetTimestamp') 호출에서 얻는 `getsecstime` 값을 더 정확하게 만들어요. 원문은 암묵적으로를 "implicitely"라고 적어요.
+## 인자 한눈에 보기
 
-[역주] implicitly의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `getsecs` *(반환)* | `boxsecs`에 대응하는 Psychtoolbox `GetSecs` 시각(초) | — |
+| `boxsecs` *(반환)* | DataPixx 내부 시계 시각(초) | — |
+| `confidence` *(반환)* | 두 타임스탬프 대응의 오차 범위(초) | — |
 
-장치를 열 때 한 번 자동으로 호출돼요.
+## 주의할 점
+
+- 장치를 열 때 자동으로 한 번 호출되며, 실험 중 주기적으로 호출하면 `GetLastOnsetTimestamp`와 `FastBoxsecsToGetsecs`의 변환 정확도를 높일 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('FastBoxsecsToGetsecs')](PsychDataPixx-FastBoxsecsToGetsecs.md), [PsychDataPixx('BoxsecsToGetsecs')](PsychDataPixx-BoxsecsToGetsecs.md), [PsychDataPixx('GetLastOnsetTimestamp')](PsychDataPixx-GetLastOnsetTimestamp.md)</sub>

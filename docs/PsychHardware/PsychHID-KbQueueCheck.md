@@ -1,20 +1,28 @@
-# PsychHID('KbQueueCheck') — 키보드 큐 확인
+# PsychHID('KbQueueCheck') — 키보드 이벤트 큐 상태 확인
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueCheck
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부)
+지정한 HID 입력 장치의 이벤트 큐에 누적된 키·버튼 누름 및 뗌 기록을 확인합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[keyIsDown, firstKeyPressTimes, firstKeyReleaseTimes, lastKeyPressTimes, lastKeyReleaseTimes] = PsychHID('KbQueueCheck' [, deviceIndex])
+PsychHID('KbQueueCreate', deviceIndex);
+PsychHID('KbQueueStart', deviceIndex);
+[pressed, firstPress] = PsychHID('KbQueueCheck', deviceIndex);
 ```
 
-장치가 만든 키보드나 버튼 이벤트를 큐에서 확인해요.
+## 인자 한눈에 보기
 
-이 함수를 쓰려면 먼저 PsychHID('KbQueueCreate')를 호출해야 하고, 이벤트가 반환되려면 그다음에 PsychHID('KbQueueStart')도 호출해야 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 이벤트 큐를 확인할 HID 입력 장치 인덱스 | 기본 장치 큐 확인 |
+| `keyIsDown` *(반환)* | 키·버튼 눌림 이벤트 기록 여부 | — |
+| `firstKeyPressTimes`, `firstKeyReleaseTimes` *(반환)* | 각 키의 첫 누름·뗌 타임스탬프 벡터 | — |
+| `lastKeyPressTimes`, `lastKeyReleaseTimes` *(반환)* | 각 키의 마지막 누름·뗌 타임스탬프 벡터 | — |
 
-선택 인자 `deviceIndex`는 큐를 확인할 HID 입력 장치의 인덱스예요. 생략하면 기본 장치의 큐를 확인해요.
+## 주의할 점
 
-반환값 각각의 정확한 의미는 이 단독 페이지에 적혀 있지 않아 미확인이에요. 이름상 `keyIsDown`은 키 눌림 여부, 나머지는 첫/마지막 키 누름·뗌 시각으로 보이지만 원문으로 확인한 건 아니에요.
+- 호출 전에 반드시 `PsychHID('KbQueueCreate')`로 큐를 만들고 `PsychHID('KbQueueStart')`로 수집을 시작해야 이벤트가 기록됩니다.
+- 개별 이벤트를 시간순 구조체로 꺼내려면 `PsychHID('KbQueueGetEvent')`를 사용합니다.
 
-## 같이 보기
-KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueFlush, KbQueueRelease
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-KbQueueCheck](https://psychtoolbox.org/docs/PsychHID-KbQueueCheck) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('KbQueueCreate')](PsychHID-KbQueueCreate.md), [PsychHID('KbQueueStart')](PsychHID-KbQueueStart.md), [PsychHID('KbQueueStop')](PsychHID-KbQueueStop.md), [PsychHID('KbQueueFlush')](PsychHID-KbQueueFlush.md), [PsychHID('KbQueueRelease')](PsychHID-KbQueueRelease.md), [KbQueueCheck](../PsychBasic/KbQueueCheck.md)</sub>

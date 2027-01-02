@@ -1,22 +1,28 @@
-# PsychHID('SetReport') — HID 리포트 보내기
+# PsychHID('SetReport') — USB HID 리포트 보내기
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-SetReport
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+지정한 USB HID 장치로 출력(output) 또는 기능(feature) 리포트를 전송합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-err = PsychHID('SetReport', deviceNumber, reportType, reportID, report)
+payload = uint8([0, 1, 0, 0]);   % reportID용 첫 바이트 확보
+err = PsychHID('SetReport', deviceIndex, 2, 1, payload);
 ```
 
-연결된 USB HID 장치에 리포트를 보내요. `deviceNumber`는 대상 장치를 지정해요.
+## 인자 한눈에 보기
 
-`reportType`은 2=output, 3=feature예요(0이면 인자를 그대로 되돌려 줘요).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceNumber` | 대상 USB HID 장치 번호 | 필수 |
+| `reportType` | 리포트 유형(`2`=output, `3`=feature, `0`=인자를 그대로 반환) | 필수 |
+| `reportID` | 리포트 ID(`0` 또는 주제를 지정하는 `1`~`255` 정수) | 필수 |
+| `report` | 전체 바이트 수가 맞는 `char` 또는 8/16/32/64비트 정수 배열 | 필수 |
+| `err` *(반환)* | 오류 구조체(`err.n`=`0` 성공, `err.name`, `err.description`) | — |
 
-`reportID`는 0이거나, 아날로그 읽기·디지털 읽기·아날로그 쓰기 같은 주제를 지정하는 1~255 범위의 정수예요. 0이 아닌 reportID를 주면 `report`의 첫 바이트가 그 reportID로 덮어써져요. 실제 리포트 데이터가 손상되지 않도록 reportID용 선행 바이트 공간을 비워 둬야 해요. reportID가 0이면 `report`가 첫 바이트에 대한 특별 처리 없이 그대로 전송돼요.
+## 주의할 점
 
-`report`는 올바른 전체 바이트 수를 담은 char 또는 정수(8·16·32·64비트, 부호 있음/없음) 배열이어야 해요.
+- `reportID`가 `0`이 아니면 `report`의 첫 번째 바이트가 해당 `reportID` 값으로 덮어쓰입니다. 실제 데이터가 잘리지 않도록 선행 1바이트를 미리 비워 두어야 합니다.
+- `reportID`가 `0`이면 첫 바이트 변형 없이 `report` 배열이 그대로 전송됩니다.
 
-반환값 `err.n`은 성공하면 0, 실패하면 0이 아닌 오류 코드이고, `err.name`과 `err.description`에 설명이 들어 있어요.
-
-## 같이 보기
-GetReport
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-SetReport](https://psychtoolbox.org/docs/PsychHID-SetReport) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('GetReport')](PsychHID-GetReport.md), [PsychHID('ReceiveReports')](PsychHID-ReceiveReports.md)</sub>

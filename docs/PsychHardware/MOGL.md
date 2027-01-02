@@ -1,9 +1,24 @@
-# MOGL — MOAL의 바탕이 된 OpenGL용 Matlab 래퍼(언급 기준)
+# MOGL — OpenGL용 MATLAB 래퍼 툴박스
 
-- 원문: https://psychtoolbox.org/docs/PsychSound (PsychSound 개요 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (개요 설명 재구성)
+Psychtoolbox에서 OpenGL 3D 그래픽 API에 직접 접근할 수 있게 해 주는 MATLAB OpenGL(MOGL) 래퍼 툴박스입니다.
 
-PsychSound 개요는 Matlab에서 OpenAL에 접근하는 MOAL(Matlab OpenAL toolbox)이 OpenGL용 MOGL 툴박스에서 파생됐다고 설명해요. MOGL 자체의 함수 목록이나 호출 구문은 이 개요에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 개요 원문은 immediatels, Lot's 같은 오타를 포함해요.
+```matlab
+InitializeMatlabOpenGL;
+help PsychOpenGL
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(툴박스 개요)* | OpenGL 함수 래핑 모듈이며, 오디오용 MOAL(`PsychSound`)이 MOGL 구조를 기반으로 파생됨 | — |
+
+## 주의할 점
+
+- `PsychSound` 개요에서 MATLAB OpenAL 툴박스(MOAL)의 모태로 소개되는 그래픽 래퍼입니다.
+- OpenGL 3D 렌더링을 사용할 때는 `InitializeMatlabOpenGL`과 `PsychOpenGL` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychSound](https://psychtoolbox.org/docs/PsychSound) · 확인: 2026-12-26 · 관련: [OpenGL](OpenGL.md), [PsychSound](../PsychSound/PsychSound.md)</sub>

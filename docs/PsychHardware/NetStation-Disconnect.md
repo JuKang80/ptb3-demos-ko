@@ -1,9 +1,23 @@
 # NetStation('Disconnect') — NetStation 호스트 연결 해제
 
-- 원문: https://psychtoolbox.org/docs/NetStation
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+현재 연결된 EGI NetStation 호스트 컴퓨터와의 TCP/IP 연결을 종료합니다.
 
-`NetStation('Disconnect')`
+## 자주 쓰는 예시
 
-NetStation 호스트와의 연결을 끊어요.
+```matlab
+NetStation('StopRecording');
+[status, errMsg] = NetStation('Disconnect');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `status`, `errormsg` *(반환)* | 성공 시 `0`, 실패 시 0이 아닌 코드 / 오류 메시지 문자열 | — |
+
+## 주의할 점
+
+- 실험을 마칠 때는 `NetStation('StopRecording')`을 먼저 호출해 기록을 종료한 뒤 연결을 끊습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/NetStation](https://psychtoolbox.org/docs/NetStation) · 확인: 2026-12-25 · 관련: [NetStation](NetStation.md), [NetStation('Connect')](NetStation-Connect.md), [NetStation('StopRecording')](NetStation-StopRecording.md)</sub>

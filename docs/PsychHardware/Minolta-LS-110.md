@@ -1,9 +1,22 @@
-# Minolta LS-110 — Minolta Toolbox가 읽는 휘도계(언급 기준)
+# Minolta LS-110 — Minolta Toolbox 지원 휘도계
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`Minolta Toolbox`를 통해 MATLAB에서 휘도(luminance) 데이터를 읽고 감마 보정용 LUT를 생성할 때 사용하는 Minolta LS-110 휘도계입니다.
 
-PsychHardware 목록의 Minolta Toolbox 항목은 Minolta LS-110 휘도계에서 휘도 데이터를 읽는 데 쓸 수 있는 M파일과 샘플 코드 모음이며, LUT를 만드는 간단한 프로그램도 들어 있다고 설명해요. LS-110 자체의 세부 사양은 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 원문은 GetGamepadIndices 설명에서 gampads, XOrgConfSelector 설명에서 A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+help PsychHardware    % Minolta Toolbox 및 휘도계 지원 목록 확인
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(하드웨어 안내)* | `Minolta Toolbox`가 휘도 데이터 취득 및 LUT 생성을 지원하는 대상 휘도계 | — |
+
+## 주의할 점
+
+- `PsychHardware` 개요의 `Minolta Toolbox` 항목에서 지원 장비로 소개되며, 도구 구성은 `Minolta Toolbox` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [Minolta Toolbox](Minolta-Toolbox.md), [PsychHardware](PsychHardware.md)</sub>

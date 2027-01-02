@@ -1,17 +1,26 @@
 # PsychDataPixx('ExecuteAtFlipCount') — 지정한 Flip 일련번호에 맞춰 명령 실행
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+지정한 Flip 일련번호(`targetFlipCount`)의 시각 자극 시작 시점에 동기화해 `eval()`로 `commandString`을 실행하고, 내부 Datapixx 명령을 PSYNC로 예약합니다.
 
-`PsychDataPixx('ExecuteAtFlipCount', targetFlipCount, commandString);`
+## 자주 쓰는 예시
 
-"일련번호"가 `targetFlipCount`인 자극 시작 시점을 일으킬 Screen('Flip')이나 Screen('AsyncFlipBegin') 명령에 동기화해서, eval() 함수로 `commandString` 실행을 요청해요. 현재 "일련번호"는 `current = PsychDataPixx('FlipCount');`를 호출해서 물어볼 수 있어요.
+```matlab
+nextFlip = PsychDataPixx('FlipCount') + 1;
+PsychDataPixx('ExecuteAtFlipCount', nextFlip, 'Datapixx(''SetDoutValues'', 1);');
+Screen('Flip', window);
+```
 
-빈 `targetFlipCount`를 주면 다음 Flip에서 실행한다는 뜻이에요.
+## 인자 한눈에 보기
 
-`commandString` 안의 Datapixx 관련 명령은 psync 메커니즘을 써서 다음 시각 자극 시작 시점에 장치에서 실행되도록 예약돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `targetFlipCount` | 명령을 동기화할 `Screen('Flip')`·`AsyncFlipBegin` 일련번호(`[]`이면 다음 Flip) | 필수(`[]` 가능) |
+| `commandString` | 해당 Flip 시점에 `eval()`로 실행할 MATLAB 명령 문자열 | 필수 |
 
-`commandString` 안에 모든 명령이 허용되는 건 아니에요. Screen() 호출이나 OpenGL 명령은 금지돼요. Datapixx를 기다리느라 실행이 막힐 수 있는 Datapixx 명령, 예를 들어 Datapixx('RegWrRd')는 문제가 되고, Datapixx('RegWrPixelSync')와 Datapixx('RegWrRdPixelSync') 호출은 엄격히 금지돼요.
+## 주의할 점
 
-이 함수는 주로 다른 상위 수준 DataPixxToolbox 함수가, 예를 들어 입출력(소리, 디지털, 아날로그) 동작과 스케줄을 시각 자극 갱신에 동기화하려고 써요.
+- `commandString` 안에서는 `Screen()` 호출, OpenGL 명령, `Datapixx('RegWrPixelSync')`, `Datapixx('RegWrRdPixelSync')`를 엄격히 금지하며, 블로킹을 유발하는 `Datapixx('RegWrRd')`도 피해야 합니다.
+- 주로 상위 수준 DataPixxToolbox 함수가 오디오·디지털·아날로그 입출력 스케줄을 시각 자극 갱신에 정확히 맞출 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('FlipCount')](PsychDataPixx-FlipCount.md), [PsychDataPixx('RequestPsyncedUpdate')](PsychDataPixx-RequestPsyncedUpdate.md)</sub>

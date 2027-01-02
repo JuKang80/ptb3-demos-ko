@@ -1,9 +1,24 @@
-# PsychDataPixx('PsyncTimeoutFrames') — PSYNC 코드 인식 타임아웃 조회·설정
+# PsychDataPixx('PsyncTimeoutFrames') — PSYNC 인식 타임아웃 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+DataPixx 장치가 비디오 스트림에서 PSYNC 마커 토큰을 기다리는 최대 대기 시간(비디오 주사율 주기 수)을 조회하거나 설정합니다.
 
-`oldtimeout = PsychDataPixx('PsyncTimeoutFrames' [, timeoutFrames]);`
+## 자주 쓰는 예시
 
-장치가 PSYNC 코드를 인식하는 타임아웃을 비디오 주사율(refresh rate) 주기 단위로 조회하거나 설정해요. 기본값은 5분 상당으로 설정돼 있어요. 즉 장치가 비디오 스트림에서 PSYNC 마커 토큰을 기다리라는 지시를 받았는데 5분 안에 기대한 토큰을 받지 못하면, 토큰을 받은 것처럼 처리를 계속해요. 프로그래밍 오류나 다른 오작동으로 장치가 멈추는 것을 막으려고 써요. 기본 설정인 5분은 매우 넉넉해요. 이 함수로 기본값을 덮어써서 1~65535 비디오 주사율 주기 사이의 임의의 타임아웃을 설정할 수 있어요.
+```matlab
+oldTimeout = PsychDataPixx('PsyncTimeoutFrames', 600);   % 600 프레임으로 제한
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `timeoutFrames` | PSYNC 대기 타임아웃(`1`~`65535` 비디오 주사율 주기; 기본값 약 5분 상당) | 현재 타임아웃 조회만 수행 |
+| `oldtimeout` *(반환)* | 변경 전 타임아웃(비디오 프레임 주기 수) | — |
+
+## 주의할 점
+
+- 지정한 프레임 수 안에 PSYNC 토큰이 도착하지 않으면 장치 멈춤(hang)을 막기 위해 토큰을 받은 것처럼 처리를 이어 갑니다.
+- 기본값(약 5분)은 충분히 넉넉하므로 특수한 디버깅이나 빠른 타임아웃 복구가 필요할 때만 변경합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('RequestPsyncedUpdate')](PsychDataPixx-RequestPsyncedUpdate.md), [PsychDataPixx('ExecuteAtFlipCount')](PsychDataPixx-ExecuteAtFlipCount.md)</sub>

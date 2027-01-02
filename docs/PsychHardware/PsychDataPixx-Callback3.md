@@ -1,9 +1,23 @@
-# PsychDataPixx(3) — DataPixx 온스크린 창 종료 콜백
+# PsychDataPixx(3) — DataPixx 온스크린 창 종료 내부 콜백
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+DataPixx 온스크린 창이 닫힐 때 항등 CLUT(identity CLUT) 복원, 기본 비디오 모드 복구, 장치 연결 종료 및 내부 구조체 정리를 수행하는 내부 콜백입니다.
 
-`PsychDataPixx(3);`
+## 자주 쓰는 예시
 
-내부 콜백으로, DataPixx 온스크린 창을 닫을 때 호출돼요. 장치에 항등 CLUT(identity clut)를 복원하고 기본 비디오 모드와 설정을 되돌리며, 장치 연결을 닫고 데이터 구조를 정리하는 등 종료 시 필요한 작업을 수행해요.
+```matlab
+% 내부 전용 콜백: 창을 닫으면 Psychtoolbox가 자동으로 정리 수행
+sca;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `3` | 온스크린 창 종료 시 정리용 내부 콜백 식별자 | 필수 |
+
+## 주의할 점
+
+- `PsychImaging`으로 연 DataPixx 창이 닫힐 때 자동 실행되므로 사용자 스크립트에서 직접 호출하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('Close')](PsychDataPixx-Close.md), [PsychDataPixx('LoadIdentityClut')](PsychDataPixx-LoadIdentityClut.md), [PsychDataPixx(2)](PsychDataPixx-Callback2.md)</sub>

@@ -1,15 +1,28 @@
 # NetStation('Event') — 호스트에 이벤트 전송
 
-- 원문: https://psychtoolbox.org/docs/NetStation
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+EGI NetStation 호스트로 이벤트 마커(코드, 시작 시각, 지속 시간, 키-값 쌍)를 전송하고 수신 확인(acknowledgement)을 기다립니다.
 
-`NetStation('Event' [,code] [,starttime] [,duration] [,keycode1] [,keyvalue1] [...])`
+## 자주 쓰는 예시
 
-NetStation 호스트에 이벤트를 보내요. 'Event' 버전은 수신 확인(acknowledgement)을 기다려요. 시간이 중요한 요소라면 이벤트 명령을 세션 후반(예: 실험 끝 블록)에 몰아서 보낼 수 있어요.
+```matlab
+onsetTime = Screen('Flip', window);
+NetStation('Event', 'STIM', onsetTime, 0.001, 'tria', 1, 'cond', 'face');
+```
 
-- "code": 4글자 이벤트 코드예요(예: 'STIM'). 기본값은 'EVEN'이에요.
-- "starttime": 이벤트가 시작된 시간을 초 단위로 지정해요. Screen('Flip')이 돌려준 수직 귀선(vertical retrace) 시간을 넘길 수 있어요. 기본값은 현재 시간이에요.
-- "duration": 이벤트 지속 시간을 초 단위로 지정해요. 기본값은 0.001이에요.
-- "keycode": 키의 4글자 코드예요(예: 'tria').
-- "keyvalue": 키의 값으로 숫자나 문자열을 쓸 수 있어요. keycode-keyvalue 쌍은 임의로 반복할 수 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `code` | 4글자 이벤트 코드 문자열(예: `'STIM'`) | `'EVEN'` |
+| `starttime` | 이벤트 시작 시각(초; `Screen('Flip')`의 VBL 타임스탬프 전달 가능) | 현재 시각 |
+| `duration` | 이벤트 지속 시간(초) | `0.001` |
+| `keycode`, `keyvalue` | 4글자 키 코드(예: `'tria'`)와 숫자·문자열 값 쌍(임의 횟수 반복 가능) | 생략 가능 |
+| `status`, `errormsg` *(반환)* | 성공 시 `0` / 오류 메시지 문자열 | — |
+
+## 주의할 점
+
+- 수신 확인을 기다리는 동안 네트워크 지연이 생길 수 있으므로, 타이밍이 민감한 시행에서는 타임스탬프를 저장해 두었다가 블록이나 세션 후반에 몰아서 전송할 수 있습니다.
+- 수신 확인을 건너뛰는 `NetStation('EventNoAck')`보다 안정적인 `NetStation('Event')` 사용이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/NetStation](https://psychtoolbox.org/docs/NetStation) · 확인: 2026-12-25 · 관련: [NetStation](NetStation.md), [NetStation('EventNoAck')](NetStation-EventNoAck.md), [NetStation('Synchronize')](NetStation-Synchronize.md)</sub>

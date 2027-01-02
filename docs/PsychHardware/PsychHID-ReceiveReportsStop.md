@@ -1,18 +1,25 @@
-# PsychHID('ReceiveReportsStop') — HID 리포트 수신 멈추기
+# PsychHID('ReceiveReportsStop') — HID 리포트 수신 중단
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-ReceiveReportsStop
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+지정한 USB HID 장치에 활성화되어 있는 리포트 수신·저장 콜백을 중지합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-err = PsychHID('ReceiveReportsStop', deviceNumber)
+err = PsychHID('ReceiveReportsStop', deviceIndex);
+[reports, err] = PsychHID('GiveMeReports', deviceIndex);
 ```
 
-지정한 USB HID 장치에서 리포트를 받고 저장하는 일을 멈춰요.
+## 인자 한눈에 보기
 
-ReceiveReports를 호출하면 그 장치의 수신 리포트에 대한 콜백이 (영구히) 켜지고, 이 장치의 추가 리포트 수집을 멈추려면 ReceiveReportsStop을 호출해요. 수집을 다시 시작하려면 ReceiveReports를 다시 호출하면 돼요. 받은 리포트를 전부 가져오고 PsychHID의 내부 저장소를 비우려면 GiveMeReports를 호출해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceNumber` | 리포트 수집을 중지할 USB HID 장치 번호 | 필수 |
+| `err` *(반환)* | 오류 구조체(`err.n`=`0` 성공, `err.name`, `err.description`) | — |
 
-`deviceNumber`는 대상 장치를 지정해요. 반환값 `err.n`은 성공하면 0, 실패하면 0이 아닌 오류 코드이고, `err.name`과 `err.description`에 설명이 들어 있어요.
+## 주의할 점
 
-## 같이 보기
-SetReport, ReceiveReports, GiveMeReports
+- 수집을 재개하려면 `PsychHID('ReceiveReports', deviceNumber)`를 다시 호출합니다.
+- 중단 시점까지 내부 저장소에 모인 리포트는 `PsychHID('GiveMeReports', deviceNumber)`로 꺼내 비울 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-ReceiveReportsStop](https://psychtoolbox.org/docs/PsychHID-ReceiveReportsStop) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('ReceiveReports')](PsychHID-ReceiveReports.md), [PsychHID('GiveMeReports')](PsychHID-GiveMeReports.md), [PsychHID('SetReport')](PsychHID-SetReport.md)</sub>

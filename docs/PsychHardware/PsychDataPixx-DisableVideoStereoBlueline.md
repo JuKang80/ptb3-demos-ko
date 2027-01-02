@@ -1,11 +1,22 @@
 # PsychDataPixx('DisableVideoStereoBlueline') — 블루라인 스테레오 동기 라인 감지 끄기
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+DataPixx 장치의 블루라인 스테레오 동기 라인(blue-line stereo sync lines) 감지와 처리를 비활성화합니다.
 
-`PsychDataPixx('DisableVideoStereoBlueline');`
+## 자주 쓰는 예시
 
-DataPixx의 블루라인 스테레오 동기 라인(blue-line stereo sync lines) 감지와 처리를 꺼요.
+```matlab
+PsychDataPixx('DisableVideoStereoBlueline');
+```
 
-원문은 이 명령들을 보통 직접 호출하지 않는다고 해요. Psychtoolbox가 DataPixx 장치와 관련된 PsychImaging() 호출 중에 필요한 설정을 자동으로 수행하기 때문이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 추가 인자 없이 블루라인 스테레오 동기 라인 감지를 끔 | — |
+
+## 주의할 점
+
+- `PsychImaging()` 호출 과정에서 DataPixx 스테레오 설정이 자동으로 처리되므로 보통 사용자 스크립트에서 직접 호출하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('EnableVideoStereoBlueline')](PsychDataPixx-EnableVideoStereoBlueline.md)</sub>

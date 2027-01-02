@@ -1,11 +1,24 @@
-# PsychDataPixx('RequestPsyncedUpdate') — 다음 자극 시작 시점에 맞춘 레지스터 갱신 요청
+# PsychDataPixx('RequestPsyncedUpdate') — 다음 Flip 시점에 맞춘 레지스터 갱신 요청
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+다음 `Screen('Flip')` 또는 `Screen('AsyncFlipBegin')`의 시각 자극 시작 시점에 동기화해 보류 중인 DataPixx 레지스터 설정을 적용하도록 요청합니다.
 
-`PsychDataPixx('RequestPsyncedUpdate');`
+## 자주 쓰는 예시
 
-Screen('Flip')이나 Screen('AsyncFlipBegin')이 일으키는 다음 시각 자극 시작 시점에 동기화해서 DataPixx 레지스터 블록 갱신을 요청해요. 다음 Flip에서 필요한 PSYNC 픽셀 시퀀스를 내보내고, 그 PSYNC 토큰을 받으면 보류 중인 설정을 전부 적용하라고 장치에 알려요. 원문은 필요한을 "neccessary"라고 적어요.
+```matlab
+Datapixx('SetDoutValues', 1);
+PsychDataPixx('RequestPsyncedUpdate');
+Screen('Flip', window);
+```
 
-[역주] necessary의 오타예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 다음 Flip에서 PSYNC 픽셀 시퀀스를 내보내 보류 레지스터를 일괄 적용 | — |
+
+## 주의할 점
+
+- 호출 후 실제로 `Screen('Flip')` 또는 `Screen('AsyncFlipBegin')`이 실행되어야 PSYNC 토큰이 전송되고 장치가 설정을 반영합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('ExecuteAtFlipCount')](PsychDataPixx-ExecuteAtFlipCount.md), [PsychDataPixx('PsyncTimeoutFrames')](PsychDataPixx-PsyncTimeoutFrames.md), [PsychDataPixx(-1)](PsychDataPixx-CallbackMinus1.md)</sub>

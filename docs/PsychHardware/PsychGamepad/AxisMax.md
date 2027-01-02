@@ -1,9 +1,23 @@
-# AxisMax — 축 최댓값
+# AxisMax — 게임패드 축 최댓값 상수
 
-- 원문: https://psychtoolbox.org/docs/AxisMax (숫자값은 https://psychtoolbox.org/docs/PsychGamepad 목록에서 확인)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+게임패드·조이스틱 아날로그 축이 가질 수 있는 최댓값 상수 `32767`을 반환합니다.
 
-축의 최댓값을 돌려줘요. PsychGamepad 폴더 목록에 따르면 그 값은 32767이에요.
+## 자주 쓰는 예시
 
-파일 위치는 `Psychtoolbox/PsychHardware/PsychGamepad/AxisMax.m`예요.
+```matlab
+axisVal = Gamepad('GetAxis', 1, 1);
+normalizedX = axisVal / AxisMax;
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `result` *(반환)* | 아날로그 축 최댓값 상수(`32767`) | — |
+
+## 주의할 점
+
+- 함수 파일 위치는 `Psychtoolbox/PsychHardware/PsychGamepad/AxisMax.m`이며, 최솟값은 `AxisMin`(`-32768`)입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/AxisMax](https://psychtoolbox.org/docs/AxisMax) · 확인: 2026-12-25 · 관련: [PsychGamepad](../PsychGamepad.md), [Gamepad](../Gamepad.md), [AxisMin](AxisMin.md), [AxisCenter](AxisCenter.md)</sub>

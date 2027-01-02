@@ -1,11 +1,25 @@
-# PsychDataPixx('Open') — 장치 연결 열기
+# PsychDataPixx('Open') — DataPixx 장치 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+기본 설정으로 VPixx DataPixx 장치 연결을 엽니다.
 
-`PsychDataPixx('Open');`
+## 자주 쓰는 예시
 
-기본 설정으로 장치 연결을 열어요. 장치가 이미 열려 있으면 이 호출은 거의 아무것도 하지 않고, 그렇지 않으면 연결이 열려요.
+```matlab
+PsychDataPixx('Open');
+% 실험 제어 및 타임스탬프 기록 수행
+PsychDataPixx('Close');
+```
 
-남은 다른 모든 명령보다 먼저 이 함수를 호출해야 해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 추가 인자 없이 기본 설정으로 장치 연결을 엶 | — |
+
+## 주의할 점
+
+- 다른 모든 `PsychDataPixx` 명령(`SetDummyMode` 제외)보다 먼저 호출해야 합니다.
+- 이미 연결이 열려 있는 상태에서 다시 호출하면 중복 초기화 없이 거의 아무 작업도 하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('Close')](PsychDataPixx-Close.md), [PsychDataPixx('SetDummyMode')](PsychDataPixx-SetDummyMode.md)</sub>
