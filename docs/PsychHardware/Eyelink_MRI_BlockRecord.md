@@ -1,16 +1,24 @@
-# Eyelink_MRI_BlockRecord — MRI 블록 기록 데모
+# Eyelink_MRI_BlockRecord — MRI 트리거 및 블록 단위 시선 기록 데모
 
-- 원문: https://psychtoolbox.org/docs/SR-ResearchDemos (메인 페이지 데모 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+MRI 스캐너 트리거(데모에서는 `'t'` 키)에 맞춰 2개 블록(블록당 3시행, 시행당 5.5초·자극 4초) 동안 블록 전체 시선을 연속 기록하는 SR-Research 통합 데모입니다.
 
-EyeLink 통합을 쓰는 간단한 MRI 데모예요. 시행 6개를 블록 2개(블록당 시행 3개)로 제시하고, 시행 길이는 5.5초이며 그중 4초 동안 자극을 제시해요.
+## 자주 쓰는 예시
 
-블록은 드리프트 체크로 시작하고 이어서 중앙 십자선을 제시해요. MRI 트리거(이 데모에서는 키보드 't' 키)를 기다리는 동안 눈 움직임을 기록하고, 트리거를 받으면 자극을 제시해요. 4초 자극 사이사이에 십자선을 제시해 고정 ITI를 유지하고, 눈 움직임은 시행 단위가 아니라 블록 전체에 걸쳐 기록해요.
+```matlab
+% SR-ResearchDemos/MRI_BlockRecord 경로의 데모 실행
+% MRI 트리거('t' 키) 대기 중에도 시선 기록 유지
+```
 
-보여 주는 내용은 다음과 같아요.
+## 인자 한눈에 보기
 
-- MRI 보어(bore)가 화면 일부를 가릴 때 캘리브레이션/검증 타깃이 모두 보이도록 타깃 퍼짐 줄이기
-- 선택적 온라인 드리프트 보정 적용하기(EyeLink 1000 Plus User Manual 3.11.2절 참조)
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(데모 스크립트)* | 블록 시작 드리프트 체크, 트리거 대기, 고정 ITI 자극 제시, 블록 연속 기록 흐름을 시연 | — |
 
-[역주] 메인 페이지에서 MRI_BlockRecord에는 링크가 없었고, 단독 페이지 존재는 미확인이에요. 호출 구문과 인자는 원문 메인 페이지에 없어 미확인이에요.
+## 주의할 점
+
+- MRI 보어(bore)로 화면 가장자리가 가려질 때 캘리브레이션·검증 타깃이 모두 보이도록 타깃 퍼짐(calibration area)을 축소하는 설정을 포함합니다.
+- 선택적 온라인 드리프트 보정(EyeLink 1000 Plus 매뉴얼 3.11.2절 기준) 적용 예제를 함께 제공합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SR-ResearchDemos](https://psychtoolbox.org/docs/SR-ResearchDemos) · 확인: 2026-12-24 · 관련: [SR-ResearchDemos](SR-ResearchDemos.md), [EyelinkDoDriftCorrection](EyelinkDoDriftCorrection.md), [Eyelink('StartRecording')](Eyelink-StartRecording.md)</sub>

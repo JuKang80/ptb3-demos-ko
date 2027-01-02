@@ -1,16 +1,23 @@
-# Eyelink_SimplePicture — 간단한 이미지 제시 데모
+# Eyelink_SimplePicture — 정지 이미지 제시 기본 EyeLink 데모
 
-- 원문: https://psychtoolbox.org/docs/SR-ResearchDemos (메인 페이지 데모 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+화면에 정지 이미지를 제시하며 눈 움직임을 기록하고, 사용자 지정 IP·이미지 타깃·비프음 제어·EDF 파일명 변경을 보여 주는 SR-Research 기본 데모입니다.
 
-화면에 이미지가 제시되는 동안 눈 움직임을 기록하는 간단한 EyeLink 통합 데모예요. 각 시행은 스페이스바나 버튼을 누르면 끝나요.
+## 자주 쓰는 예시
 
-보여 주는 내용은 다음과 같아요.
+```matlab
+% SR-ResearchDemos/SimplePicture 경로의 데모 실행
+% 스페이스바 또는 버튼 입력으로 각 시행 종료
+```
 
-- Host PC에 기본값이 아닌 IP 주소 사용하기
-- 기본 캘리브레이션/검증/드리프트 보정 불스아이(bull's eye) 타깃을 이미지로 교체하기(Thaler et al., 2013이 권하는 타깃)
-- 캘리브레이션 타깃과 피드백 비프음 켜고 끄기
-- Display PC로 복사본을 전송할 때 edf 파일 이름 바꾸기
+## 인자 한눈에 보기
 
-[역주] 메인 페이지의 SimplePicture 링크는 404였고(2026-12-24 확인), 단독 페이지 존재는 미확인이에요. 호출 구문과 인자는 원문 메인 페이지에 없어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(데모 스크립트)* | 정지 이미지 자극 제시, Host PC 비기본 IP 설정, 커스텀 이미지 캘리브레이션 타깃, EDF 전송 시 이름 변경 시연 | — |
+
+## 주의할 점
+
+- 기본 불스아이(bull's eye) 캘리브레이션·검증·드리프트 보정 타깃을 이미지(Thaler et al., 2013 권장 타깃)로 교체하는 방법과 비프음 온/오프 설정을 포함합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SR-ResearchDemos](https://psychtoolbox.org/docs/SR-ResearchDemos) · 확인: 2026-12-24 · 관련: [SR-ResearchDemos](SR-ResearchDemos.md), [Eyelink('SetAddress')](Eyelink-SetAddress.md), [Eyelink('ReceiveFile')](Eyelink-ReceiveFile.md)</sub>

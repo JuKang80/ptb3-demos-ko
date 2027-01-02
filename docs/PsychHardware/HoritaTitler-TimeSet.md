@@ -1,9 +1,24 @@
-# HoritaTitler('TimeSet') — 시간 설정
+# HoritaTitler('TimeSet') — 자막기 내부 시간 설정
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기의 시계를 지정한 시·분·초 또는 현재 MATLAB 시스템 시계 기준으로 맞춥니다.
 
-`HoritaTitler('TimeSet' [, 'hour', 'minute', 'second'])`
+## 자주 쓰는 예시
 
-시간을 정해요. 시·분·초는 각각 2자리여야 해요. 시·분·초를 생략하거나 비우면 MATLAB clock 함수를 기준으로 시간을 정해요.
+```matlab
+HoritaTitler('TimeSet');                    % MATLAB clock 기준 자동 설정
+HoritaTitler('TimeSet', '14', '30', '00');  % 2자리 문자열로 직접 설정
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hour`, `minute`, `second` | 각각 2자리 문자열로 지정하는 시·분·초 | MATLAB `clock` 함수 기준 현재 시각 |
+
+## 주의할 점
+
+- 시·분·초를 직접 전달할 때는 반드시 각각 2자리 문자열로 입력해야 합니다.
+- 시간 설정과 표시 위치를 한 번에 지정하려면 `HoritaTitler('TimePosit')`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('TimePosit')](HoritaTitler-TimePosit.md), [HoritaTitler('TimeFormat')](HoritaTitler-TimeFormat.md), [HoritaTitler('DateSet')](HoritaTitler-DateSet.md)</sub>

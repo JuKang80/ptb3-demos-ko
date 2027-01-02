@@ -1,17 +1,29 @@
-# Eyelink('OpenFile') — 트래커 컴퓨터에 EDF 파일 열기
+# Eyelink('OpenFile') — 트래커 컴퓨터에 EDF 데이터 파일 열기
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-OpenFile
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+Host PC(트래커 컴퓨터)에 새 EDF 데이터 파일을 열고, 이전에 열려 있던 파일은 닫습니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[status =] Eyelink('OpenFile', filename [, dontOpenExisting=0])
+edfFile = 'sub01.edf';
+status = Eyelink('OpenFile', edfFile);
+if status ~= 0
+    error('EDF 파일을 열 수 없습니다: %s', edfFile);
+end
 ```
 
-트래커 컴퓨터에 EDF 파일 `filename`을 열고, 기존에 열려 있던 파일은 닫아요. 같은 이름의 파일이 이미 있으면 덮어써요.
+## 인자 한눈에 보기
 
-선택 플래그 `dontOpenExisting`은 하위 호환용으로만 있고, 스크립트에서 쓰거나 의존하지 말라고 경고하기 위한 것이에요. 의도대로 동작한 적이 한 번도 없었기 때문이에요. 지금 이 플래그를 0이 아닌 값으로 설정하면 데이터 손실을 막기 위해 Eyelink가 오류 메시지와 함께 중단해요. 원래 의도는 파일이 없을 때만 열고(즉 만들고), 이미 있으면 오류로 중단하는 것이었어요. SR-Research 측의 권위 있는 피드백에 따르면 이 기능은 동작한 적이 없고 현재 구현도 불가능해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `filename` | 트래커 PC에 생성할 EDF 파일 이름 | 필수 |
+| `dontOpenExisting` | 하위 호환용 레거시 플래그(`0`만 허용, 0이 아니면 오류 중단) | `0` |
+| `status` *(반환)* | 열기 결과(`0`=성공, 그 외=오류 코드, 선택 반환값) | — |
 
-반환값은 성공하면 0, 아니면 오류 코드예요.
+## 주의할 점
 
-[역주] 원문 "functionality.Returns"는 마침표 뒤 공백이 빠진 오타로 보여요. 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+- 같은 이름의 EDF 파일이 트래커 PC에 이미 있으면 경고 없이 덮어씁니다.
+- `dontOpenExisting`을 `0`이 아닌 값으로 넘기면 데이터 손실 방지를 위해 즉시 오류로 중단하므로 사용하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-OpenFile](https://psychtoolbox.org/docs/Eyelink-OpenFile) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('CloseFile')](Eyelink-CloseFile.md), [Eyelink('ReceiveFile')](Eyelink-ReceiveFile.md)</sub>

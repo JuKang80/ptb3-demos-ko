@@ -1,13 +1,24 @@
 # EyelinkBasic — EyelinkToolbox 핵심 함수 폴더
 
-- 원문: https://psychtoolbox.org/docs/EyelinkBasic
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (폴더 소개 문서라 짧아요)
+`Eyelink` MEX 파일과 트래커 설정·드리프트 보정·기본값 초기화 등 EyelinkToolbox의 필수 핵심 함수를 모아 둔 폴더 개요입니다.
 
-EyelinkToolbox의 핵심 함수 모음 폴더예요(`Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/Contents.m`).
+## 자주 쓰는 예시
 
-- EyelinkBasicLegacy — 경고용으로 남겨 둔 폐지(deprecated) 기능이에요.
+```matlab
+help EyelinkBasic            % 핵심 함수 폴더 안내 확인
+Eyelink                      % 사용 가능한 Eyelink 하위 명령 목록 출력
+```
 
-같이 보기: SR-RESEARCHDEMOS.
+## 인자 한눈에 보기
 
-[역주] 원문은 폴더 소개만 있고 개별 함수 목록은 없어요. 함수 목록은 명령 창에 `Eyelink`를 입력하면 나오는 것으로 EyelinkToolbox 개요에 안내돼 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | `Eyelink`, `EyelinkInitDefaults`, `EyelinkDoTrackerSetup`, `EyelinkDoDriftCorrection` 등 필수 함수와 구식 경고용 `EyelinkBasicLegacy` 포함 | — |
+
+## 주의할 점
+
+- 위치는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/`입니다.
+- 하위 `EyelinkBasicLegacy` 폴더는 사용 중단(deprecated) 경고를 표시하기 위해 유지되는 구형 루틴을 담고 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkBasic](https://psychtoolbox.org/docs/EyelinkBasic) · 확인: 2026-12-23 · 관련: [EyelinkToolbox](EyelinkToolbox.md), [Eyelink](Eyelink.md), [EyelinkBasicLegacy](EyelinkBasicLegacy.md), [SR-ResearchDemos](SR-ResearchDemos.md)</sub>

@@ -1,18 +1,25 @@
-# IOPort('ConfigureSerialPort') — 시리얼 포트 (재)설정
+# IOPort('ConfigureSerialPort') — 열린 시리얼 포트 옵션 설정 및 변경
 
-- 원문: https://psychtoolbox.org/docs/IOPort-ConfigureSerialPort
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+이미 열려 있는 `IOPort` 시리얼 포트 장치에 `paramName=paramValue` 형식의 설정 문자열을 적용해 통신 옵션을 설정하거나 재설정합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-IOPort('ConfigureSerialPort', handle, configString);
+portHandle = IOPort('OpenSerialPort', portName);
+IOPort('ConfigureSerialPort', portHandle, 'BaudRate=115200 ReceiveTimeout=0.5');
 ```
 
-handle로 지정한 시리얼 포트 장치를 (다시) 설정해요.
+## 인자 한눈에 보기
 
-configString은 공백 같은 구분자로 나눈 paramName=paramValue 쌍의 문자열이에요. 특정 시리얼 포트 파라미터 paramName에 값 paramValue를 지정해요. 모든 파라미터가 모든 운영체제에서 지원되지는 않고, 모든 설정에는 합리적인 기본값이 있어요. 특정 운영체제가 모르는 설정은 무시돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `IOPort('OpenSerialPort')`로 얻은 시리얼 포트 핸들 | 필수 |
+| `configString` | 공백 등으로 구분한 `paramName=paramValue` 쌍의 설정 문자열 | 필수 |
 
-가능한 설정 목록은 'OpenSerialPort' 도움말을 보라고 안내해요. 이 문서 자체에는 파라미터 목록이 없어요.
+## 주의할 점
 
-## 같이 보기
-'OpenSerialPort'
+- 모든 설정에는 합리적인 기본값이 있으며, 현재 운영체제가 지원하지 않는 설정 항목은 자동으로 무시됩니다.
+- 지정 가능한 전체 파라미터 목록(`BaudRate`, `DataBits`, `Parity`, `StopBits`, 백그라운드 읽기 등)은 `IOPort('OpenSerialPort?')` 도움말에서 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/IOPort-ConfigureSerialPort](https://psychtoolbox.org/docs/IOPort-ConfigureSerialPort) · 확인: 2026-12-23 · 관련: [IOPort](IOPort.md), [IOPort('OpenSerialPort')](IOPort-OpenSerialPort.md), [IOPort('Write'/'Read')](IOPort-Write-Read.md), [IOPort('Close')](IOPort-Close.md)</sub>

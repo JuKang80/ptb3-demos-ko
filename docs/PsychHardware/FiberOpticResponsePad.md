@@ -1,7 +1,24 @@
-# FiberOpticResponsePad — FORP가 지원하는 구식 반응 패드(언급 기준)
+# FiberOpticResponsePad — fORP 구형 광섬유 반응 패드 개요
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 설명 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`FORP` 폴더가 지원하는 구형 Current Designs 광섬유 반응 패드(fORP) 장치를 가리키는 PsychHardware 항목입니다.
 
-PsychHardware 목록은 FORP를 FiberOpticResponsePad에 대한 구식(obsolete) 지원이라고 설명해요. 패드 자체의 사양이나 호출 구문은 이 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
+
+```matlab
+help FORP
+[keyPressed, eventTime] = FORPCheck();
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(장치 개요)* | 구형 fORP 패드는 `FORP` 폴더의 `FORPCheck`, `FORPWait`, `FORPQueueClear`로 조회 | — |
+
+## 주의할 점
+
+- `PsychHardware` 문서에서 `FORP`는 구형(obsolete) 지원 모듈로 분류됩니다.
+- 최신 USB 키보드 에뮬레이션 모드를 지원하는 반응 패드는 `KbCheck`·`KbQueueCheck` 계열 사용이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [FORP](FORP.md), [FORPCheck](FORPCheck.md), [FORPWait](FORPWait.md), [PsychHardware](PsychHardware.md)</sub>

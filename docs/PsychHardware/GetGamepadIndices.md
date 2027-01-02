@@ -1,31 +1,31 @@
-# GetGamepadIndices — 게임패드 장치 인덱스 찾기
+# GetGamepadIndices — 연결된 게임패드 장치 인덱스 조회
 
-- 원문: https://psychtoolbox.org/docs/GetGamepadIndices
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+컴퓨터에 연결된 USB HID 장치 중 게임패드의 `PsychHID` 장치 인덱스, 제품명, 상세 정보 셀 배열을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[gamepadIndices, productNames, allInfos] = GetGamepadIndices([productName][, serialNumber][, locationID])
+[gamepadIndices, productNames, allInfos] = GetGamepadIndices();
+if ~isempty(gamepadIndices)
+    fprintf('첫 번째 게임패드: %s\n', productNames{1});
+end
 ```
 
-PsychHID는 컴퓨터에 연결된 각 USB HID 장치에 고유한 인덱스를 부여해요. GetGamepadIndices는 그중 게임패드인 장치의 인덱스를 반환해요. 두 번째 반환값은 각 게임패드의 제품명으로, 인덱스에 대응하는 게임패드를 식별하는 데 유용해요. 세 번째 반환값은 게임패드 장치의 전체 정보를 담은 셀 배열로, 예를 들어 allInfos{1}은 처음 탐지된 게임패드에 대해 알려진 모든 정보를 반환해요.
+## 인자 한눈에 보기
 
-원문은 "connected to you computer"라고 적어요.
-[역주] "your computer"의 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `productName` | 필터링할 게임패드 제품명 문자열 | 모든 게임패드 반환 |
+| `serialNumber` | 필터링할 장치 일련번호(문자열) | 필터링 안 함 |
+| `locationID` | USB 연결 포트 위치 숫자 ID(Linux X11에서는 `interfaceID`로 매핑) | 필터링 안 함 |
+| `gamepadIndices` *(반환)* | 일치하는 게임패드 장치 인덱스 벡터 | — |
+| `productNames` *(반환)* | 각 인덱스에 대응하는 제품명 셀 배열 | — |
+| `allInfos` *(반환)* | 각 게임패드의 전체 장치 정보 구조체 셀 배열 | — |
 
-게임패드가 여러 개 연결돼 있으면 선택적 일치 조건으로 반환 범위를 좁힐 수 있어요. 원문은 이 조건을 "match-critera"라고 적어요.
-[역주] "criteria"의 오타예요.
+## 주의할 점
 
-- product: 대상 장치의 제품명. 'productNames'로 반환되는 값이에요.
-- serialNumber: 대상 장치의 일련번호. 숫자가 아니라 텍스트 문자열이에요.
-- locationID: 장치가 컴퓨터에 연결된 위치를 나타내는 숫자 ID예요. 연결 포트마다 고유하다고 보며, 같은 USB 포트에 연결하면 같은 번호가 반환돼요. 재부팅 뒤에도 유지돼야 하지만 운영체제 업그레이드 뒤에는 유지되지 않을 수 있고, 운영체제 버그가 있으면 전혀 유지되지 않을 수도 있어요.
+- Windows에서는 동작하지 않으며, Linux에서는 `help Gamepad`의 Linux X11 드라이버 설정이 필요합니다.
+- `locationID`는 동일 USB 포트에서 재부팅 후에도 유지되는 것이 일반적이지만 OS 업그레이드나 OS 버그에 따라 달라질 수 있습니다.
 
-Linux X11에서는 현재 interfaceID로 다시 매핑되는데, 현재 구현에서는 locationID가 의미가 없기 때문이에요.
-
-## 운영체제별
-
-- Linux: 필요한 설정은 "help Gamepad"의 Linux 전용 도움말 부분을 보라고 안내해요.
-- Windows: 동작하지 않아요.
-
-## 같이 보기
-GetKeyboardIndices
+---
+<sub>출처: [psychtoolbox.org/docs/GetGamepadIndices](https://psychtoolbox.org/docs/GetGamepadIndices) · 확인: 2026-12-23 · 관련: [Gamepad](Gamepad.md), [GetKeyboardIndices](GetKeyboardIndices.md), [GetKeypadIndices](GetKeypadIndices.md), [PsychHID](PsychHID.md)</sub>

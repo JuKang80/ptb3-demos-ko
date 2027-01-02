@@ -1,13 +1,23 @@
-# Eyelink('TestSuite') — 테스트 루틴 실행
+# Eyelink('TestSuite') — EyeLink 콜백 테스트 루틴 실행
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-TestSuite
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+합성 테스트 이미지 표시 등 등록된 EyeLink 콜백 함수가 정상 동작하는지 검증하는 내장 테스트 루틴을 실행합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-Eyelink('TestSuite')
+Eyelink('Initialize', 'PsychEyelinkDispatchCallback');
+Eyelink('TestSuite');
 ```
 
-합성 테스트 이미지 표시처럼 콜백 함수를 동작시켜 보는 테스트 루틴을 실행해요.
+## 인자 한눈에 보기
 
-[역주] 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요. 반환값 설명도 원문에 없어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 등록된 콜백 함수에 대한 합성 이미지 표시 등 테스트 루틴을 실행 | — |
+
+## 주의할 점
+
+- 커스텀 디스플레이 콜백 함수를 작성했거나 `PsychEyelinkDispatchCallback` 연동을 점검할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-TestSuite](https://psychtoolbox.org/docs/Eyelink-TestSuite) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('Initialize')](Eyelink-Initialize.md), [EyelinkTests](EyelinkTests.md)</sub>

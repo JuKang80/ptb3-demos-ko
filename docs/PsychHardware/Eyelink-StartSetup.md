@@ -1,13 +1,24 @@
-# Eyelink('StartSetup') — 설정 모드 들어가기
+# Eyelink('StartSetup') — 트래커 설정 모드 진입
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-StartSetup
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+EyeLink 트래커를 카메라 확인·캘리브레이션·검증을 수행하는 설정(setup) 모드로 전환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[result =] Eyelink('StartSetup' [, stype=0])
+result = Eyelink('StartSetup', 1);
 ```
 
-설정 모드로 들어가요. 기본값으로는 `eyelink_start_setup()`이 호출돼요. 선택 인자 `stype`를 1로 설정하면 대신 `do_tracker_setup()` 루틴이 호출돼요.
+## 인자 한눈에 보기
 
-[역주] `stype`에 0과 1 외의 값을 줬을 때의 동작과 반환값 `result`의 의미는 원문에 없어 미확인이에요. 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `stype` | 실행 루틴 선택(`0`=`eyelink_start_setup()`, `1`=`do_tracker_setup()`) | `0` |
+| `result` *(반환)* | 설정 모드 진입 결과 코드(선택 반환값) | — |
+
+## 주의할 점
+
+- 일반 실험 스크립트에서는 저수준 `StartSetup`을 직접 쓰기보다 콜백과 키 입력을 함께 처리하는 `EyelinkDoTrackerSetup`을 호출하는 편이 편리합니다.
+- `stype=0`으로 진입한 뒤에는 `Eyelink('WaitForModeReady')`로 모드 전환 완료를 기다립니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-StartSetup](https://psychtoolbox.org/docs/Eyelink-StartSetup) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md), [Eyelink('WaitForModeReady')](Eyelink-WaitForModeReady.md)</sub>

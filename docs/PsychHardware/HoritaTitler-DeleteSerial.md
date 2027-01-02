@@ -1,9 +1,24 @@
-# HoritaTitler('DeleteSerial') — 모든 시리얼 포트 닫기
+# HoritaTitler('DeleteSerial') — 열려 있는 모든 시리얼 포트 닫기
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+이전 실행에서 닫히지 않고 남아 있는 모든 시리얼 포트 연결을 일괄 정리합니다.
 
-`HoritaTitler('DeleteSerial')`
+## 자주 쓰는 예시
 
-모든 시리얼 포트를 닫아요. 이전 시리얼 연결이 아직 열려 있을 수 있으니, HORITA를 초기화하기 전 맨 처음에 실행하면 좋아요.
+```matlab
+HoritaTitler('DeleteSerial');
+HoritaTitler('Open');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 열려 있는 모든 시리얼 포트 연결을 강제로 닫음 | — |
+
+## 주의할 점
+
+- 스크립트 오류 등으로 이전 시리얼 핸들이 남아 `Open`이 실패하는 상황을 방지하기 위해, HORITA 초기화 직전에 먼저 실행하는 것이 권장됩니다.
+- 다른 시리얼 장비 연결도 함께 닫힐 수 있으므로 다중 시리얼 장비를 쓰는 환경에서는 주의합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('Open')](HoritaTitler-Open.md), [HoritaTitler('Close')](HoritaTitler-Close.md)</sub>

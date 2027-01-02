@@ -1,11 +1,23 @@
-# Eyelink('TimeOffset') — 트래커 시간과 표시 PC 시간의 차이 반환
+# Eyelink('TimeOffset') — 트래커와 디스플레이 PC 시계 차이 조회
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-TimeOffset
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+EyeLink 트래커 시계와 Display PC 시계 사이의 오프셋을 밀리초(ms) 단위로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[offset =] Eyelink('TimeOffset')
+offsetMs = Eyelink('TimeOffset');
+fprintf('시계 차이: %.2f ms\n', offsetMs);
 ```
 
-트래커 시간과 표시(display) PC 시간 사이의 시간 차이를 밀리초(msec) 단위로 반환해요. 어느 쪽에서 어느 쪽을 뺀 부호인지는 원문에 적혀 있지 않아 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `offset` *(반환)* | 트래커 시간과 Display PC 시간의 차이(밀리초, 선택 반환값) | — |
+
+## 주의할 점
+
+- 두 PC의 시계 기준을 정렬하거나 지연 시간을 진단할 때 `Eyelink('TrackerTime')`, `Eyelink('RequestTime')`과 함께 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-TimeOffset](https://psychtoolbox.org/docs/Eyelink-TimeOffset) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('TrackerTime')](Eyelink-TrackerTime.md), [Eyelink('RequestTime')](Eyelink-RequestTime.md), [Eyelink('ReadTime')](Eyelink-ReadTime.md)</sub>

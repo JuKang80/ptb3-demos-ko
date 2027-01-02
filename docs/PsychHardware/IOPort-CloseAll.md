@@ -1,17 +1,23 @@
-# IOPort('CloseAll') — 모든 입출력 포트 닫기
+# IOPort('CloseAll') — 열려 있는 모든 입출력 포트 닫기
 
-- 원문: https://psychtoolbox.org/docs/IOPort-CloseAll
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+장치 종류와 관계없이 `IOPort`로 열어 둔 모든 입출력 포트 핸들을 한꺼번에 닫고 자원을 해제합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
 IOPort('CloseAll');
 ```
 
-종류와 관계없이 열려 있는 모든 입출력 포트 장치를 닫고 모든 자원을 해제해요.
+## 인자 한눈에 보기
 
-원문은 "Release all ressources"라고 적어요.
-[역주] ressources는 resources의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 열려 있는 모든 `IOPort` 장치를 닫고 관련 자원을 해제 | — |
 
-## 같이 보기
-'Close'
+## 주의할 점
+
+- 실험 종료 정리 루틴이나 오류 복구 단계에서 `sca`와 함께 호출해 시리얼 포트 점유를 깔끔하게 해제합니다.
+- 특정 포트 하나만 닫아야 할 때는 `IOPort('Close', portHandle)`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/IOPort-CloseAll](https://psychtoolbox.org/docs/IOPort-CloseAll) · 확인: 2026-12-23 · 관련: [IOPort](IOPort.md), [IOPort('Close')](IOPort-Close.md), [IOPort('OpenSerialPort')](IOPort-OpenSerialPort.md)</sub>

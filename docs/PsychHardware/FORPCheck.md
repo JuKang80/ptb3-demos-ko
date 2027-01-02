@@ -1,14 +1,27 @@
-# FORPCheck — FORP 버튼 눌림 확인
+# FORPCheck — fORP 버튼 눌림 상태 즉시 확인
 
-- 원문: https://psychtoolbox.org/docs/FORPCheck
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (기여자 연락처·작성 이력은 옮기지 않음)
+Current Designs fORP 장치(HH-5-CYL 기준)에서 현재 눌려 있는 버튼과 확인 시각을 `KbCheck`처럼 즉시 조회합니다.
 
-FORP 장치(HH-5-CYL)의 버튼이 눌렸는지 확인해요.
+## 자주 쓰는 예시
 
-호출 구문은 `[KeyPressed, EventTime] = FORPCheck()`예요. 눌린 버튼의 키 이름(KeyPressed)과 상태 확인 시각(EventTime)을 돌려줘요. 아무것도 안 눌렸으면 KeyPressed는 빈 문자열이고, EventTime은 GetSecs가 돌려주는 형식의 키 누름 확인 시각이에요.
+```matlab
+[keyPressed, eventTime] = FORPCheck();
+if ~isempty(keyPressed)
+    reactionTime = eventTime - stimOnset;
+end
+```
 
-원문은 FORPWait를 함께 보라고 안내해요. 장치를 하나씩 훑는 데 시간이 오래 걸릴 수 있어, 필요 없는 장치는 뽑아 두어 확인할 장치 수를 줄이라고 권해요. 원문은 이 대목을 "If would advise"라고 적어요.
-[역주] I would advise의 오표기로 보여요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychHardware/FORP/FORPCheck.m`예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `keyPressed` *(반환)* | 눌린 버튼의 키 이름(아무 버튼도 눌리지 않으면 빈 문자열) | — |
+| `eventTime` *(반환)* | 버튼 상태를 확인한 시각(`GetSecs` 기준 초 단위) | — |
+
+## 주의할 점
+
+- 연결된 HID 장치를 순회하는 데 시간이 걸릴 수 있으므로, 실험 중에는 불필요한 USB 장치를 분리해 조회 대상을 줄이는 편이 유리합니다.
+- 시간 제한을 두고 버튼 입력을 기다릴 때는 `FORPWait`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/FORPCheck](https://psychtoolbox.org/docs/FORPCheck) · 확인: 2026-12-25 · 관련: [FORP](FORP.md), [FORPWait](FORPWait.md), [FORPQueueClear](FORPQueueClear.md), [GetSecs](../PsychBasic/GetSecs.md)</sub>

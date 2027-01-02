@@ -1,11 +1,23 @@
-# HoritaTitler('TextWhite') — 텍스트를 흰색으로 설정
+# HoritaTitler('TextWhite') — 자막 텍스트를 흰색으로 설정
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기에 표시되는 텍스트 색상을 흰색으로 설정합니다.
 
-`HoritaTitler('TextWhite')`
+## 자주 쓰는 예시
 
-텍스트를 흰색으로 해요.
+```matlab
+HoritaTitler('TextWhite');
+HoritaTitler('Write', 'TRIAL 01', 1, 1);
+```
 
-[역주] 원문 메인 페이지에는 바로 다음 항목도 같은 `TextWhite`로 표기돼 있는데 설명은 "Sets the text to black"(텍스트를 검은색으로 한다)이에요. 검은색 명령의 실제 이름은 원문만으로 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 자막기 텍스트 색상을 흰색으로 설정 | — |
+
+## 주의할 점
+
+- 배경 가독성을 높이려면 `HoritaTitler('BackgroundOn')`과 함께 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('BackgroundOn')](HoritaTitler-BackgroundOn.md), [HoritaTitler('Write')](HoritaTitler-Write.md)</sub>

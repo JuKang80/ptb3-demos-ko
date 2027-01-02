@@ -1,16 +1,23 @@
-# GazeContingent — 시선 연동 데모 폴더 안내
+# GazeContingent — 시선 연동(gaze-contingent) EyeLink 데모 폴더
 
-- 원문: https://psychtoolbox.org/docs/GazeContingent
-- 확인 날짜: 2026-12-24
-- 번역 범위: 전문 (폴더 소개 문서라 짧아요)
+참가자의 실시간 시선 위치나 파싱된 시선 이벤트에 따라 화면 자극을 동적으로 갱신하는 SR-Research 데모 모음 폴더입니다.
 
-SR-Research가 제공한 데모들로, 시선 연동(gaze contingent) 기능을 구현하는 몇 가지 방식을 보여 줘요.
+## 자주 쓰는 예시
 
-- FixWindowBufferedSamples — 버퍼에서 가져온 온라인 시선 샘플을 쓰는 고정 창(fixation window)
-- FixWindowFastSamples — 온라인 빠른 시선 샘플을 쓰는 고정 창
-- GCFastSamples — 온라인 빠른 샘플을 쓰는 시선 연동 그리기
-- GCBufferedEvents — 두 종류의 파싱된 이벤트 데이터를 쓰는 시선 연동 그리기
+```matlab
+help GazeContingent
+```
 
-같이 보기: SR-RESEARCHDEMOS.
+## 인자 한눈에 보기
 
-경로: `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/SR-ResearchDemos/GazeContingent/Contents.m`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | 응시 창(`FixWindowBufferedSamples`, `FixWindowFastSamples`) 및 시선 연동 그리기(`GCFastSamples`, `GCBufferedEvents`) 하위 폴더 포함 | — |
+
+## 주의할 점
+
+- 경로는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/SR-ResearchDemos/GazeContingent/`입니다.
+- 최소 지연이 중요하면 `FastSamples` 계열을, 누락 없는 전수 샘플이나 이벤트 파싱이 필요하면 `Buffered` 계열 예제를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/GazeContingent](https://psychtoolbox.org/docs/GazeContingent) · 확인: 2026-12-24 · 관련: [SR-ResearchDemos](SR-ResearchDemos.md), [GCFastSamples](GCFastSamples.md), [GCBufferedEvents](GCBufferedEvents.md), [Eyelink_FixWindowFastSamples](Eyelink_FixWindowFastSamples.md), [EyeLink_FixWindowBufferedSamples](EyeLink_FixWindowBufferedSamples.md)</sub>
