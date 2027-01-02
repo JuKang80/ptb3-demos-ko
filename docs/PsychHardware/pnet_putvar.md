@@ -1,5 +1,7 @@
 # pnet_putvar — pnet 연결로 MATLAB 변수 보내기
 
+> 📘 원문 번역본: [pnet_putvar — 원문 충실 번역](../../docs-full-ko/PsychHardware/pnet_putvar.md)
+
 - 원문: https://psychtoolbox.org/docs/pnet_putvar
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성

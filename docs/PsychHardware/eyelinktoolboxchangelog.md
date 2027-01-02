@@ -1,5 +1,7 @@
 # eyelinktoolboxchangelog — EyelinkToolbox 변경 이력
 
+> 📘 원문 번역본: [eyelinktoolboxchangelog — 원문 충실 번역](../../docs-full-ko/PsychHardware/eyelinktoolboxchangelog.md)
+
 - 원문: https://psychtoolbox.org/docs/eyelinktoolboxchangelog
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (시기별 주요 변경 요약)

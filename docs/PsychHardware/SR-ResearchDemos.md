@@ -1,5 +1,7 @@
 # SR-ResearchDemos — EyeLink 통합 데모 폴더 안내
 
+> 📘 원문 번역본: [SR-ResearchDemos — 원문 충실 번역](../../docs-full-ko/PsychHardware/SR-ResearchDemos.md)
+
 - 원문: https://psychtoolbox.org/docs/SR-ResearchDemos
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성 (데모별 설명은 요약)

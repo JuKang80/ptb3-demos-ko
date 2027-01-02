@@ -1,5 +1,7 @@
 # pnet — MATLAB TCP·UDP 통신 IO 함수
 
+> 📘 원문 번역본: [pnet — 원문 충실 번역](../../docs-full-ko/PsychHardware/pnet.md)
+
 - 원문: https://psychtoolbox.org/docs/pnet
 - 확인 날짜: 2026-12-24
 - 번역 범위: 핵심 발췌·설명 재구성 (TCP·UDP 명령 전체 요지)

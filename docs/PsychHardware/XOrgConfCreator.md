@@ -1,5 +1,7 @@
 # XOrgConfCreator — X11 설정 파일 자동 생성 도우미 (Linux)
 
+> 📘 원문 번역본: [XOrgConfCreator — 원문 충실 번역](../../docs-full-ko/PsychHardware/XOrgConfCreator.md)
+
 - 원문: https://psychtoolbox.org/docs/XOrgConfCreator
 - 확인 날짜: 2026-12-23
 - 번역 범위: 핵심 발췌·설명 재구성
