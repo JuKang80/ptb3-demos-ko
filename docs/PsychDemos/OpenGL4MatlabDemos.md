@@ -1,5 +1,7 @@
 # OpenGL4MatlabDemos — MATLAB OpenGL 3D 자극 데모 모음
 
+> 📘 원문 번역본: [OpenGL4MatlabDemos — 원문 충실 번역](../../docs-full-ko/PsychDemos/OpenGL4MatlabDemos.md)
+
 MATLAB에서 OpenGL 명령을 직접 호출해 3D 자극과 셰이더 효과를 렌더링하는 `PsychDemos` 하위 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며 입문용 3D 렌더링, 3D 점 애니메이션, GLSL 셰이더, 3D 메쉬 모핑, VR HMD 출력 등 13개 데모를 안내합니다.
 
 ## 자주 쓰는 예시

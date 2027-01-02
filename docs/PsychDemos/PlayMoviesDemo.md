@@ -1,5 +1,7 @@
 # PlayMoviesDemo — 소리·HDR·배경 마스킹 지원 동영상 재생 데모
 
+> 📘 원문 번역본: [PlayMoviesDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/PlayMoviesDemo.md)
+
 영상과 소리를 자동 비동기 방식으로 동기화해 반복 재생하는 대표 동영상 데모입니다. 와일드카드 패턴 재생뿐 아니라 HDR-10 출력, 특정 배경색 마스킹, 픽셀 포맷 최적화, 멀티스레드 디코딩 옵션을 지원합니다.
 
 ## 자주 쓰는 예시

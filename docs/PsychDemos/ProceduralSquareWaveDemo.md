@@ -1,5 +1,7 @@
 # ProceduralSquareWaveDemo — 절차적 Aperture 구형파 격자 데모
 
+> 📘 원문 번역본: [ProceduralSquareWaveDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralSquareWaveDemo.md)
+
 GPU 절차적 GLSL 셰이더를 이용해 Aperture가 적용된 구형파 격자(square-wave grating)를 빠르게 그리는 데모입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # RaspberryPiGPIODemo — Raspberry Pi GPIO 입출력 기본 데모
 
+> 📘 원문 번역본: [RaspberryPiGPIODemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/RaspberryPiGPIODemo.md)
+
 Raspberry Pi의 GPIO 전체 접근과 디지털 입출력 기본 사용법을 시연하는 데모입니다. RPi 2B의 빨간 전원·초록 상태 LED를 제어해 디지털 출력을 보여 주고, Broadcom 핀 17의 내부 풀업·풀다운 저항으로 외부 스위치 없이 상승 에지 트리거 대기를 시연합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # MinExpEntStairDemo — 최소 기대 엔트로피 계단 절차 데모
 
+> 📘 원문 번역본: [MinExpEntStairDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MinExpEntStairDemo.md)
+
 최소 기대 엔트로피(Minimum Expected Entropy) 계단 절차를 사용하는 데모입니다. 공식 `PsychDemos` 목록에는 소개되어 있으나 단독 문서 페이지에 본문이 제공되지 않아 상세 호출 구문과 인자는 로컬 소스에서 확인해야 합니다.
 
 ## 자주 쓰는 예시

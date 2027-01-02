@@ -1,5 +1,7 @@
 # PlayInterlacedMovieDemo — 인터레이스 동영상 실시간 디인터레이스 데모
 
+> 📘 원문 번역본: [PlayInterlacedMovieDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/PlayInterlacedMovieDemo.md)
+
 인터레이스(interlaced) 동영상을 단순한 GLSL 디인터레이스 셰이더로 실시간 처리하며 재생하는 데모입니다. 지정한 동영상 파일을 한 번 끝까지 재생한 뒤 자동으로 종료합니다.
 
 ## 자주 쓰는 예시

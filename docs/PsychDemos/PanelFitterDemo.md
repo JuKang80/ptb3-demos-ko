@@ -1,5 +1,7 @@
 # PanelFitterDemo — 패널 피터(화면 회전·해상도 맞춤) 사용 데모
 
+> 📘 원문 번역본: [PanelFitterDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/PanelFitterDemo.md)
+
 `PsychImaging()` 고수준 설정으로 `Screen('PanelFitter')`를 활용해 90도 단위 회전 프레임버퍼와 비원래 해상도 스케일링을 안전하게 구현하는 데모입니다. OS 디스플레이 설정으로 회전·해상도를 바꿀 때 생기는 자극 제시 타이밍 왜곡과 타임스탬프 오류를 피하면서 원하는 방향·크기로 자극을 그립니다.
 
 ## 자주 쓰는 예시

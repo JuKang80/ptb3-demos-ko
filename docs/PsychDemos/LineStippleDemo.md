@@ -1,5 +1,7 @@
 # LineStippleDemo — 점선·파선 그리기 데모
 
+> 📘 원문 번역본: [LineStippleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/LineStippleDemo.md)
+
 `Screen('LineStipple')`과 `Screen('DrawLine')`을 사용해 화면에 점선과 파선(stippled line)을 그리는 방법을 보여 주는 간단한 데모입니다.
 
 ## 자주 쓰는 예시

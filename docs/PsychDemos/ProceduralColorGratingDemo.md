@@ -1,5 +1,7 @@
 # ProceduralColorGratingDemo — 절차적 셰이더 이색(Color) 격자 데모
 
+> 📘 원문 번역본: [ProceduralColorGratingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralColorGratingDemo.md)
+
 두 개의 색 소스를 사용하는 절차적 색 격자(procedural color grating) 셰이더 자극 데모입니다. 표준 PTB 격자 셰이더로 만들기 어려운 반대색(opponent) 채널 자극을 사인파·구형파 격자와 방사형 Aperture 형태로 실시간 생성합니다.
 
 ## 자주 쓰는 예시

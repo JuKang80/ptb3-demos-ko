@@ -1,5 +1,7 @@
 # MultiTouchPinchDemo — 두 손가락 핀치 감지 데모
 
+> 📘 원문 번역본: [MultiTouchPinchDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MultiTouchPinchDemo.md)
+
 멀티터치 터치스크린이나 터치패드에서 "두 손가락 핀치(two-finger pinch)" 제스처를 감지하는 기본 데모입니다. 무작위 위치에 그려진 선분을 두 손가락 사이에 두고 가까이 좁히면 시행이 완료되며, 10회 시행을 마치거나 `Esc` 키를 누르면 종료합니다.
 
 ## 자주 쓰는 예시

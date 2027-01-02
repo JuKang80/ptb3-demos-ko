@@ -1,5 +1,7 @@
 # LinesDemo — DrawLines 선 움직임 데모
 
+> 📘 원문 번역본: [LinesDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/LinesDemo.md)
+
 `DotDemo`에서 파생된 데모로, `Screen('DrawLines')` 하위 명령을 사용해 움직이는 선 자극을 화면에 그리는 예시입니다.
 
 ## 자주 쓰는 예시

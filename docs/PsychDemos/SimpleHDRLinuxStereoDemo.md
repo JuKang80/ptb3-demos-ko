@@ -1,5 +1,7 @@
 # SimpleHDRLinuxStereoDemo — Linux HDR 스테레오 표시 데모
 
+> 📘 원문 번역본: [SimpleHDRLinuxStereoDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/SimpleHDRLinuxStereoDemo.md)
+
 Linux와 X11 환경의 호환 HDR 스테레오 디스플레이에서 고동적범위(HDR) 이미지를 불러와 입체로 표시하는 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Kinect3DDemo — Kinect 영상·깊이 데이터 3D 표시 데모
 
+> 📘 원문 번역본: [Kinect3DDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/Kinect3DDemo.md)
+
 USB에 연결된 Microsoft Kinect 센서에서 영상과 깊이(depth) 데이터를 캡처해 3D 메시 또는 포인트 클라우드로 표시하는 초기 프로토타입 데모입니다.
 
 ## 자주 쓰는 예시

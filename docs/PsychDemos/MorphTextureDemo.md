@@ -1,5 +1,7 @@
 # MorphTextureDemo — moglmorpher 3D 모양·텍스처 동시 모핑 데모
 
+> 📘 원문 번역본: [MorphTextureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/MorphTextureDemo.md)
+
 `moglmorpher`를 사용해 OBJ 파일의 두 3D 모양과 두 텍스처를 사인 함수 시간 경과에 따라 동시에 연속 모핑·렌더링하는 데모입니다. 빠른 오프스크린 창 옵션으로 최신 그래픽 하드웨어에서 모핑 성능을 높이는 방법도 함께 보여 줍니다.
 
 ## 자주 쓰는 예시

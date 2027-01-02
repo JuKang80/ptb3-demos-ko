@@ -1,5 +1,7 @@
 # MovieDemos — GStreamer 동영상 재생 데모 모음
 
+> 📘 원문 번역본: [MovieDemos — 원문 충실 번역](../../docs-full-ko/PsychDemos/MovieDemos.md)
+
 GStreamer 기반 동영상 재생 함수 사용법을 보여 주는 `PsychDemos` 하위 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니라 단순 재생, 이중 동영상, 디인터레이스, 무끊김 전환, 영상 내 사건 반응시간 측정, 텍스처 사전 로딩 등 8개 데모를 안내합니다.
 
 ## 자주 쓰는 예시

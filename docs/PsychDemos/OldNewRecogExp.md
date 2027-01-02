@@ -1,5 +1,7 @@
 # OldNewRecogExp — 구/신 재인 실험 완전 예제
 
+> 📘 원문 번역본: [OldNewRecogExp — 원문 충실 번역](../../docs-full-ko/PsychDemos/OldNewRecogExp.md)
+
 학습 단계(study phase)와 검사 단계(test phase)로 구성된 단순한 구/신(old/new) 재인 실험 예제입니다. 텍스트 목록(`studylist.txt`, `testlist.txt`)에서 시행 조건을 읽어 무작위 순서로 이미지를 제시하고, 참가자 응답(`c`/`m` 키)과 반응시간을 `OldNewRecogExp_<subNo>.dat` 파일로 저장합니다.
 
 ## 자주 쓰는 예시

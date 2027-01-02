@@ -1,5 +1,7 @@
 # PsychExampleExperiments — 실제 실험 스크립트 예제 모음
 
+> 📘 원문 번역본: [PsychExampleExperiments — 원문 충실 번역](../../docs-full-ko/PsychDemos/PsychExampleExperiments.md)
+
 Psychtoolbox 사용자들이 기여한 실제 실험 스크립트 예제를 모아 둔 `PsychDemos` 하위 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며, 수록된 실험 코드를 복사해 자신의 과제에 맞게 수정해 활용할 수 있습니다.
 
 ## 자주 쓰는 예시

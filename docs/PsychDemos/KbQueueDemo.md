@@ -1,5 +1,7 @@
 # KbQueueDemo — 키보드 큐 입력 데모
 
+> 📘 원문 번역본: [KbQueueDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/KbQueueDemo.md)
+
 `KbQueueCheck`, `KbQueueWait` 등 저수준 키보드 이벤트 큐 함수로 키 입력을 비동기 수집하는 데모입니다. 처음 네 가지 예제는 `KbDemo`의 예제와 1:1로 대응합니다.
 
 ## 자주 쓰는 예시

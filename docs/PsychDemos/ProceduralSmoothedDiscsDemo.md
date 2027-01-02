@@ -1,5 +1,7 @@
 # ProceduralSmoothedDiscsDemo — 절차적 부드러운 원판 다수 일괄 그리기
 
+> 📘 원문 번역본: [ProceduralSmoothedDiscsDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ProceduralSmoothedDiscsDemo.md)
+
 `Screen('DrawTextures')`와 절차적 셰이더를 사용해 가장자리가 부드러운 원판 여러 개를 화면 가득 빠르게 그리는 데모입니다.
 
 ## 자주 쓰는 예시

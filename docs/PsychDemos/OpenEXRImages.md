@@ -1,5 +1,7 @@
 # OpenEXRImages — OpenEXR HDR 샘플 이미지 폴더
 
+> 📘 원문 번역본: [OpenEXRImages — 원문 충실 번역](../../docs-full-ko/PsychDemos/OpenEXRImages.md)
+
 OpenEXR(`.exr`) 형식으로 인코딩된 HDR 샘플 이미지 모음이 들어 있는 `PsychDemos` 하위 폴더 개요(`Contents.m`)입니다. 직접 호출하는 함수가 아니며, 수록 이미지는 `HDRRead()`로 불러와 `HDRViewer` 같은 HDR 데모 스크립트로 표시할 수 있습니다.
 
 ## 자주 쓰는 예시

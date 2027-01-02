@@ -1,5 +1,7 @@
 # KinectDemo — Kinect 영상·깊이 데이터 캡처 데모
 
+> 📘 원문 번역본: [KinectDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/KinectDemo.md)
+
 USB에 연결된 Microsoft Kinect 센서에서 영상과 깊이(depth) 데이터를 실시간으로 캡처해 화면에 표시하는 기본 데모입니다. 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

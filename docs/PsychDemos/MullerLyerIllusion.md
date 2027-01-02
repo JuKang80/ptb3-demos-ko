@@ -1,5 +1,7 @@
 # MullerLyerIllusion — 뮐러-라이어 착시 완전 실험 예제
 
+> 📘 원문 번역본: [MullerLyerIllusion — 원문 충실 번역](../../docs-full-ko/PsychDemos/MullerLyerIllusion.md)
+
 안쪽 또는 바깥쪽 화살촉이 달린 두 선(`l1`, `l2`)의 상대 길이를 판단하는 뮐러-라이어(Müller-Lyer) 착시 완전 실험 스크립트입니다. 무작위 훈련 시행 3회와 역균형 `2x2x2x2` 검사 시행 16회를 진행하며, PTB 타이밍(`rt PTB`)과 MATLAB `tic`/`toc`(`rt ML`) 반응시간을 함께 기록해 `results` 행렬로 반환합니다.
 
 ## 자주 쓰는 예시

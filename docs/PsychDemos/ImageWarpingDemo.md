@@ -1,5 +1,7 @@
 # ImageWarpingDemo — GPU 가속 이미지 영역 워핑 데모
 
+> 📘 원문 번역본: [ImageWarpingDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ImageWarpingDemo.md)
+
 GPU 가속으로 이미지 영역을 기하학적으로 워핑(warping)하는 방법을 보여 주는 데모입니다. 공식 `PsychDemos` 목록에는 소개되어 있으나 단독 문서 페이지에 상세 호출 구문과 인자 설명은 제공되지 않습니다.
 
 ## 자주 쓰는 예시

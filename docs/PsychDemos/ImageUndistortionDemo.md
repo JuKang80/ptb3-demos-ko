@@ -1,5 +1,7 @@
 # ImageUndistortionDemo — GPU 가속 이미지 기하 왜곡 보정 데모
 
+> 📘 원문 번역본: [ImageUndistortionDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ImageUndistortionDemo.md)
+
 기하 보정 파일을 불러와 GPU 가속으로 이미지의 기하 왜곡을 보정하는 기본 데모입니다. 보정된 이미지를 화면에 표시한 뒤 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

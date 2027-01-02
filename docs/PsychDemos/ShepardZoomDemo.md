@@ -1,5 +1,7 @@
 # ShepardZoomDemo — 시각 셰퍼드 톤 무한 줌 착시 데모
 
+> 📘 원문 번역본: [ShepardZoomDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ShepardZoomDemo.md)
+
 셰퍼드 톤(Shepard tone) 착시의 시각 버전을 OpenGL로 구현한 데모입니다. "Spectral Texturing" 기법으로 여러 텍스처를 Alpha 블렌딩해 끊임없이 확대되는 무한 줌 착시를 생성합니다.
 
 ## 자주 쓰는 예시

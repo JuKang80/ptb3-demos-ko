@@ -1,5 +1,7 @@
 # MouseTraceDemo2 — 프레임버퍼 유지 마우스 궤적 그리기 데모
 
+> 📘 원문 번역본: [MouseTraceDemo2 — 원문 충실 번역](../../docs-full-ko/PsychDemos/MouseTraceDemo2.md)
+
 `MouseTraceDemo`와 동일하게 마우스로 곡선을 그리되, `Screen('Flip')`이 화면 전환 후 프레임버퍼를 지우지 않도록 요청해 매 프레임 전체 궤적을 다시 그리지 않는 효율화 데모입니다. 최적 성능을 위해 `PsychImaging` 이미징 파이프라인을 함께 사용합니다.
 
 ## 자주 쓰는 예시
