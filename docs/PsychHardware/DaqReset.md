@@ -1,15 +1,28 @@
-# DaqReset — Daq 장치 리셋과 통신 재수립
+# DaqReset — Daq 장치 리셋 및 통신 재수립
 
-- 원문: https://psychtoolbox.org/docs/DaqReset
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (경험담 부분은 요약)
+USB Daq 장치나 HID 통신에 문제가 생겼을 때 장치를 다시 열거하고 리셋 명령을 보내 통신을 복구하는 함수입니다.
 
-`err=DaqReset(DeviceIndex)`
+## 자주 쓰는 예시
 
-USB-1208FS 자체나 통신에 문제가 있다고 보고, 통신을 다시 세우려고 장치를 다시 열거(re-enumerate)한 뒤 리셋 명령을 보내 장치가 스스로 리셋하게 하고, 다시 열거해 통신을 재수립해요.
+```matlab
+daqDevice = DaqFind;
+err = DaqReset(daqDevice);          % 장치 리셋 및 재열거
+clear PsychHID;                     % 필요 시 PsychHID 캐시 추가 초기화
+daqDevice = DaqFind;                % 새 장치 인덱스 다시 조회
+```
 
-1208FS에서는 `clear PsychHID`가 일으키는 문제를 피하려고, DaqReset을 부르는 대신 USB 케이블을 뽑았다 다시 꽂고 MATLAB을 종료했다 다시 시작하라는 권고가 있어요(Denis의 경험으로는 이 조합이 항상 정상 통신을 복원했다고 해요).
+## 인자 한눈에 보기
 
-1608FS에서는 반대 권고가 붙어 있어요. 이 함수는 `clear PsychHID`를 두 번 부르지만 그래도 한 번 더 실행해야 통신이 제대로 서는 경우가 잦았고, DaqReset 뒤에 `clear PsychHID`를 추가로 실행하면 MATLAB 재시작이나 케이블 재연결 없이 해결됐다는 경험담이에요(mpr). 그 뒤 `daq=DaqFind`나, Measurement Computing A/D 변환기가 둘 이상이면 `daqs=DaqDeviceIndex`를 시도하라고 해요. Snow Leopard·Matlab R2010a에서 응답 없는 1208FS도 같은 호출로 복구됐다는 기록도 있어요(sdv).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | 리셋할 Daq 장치의 인터페이스 0 인덱스 | 필수 |
+| `err` *(반환)* | HID 리포트 전송 결과 오류 구조체 | 반환 생략 가능 |
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest, DaqFind, DaqDeviceIndex.
+## 주의할 점
+
+- 리셋 후에는 장치 인덱스가 바뀔 수 있으므로 `DaqFind` 또는 `DaqDeviceIndex`로 인덱스를 다시 얻어 사용합니다.
+- USB-1208FS에서는 `clear PsychHID` 관련 문제가 생길 때 `DaqReset` 대신 USB 케이블을 재연결하고 MATLAB을 재시작하는 방법이 가장 확실합니다.
+- USB-1608FS에서는 `DaqReset` 직후 `clear PsychHID`를 한 번 더 실행하면 케이블 재연결이나 MATLAB 재시작 없이 통신이 복구되는 경우가 많습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqReset](https://psychtoolbox.org/docs/DaqReset) · 확인: 2026-12-23 · 관련: [DaqFind](DaqFind.md), [DaqDeviceIndex](DaqDeviceIndex.md), [Daq](Daq.md), [DaqFunctions](DaqFunctions.md), [DaqPins](DaqPins.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

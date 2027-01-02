@@ -1,15 +1,25 @@
 # Datapixx('DisablePropixxGcdShift') — PROPixx GCD 프레임 단위 이동 모드 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShift
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx 시선 조건부 디스플레이(Gaze Contingent Display, GCD)의 프레임 단위 이미지 이동 모드를 꺼서 영상이 가로·세로로 이동하지 않게 하는 하위 명령입니다.
 
-`Datapixx('DisablePropixxGcdShift');`
+## 자주 쓰는 예시
 
-PROPixx 시선 조건부 디스플레이(Gaze Contingent Display, GCD)의 프레임 단위 이동 모드를 끄는 명령이에요. 끄면 PROPixx 이미지가 가로와 세로로 이동하지 않아요.
+```matlab
+Datapixx('Open');
+Datapixx('DisablePropixxGcdShift');  % PROPixx GCD 프레임 단위 이동 끄기
+Datapixx('RegWrRd');
+```
 
-[역주] 원문은 "Gaze Contigent"로 Contingent의 n이 빠져 있고, "horizontaly"로 horizontally의 l이 하나 빠져 있어요.
+## 인자 한눈에 보기
 
-예시는 `PROPixxGCDDemo.m`을 참고하라고 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisablePropixxGcdShift'`만 전달 | — |
 
-같이 보기: `EnablePropixxGcdShift`
+## 주의할 점
+
+- GCD 실험이 끝난 뒤 일반 고정 영상 출력으로 되돌릴 때 호출하고 `RegWrRd`로 반영합니다.
+- PROPixx GCD 전체 사용 흐름은 `PROPixxGCDDemo.m` 예제를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShift](https://psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShift) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnablePropixxGcdShift')](Datapixx-EnablePropixxGcdShift.md), [Datapixx('DisablePropixxGcdShiftSubframe')](Datapixx-DisablePropixxGcdShiftSubframe.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

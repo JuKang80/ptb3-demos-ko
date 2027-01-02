@@ -1,15 +1,26 @@
 # Datapixx('EnableAdcFreeRunning') — ADC 프리러닝 모드 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnableAdcFreeRunning
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+아날로그-디지털 변환기(ADC)가 시스템 최대 속도인 200kHz로 연속 변환하는 프리러닝(free-running) 모드를 켜는 하위 명령입니다.
 
-`Datapixx('EnableAdcFreeRunning')` — 아날로그-디지털 변환기의 프리러닝(free-running) 모드를 켜요. 프리러닝 모드에서는 하드웨어 ADC 부품이 시스템 최대 속도인 200kHz로 계속 변환해요. 프리러닝 모드가 아니면 하드웨어 부품은 ADC 스케줄이 새 데이터를 요구하는 정확한 순간에만 변환을 시작해요.
+## 자주 쓰는 예시
 
-권장 사용법은 `GetAdcVoltages`를 수동으로 호출해 낮은 속도로 아날로그 입력을 모니터링할 때만 프리러닝 모드를 켜는 거예요. 고속 아날로그 수집 스케줄을 돌릴 때는 프리러닝 모드를 끄는 편이 좋아요. 그러면 샘플링 개구(sampling aperture)의 5마이크로초 불확실성이 사라져요.
+```matlab
+Datapixx('Open');
+Datapixx('EnableAdcFreeRunning');   % 200kHz 연속 ADC 변환 켜기
+Datapixx('RegWrRd');
+voltages = Datapixx('GetAdcVoltages');  % 수동 폴링으로 현재 전압 읽기
+```
 
-예제는 `DatapixxAdc*Demo` 파일들을 보세요.
+## 인자 한눈에 보기
 
-같이 보기: `DisableFreeRunning`, `GetAdcStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnableAdcFreeRunning'`만 전달 | — |
 
-[역주] 같이 보기의 `DisableFreeRunning`은 `DisableAdcFreeRunning`에서 Adc가 빠진 표기로 보여요.
+## 주의할 점
+
+- `GetAdcVoltages`를 수동으로 호출해 낮은 속도로 아날로그 입력을 모니터링할 때만 켜는 것이 권장됩니다.
+- 고속 아날로그 수집 스케줄을 돌릴 때는 `DisableAdcFreeRunning`으로 꺼야 샘플링 개구(sampling aperture)의 5마이크로초 타이밍 불확실성을 없앨 수 있습니다(예제: `DatapixxAdc*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnableAdcFreeRunning](https://psychtoolbox.org/docs/Datapixx-EnableAdcFreeRunning) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisableAdcFreeRunning')](Datapixx-DisableAdcFreeRunning.md), [Datapixx('GetAdcStatus')](Datapixx-GetAdcStatus.md), [Datapixx('GetAdcVoltages')](Datapixx-GetAdcVoltages.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

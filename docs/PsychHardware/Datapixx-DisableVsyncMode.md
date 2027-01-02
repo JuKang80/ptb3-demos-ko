@@ -1,11 +1,25 @@
-# Datapixx('DisableVsyncMode') — Vsync 모드 끄기
+# Datapixx('DisableVsyncMode') — 디지털 출력 Vsync 모드 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisableVsyncMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+디지털 출력의 Vsync 동기화 모드를 끄고 디지털 출력(DOUT)을 일반 동작 상태로 되돌리는 하위 명령입니다.
 
-`Datapixx('DisableVsyncMode');`
+## 자주 쓰는 예시
 
-Vsync 모드를 끄고 디지털 출력을 평소 동작으로 되돌려요.
+```matlab
+Datapixx('Open');
+Datapixx('DisableVsyncMode');       % Vsync 모드 해제 후 일반 DOUT 동작 복원
+Datapixx('RegWrRd');
+```
 
-같이 보기: `EnableVsyncMode`, `EnablePixelMode`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisableVsyncMode'`만 전달 | — |
+
+## 주의할 점
+
+- Vsync 기반 디지털 트리거 출력을 종료하고 일반 DOUT 제어나 픽셀 모드로 전환하기 전에 호출합니다.
+- 변경 사항은 `RegWrRd`를 호출해야 하드웨어에 적용됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisableVsyncMode](https://psychtoolbox.org/docs/Datapixx-DisableVsyncMode) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableVsyncMode')](Datapixx-EnableVsyncMode.md), [Datapixx('EnablePixelMode')](Datapixx-EnablePixelMode.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

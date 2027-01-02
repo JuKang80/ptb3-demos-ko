@@ -1,11 +1,25 @@
-# Datapixx('EnablePixelMode') — 픽셀 모드 켜기
+# Datapixx('EnablePixelMode') — 왼쪽 위 픽셀 기반 디지털 출력 모드 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnablePixelMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+화면 왼쪽 위 첫 번째 픽셀의 24비트 RGB 값을 디지털 출력(DOUT) 트리거 신호로 실시간 변환해 출력하는 픽셀 모드를 켜는 하위 명령입니다.
 
-`Datapixx('EnablePixelMode');`
+## 자주 쓰는 예시
 
-모든 디지털 출력에 픽셀 모드를 켜요. 픽셀 모드에서는 디지털 출력이 왼쪽 위 픽셀 값으로 제어돼요. 픽셀 정보 24비트가 트리거되는 디지털 출력으로 그대로 변환돼요. 이 모드에 대한 자세한 내용은 VIEWPixx/EEG 사용자 매뉴얼을 보세요.
+```matlab
+Datapixx('Open');
+Datapixx('EnablePixelMode');        % 왼쪽 위 24비트 픽셀→DOUT 트리거 모드 켜기
+Datapixx('RegWrRd');
+```
 
-같이 보기: `DisablePixelMode`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnablePixelMode'`만 전달 | — |
+
+## 주의할 점
+
+- 화면 프레임 갱신과 정확히 동기화된 EEG/생체신호 트리거를 보낼 때 유용하며, 픽셀 비트와 출력 핀 매핑 상세는 VIEWPixx/EEG 사용자 매뉴얼을 참고합니다.
+- 일반 DOUT 출력으로 되돌릴 때는 `DisablePixelMode`와 `RegWrRd`를 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnablePixelMode](https://psychtoolbox.org/docs/Datapixx-EnablePixelMode) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisablePixelMode')](Datapixx-DisablePixelMode.md), [Datapixx('EnableVsyncMode')](Datapixx-EnableVsyncMode.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

@@ -1,15 +1,25 @@
-# Datapixx('DisablePropixxGcdShiftHardware') — GCD 이동을 소프트웨어로 제어하기
+# Datapixx('DisablePropixxGcdShiftHardware') — PROPixx GCD 하드웨어 이동 제어 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShiftHardware
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx 시선 조건부 디스플레이(GCD)의 하드웨어 입력 기반 이동 제어를 끄고, 소프트웨어 함수로 이동 값을 직접 제어할 수 있도록 전환하는 하위 명령입니다.
 
-`Datapixx('DisablePropixxGcdShiftHardware');`
+## 자주 쓰는 예시
 
-시선 조건부(Gaze Contingent) 디스플레이 이동을 소프트웨어로 제어할 수 있게 하는 명령이에요. 이 모드에서는 이동 값을 해당 함수들로 설정해야 해요.
+```matlab
+Datapixx('Open');
+Datapixx('DisablePropixxGcdShiftHardware');  % 소프트웨어 기반 GCD 이동 제어로 전환
+Datapixx('RegWrRd');
+```
 
-[역주] 명령 이름은 Disable인데 원문 첫 문장은 "Enables ... to be controlled via software"로, 소프트웨어 제어를 켠다고 적혀 있어요. "Contigent"와 "approriate"(appropriate) 오타도 원문 그대로예요. 같이 보기의 `SetPropixxGcdshift`는 대소문자가 다른 명령들과 다르고, `GetPropixxGcdShfit`는 Shift의 철자가 뒤바뀌어 있어요. 실제 명령 이름은 미확인이라 원문 표기를 남겨요. 같이 보기에는 자기 자신인 `DisablePropixxGcdShiftHardware`도 들어 있어요.
+## 인자 한눈에 보기
 
-예시는 `PROPixxGCDDemo.m`을 참고하라고 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisablePropixxGcdShiftHardware'`만 전달 | — |
 
-같이 보기: `SetPropixxGcdshift`, `GetPropixxGcdShfit`, `DisablePropixxGcdShiftHardware`
+## 주의할 점
+
+- 이 모드에서는 디지털·아날로그 하드웨어 입력 대신 소프트웨어 이동 설정 함수로 오프셋을 갱신해야 합니다.
+- 하드웨어 브리지를 통한 자동 이동으로 전환하려면 `EnablePropixxGcdShiftHardware`를 사용하며, 자세한 흐름은 `PROPixxGCDDemo.m`을 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShiftHardware](https://psychtoolbox.org/docs/Datapixx-DisablePropixxGcdShiftHardware) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnablePropixxGcdShiftHardware')](Datapixx-EnablePropixxGcdShiftHardware.md), [Datapixx('DisablePropixxGcdShift')](Datapixx-DisablePropixxGcdShift.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

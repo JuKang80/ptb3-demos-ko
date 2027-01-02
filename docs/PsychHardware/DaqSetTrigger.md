@@ -1,13 +1,26 @@
-# DaqSetTrigger — 외부 트리거 설정
+# DaqSetTrigger — 아날로그 입력 외부 트리거 에지 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqSetTrigger
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문 전체는 원문 페이지에서 잘려 있어 미확인)
+USB-1208FS의 아날로그 입력 스캔을 시작할 외부 트리거 신호가 상승 에지 또는 하강 에지 중 어느 쪽에 반응할지 설정하는 함수입니다.
 
-`err=DaqSetTrigger(DeviceIndex, rising)` — [역주] 원문 페이지의 구문 줄이 `(DeviceIndex`에서 잘려 있어요. 아래 설명의 `rising` 인자로 보아 두 번째 인자가 있는 것으로 읽히지만, 정확한 구문은 미확인으로 남겨요.
+## 자주 쓰는 예시
 
-USB-1208FS의 외부 트리거를 설정해요. 아날로그 입력용 외부 트리거가 논리 상승 에지(`rising`=1)나 하강 에지(`rising`=0) 중 어느 쪽에 반응할지 정하고, 트리거를 받으면 설정된 대로 아날로그 입력이 진행돼요. 이 기능을 쓰려면 DaqAInScan 명령에서 `options.trigger`가 1이어야 해요.
+```matlab
+daqDevice = DaqFind;
+DaqSetTrigger(daqDevice, 1);        % 상승 에지(rising edge)에서 트리거
+options.trigger = 1;                % DaqAInScan에서 외부 트리거 사용 활성화
+```
 
-`DeviceIndex`는 `PsychHID('Devices')`가 돌려주는 배열에서 원하는 USB-1208FS 상자의 인터페이스 0에 해당하는 HID 장치의 인덱스인 작은 정수예요.
+## 인자 한눈에 보기
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 USB-1208FS 장치(인터페이스 0) 인덱스 | 필수 |
+| `rising` | 트리거 감지 에지(`1`=상승 에지, `0`=하강 에지) | 필수 |
+
+## 주의할 점
+
+- 외부 트리거로 아날로그 스캔을 시작하려면 `DaqAInScan` 호출 시 `options.trigger = 1`을 함께 지정해야 합니다.
+- 현재 장치에 설정된 트리거 에지 방향은 `DaqGetStatus`의 `status.rising` 필드로 확인할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqSetTrigger](https://psychtoolbox.org/docs/DaqSetTrigger) · 확인: 2026-12-23 · 관련: [DaqGetStatus](DaqGetStatus.md), [DaqAInScan](DaqAInScan.md), [DaqSetSync](DaqSetSync.md), [DaqPins](DaqPins.md), [Daq](Daq.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

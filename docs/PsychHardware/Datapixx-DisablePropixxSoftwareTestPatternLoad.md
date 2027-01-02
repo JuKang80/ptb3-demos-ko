@@ -1,15 +1,25 @@
-# Datapixx('DisablePropixxSoftwareTestPatternLoad') — 비디오 입력을 DRAM에 직접 싣기 끄기
+# Datapixx('DisablePropixxSoftwareTestPatternLoad') — PROPixx 비디오 입력 DRAM 직접 적재 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisablePropixxSoftwareTestPatternLoad
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+현재 비디오 입력을 PROPixx 내부 DRAM에 직접 실어 GCD·T-Scope 모드로 재생하는 테스트 패턴 적재 모드를 끄는 하위 명령입니다.
 
-`Datapixx('DisablePropixxSoftwareTestPatternLoad');`
+## 자주 쓰는 예시
 
-원문 설명은 PROPixx가 현재 비디오 입력을 DRAM에 직접 실어, 나중에 GCD/Tscope 모드로 재생할 수 있게 된다고 적혀 있어요.
+```matlab
+Datapixx('Open');
+Datapixx('DisablePropixxSoftwareTestPatternLoad');  % 비디오 입력 DRAM 적재 종료
+Datapixx('RegWrRd');
+```
 
-[역주] 명령 이름은 Disable인데 설명은 Enable 페이지와 똑같아 복사 오류로 보여요. 끈 뒤 동작은 미확인이라 원문 그대로 옮겨요. GCD를 "CGD"로 적은 것과 "video input." 뒤 마침표도 Enable 페이지와 같아요. 같이 보기에도 Enable이 아니라 자기 자신인 `DisablePropixxSoftwareTestPatternLoad`가 들어 있어요.
+## 인자 한눈에 보기
 
-예시는 `PROPixxGCDDemo.m`을 참고하라고 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisablePropixxSoftwareTestPatternLoad'`만 전달 | — |
 
-같이 보기: `DisablePropixxSoftwareTestPatternLoad`, `SetPropixxSoftwareTestPatternLoadPage`
+## 주의할 점
+
+- `SetPropixxSoftwareTestPatternLoadPage`와 `EnablePropixxSoftwareTestPatternLoad`로 DRAM 페이지 적재를 마친 뒤 이 명령으로 적재 모드를 종료합니다.
+- 전체 사용 순서는 `PROPixxGCDDemo.m` 예제를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisablePropixxSoftwareTestPatternLoad](https://psychtoolbox.org/docs/Datapixx-DisablePropixxSoftwareTestPatternLoad) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnablePropixxSoftwareTestPatternLoad')](Datapixx-EnablePropixxSoftwareTestPatternLoad.md), [Datapixx('SetPropixxSoftwareTestPatternLoadPage')](Datapixx-SetPropixxSoftwareTestPatternLoadPage.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

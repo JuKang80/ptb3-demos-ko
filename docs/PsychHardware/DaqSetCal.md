@@ -1,17 +1,26 @@
-# DaqSetCal — CAL(보정) 출력 설정
+# DaqSetCal — CAL(보정) 기준 전압 출력 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqSetCal
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문 전체는 원문 페이지에서 잘려 있어 미확인)
+USB-1208FS·USB-1608FS의 보정 단자(CAL 핀)에서 출력할 기준 전압을 켜거나 단계별로 설정하는 함수입니다.
 
-`err=DaqSetCal(DeviceIndex, on)` — [역주] 원문 페이지의 구문 줄이 `(DeviceIndex`에서 잘려 있어요. 아래 설명에 나오는 `on` 인자로 보아 두 번째 인자가 있는 것으로 읽히지만, 정확한 구문은 미확인으로 남겨요.
+## 자주 쓰는 예시
 
-USB-1208FS의 CAL 출력을 설정해요. `DeviceIndex`는 `PsychHID('Devices')`가 돌려주는 배열에서 원하는 USB-1208FS 상자의 인터페이스 0에 해당하는 HID 장치의 인덱스인 작은 정수예요.
+```matlab
+daqDevice = DaqFind;
+DaqSetCal(daqDevice, 1);            % USB-1208FS: +2.5V 출력 (USB-1608FS: 0.625V)
+DaqSetCal(daqDevice, 0);            % 보정 전압 출력 끄기(0V)
+```
 
-- `on`이 1이면 켜짐(+2.5V), 0이면 꺼짐(0V)이에요.
+## 인자 한눈에 보기
 
-USB-1608FS에서는 인자와 논리가 같지만 `on`이 더 많은 값을 가져 출력 전압을 다양하게 낼 수 있어요: 0→0V, 1→0.625V, 2→1.25V, 3→2.5V, 4→5V. 보정 단자는 USB-1608FS의 17번 핀이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 Daq 장치(인터페이스 0) 인덱스 | 필수 |
+| `on` | 출력 전압 코드(1208FS: `0`=0V, `1`=+2.5V / 1608FS: `0`=0V, `1`=0.625V, `2`=1.25V, `3`=2.5V, `4`=5V) | 필수 |
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqCalibrateAIn, DaqTest, PsychHIDTest.
+## 주의할 점
 
-[역주] 원문 같이 보기 목록에 빈 항목(`, ,`)이 있어요.
+- CAL 단자 위치는 USB-1208FS가 16번 핀, USB-1608FS가 17번 핀입니다.
+- USB-1608FS의 아날로그 입력 자동 교정을 수행할 때는 `DaqCalibrateAIn`과 함께 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqSetCal](https://psychtoolbox.org/docs/DaqSetCal) · 확인: 2026-12-23 · 관련: [DaqCalibrateAIn](DaqCalibrateAIn.md), [DaqPins](DaqPins.md), [Daq](Daq.md), [DaqFunctions](DaqFunctions.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

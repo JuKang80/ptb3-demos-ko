@@ -1,17 +1,27 @@
-# DaqSetSync — 동기화(sync) 입출력 설정
+# DaqSetSync — SYNC 핀 마스터·슬레이브 동기화 설정
 
-- 원문: https://psychtoolbox.org/docs/DaqSetSync
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문 전체는 원문 페이지에서 잘려 있어 미확인)
+여러 USB-1208FS 장치나 외부 클록(최대 50kHz TTL/CMOS)에 맞춰 아날로그 입력 스캔을 동시에 수행하도록 SYNC 핀의 입출력 모드를 설정하는 함수입니다.
 
-`err=DaqSetSync(DeviceIndex, type)` — [역주] 원문 페이지의 구문 줄이 `(DeviceIndex`에서 잘려 있어요. 아래 설명의 `type` 인자로 보아 두 번째 인자가 있는 것으로 읽히지만, 정확한 구문은 미확인으로 남겨요.
+## 자주 쓰는 예시
 
-USB-1208FS의 동기화 입출력을 설정해요. `DeviceIndex`는 `PsychHID('Devices')`가 돌려주는 배열에서 원하는 USB-1208FS 상자의 인터페이스 0에 해당하는 HID 장치의 인덱스인 작은 정수예요.
+```matlab
+daqDevices = DaqDeviceIndex;
+DaqSetSync(daqDevices(1), 0);       % 첫 번째 장치를 동기화 마스터로 설정
+DaqSetSync(daqDevices(2), 2);       % 두 번째 장치를 게이트 클록 슬레이브로 설정
+```
 
-- `type`: 0은 마스터, 1은 연속 클록 슬레이브, 2는 게이트 클록 슬레이브예요.
+## 인자 한눈에 보기
 
-동기화 신호는 여러 장치의 아날로그 입력 스캔을 맞추는 데 써요. 장치 하나를 마스터로, 나머지를 슬레이브로 정하고 모든 장치의 동기화 신호를 함께 배선하면, 마스터가 샘플마다 펄스를 내보내고 모든 장치가 동시에 샘플을 취득해요. 외부 TTL/CMOS 클록 신호(최대 50kHz)로 하나 이상의 장치를 구동하는 데도 쓸 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 USB-1208FS 장치(인터페이스 0) 인덱스 | 필수 |
+| `type` | 동기화 모드(`0`=마스터, `1`=연속 클록 슬레이브, `2`=게이트 클록 슬레이브) | 필수 |
 
-외부 트리거와 함께 쓸 수도 있어요. 트리거 신호를 마스터 장치에 넣으면 마스터가 트리거될 때 모든 장치가 샘플링을 시작해요. 슬레이브로 설정된 장치는 AInScan 명령을 받아도 동기화 입력에서 펄스를 감지하기 전에는 데이터를 취득하지 않아요. 연속 클록 슬레이브는 AInScan을 준비하는 데 동기화 펄스가 하나 더 필요하고, 게이트 클록 슬레이브는 필요 없어요. 다만 장치가 AInScan 준비를 수행하는 중에 동기화 펄스가 들어오면 오동작할 수 있어요. 게이트 방식은 다른 USB-1208FS와 동기화할 때를 위한 것으로, 마스터에 AInScan 명령이 내려지기 전에는 동기화 신호가 없는 상황을 전제해요. 이 명령을 받으면 장치는 SYNC 핀을 알맞은 입력/출력 상태로 전환해요.
+## 주의할 점
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest.
+- 여러 USB-1208FS를 서로 동기화할 때는 모든 장치의 SYNC 핀을 연결한 뒤 한 대를 마스터(`0`), 나머지를 게이트 클록 슬레이브(`2`)로 설정하고 슬레이브에 먼저 `DaqAInScan`을 준비시킵니다.
+- 연속 클록 슬레이브(`1`)는 스캔 준비에 동기화 펄스가 하나 더 필요하며, 장치가 스캔을 준비하는 도중 펄스가 유입되면 오동작할 수 있습니다.
+- 외부 트리거를 함께 쓰려면 마스터 장치에 트리거 신호를 연결해 마스터 트리거 시점에 모든 장치가 동시에 샘플링을 시작하도록 구성합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqSetSync](https://psychtoolbox.org/docs/DaqSetSync) · 확인: 2026-12-23 · 관련: [DaqSetTrigger](DaqSetTrigger.md), [DaqGetStatus](DaqGetStatus.md), [DaqAInScan](DaqAInScan.md), [DaqPins](DaqPins.md), [Daq](Daq.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

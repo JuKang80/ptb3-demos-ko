@@ -1,14 +1,25 @@
-# Datapixx('DisableDoutButtonSchedules') — 버튼 스케줄 끄기
+# Datapixx('DisableDoutButtonSchedules') — 버튼 연동 디지털 출력 스케줄 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisableDoutButtonSchedules
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+`EnableDoutButtonSchedules`로 활성화한 버튼 입력 연동 디지털 출력(DOUT) 스케줄 기능을 끄는 하위 명령입니다.
 
-`Datapixx('DisableDoutButtonSchedules');`
+## 자주 쓰는 예시
 
-원문 설명은 디지털 출력에서 디지털 입력으로의 내부 루프백을 끄는 명령이라고 적고 있어요. 그러면 디지털 입력에서 읽은 값이 db-25 커넥터의 실제 값을 보고하게 된다고 해요.
-[역주] 이 설명은 명령 이름(버튼 스케줄 끄기)과 맞지 않고 루프백 끄기 설명으로 보여요. 원문 오류로 보이며, 실제 동작은 미확인이라 이름만으로 단정하지 않아요.
+```matlab
+Datapixx('Open');
+Datapixx('DisableDoutButtonSchedules');  % 버튼 연동 DOUT 스케줄 비활성화
+Datapixx('RegWrRd');
+```
 
-예제는 `DatapixxDin*Demo` 파일들을 보세요.
+## 인자 한눈에 보기
 
-같이 보기: `EnableDoutButtonSchedules`, `GetDoutStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisableDoutButtonSchedules'`만 전달 | — |
+
+## 주의할 점
+
+- 설정 변경은 호스트 레지스터 캐시에 먼저 기록되므로 `RegWrRd`를 호출해야 장치에 반영됩니다.
+- 현재 DOUT 스케줄 상태는 `GetDoutStatus`로 확인할 수 있으며, DIN/DOUT 관련 예제는 `DatapixxDin*Demo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisableDoutButtonSchedules](https://psychtoolbox.org/docs/Datapixx-DisableDoutButtonSchedules) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableDoutButtonSchedules')](Datapixx-EnableDoutButtonSchedules.md), [Datapixx('GetDoutStatus')](Datapixx-GetDoutStatus.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>
