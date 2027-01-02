@@ -1,13 +1,24 @@
-# OSAUCSTest — OSA UCS 변환 루틴 테스트
+# OSAUCSTest — OSA UCS 색공간 변환 루틴 테스트
 
-- 원문: https://psychtoolbox.org/docs/OSAUCSTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+CIE XYZ 색공간과 OSA UCS(`Ljg`) 좌표계 사이의 순방향(`XYZToLjg`)·역방향(`LjgToXYZ`) 변환 루틴이 기준 표 값과 일치하는지 확인하는 테스트 스크립트입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. OSA UCS 변환 루틴들을 테스트해요. 관련 함수로 XYZToLjg와 LjgToXYZ를 보라고 안내해요.
+## 자주 쓰는 예시
 
-[역주] 원문 첫머리와 PsychTests 목록에서 링크 표기가 `[OSAUCSTest](OSAUCSTest)` 형태로 깨져 있어요. 실제 페이지 주소는 https://psychtoolbox.org/docs/OSAUCSTest 예요.
+```matlab
+OSAUCSTest;  % 기준 xyY·Ljg 쌍으로 순방향·역방향 OSA UCS 변환 결과 출력
+```
 
-원문 이력에는 3/27/01에 dhb가 작성했다고 적혀 있어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/OSAUCSTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 스크립트 형태로 실행되며 별도 입력 인자를 받지 않음 | — |
+
+## 주의할 점
+
+- Wyszecki & Stiles 표(`Table I(6.6.4)`)와 MacAdam(1978) 기준 좌표 쌍을 사용해 `XYZToLjg` 및 `LjgToXYZ` 결과를 계산하고 명령 창에 출력합니다.
+- 스크립트 실행 시 `xyY`, `Ljg`, `XYZ`, `Ljg_got`, `XYZ_got` 등의 변수가 현재 작업 공간에 생성됩니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/OSAUCSTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/OSAUCSTest](https://psychtoolbox.org/docs/OSAUCSTest) · 확인: 2026-12-26 · 관련: [LabLuvTest](LabLuvTest.md), [CIEXYZPhysTest](CIEXYZPhysTest.md), [PTBAndIsetbioColorimetryTest](PTBAndIsetbioColorimetryTest.md)</sub>

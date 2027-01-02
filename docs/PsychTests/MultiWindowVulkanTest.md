@@ -1,23 +1,28 @@
 # MultiWindowVulkanTest — Vulkan 다중 창·다중 디스플레이 테스트
 
-- 원문: https://psychtoolbox.org/docs/MultiWindowVulkanTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+Linux/X11 환경에서 Vulkan 백엔드의 전체 화면 독점 직접 디스플레이(direct display) 모드가 다중 창·다중 디스플레이 구성에서 정상 동작하는지 확인하는 회귀 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-MultiWindowVulkanTest([nmax=inf][, reverse=0][, screenId=max])
+MultiWindowVulkanTest;                     % 감지된 모든 출력을 대상으로 Vulkan 전체 화면 테스트
+MultiWindowVulkanTest(2, 1);               % 최대 2개 출력을 열고 창을 역순으로 닫아 검증
+MultiWindowVulkanTest(2, 0, max(Screen('Screens')));  % 대상 화면 번호를 명시해 실행
 ```
 
-Linux/X11에서 Vulkan으로 전체 화면 독점 직접 디스플레이 모드의 다중 창·다중 디스플레이 동작을 테스트해요.
+## 인자 한눈에 보기
 
-주로 회귀 테스트용이에요. 2021년 10월 기준으로 amdvlk가 설치된 AMD GPU가 필요해요. amdvlk가 아닌 드라이버(radv)나 Intel, Adreno 같은 다른 GPU로 테스트하려면 별도 프로세스에서 여러 인스턴스를 실행해야 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `nmax` | 동시에 열어 테스트할 최대 출력(디스플레이) 수 | `inf` (가능한 모든 출력) |
+| `reverse` | `1`이면 열린 전체 화면 창을 역순으로 닫으며 회귀 동작 확인 | `0` (순방향으로 닫기) |
+| `screenId` | 테스트 기준으로 사용할 디스플레이 화면 번호 | 가장 큰 번호의 화면 |
 
-이 스크립트로 RandR 출력 임대의 X-Server 버그를 진단하고 고칠 수 있었고, 버그 수정은 master의 일부로 X-Server 21.1에 들어갈 예정이며 운이 좋으면 server 1.20에도 들어갈 수 있다고 원문이 적어요.
+## 주의할 점
 
-전체 화면 창이 열린 뒤 아무 키나 누르면 모든 전체 화면 창을 다시 닫고 테스트를 끝내요.
+- Linux/X11의 RandR 출력 임대(output leasing) 버그 진단 및 회귀 검증용 테스트로, AMD GPU에 `amdvlk` 드라이버가 설치된 환경이 필요합니다. `radv`나 Intel·Adreno 등 다른 GPU에서는 별도 프로세스로 여러 인스턴스를 실행해 테스트해야 합니다.
+- 전체 화면 창들이 열린 상태에서 아무 키나 누르면 모든 창을 닫고 테스트를 종료합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/MultiWindowVulkanTest.m`입니다.
 
-선택 파라미터는 이래요. `nmax`는 동시에 테스트할 출력 수, `reverse`는 1로 두면 창을 역순으로 닫는 것을 테스트하고, `screenId`는 테스트할 화면이에요.
-
-원본 파일은 `Psychtoolbox/PsychTests/MultiWindowVulkanTest.m`이에요.
-
-[역주] 원문은 "This mostly", "gpu’s"로 적어요. is가 빠진 문장과 GPUs의 표기 차이예요.
+---
+<sub>출처: [psychtoolbox.org/docs/MultiWindowVulkanTest](https://psychtoolbox.org/docs/MultiWindowVulkanTest) · 확인: 2026-12-25 · 관련: [PsychVulkan](../PsychGLImageProcessing/PsychVulkan.md), [PerceptualVBLSyncTest](PerceptualVBLSyncTest.md), [MultiWindowLockStepTest](MultiWindowLockStepTest.md)</sub>

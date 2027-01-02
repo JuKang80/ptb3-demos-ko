@@ -1,18 +1,26 @@
 # OMLBasicTest — OpenML 타임스탬핑 기본 정확성 테스트
 
-- 원문: https://psychtoolbox.org/docs/OMLBasicTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+300회의 연속 `Screen('Flip')`을 수행하며 `OML_sync_control` Flip 완료 시각, 스왑 직후 `GetSecs` 시각, 마지막 VBL 시각을 비교해 OpenML 타임스탬핑의 기본 정확성을 점검하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-OMLBasicTest([screenid=max][, querystresstest=0])
+OMLBasicTest;                              % 최대 번호 화면에서 기본 OpenML 타임스탬프 검증
+OMLBasicTest(max(Screen('Screens')), 10);  % 10초 동안 VBL 카운트·타임스탬프 조회 스트레스 테스트 추가
 ```
 
-OpenML 타임스탬핑의 기본 정확성을 테스트해요. Flip을 300번 연속 수행하면서 OML_sync_control 타임스탬핑에 따른 Flip 완료 타임스탬프, 스왑 뒤 `GetSecs` 타임스탬프, 마지막 vblank 타임스탬프를 가져와요. OpenML 타임스탬핑이 제대로 동작하면 세 타임스탬프가 거의 같아야 해요. vblank와 Flip 타임스탬프는 같고, `GetSecs` 타임스탬프는 시스템 스케줄링 잡음과 부하에 따라 Flip 타임스탬프보다 아주 조금만 늦어야 해요. 타임스탬프들이(몇몇 이상치를 빼고) 어긋나면 OpenML Flip 타임스탬핑 어딘가가 망가진 거예요.
+## 인자 한눈에 보기
 
-- `screenid` — 기본값은 최대 화면이에요.
-- `querystresstest` — 0보다 큰 값이면 vblank 카운트와 타임스탬프 조회 스트레스 테스트를 그 값만큼의 초 동안 실행하고 잠재적 문제를 보고해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screenid` | 테스트를 실행할 디스플레이 화면 번호 | 가장 큰 번호의 화면 |
+| `querystresstest` | `0`보다 크면 해당 시간(초) 동안 VBL 카운트 및 타임스탬프 조회 스트레스 테스트를 수행해 이상 여부 보고 | `0` (스트레스 테스트 생략) |
 
-원본 파일은 `Psychtoolbox/PsychTests/OMLBasicTest.m`이에요.
+## 주의할 점
 
-[역주] 원문은 "ie.,"로 적어요. i.e.,의 표기예요.
+- OpenML 타임스탬핑이 정상이라면 VBL 시각과 Flip 완료 시각이 일치하고, `GetSecs` 시각은 시스템 스케줄링 잡음·부하만큼만 아주 미세하게 늦게 기록됩니다. 소수 이상치를 제외하고도 세 시각이 어긋나면 OpenML 타임스탬핑 결함을 의심해야 합니다.
+- 내부적으로 `Screen('Preference', 'VBLTimestampingmode', 4)`를 설정해 OpenML 타임스탬핑 경로를 직접 검증합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/OMLBasicTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/OMLBasicTest](https://psychtoolbox.org/docs/OMLBasicTest) · 확인: 2026-12-25 · 관련: [Flip](../Screen/Flip.md), [GetSecs](../PsychBasic/GetSecs.md), [VBLSyncTest](VBLSyncTest.md), [BeampositionTest](BeampositionTest.md)</sub>
