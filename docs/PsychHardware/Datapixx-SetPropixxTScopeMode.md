@@ -1,20 +1,23 @@
 # Datapixx('SetPropixxTScopeMode') — T-Scope 모드 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetPropixxTScopeMode
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx T-Scope의 이미지 제시 모드를 설정합니다.
 
-`Datapixx('SetPropixxTScopeMode' [, mode=0]);`
+## 자주 쓰는 예시
 
-PROPixx TScope 모드를 설정하는 명령이에요. `mode`는 다음 값 중 하나를 가질 수 있어요.
+```matlab
+Datapixx('SetPropixxTScopeMode', 2);   % 마이크로코드 프로그램 기반 이미지 시퀀스 모드
+Datapixx('RegWrRd');
+```
 
-- 0: PROPixx DRAM에 저장된 이진(binary) 이미지예요.
-- 1: 베이스 페이지에 저장된 단일 비디오 이미지예요.
+## 인자 한눈에 보기
 
-[역주] 원문은 "Singla video image"로 적혀 있어요. "Single"의 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | T-Scope 모드(`0`=DRAM 저장 이진 이미지, `1`=베이스 페이지 단일 비디오 이미지, `2`=올려 둔 프로그램 기반 비디오 이미지 시퀀스) | `0` |
 
-- 2: 올려 둔 프로그램에 따라 정해지는 비디오 이미지 시퀀스예요.
+## 주의할 점
 
-[역주] 원문은 "Sequence of video image"로 단수형이 쓰였어요. 복수형 "images"가 자연스러워요.
+- `mode=2`를 사용할 때는 `SetPropixxTScopeProgram`과 `SetPropixxTScopeProgramAddress`로 프로그램과 시작 주소를 지정합니다.
 
-같이 보기: `SetPropixxTScopeProgramAddress`
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetPropixxTScopeMode](https://psychtoolbox.org/docs/Datapixx-SetPropixxTScopeMode) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetPropixxTScopeProgramAddress')](Datapixx-SetPropixxTScopeProgramAddress.md), [Datapixx('SetPropixxTScopeProgram')](Datapixx-SetPropixxTScopeProgram.md)</sub>

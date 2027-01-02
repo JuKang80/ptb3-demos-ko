@@ -1,13 +1,23 @@
 # Datapixx('SetPropixxTScopeProgramOffsetPage') — T-Scope 프로그램 오프셋 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetPropixxTScopeProgramOffsetPage
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx T-Scope 모드에서 사용할 프로그램 페이지 오프셋을 설정합니다.
 
-`Datapixx('SetPropixxTScopeProgramOffsetPage', mode);`
+## 자주 쓰는 예시
 
-[역주] Datapixx 개요 페이지의 사용법에는 인자가 `offset`으로 적혀 있어 단독 페이지의 `mode`와 이름이 달라요. 어느 쪽이 실제 구현과 맞는지는 미확인이라 단독 페이지 구문을 기준으로 옮겼어요.
+```matlab
+Datapixx('SetPropixxTScopeProgramOffsetPage', 0);   % 오프셋 페이지 0으로 설정
+Datapixx('RegWrRd');
+```
 
-PROPixx TScope 모드의 오프셋을 설정하는 명령이에요. 값은 16비트 정수예요.
+## 인자 한눈에 보기
 
-같이 보기: `SetPropixxTScopeProgramAddress`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | T-Scope 모드 오프셋 값(16비트 정수) | 필수 |
+
+## 주의할 점
+
+- 오프셋 값은 16비트 정수로 지정합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetPropixxTScopeProgramOffsetPage](https://psychtoolbox.org/docs/Datapixx-SetPropixxTScopeProgramOffsetPage) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetPropixxTScopeProgramAddress')](Datapixx-SetPropixxTScopeProgramAddress.md)</sub>
