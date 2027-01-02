@@ -1,15 +1,29 @@
-# CMUBox('GetEvent') — 큐의 다음 이벤트 가져오기
+# CMUBox('GetEvent') — 반응 박스 큐에서 다음 이벤트 가져오기
 
-- 원문: https://psychtoolbox.org/docs/CMUBox
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+시리얼 반응 박스의 내부 큐에 쌓인 다음 버튼·TTL 이벤트를 구조체 `evt`로 꺼내 오는 하위 명령입니다.
 
-`evt = CMUBox('GetEvent', handle [, waitForEvent=0])`
+## 자주 쓰는 예시
 
-박스에서 받은 큐의 다음 이벤트를 구조체 `evt`로 가져와요. 새 이벤트가 없고 선택 인자 `waitForEvent`가 1이면 유효한 이벤트가 최소 하나 생길 때까지 기다렸다가 그 이벤트를 반환해요. 그렇지 않으면 빈 구조체, 즉 evt = []를 반환해 새 이벤트가 없음을 알려요.
+```matlab
+evt = CMUBox('GetEvent', boxHandle);     % 비차단 조회(새 이벤트 없으면 [])
+evt = CMUBox('GetEvent', boxHandle, 1);  % 유효한 이벤트가 올 때까지 대기
+if ~isempty(evt) && evt.trouble == 0
+    reactionTime = evt.time - stimOnset;
+end
+```
 
-`evt`가 비어 있지 않으면 다음 하위 필드를 쓸 수 있어요.
+## 인자 한눈에 보기
 
-- `evt.state` — 반응 버튼과 박스 입력 라인의 새 상태를 인코딩한 1바이트 값이에요. 1비트이면 버튼 누름이나 신호 활성이에요. 0비트이면 버튼 뗌이나 신호 비활성이에요. 각 비트의 의미는 박스 문서를 보세요. Bitwhacker를 쓰면 evt.state가 누른 버튼 번호를 직접 인코딩해요. 0은 모든 버튼이 떼어졌고 모든 TTL 입력이 낮다는 뜻이에요. 값 1~7은 TTL 입력 핀 A1~A7의 낮음에서 높음으로의 전이에 대응해요. 값 8과 9는 내장 버튼 "USER"나 "PRG"의 누름에 대응해요. Bitwhacker는 한 번에 활성 버튼이나 TTL 라인 하나만 보고할 수 있어요. fORP 장치는 선택한 모드에 따라 evt.state를 Bitwhacker 장치처럼, 또는 CMU/PST 반응 박스처럼 다르게 인코딩해요.
-- `evt.time` — 이벤트를 박스에서 받은 시각의 Psychtoolbox GetSecs() 타임스탬프예요. 정확도는 시리얼 포트 장치의 특성과 시스템 부하에 따라 달라요. 기본 시리얼 포트와 보통 부하의 시스템에서는 약 1~2밀리초 지연을 기대할 수 있어요. USB 경유 시리얼 포트에서는 변환기 종류와 드라이버 설정에 따라 다르지만 최상의 경우 2~3밀리초예요.
-- `evt.trouble` — 0이면 evt가 아마 유효하고 좋아요. 0이 아니면 타임스탬프가 망가져 쓸모없을 가능성이 크고, 최소한 CMU/PST 박스와 모드 1의 fORP에서는 뒤의 모든 타임스탬프도 그래요. Bitwhacker나 모드 0, 2, 4, 6의 fORP에서는 현재 evt만 무효이고, 이후 이벤트는 회복돼 영향을 받지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `CMUBox('Open')`이 반환한 반응 박스 핸들 | 필수 |
+| `waitForEvent` | `1`이면 새 이벤트가 생길 때까지 대기, `0`이면 즉시 반환(없으면 `[]`) | `0` |
+
+## 주의할 점
+
+- 반환된 `evt` 구조체는 `evt.state`(버튼/TTL 상태 바이트; Bitwhacker는 버튼 번호 `0`~`9`), `evt.time`(`GetSecs` 타임스탬프), `evt.trouble`(`0`이면 정상) 필드를 포함합니다.
+- `evt.trouble ~= 0`이면 해당 타임스탬프를 신뢰할 수 없습니다. 특히 CMU/PST 박스와 fORP 모드 1에서는 이후 이벤트 타임스탬프까지 모두 무효화될 수 있으나, Bitwhacker와 fORP 모드 `0·2·4·6`은 해당 이벤트만 무효이고 이후 회복됩니다.
+- 타임스탬프 지연은 네이티브 시리얼 포트에서 약 1~2 ms, USB-시리얼 변환기에서는 최상 조건 기준 약 2~3 ms입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/CMUBox](https://psychtoolbox.org/docs/CMUBox) · 확인: 2026-12-25 · 관련: [CMUBox](CMUBox.md), [CMUBox('Open')](CMUBox-Open.md), [CMUBox('Close')](CMUBox-Close.md), [CMUBox('Status')](CMUBox-Status.md)</sub>

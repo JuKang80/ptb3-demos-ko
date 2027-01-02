@@ -1,17 +1,28 @@
 # VREyetrackingTest — VR HMD 시선 추적 테스트
 
-- 원문: https://psychtoolbox.org/docs/VREyetrackingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+`PsychVRHMD` 인터페이스로 VR HMD 내장 시선 추적기(예: HTC Vive Pro Eye)의 시선 좌표·동공 지름 보고 기능을 테스트하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-VREyetrackingTest([stereoscopic=0][, render3D=0][, testEye=0][, modulateBackgroundBrightness=0][, text])
+VREyetrackingTest;                       % 단안 2D 기본 시선 추적 테스트
+VREyetrackingTest(1, 1, 3, 1, 'Focus');  % 입체 3D, 사이클롭스 눈, 배경 밝기 변조, 텍스트 표시
 ```
 
-PsychVRHMD가 지원하는 방식으로 VR HMD의 시선 추적을 테스트해요. HTC Vive Pro Eye 양안 시선 추적기로 테스트했다고 적혀 있어요.
+## 인자 한눈에 보기
 
-- `stereoscopic` — 1로 설정하면 HMD를 입체 디스플레이로 구성해요. 기본값 0은 양쪽 눈이 같은 자극을 보는 단안 디스플레이로 구성해요.
-- `render3D` — 1로 설정하면 드라이버가 제공하는 MODELVIEW와 PROJECTION 행렬을 이용해 원근 투영으로 대상을 OpenGL 3D 렌더링해요.
-- `testEye` — 테스트하고 더 그려 볼 시선 출처 눈이에요. 기본값은 0이에요. 양안 설정에서 왼쪽 눈이나 단안 설정에서 단안 눈은 1, 양안 설정에서 오른쪽 눈은 2, 양안 설정에서 사이클롭스 눈은 3을 골라요.
-- `modulateBackgroundBrightness` — 0보다 크게 설정하면 시간이 지나며 배경 밝기를 바꿔, 시선 추적에 영향을 주는지와 적합한 시선 추적기에서 측정·보고된 동공 지름과 상관하는지 봐요.
-- `text` — 화면에 표시할 수 있는 선택적 텍스트 문자열이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `stereoscopic` | `1`이면 입체(양안) 디스플레이, `0`이면 단안 디스플레이 | `0` |
+| `render3D` | `1`이면 드라이버 MODELVIEW·PROJECTION 행렬로 3D 원근 렌더링 | `0` |
+| `testEye` | 강조 표시할 시선 눈 (`0`=기본, `1`=왼쪽/단안, `2`=오른쪽, `3`=사이클롭스) | `0` |
+| `modulateBackgroundBrightness` | `0`보다 크면 배경 밝기를 시간에 따라 변조해 동공 지름 반응 확인 | `0` |
+| `text` | 화면에 표시할 선택 문자열 | 없음 |
+
+## 주의할 점
+
+- 시선 추적을 지원하는 VR HMD와 호환 드라이버(HTC Vive Pro Eye 등에서 검증)가 연결·초기화돼 있어야 정상 동작합니다.
+- `modulateBackgroundBrightness > 0`으로 설정하면 배경 휘도 변화에 따른 시선 추적 영향과 동공 지름 상관성을 함께 점검할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/VREyetrackingTest](https://psychtoolbox.org/docs/VREyetrackingTest) · 확인: 2026-12-25 · 관련: [PsychVRHMD](../PsychHardware/PsychVRToolbox/PsychVRHMD.md), [VRHMDDemo](../PsychDemos/VRHMDDemo.md)</sub>

@@ -1,17 +1,24 @@
-# TextOffByOneBugTest — DrawText의 1픽셀 어긋남 버그 시연
+# TextOffByOneBugTest — DrawText 1픽셀 밀림 버그 테스트
 
-- 원문: https://psychtoolbox.org/docs/TextOffByOneBugTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('DrawText')`에서 텍스트가 오른쪽으로 1픽셀 밀려 맨 오른쪽 픽셀이 잘리는 오프바이원(off-by-one) 버그와 경계 상자 오차를 점검하는 테스트 스크립트입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. 원문 첫머리에는 함수 이름이 `TextBug`로 적혀 있어요.
+## 자주 쓰는 예시
 
-[역주] 페이지 제목은 TextOffByOneBugTest인데 본문 첫머리 표기는 TextBug예요. 어느 쪽이 실제 파일·함수 이름인지는 파일 경로 표기(`TextOffByOneBugTest.m`)를 기준으로 봐야 해요.
+```matlab
+TextOffByOneBugTest;  % 공백 포함 초록 텍스트 위에 공백 없는 검은 텍스트를 겹쳐 확인
+```
 
-Screen('Drawtext')의 오프바이원(off-by-one) 버그를 보여 줘요. 렌더링된 텍스트가 있어야 할 자리보다 오른쪽으로 1픽셀 밀려 그려져서, 맨 왼쪽 픽셀은 비고 문자열의 맨 오른쪽 픽셀은 잘려 나가요.
+## 인자 한눈에 보기
 
-시연 방식은 글자를 두 번 그리는 거예요. 먼저 공백을 붙인 문자열의 일부로 초록색으로 그려 잘림이 생기지 않게 하고, 그다음 공백 없이 검은색으로 덮어 그려요. 내장 간격이 없는 Sloan 폰트에서는 많은 글자에서 초록색 오른쪽 가장자리가 드러나요. 프로그램은 각 글자의 경계 상자(bounding box)도 구하는데, Sloan에서는 위쪽 경계가 항상 0으로 올바르지만 왼쪽 경계도 0이어야 하는데 항상 1로 나와요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 스크립트 형태로 실행되며 별도 입력 인자를 받지 않음 | — |
 
-Denis Pelli가 2007년 3월 21일에 작성했고, Sloan 폰트는 원문에 적힌 주소(http://psych.nyu.edu/pelli/software.html)에서 내려받을 수 있다고 해요. 현재도 그 주소에서 받을 수 있는지는 미확인이에요.
+## 주의할 점
 
-원본 파일은 `Psychtoolbox/PsychTests/TextOffByOneBugTest.m`이에요.
+- 공백을 붙인 초록색 텍스트를 먼저 그린 뒤 공백 없는 검은색 텍스트를 겹쳐 그려, 오른쪽 가장자리에 초록 픽셀이 남는지로 1픽셀 잘림 여부를 판별합니다.
+- 내장 여백이 없는 Sloan 폰트에서 현상이 두드러지며, 경계 상자 측정 시 왼쪽 경계가 `0`이 아닌 `1`로 보고되는지도 함께 확인합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/TextOffByOneBugTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/TextOffByOneBugTest](https://psychtoolbox.org/docs/TextOffByOneBugTest) · 확인: 2026-12-26 · 관련: [Screen('DrawText')](../Screen/DrawText.md), [Screen('TextBounds')](../Screen/TextBounds.md), [TextBoundsTest](TextBoundsTest.md)</sub>

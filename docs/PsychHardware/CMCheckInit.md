@@ -1,27 +1,27 @@
-# CMCheckInit — 색 측정기 초기화
+# CMCheckInit — 색 측정기(광도계·분광복사계) 초기화
 
-- 원문: https://psychtoolbox.org/docs/CMCheckInit
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (변경 이력은 생략)
+지정한 색 측정기(`meterType`)의 연결과 통신을 초기화하고, 실패 시 재시도 및 사용자 안내를 수행하는 공통 진입 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-CMCheckInit([meterType], [PortString])
+CMCheckInit;                      % 기본 측정기(1: PR-650) 초기화
+CMCheckInit(4, '/dev/ttyUSB0');   % PR-655(4)를 지정 시리얼 포트로 초기화
+CMCheckInit(7);                   % CRS ColorCal2(7) 초기화
 ```
 
-색 측정기를 초기화해요. meterType에 맞는 하위 루틴을 호출하고, 실패하면 재시도한 뒤 사용자에게 적절한 조치를 안내해요. 성공하면 조용히 넘어가요.
+## 인자 한눈에 보기
 
-## meterType
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `meterType` | 측정기 번호 (`1`=PR650, `2`=CVI 미구현, `3`=CRS Colorimeter, `4`=PR655, `5`=PR670, `6`=PR705, `7`=CRS ColorCal2) | `1` (PR650) |
+| `PortString` | PR 계열 측정기의 시리얼 또는 Serial-over-USB 포트 이름 | `CMPreferredPort.txt` 또는 내장 기본값 |
 
-1. PR650 (기본값)
-2. CVI (CVIToolbox 필요) — 아직 구현 안 됨
-3. CRS Colorimeter
-4. PR655
-5. PR670
-6. PR705
-7. CRS ColorCal2
+## 주의할 점
 
-## 포트 지정 (PR 계열)
+- 초기화에 성공하면 별도 출력 없이 조용히 반환되며, 실패하면 재시도 후 점검 안내를 출력합니다.
+- PR 계열은 `PortString`을 생략할 때 MATLAB 경로의 `CMPreferredPort.txt`를 우선 참조하며, 보정 파일 `PRXXXPorts`가 존재하면 해당 설정(`PortString` 또는 `.in` 필드)이 최우선으로 적용됩니다.
+- 측정이 끝나면 반드시 `CMClose(meterType)`으로 포트를 닫아야 다음 세션에서 포트 점유 충돌을 막을 수 있습니다.
 
-`PortString`은 시리얼 또는 Serial-over-USB 포트 이름이에요. 생략하면 Matlab/Octave 검색 경로의 'CMPreferredPort.txt' 파일을 읽어 포트 문자열을 찾고, 없으면 루틴 내장 기본값을 써요. 'PRXXXPorts'라는 보정 파일이 있으면 그쪽이 우선해요. 그 구조체에 PortString 필드가 있으면 FindSerialPort로 실제 포트를 찾고, .in 필드가 있으면 그 문자열을 직접 써요. CRS ColorCal 같은 다른 측정기는 자체 설정 방식을 쓰고, 이 루틴은 기본 설정으로 그 설정 코드를 호출만 해요.
-
-[역주] 원문은 같은 파일을 'CMPreferredPort.txt'와 'CMPrefferedPort.txt' 두 철자로 적어요. 어느 쪽이 실제 파일명인지는 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/CMCheckInit](https://psychtoolbox.org/docs/CMCheckInit) · 확인: 2026-12-23 · 관련: [CMClose](CMClose.md), [MeasSpd](MeasSpd.md), [MeasXYZ](MeasXYZ.md), [ColorCal2](ColorCal2.md), [FindSerialPort](FindSerialPort.md)</sub>

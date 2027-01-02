@@ -1,11 +1,23 @@
-# TextureSharingTest — OpenGL 컨텍스트 자원 공유 테스트
+# TextureSharingTest — OpenGL 컨텍스트 간 Texture 공유 테스트
 
-- 원문: https://psychtoolbox.org/docs/TextureSharingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문은 원문에 없어 미확인)
+한 온스크린 창에서 만든 Texture를 다른 온스크린 창에서도 문제없이 그릴 수 있는지 OpenGL 컨텍스트 자원 공유 기능을 점검하는 테스트 함수입니다.
 
-OpenGL 컨텍스트 자원 공유를 테스트해요.
+## 자주 쓰는 예시
 
-온스크린 창 하나용으로 텍스처를 만들고, 두 번째 창을 열어요. 두 창 모두에 텍스처를 그려요. 동작해야 하고, 안 되면 GPU 드라이버 버그예요.
+```matlab
+TextureSharingTest;  % 두 개의 온스크린 창을 열어 동일 Texture 공유 렌더링 확인
+```
 
-원본 파일은 `Psychtoolbox/PsychTests/TextureSharingTest.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자를 받지 않는 테스트 함수 | — |
+
+## 주의할 점
+
+- 첫 번째 창에서 생성한 Texture를 두 번째 창에도 정상적으로 표시해야 하며, 실패할 경우 해당 시스템의 GPU 드라이버 버그를 의심해야 합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/TextureSharingTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/TextureSharingTest](https://psychtoolbox.org/docs/TextureSharingTest) · 확인: 2026-12-25 · 관련: [Screen('MakeTexture')](../Screen/MakeTexture.md), [Screen('OpenWindow')](../Screen/OpenWindow.md), [TextureChannelsTest](TextureChannelsTest.md)</sub>

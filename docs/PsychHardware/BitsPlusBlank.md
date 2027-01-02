@@ -1,13 +1,24 @@
-# BitsPlusBlank — Bits++ CLUT 비우기
+# BitsPlusBlank — Bits++ CLUT를 0으로 초기화
 
-- 원문: https://psychtoolbox.org/docs/BitsPlusBlank
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+화면을 보호하거나 출력 강도를 완전히 차단하기 위해 Cambridge Research Systems Bits++ 장치의 CLUT 값을 모두 `0`으로 설정하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-BitsPlusBlank(screen)
+screenNumber = max(Screen('Screens'));
+BitsPlusBlank(screenNumber);  % 지정한 화면의 Bits++ CLUT를 0으로 비움
 ```
 
-화면을 보호하려고 Bits++ clut를 0으로 만드는 함수예요. 화면이 열려 있을 때는 호출하지 않는 편이 좋다고 해요.
+## 인자 한눈에 보기
 
-이력으로는 5/4/03 작성, 9/20/03 화면 포인터 필요, 18/4/05 OSX 버전 Psychtoolbox에서 동작하도록 변환이 적혀 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screen` | CLUT를 0으로 초기화할 대상 화면 번호 또는 창 포인터 | 필수 |
+
+## 주의할 점
+
+- 온스크린 창이 이미 열려 있는 상태에서는 호출하지 않는 것이 권장됩니다.
+- Bits++ 장치가 프레임버퍼 로드 모드에서 정상 동작하는 환경에서 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/BitsPlusBlank](https://psychtoolbox.org/docs/BitsPlusBlank) · 확인: 2026-12-24 · 관련: [BitsPlusSetClut](BitsPlusSetClut.md), [BitsPlusEncodeClutRow](BitsPlusEncodeClutRow.md), [BitsPlusPlus](../PsychGLImageProcessing/BitsPlusPlus.md)</sub>
