@@ -1,5 +1,7 @@
 # MonoImageToSRGBTest — 흑백 이미지의 sRGB 컬러 변환 테스트
 
+> 📘 원문 번역본: [MonoImageToSRGBTest — 원문 충실 번역](../../docs-full-ko/PsychTests/MonoImageToSRGBTest.md)
+
 흑백(monochrome) 이미지를 지정한 색도(chromaticity)의 sRGB 컬러 이미지로 변환하는 `MonoImageToSRGB` 루틴의 동작을 시각적으로 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

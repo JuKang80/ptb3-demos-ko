@@ -1,5 +1,7 @@
 # JavaClockTest — Java 시계와 GetSecs 시계 차이 테스트
 
+> 📘 원문 번역본: [JavaClockTest — 원문 충실 번역](../../docs-full-ko/PsychTests/JavaClockTest.md)
+
 `java.lang.System.currentTimeMillis()` 시계와 `GetSecs` 시계 사이의 시간 어긋남(드리프트)을 일정 간격으로 샘플링해 비교하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

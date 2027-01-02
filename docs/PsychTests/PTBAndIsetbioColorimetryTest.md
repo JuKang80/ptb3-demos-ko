@@ -1,5 +1,7 @@
 # PTBAndIsetbioColorimetryTest — PTB와 isetbio 색채 계산 비교 테스트
 
+> 📘 원문 번역본: [PTBAndIsetbioColorimetryTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PTBAndIsetbioColorimetryTest.md)
+
 Psychtoolbox와 `isetbio`(Wandell 연구팀 개발)에 각각 구현된 색채 계산(colorimetry) 루틴의 출력값을 항목별로 비교·검증하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

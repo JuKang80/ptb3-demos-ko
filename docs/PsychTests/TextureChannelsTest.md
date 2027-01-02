@@ -1,5 +1,7 @@
 # TextureChannelsTest — 행렬 채널과 RGBA Texture 대응 테스트
 
+> 📘 원문 번역본: [TextureChannelsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextureChannelsTest.md)
+
 MATLAB 이미지 행렬의 각 층이 `Screen('MakeTexture')`의 R, G, B, Alpha 채널에 올바른 순서로 매핑되는지 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

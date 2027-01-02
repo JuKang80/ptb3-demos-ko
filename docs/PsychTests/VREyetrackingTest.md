@@ -1,5 +1,7 @@
 # VREyetrackingTest — VR HMD 시선 추적 테스트
 
+> 📘 원문 번역본: [VREyetrackingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/VREyetrackingTest.md)
+
 `PsychVRHMD` 인터페이스로 VR HMD 내장 시선 추적기(예: HTC Vive Pro Eye)의 시선 좌표·동공 지름 보고 기능을 테스트하는 함수입니다.
 
 ## 자주 쓰는 예시

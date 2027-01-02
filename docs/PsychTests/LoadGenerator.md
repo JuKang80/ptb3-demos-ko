@@ -1,5 +1,7 @@
 # LoadGenerator — CPU 인위적 부하 생성 보조 함수
 
+> 📘 원문 번역본: [LoadGenerator — 원문 충실 번역](../../docs-full-ko/PsychTests/LoadGenerator.md)
+
 빈 `while` 루프를 가능한 한 빠르게 반복 실행해 인위적인 CPU 부하를 만드는 타이밍 테스트 보조 함수입니다.
 
 ## 자주 쓰는 예시

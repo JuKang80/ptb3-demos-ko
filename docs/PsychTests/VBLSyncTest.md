@@ -1,5 +1,7 @@
 # VBLSyncTest — VBL 동기화 및 Flip 타이밍 정밀 진단 테스트
 
+> 📘 원문 번역본: [VBLSyncTest — 원문 충실 번역](../../docs-full-ko/PsychTests/VBLSyncTest.md)
+
 현재 시스템에서 `Screen('Flip')`이 모니터 VBL에 얼마나 정확히 동기화되는지 측정하고 5~6개의 진단 그래프로 시각화하는 대표 타이밍 테스트 함수입니다.
 
 ## 자주 쓰는 예시

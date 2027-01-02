@@ -1,5 +1,7 @@
 # WavelengthSamplingTest — 파장 표본 형식 변환 테스트
 
+> 📘 원문 번역본: [WavelengthSamplingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/WavelengthSamplingTest.md)
+
 PTB 색채학에서 사용하는 세 가지 파장 표본 표현(`S-format`, `wls-format`, `struct-format`) 사이의 상호 변환 루틴을 검증하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

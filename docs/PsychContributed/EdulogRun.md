@@ -1,5 +1,7 @@
 # EdulogRun — Edulogger 실행과 데이터 반환
 
+> 📘 원문 번역본: [EdulogRun — 원문 충실 번역](../../docs-full-ko/PsychContributed/EdulogRun.md)
+
 - 원문: https://psychtoolbox.org/docs/EdulogRun
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)

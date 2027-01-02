@@ -1,5 +1,7 @@
 # MelanopsinFundamentalTest — 멜라놉신 기본함수 생성 비교 테스트
 
+> 📘 원문 번역본: [MelanopsinFundamentalTest — 원문 충실 번역](../../docs-full-ko/PsychTests/MelanopsinFundamentalTest.md)
+
 Psychtoolbox의 `DefaultPhotoreceptors`/`FillInPhotoreceptors`로 생성한 멜라놉신 기본함수(melanopsin fundamental)를 Lucas가 제공한 표 형태 기준 함수(`T_melanopsin`)와 그래프로 비교하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

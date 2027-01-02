@@ -1,5 +1,7 @@
 # TextInOffscreenWindowTest — 오프스크린·온스크린 텍스트 비교 테스트
 
+> 📘 원문 번역본: [TextInOffscreenWindowTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextInOffscreenWindowTest.md)
+
 오프스크린 창(`OpenOffscreenWindow`)에 그린 텍스트와 온스크린 창에 직접 그린 텍스트의 렌더링 결과를 나란히 비교하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

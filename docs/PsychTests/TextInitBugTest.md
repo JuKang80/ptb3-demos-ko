@@ -1,5 +1,7 @@
 # TextInitBugTest — DrawText 기본 폰트 초기화 버그 테스트
 
+> 📘 원문 번역본: [TextInitBugTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextInitBugTest.md)
+
 텍스트 폰트·크기 등 매개변수를 별도로 초기화하지 않고 `Screen('DrawText')`를 호출했을 때 충돌이나 기본 폰트 실패가 발생하지 않는지 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # TextBoundsTest — 텍스트 경계 상자 두 방식 비교 테스트
 
+> 📘 원문 번역본: [TextBoundsTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextBoundsTest.md)
+
 빠른 `Screen('TextBounds')`와 픽셀을 직접 읽어 정확한 경계를 계산하는 `TextBounds` 함수의 결과를 시각적으로 비교하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

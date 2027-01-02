@@ -1,5 +1,7 @@
 # VRRFixedRateSwitchingTest — VRR 기반 빠른 고정 주사율 전환 테스트
 
+> 📘 원문 번역본: [VRRFixedRateSwitchingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/VRRFixedRateSwitchingTest.md)
+
 VRR(FreeSync, G-Sync, DisplayPort Adaptive Sync) 하드웨어 기능을 활용해 고정 주사율(FRR)을 빠르게 전환할 때의 타이밍 정확도를 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

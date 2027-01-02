@@ -1,5 +1,7 @@
 # Eduloggers — Edulogger 장치 접근 함수 모음
 
+> 📘 원문 번역본: [Eduloggers — 원문 충실 번역](../../docs-full-ko/PsychContributed/Eduloggers.md)
+
 - 원문: https://psychtoolbox.org/docs/PsychContributed
 - 확인 날짜: 2026-12-26
 - 번역 범위: PsychContributed 목록 설명 (단독 페이지 미확인, 세부 함수 목록 미확인)

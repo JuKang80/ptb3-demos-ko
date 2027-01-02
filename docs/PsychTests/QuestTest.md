@@ -1,5 +1,7 @@
 # QuestTest — QUEST 적응형 역치 추정 시뮬레이션 테스트
 
+> 📘 원문 번역본: [QuestTest — 원문 충실 번역](../../docs-full-ko/PsychTests/QuestTest.md)
+
 `QuestDemo`를 확장해 여러 심리측정 함수 기울기(`beta = 1.5 ~ 5.5`) 조건에서 QUEST 역치 추정 알고리즘의 정확도와 편향을 몬테카를로 시뮬레이션으로 평가하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

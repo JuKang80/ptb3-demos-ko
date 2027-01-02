@@ -1,5 +1,7 @@
 # MakeTextureTimingTest — Texture 생성·업로드·그리기 소요 시간 테스트
 
+> 📘 원문 번역본: [MakeTextureTimingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/MakeTextureTimingTest.md)
+
 지정한 크기·채널 수·정밀도의 Texture를 생성(`MakeTexture`), GPU 업로드(`PreloadTextures`), 그리기(`DrawTexture`)하는 데 걸리는 평균 소요 시간을 측정하는 벤치마크 함수입니다.
 
 ## 자주 쓰는 예시

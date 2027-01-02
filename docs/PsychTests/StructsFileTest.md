@@ -1,5 +1,7 @@
 # StructsFileTest — 구조체 배열 텍스트 파일 입출력 테스트
 
+> 📘 원문 번역본: [StructsFileTest — 원문 충실 번역](../../docs-full-ko/PsychTests/StructsFileTest.md)
+
 숫자 필드를 포함한 MATLAB 구조체 배열을 텍스트 파일로 저장하고 다시 읽어 들이는 PTB 입출력 루틴이 정상 동작하는지 검증하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

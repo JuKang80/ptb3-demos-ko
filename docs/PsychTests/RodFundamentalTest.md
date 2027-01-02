@@ -1,5 +1,7 @@
 # RodFundamentalTest — 간상체 분광 감도 생성 테스트
 
+> 📘 원문 번역본: [RodFundamentalTest — 원문 충실 번역](../../docs-full-ko/PsychTests/RodFundamentalTest.md)
+
 `DefaultPhotoreceptors`와 `FillInPhotoreceptors`로 생성한 간상체 기본값(rod fundamental)이 CIE 1924 암소시(scotopic) 감도 함수와 일치하는지 비교하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

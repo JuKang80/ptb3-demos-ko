@@ -1,5 +1,7 @@
 # PosterBatchAnalyzeTimestamps — Flip 타임스탬프 일괄 편차 분석
 
+> 📘 원문 번역본: [PosterBatchAnalyzeTimestamps — 원문 충실 번역](../../docs-full-ko/PsychTests/PosterBatchAnalyzeTimestamps.md)
+
 현재 작업 디렉터리 아래의 Flip 타이밍 결과 파일(`Res_flipconfig_*`)을 재귀 검색해 원시·고정밀 타임스탬프와 실측 시각(포토다이오드 또는 DataPixx) 간 편차 통계 및 산점도를 일괄 산출하는 분석 함수입니다.
 
 ## 자주 쓰는 예시

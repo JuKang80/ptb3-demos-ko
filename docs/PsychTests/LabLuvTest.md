@@ -1,5 +1,7 @@
 # LabLuvTest — CIELAB·CIELUV 색공간 변환 검증 테스트
 
+> 📘 원문 번역본: [LabLuvTest — 원문 충실 번역](../../docs-full-ko/PsychTests/LabLuvTest.md)
+
 CIE XYZ 색좌표를 CIELAB 및 CIELUV 색공간으로 왕복 변환(`XYZToLab`/`LabToXYZ`, `XYZToLuv`/`LuvToXYZ`)했을 때 반올림 오차 범위 내에서 정확히 복원되는지 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

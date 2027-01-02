@@ -1,5 +1,7 @@
 # PupilDiameterTest — 휘도 기반 동공 지름 공식 비교 테스트
 
+> 📘 원문 번역본: [PupilDiameterTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PupilDiameterTest.md)
+
 휘도(luminance)에서 동공 지름을 추정하는 세 가지 공식(`Pokorny_Smith`, `Moon_Spencer`, `DeGroot_Gebhard`)과 유효 트롤랜드(effective trolands) 계산 결과를 그래프로 비교하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

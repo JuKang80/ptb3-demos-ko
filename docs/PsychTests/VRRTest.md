@@ -1,5 +1,7 @@
 # VRRTest — 가변 주사율(VRR) 자극 타이밍 정확도 테스트
 
+> 📘 원문 번역본: [VRRTest — 원문 충실 번역](../../docs-full-ko/PsychTests/VRRTest.md)
+
 FreeSync·Adaptive Sync·HDMI VRR·G-Sync 환경에서 가변 프레임 간격으로 `Screen('Flip')`을 실행했을 때 요청 타이밍과 실제 제시 시각의 오차를 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

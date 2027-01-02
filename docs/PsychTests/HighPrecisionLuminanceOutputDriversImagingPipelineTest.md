@@ -1,5 +1,7 @@
 # HighPrecisionLuminanceOutputDriversImagingPipelineTest — 고정밀 휘도 출력 드라이버 검증 테스트
 
+> 📘 원문 번역본: [HighPrecisionLuminanceOutputDriversImagingPipelineTest — 원문 충실 번역](../../docs-full-ko/PsychTests/HighPrecisionLuminanceOutputDriversImagingPipelineTest.md)
+
 Psychtoolbox 이미징 파이프라인의 고정밀 휘도 출력 드라이버(output formatter)가 MATLAB 참조 구현과 완전히 동일한 프레임버퍼 픽셀을 생성하는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

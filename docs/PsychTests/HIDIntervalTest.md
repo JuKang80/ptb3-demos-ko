@@ -1,5 +1,7 @@
 # HIDIntervalTest — USB-HID 입력 샘플링 간격 측정 테스트
 
+> 📘 원문 번역본: [HIDIntervalTest — 원문 충실 번역](../../docs-full-ko/PsychTests/HIDIntervalTest.md)
+
 키보드와 마우스(USB-HID 장치)에서 버튼 상태 변화의 타임스탬프를 수집해 연속 입력 간격 분포를 히스토그램으로 보여 주는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

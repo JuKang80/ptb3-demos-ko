@@ -1,5 +1,7 @@
 # PsychPortAudioTimingTest — PsychPortAudio 소리 시작 타이밍 테스트
 
+> 📘 원문 번역본: [PsychPortAudioTimingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PsychPortAudioTimingTest.md)
+
 화면의 흑백 전환과 동기화해 10회 신호음을 출력하며 `PsychPortAudio`의 소리 시작 지연과 타이밍 신뢰도를 외부 측정 장비(포토다이오드·마이크·오실로스코프 또는 DataPixx)로 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # KeyboardLatencyTest — 음향 트리거 기반 입력 장치 지연 측정 테스트
 
+> 📘 원문 번역본: [KeyboardLatencyTest — 원문 충실 번역](../../docs-full-ko/PsychTests/KeyboardLatencyTest.md)
+
 `PsychPortAudio`로 마이크의 키 타격음을 고정밀 캡처해 기준 시각으로 삼고, 키보드·마우스·반응 버튼 박스·터치 장치의 입력 지연과 변동성을 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

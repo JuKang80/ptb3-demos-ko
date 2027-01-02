@@ -1,5 +1,7 @@
 # MultiWindowVulkanTest — Vulkan 다중 창·다중 디스플레이 테스트
 
+> 📘 원문 번역본: [MultiWindowVulkanTest — 원문 충실 번역](../../docs-full-ko/PsychTests/MultiWindowVulkanTest.md)
+
 Linux/X11 환경에서 Vulkan 백엔드의 전체 화면 독점 직접 디스플레이(direct display) 모드가 다중 창·다중 디스플레이 구성에서 정상 동작하는지 확인하는 회귀 테스트 함수입니다.
 
 ## 자주 쓰는 예시

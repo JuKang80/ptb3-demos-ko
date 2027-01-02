@@ -1,5 +1,7 @@
 # TextBugTest — Texture 사용 후 DrawText 동작 테스트
 
+> 📘 원문 번역본: [TextBugTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextBugTest.md)
+
 `Screen('DrawTexture')` 등으로 Texture를 먼저 사용한 뒤 `Screen('DrawText')`가 정상적으로 그려지는지 확인하는 회귀 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시
