@@ -1,5 +1,7 @@
 # LinuxX11ExampleXorgConfs — Linux X11 설정 예시 폴더
 
+> 📘 원문 번역본: [LinuxX11ExampleXorgConfs — 원문 충실 번역](../../docs-full-ko/PsychHardware/LinuxX11ExampleXorgConfs.md)
+
 Linux X11 환경에서 최적 타이밍, 다중 디스플레이, 고색심도(high color depth) 디스플레이 구성을 위한 `xorg.conf` 샘플 파일 모음 폴더입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # EyelinkUpdateDefaults — 변경한 EyeLink 기본값 구조체를 콜백에 반영
 
+> 📘 원문 번역본: [EyelinkUpdateDefaults — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkUpdateDefaults.md)
+
 `EyelinkInitDefaults`로 얻은 `el` 구조체의 설정을 수정한 뒤, 변경 사항을 EyeLink 디스플레이 콜백 함수에 전달합니다.
 
 ## 자주 쓰는 예시

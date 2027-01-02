@@ -1,5 +1,7 @@
 # PsychHID('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
+> 📘 원문 번역본: [PsychHID('DescribeModuleFunctionsHelper') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-DescribeModuleFunctionsHelper.md)
+
 `PsychHID` 모듈이 지원하는 전체 하위 명령 이름이나 특정 하위 명령의 호출 구문·도움말·같이 보기 문자열을 셀 배열로 반환하는 내부 보조 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # GetTouchValuators — 터치 이벤트의 원시 valuator 값 의미 해석
 
+> 📘 원문 번역본: [GetTouchValuators — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetTouchValuators.md)
+
 `TouchEventGet`으로 받은 터치 이벤트에 `deviceInfo`의 매핑 정보를 적용해 압력, 거리, 접촉 타원 크기, 회전 각도 등의 필드를 추가합니다.
 
 ## 자주 쓰는 예시

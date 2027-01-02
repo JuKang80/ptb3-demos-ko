@@ -1,5 +1,7 @@
 # IOPort('Close') — 지정한 입출력 포트 닫기
 
+> 📘 원문 번역본: [IOPort('Close') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-Close.md)
+
 열려 있는 특정 `IOPort` 장치 핸들을 닫고 해당 포트 자원을 해제합니다.
 
 ## 자주 쓰는 예시

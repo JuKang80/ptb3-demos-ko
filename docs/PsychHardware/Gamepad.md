@@ -1,5 +1,7 @@
 # Gamepad — USB 게임패드·조이스틱 상태 읽기
 
+> 📘 원문 번역본: [Gamepad — 원문 충실 번역](../../docs-full-ko/PsychHardware/Gamepad.md)
+
 연결된 USB 게임 컨트롤러의 버튼, 아날로그 축(axis), 햇(hat) 스위치 상태를 조회합니다.
 
 ## 자주 쓰는 예시

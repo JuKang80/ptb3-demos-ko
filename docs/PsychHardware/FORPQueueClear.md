@@ -1,5 +1,7 @@
 # FORPQueueClear — fORP HID 장치 리포트 큐 비우기
 
+> 📘 원문 번역본: [FORPQueueClear — 원문 충실 번역](../../docs-full-ko/PsychHardware/FORPQueueClear.md)
+
 지정한 fORP HID 장치(`deviceNumber`)에 쌓여 있는 이전 입력 리포트를 모두 비우는 `FORPCheck` 보조 함수입니다.
 
 ## 자주 쓰는 예시

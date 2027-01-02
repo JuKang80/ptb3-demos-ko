@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetStaticRenderParameters') — 양안 OpenGL 투영 행렬 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetStaticRenderParameters') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetStaticRenderParameters.md)
+
 현재 Oculus 장치 설정에 맞는 왼쪽·오른쪽 눈의 `4x4` OpenGL 투영(projection) 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

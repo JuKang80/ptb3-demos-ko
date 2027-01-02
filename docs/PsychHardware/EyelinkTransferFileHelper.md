@@ -1,5 +1,7 @@
 # EyelinkTransferFileHelper — EDF 파일 전송 및 상태 안내 도우미
 
+> 📘 원문 번역본: [EyelinkTransferFileHelper — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkTransferFileHelper.md)
+
 Host PC의 EDF 데이터 파일 복사본을 Display PC의 실험 폴더로 전송하고 진행 피드백을 출력하는 도우미 함수입니다.
 
 ## 자주 쓰는 예시

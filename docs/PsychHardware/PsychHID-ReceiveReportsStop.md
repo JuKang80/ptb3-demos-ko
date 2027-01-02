@@ -1,5 +1,7 @@
 # PsychHID('ReceiveReportsStop') — HID 리포트 수신 중단
 
+> 📘 원문 번역본: [PsychHID('ReceiveReportsStop') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-ReceiveReportsStop.md)
+
 지정한 USB HID 장치에 활성화되어 있는 리포트 수신·저장 콜백을 중지합니다.
 
 ## 자주 쓰는 예시

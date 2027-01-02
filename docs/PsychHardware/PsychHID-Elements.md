@@ -1,5 +1,7 @@
 # PsychHID('Elements') — HID 장치 요소 목록 조회
 
+> 📘 원문 번역본: [PsychHID('Elements') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-Elements.md)
+
 지정한 USB HID 장치가 가진 개별 입력·출력 요소(element)들의 정보를 구조체 배열로 반환합니다.
 
 ## 자주 쓰는 예시

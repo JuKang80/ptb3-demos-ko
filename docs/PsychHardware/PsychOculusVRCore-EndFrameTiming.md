@@ -1,5 +1,7 @@
 # PsychOculusVRCore('EndFrameTiming') — 렌더·제시 사이클 종료 표시
 
+> 📘 원문 번역본: [PsychOculusVRCore('EndFrameTiming') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-EndFrameTiming.md)
+
 지정한 Oculus 장치에서 헤드 트래킹 기반 3D 렌더·제시 사이클의 종료 시점을 런타임에 알립니다.
 
 ## 자주 쓰는 예시

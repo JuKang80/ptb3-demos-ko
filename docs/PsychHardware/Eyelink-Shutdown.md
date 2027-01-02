@@ -1,5 +1,7 @@
 # Eyelink('Shutdown') — EyeLink 연결 및 라이브러리 종료
 
+> 📘 원문 번역본: [Eyelink('Shutdown') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-Shutdown.md)
+
 EyeLink 트래커와의 통신 연결을 닫고 드라이버 자원을 정리합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetHSWState') — 건강·안전 경고 표시 상태 조회·해제
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetHSWState') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetHSWState.md)
+
 Oculus 장치에 건강 및 안전 경고(HSW) 팝업을 표시해야 하는지 확인하고, 선택적으로 사용자가 경고를 닫았음을 런타임에 알립니다.
 
 ## 자주 쓰는 예시

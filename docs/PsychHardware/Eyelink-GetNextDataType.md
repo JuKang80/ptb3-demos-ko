@@ -1,5 +1,7 @@
 # Eyelink('GetNextDataType') — 링크 큐의 다음 항목 유형 확인
 
+> 📘 원문 번역본: [Eyelink('GetNextDataType') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-GetNextDataType.md)
+
 EyeLink 링크 수신 큐에서 다음에 꺼낼 항목이 샘플인지 이벤트인지 유형 코드를 반환합니다.
 
 ## 자주 쓰는 예시

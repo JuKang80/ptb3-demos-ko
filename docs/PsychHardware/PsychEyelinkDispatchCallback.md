@@ -1,5 +1,7 @@
 # PsychEyelinkDispatchCallback — EyeLink Core Graphics 콜백 구현
 
+> 📘 원문 번역본: [PsychEyelinkDispatchCallback — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychEyelinkDispatchCallback.md)
+
 EyeLink 카메라 설정 중 눈 이미지 스트리밍, 캘리브레이션·검증·드리프트 보정 타깃 표시, 피드백 사운드 재생, Host PC로의 키 입력 전달을 처리하는 Core Graphics 콜백 함수입니다.
 
 ## 자주 쓰는 예시

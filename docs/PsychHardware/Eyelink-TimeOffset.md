@@ -1,5 +1,7 @@
 # Eyelink('TimeOffset') — 트래커와 디스플레이 PC 시계 차이 조회
 
+> 📘 원문 번역본: [Eyelink('TimeOffset') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-TimeOffset.md)
+
 EyeLink 트래커 시계와 Display PC 시계 사이의 오프셋을 밀리초(ms) 단위로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # IOPort('Version') — IOPort 버전 정보 조회
 
+> 📘 원문 번역본: [IOPort('Version') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-Version.md)
+
 설치된 `IOPort` MEX 드라이버의 버전 정보를 구조체(`struct`)로 반환합니다.
 
 ## 자주 쓰는 예시

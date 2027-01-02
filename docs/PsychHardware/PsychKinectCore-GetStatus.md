@@ -1,5 +1,7 @@
 # PsychKinectCore('GetStatus') — Kinect 현재 상태 구조체 조회
 
+> 📘 원문 번역본: [PsychKinectCore('GetStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-GetStatus.md)
+
 지정한 Microsoft Kinect 장치의 현재 상태 정보를 구조체로 반환하도록 예약된 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychKinectCore('Start') — 영상·깊이 캡처 시작
 
+> 📘 원문 번역본: [PsychKinectCore('Start') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-Start.md)
+
 지정한 Kinect 장치의 컬러 영상과 깊이(depth) 프레임 캡처를 시작하고, 공칭 프레임률과 해상도 정보를 반환합니다.
 
 ## 자주 쓰는 예시

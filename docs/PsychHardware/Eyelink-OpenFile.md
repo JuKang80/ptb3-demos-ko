@@ -1,5 +1,7 @@
 # Eyelink('OpenFile') — 트래커 컴퓨터에 EDF 데이터 파일 열기
 
+> 📘 원문 번역본: [Eyelink('OpenFile') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-OpenFile.md)
+
 Host PC(트래커 컴퓨터)에 새 EDF 데이터 파일을 열고, 이전에 열려 있던 파일은 닫습니다.
 
 ## 자주 쓰는 예시

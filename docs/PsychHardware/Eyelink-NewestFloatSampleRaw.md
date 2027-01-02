@@ -1,5 +1,7 @@
 # Eyelink('NewestFloatSampleRaw') — 최신 float 샘플과 raw 센서 데이터 가져오기
 
+> 📘 원문 번역본: [Eyelink('NewestFloatSampleRaw') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-NewestFloatSampleRaw.md)
+
 최신 float 샘플과 함께 동공·각막 반사(corneal reflection)의 raw 센서 데이터 구조체를 반환합니다.
 
 ## 자주 쓰는 예시

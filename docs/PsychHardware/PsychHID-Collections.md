@@ -1,5 +1,7 @@
 # PsychHID('Collections') — HID 컬렉션 목록 조회
 
+> 📘 원문 번역본: [PsychHID('Collections') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-Collections.md)
+
 지정한 USB HID 장치에 포함된 모든 컬렉션(collection) 정보를 평평한(flat) 구조체 배열로 반환합니다.
 
 ## 자주 쓰는 예시

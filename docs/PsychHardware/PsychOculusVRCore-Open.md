@@ -1,5 +1,7 @@
 # PsychOculusVRCore('Open') — Oculus VR HMD 저수준 연결 열기
 
+> 📘 원문 번역본: [PsychOculusVRCore('Open') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-Open.md)
+
 지정한 인덱스의 Oculus VR HMD(또는 에뮬레이션 HMD)에 저수준 연결을 열고 장치 핸들과 모델명을 반환합니다.
 
 ## 자주 쓰는 예시

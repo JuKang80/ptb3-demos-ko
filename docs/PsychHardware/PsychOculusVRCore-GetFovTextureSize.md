@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetFovTextureSize') — 눈별 권장 렌더버퍼 크기 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetFovTextureSize') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetFovTextureSize.md)
+
 지정한 눈과 시야각(FOV)·해상도 배율 설정에 맞는 클라이언트 렌더버퍼의 최소 권장 픽셀 크기와 적용된 시야각을 반환합니다.
 
 ## 자주 쓰는 예시

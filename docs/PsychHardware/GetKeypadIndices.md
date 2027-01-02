@@ -1,5 +1,7 @@
 # GetKeypadIndices — 연결된 숫자 키패드 장치 인덱스 조회
 
+> 📘 원문 번역본: [GetKeypadIndices — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetKeypadIndices.md)
+
 컴퓨터에 연결된 USB HID 장치 중 별도 숫자 키패드(keypad)의 `PsychHID` 장치 인덱스, 제품명, 상세 정보 셀 배열을 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Eyelink('ImageTransfer') — 트래커 PC로 배경 이미지 전송
 
+> 📘 원문 번역본: [Eyelink('ImageTransfer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ImageTransfer.md)
+
 실험 자극 이미지를 EyeLink 트래커 컴퓨터로 전송해 오퍼레이터 화면의 시선 커서 배경(backdrop)으로 표시합니다.
 
 ## 자주 쓰는 예시

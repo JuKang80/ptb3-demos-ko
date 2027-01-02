@@ -1,5 +1,7 @@
 # PsychHardware — 외부 하드웨어 제어 폴더 개요
 
+> 📘 원문 번역본: [PsychHardware — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHardware.md)
+
 반응 박스, 색 측정기, 시선 추적기, EEG·DAQ 인터페이스, VR 헤드셋, 게임패드 등 외부 실험 장비를 감지하고 제어하는 Psychtoolbox 폴더입니다.
 
 ## 자주 쓰는 예시

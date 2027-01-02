@@ -1,5 +1,7 @@
 # EyelinkTests — EyelinkToolbox 기능 테스트 폴더
 
+> 📘 원문 번역본: [EyelinkTests — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkTests.md)
+
 EyelinkToolbox 주요 함수의 동작을 점검하기 위한 비포괄적(non-exhaustive) 테스트 스크립트 모음 폴더입니다.
 
 ## 자주 쓰는 예시

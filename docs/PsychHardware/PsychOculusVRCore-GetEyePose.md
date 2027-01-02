@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetEyePose') — 렌더 패스별 한쪽 눈 예측 포즈 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetEyePose') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetEyePose.md)
+
 지정한 렌더 패스(`0` 또는 `1`)에 해당하는 한쪽 눈의 예측 포즈 벡터와 렌더링 대상 눈 인덱스를 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychHID('CloseUSBDevice') — 범용 USB 장치 닫기
 
+> 📘 원문 번역본: [PsychHID('CloseUSBDevice') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-CloseUSBDevice.md)
+
 `PsychHID('OpenUSBDevice')`로 연 범용(generic) USB 장치 연결을 닫습니다.
 
 ## 자주 쓰는 예시

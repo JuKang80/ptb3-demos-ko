@@ -1,5 +1,7 @@
 # GetMouseIndices — 연결된 마우스·포인팅 장치 인덱스 조회
 
+> 📘 원문 번역본: [GetMouseIndices — 원문 충실 번역](../../docs-full-ko/PsychHardware/GetMouseIndices.md)
+
 컴퓨터에 연결된 마우스와 포인팅 장치의 장치 인덱스, 제품명, 상세 정보 배열을 운영체제 방식에 맞춰 반환합니다.
 
 ## 자주 쓰는 예시

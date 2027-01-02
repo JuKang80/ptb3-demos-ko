@@ -1,5 +1,7 @@
 # PsychKinectCore('GetImage') — 캡처 프레임의 컬러·시각화 깊이 이미지 반환
 
+> 📘 원문 번역본: [PsychKinectCore('GetImage') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-GetImage.md)
+
 `GrabFrame`으로 가져온 현재 Kinect 프레임의 컬러 이미지(또는 색상 코딩된 깊이 이미지)를 반환합니다.
 
 ## 자주 쓰는 예시

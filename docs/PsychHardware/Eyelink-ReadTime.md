@@ -1,5 +1,7 @@
 # Eyelink('ReadTime') — 트래커 시간 요청 응답 읽기
 
+> 📘 원문 번역본: [Eyelink('ReadTime') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ReadTime.md)
+
 앞서 보낸 `Eyelink('RequestTime')` 요청에 대해 트래커가 응답한 시간을 확인합니다.
 
 ## 자주 쓰는 예시

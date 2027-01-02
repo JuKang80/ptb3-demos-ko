@@ -1,5 +1,7 @@
 # EyelinkDoTrackerSetup — 트래커 카메라 확인·캘리브레이션·검증 실행
 
+> 📘 원문 번역본: [EyelinkDoTrackerSetup — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkDoTrackerSetup.md)
+
 EyeLink 트래커를 설정 모드로 전환해 카메라 영상 확인, 캘리브레이션, 검증(validation), 드리프트 보정을 대화형으로 진행합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychKinectCore('Open') — Kinect 장치 연결 열기
 
+> 📘 원문 번역본: [PsychKinectCore('Open') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore-Open.md)
+
 지정한 인덱스의 Microsoft Kinect 장치에 연결을 열고, 이후 명령에서 사용할 핸들 `kinectPtr`을 반환합니다.
 
 ## 자주 쓰는 예시

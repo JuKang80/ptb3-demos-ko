@@ -1,5 +1,7 @@
 # Eyelink('SendKeyButton') — 키·버튼 상태 변화를 트래커에 전송
 
+> 📘 원문 번역본: [Eyelink('SendKeyButton') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-SendKeyButton.md)
+
 Display PC에서 발생한 키보드 또는 버튼의 누름·뗌 상태 변화를 EyeLink 트래커로 전달합니다.
 
 ## 자주 쓰는 예시

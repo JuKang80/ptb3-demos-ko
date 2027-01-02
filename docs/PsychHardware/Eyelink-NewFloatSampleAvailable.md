@@ -1,5 +1,7 @@
 # Eyelink('NewFloatSampleAvailable') — 새 float 샘플 수신 여부 확인
 
+> 📘 원문 번역본: [Eyelink('NewFloatSampleAvailable') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-NewFloatSampleAvailable.md)
+
 EyeLink 링크에서 새로 도착한 float 시선 샘플이 있는지 확인합니다.
 
 ## 자주 쓰는 예시

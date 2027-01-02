@@ -1,5 +1,7 @@
 # NetStation — EGI NetStation EEG 기록 시스템 제어
 
+> 📘 원문 번역본: [NetStation — 원문 충실 번역](../../docs-full-ko/PsychHardware/NetStation.md)
+
 TCP/IP 네트워크로 EGI NetStation EEG 기록 시스템의 연결, 시계 동기화, 기록 시작·종료, 이벤트 마커 전송을 제어하는 함수입니다.
 
 ## 자주 쓰는 예시

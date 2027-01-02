@@ -1,5 +1,7 @@
 # FORP — fORP 광섬유 반응 패드 함수 폴더
 
+> 📘 원문 번역본: [FORP — 원문 충실 번역](../../docs-full-ko/PsychHardware/FORP.md)
+
 Current Designs의 fORP 광섬유 반응 패드(fiber optic response pad) 버튼 입력을 조회하고 큐를 비우는 함수 모음 폴더입니다.
 
 ## 자주 쓰는 예시

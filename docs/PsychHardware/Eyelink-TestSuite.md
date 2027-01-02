@@ -1,5 +1,7 @@
 # Eyelink('TestSuite') — EyeLink 콜백 테스트 루틴 실행
 
+> 📘 원문 번역본: [Eyelink('TestSuite') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-TestSuite.md)
+
 합성 테스트 이미지 표시 등 등록된 EyeLink 콜백 함수가 정상 동작하는지 검증하는 내장 테스트 루틴을 실행합니다.
 
 ## 자주 쓰는 예시

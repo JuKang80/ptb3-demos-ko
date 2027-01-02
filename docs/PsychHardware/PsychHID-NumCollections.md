@@ -1,5 +1,7 @@
 # PsychHID('NumCollections') — HID 컬렉션 개수 조회
 
+> 📘 원문 번역본: [PsychHID('NumCollections') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-NumCollections.md)
+
 지정한 USB HID 장치에 포함된 컬렉션(요소 그룹)의 총 개수를 반환합니다.
 
 ## 자주 쓰는 예시

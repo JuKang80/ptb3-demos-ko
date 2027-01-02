@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetTrackingState') — 머리 위치·방향 추적 상태 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetTrackingState') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetTrackingState.md)
+
 Oculus 장치의 현재 또는 지정 시각(`predictionTime`) 기준 예측 머리 포즈·속도·가속도·카메라·IMU 원시 센서 데이터를 구조체로 반환합니다.
 
 ## 자주 쓰는 예시

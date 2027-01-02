@@ -1,5 +1,7 @@
 # IOPort('ConfigureSerialPort') — 열린 시리얼 포트 옵션 설정 및 변경
 
+> 📘 원문 번역본: [IOPort('ConfigureSerialPort') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-ConfigureSerialPort.md)
+
 이미 열려 있는 `IOPort` 시리얼 포트 장치에 `paramName=paramValue` 형식의 설정 문자열을 적용해 통신 옵션을 설정하거나 재설정합니다.
 
 ## 자주 쓰는 예시

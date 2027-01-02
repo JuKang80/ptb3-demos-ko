@@ -1,5 +1,7 @@
 # EyelinkDemos — EyelinkToolbox 예제 및 데모 모음 폴더
 
+> 📘 원문 번역본: [EyelinkDemos — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkDemos.md)
+
 EyeLink 시선 추적 실험 스크립트를 작성할 때 출발점으로 참고할 수 있는 공식 데모 모음 폴더입니다.
 
 ## 자주 쓰는 예시

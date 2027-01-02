@@ -1,5 +1,7 @@
 # Eyelink('InitializeDummy') — 더미 모드로 Eyelink 초기화
 
+> 📘 원문 번역본: [Eyelink('InitializeDummy') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-InitializeDummy.md)
+
 실제 EyeLink 트래커 연결 없이 디버깅용 더미(dummy) 모드로 Eyelink 시스템을 초기화합니다.
 
 ## 자주 쓰는 예시

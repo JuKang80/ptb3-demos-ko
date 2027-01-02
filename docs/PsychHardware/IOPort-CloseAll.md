@@ -1,5 +1,7 @@
 # IOPort('CloseAll') — 열려 있는 모든 입출력 포트 닫기
 
+> 📘 원문 번역본: [IOPort('CloseAll') — 원문 충실 번역](../../docs-full-ko/PsychHardware/IOPort-CloseAll.md)
+
 장치 종류와 관계없이 `IOPort`로 열어 둔 모든 입출력 포트 핸들을 한꺼번에 닫고 자원을 해제합니다.
 
 ## 자주 쓰는 예시

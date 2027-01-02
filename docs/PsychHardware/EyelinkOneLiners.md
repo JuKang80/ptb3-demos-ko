@@ -1,5 +1,7 @@
 # EyelinkOneLiners — EyelinkToolbox 간편 래퍼 함수 폴더
 
+> 📘 원문 번역본: [EyelinkOneLiners — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkOneLiners.md)
+
 초기화(`EyelinkInit`), 파일 전송(`EyelinkTransferFileHelper`), 정리(`EyelinkCleanupHelper`) 등 EyeLink 작업을 단순화하는 편의 래퍼 함수를 모아 둔 폴더입니다.
 
 ## 자주 쓰는 예시

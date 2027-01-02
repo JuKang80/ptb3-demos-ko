@@ -1,5 +1,7 @@
 # PsychOculusVRCore('GetEyeTimewarpMatrices') — 타임워프 회전 행렬 조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('GetEyeTimewarpMatrices') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-GetEyeTimewarpMatrices.md)
+
 지정한 눈의 타임워프(TimeWarp) 왜곡 보정에 사용할 시작·종료 시점 `4x4` 회전 행렬을 반환합니다.
 
 ## 자주 쓰는 예시

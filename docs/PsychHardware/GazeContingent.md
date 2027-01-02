@@ -1,5 +1,7 @@
 # GazeContingent — 시선 연동(gaze-contingent) EyeLink 데모 폴더
 
+> 📘 원문 번역본: [GazeContingent — 원문 충실 번역](../../docs-full-ko/PsychHardware/GazeContingent.md)
+
 참가자의 실시간 시선 위치나 파싱된 시선 이벤트에 따라 화면 자극을 동적으로 갱신하는 SR-Research 데모 모음 폴더입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychHID('GiveMeReports') — 저장된 HID 리포트 꺼내기
 
+> 📘 원문 번역본: [PsychHID('GiveMeReports') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-GiveMeReports.md)
+
 `PsychHID('ReceiveReports')`로 내부 저장소에 모아 둔 USB HID 장치 리포트를 모두 꺼내 구조체 배열로 반환하고 내부 저장소를 비웁니다.
 
 ## 자주 쓰는 예시

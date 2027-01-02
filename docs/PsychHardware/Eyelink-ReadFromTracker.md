@@ -1,5 +1,7 @@
 # Eyelink('ReadFromTracker') — 트래커 변수 값을 문자열로 읽기
 
+> 📘 원문 번역본: [Eyelink('ReadFromTracker') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ReadFromTracker.md)
+
 트래커 내부 변수의 이름을 전달해 현재 설정값을 텍스트 문자열로 조회합니다.
 
 ## 자주 쓰는 예시

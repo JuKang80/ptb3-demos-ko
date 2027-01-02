@@ -1,5 +1,7 @@
 # PsychOculusVRCore('LatencyTester') — Rift DK2 내장 지연 테스터 구동·조회
 
+> 📘 원문 번역본: [PsychOculusVRCore('LatencyTester') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-LatencyTester.md)
+
 Oculus Rift DK2에 내장된 광학 지연 테스터(Latency Tester)의 테스트 색상을 얻거나 최근 지연 측정 결과를 조회합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Eyelink('ImageModeDisplay') — 트래커 카메라 이미지 표시 처리
 
+> 📘 원문 번역본: [Eyelink('ImageModeDisplay') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ImageModeDisplay.md)
+
 EyeLink가 이미징 모드인 동안 트래커 카메라 영상과 카메라 이름·임계값(threshold) 설정을 화면에 실시간 표시하고 키 입력을 트래커로 전달합니다.
 
 ## 자주 쓰는 예시

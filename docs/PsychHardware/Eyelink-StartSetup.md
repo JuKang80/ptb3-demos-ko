@@ -1,5 +1,7 @@
 # Eyelink('StartSetup') — 트래커 설정 모드 진입
 
+> 📘 원문 번역본: [Eyelink('StartSetup') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-StartSetup.md)
+
 EyeLink 트래커를 카메라 확인·캘리브레이션·검증을 수행하는 설정(setup) 모드로 전환합니다.
 
 ## 자주 쓰는 예시

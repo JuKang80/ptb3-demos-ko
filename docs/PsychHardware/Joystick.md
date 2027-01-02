@@ -1,5 +1,7 @@
 # Joystick — Gamepad로 이름이 바뀐 옛 입력 함수
 
+> 📘 원문 번역본: [Joystick — 원문 충실 번역](../../docs-full-ko/PsychHardware/Joystick.md)
+
 USB HID(Human Interface Device) 표준 용어에 맞춰 `Gamepad`로 이름이 변경된 구형 조이스틱·게임패드 입력 함수입니다.
 
 ## 자주 쓰는 예시

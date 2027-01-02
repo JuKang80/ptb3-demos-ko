@@ -1,5 +1,7 @@
 # PsychKinectCore — Microsoft Kinect 저수준 MEX 드라이버
 
+> 📘 원문 번역본: [PsychKinectCore — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychKinectCore.md)
+
 Microsoft Kinect 장치를 제어하고 컬러·깊이(depth) 이미지를 캡처하기 위한 Psychtoolbox 저수준 MEX 드라이버입니다.
 
 ## 자주 쓰는 예시

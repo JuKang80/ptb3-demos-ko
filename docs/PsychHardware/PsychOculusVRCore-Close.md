@@ -1,5 +1,7 @@
 # PsychOculusVRCore('Close') — Oculus VR HMD 저수준 연결 닫기
 
+> 📘 원문 번역본: [PsychOculusVRCore('Close') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychOculusVRCore-Close.md)
+
 지정한 Oculus Rift 장치 연결을 닫으며, 핸들을 생략하면 열린 모든 HMD를 닫고 드라이버를 종료합니다.
 
 ## 자주 쓰는 예시

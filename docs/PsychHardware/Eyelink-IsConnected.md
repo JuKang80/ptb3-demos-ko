@@ -1,5 +1,7 @@
 # Eyelink('IsConnected') — Eyelink 연결 상태 확인
 
+> 📘 원문 번역본: [Eyelink('IsConnected') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-IsConnected.md)
+
 현재 EyeLink 트래커와의 연결 상태(일반·더미·브로드캐스트·미연결)를 정수 코드로 확인합니다.
 
 ## 자주 쓰는 예시

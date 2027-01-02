@@ -1,5 +1,7 @@
 # Eyelink('TrackerMode') — 원시 EyeLink 모드 번호 조회
 
+> 📘 원문 번역본: [Eyelink('TrackerMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-TrackerMode.md)
+
 트래커의 현재 상태를 `eyelink.h`에 정의된 원시(raw) 모드 번호로 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Eyelink('SetOfflineMode') — 트래커를 오프라인(유휴) 모드로 전환
 
+> 📘 원문 번역본: [Eyelink('SetOfflineMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-SetOfflineMode.md)
+
 EyeLink 트래커를 유휴(idle) 상태로 전환하고 모드 전환이 완료될 때까지 기다립니다.
 
 ## 자주 쓰는 예시

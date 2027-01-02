@@ -1,5 +1,7 @@
 # PsychHID('RawState') — HID 요소의 보정 전 원시 상태 조회
 
+> 📘 원문 번역본: [PsychHID('RawState') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-RawState.md)
+
 지정한 USB HID 장치 요소가 현재 보고하는 보정 전 원시 상태값을 그대로 반환합니다.
 
 ## 자주 쓰는 예시

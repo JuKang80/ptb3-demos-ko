@@ -1,5 +1,7 @@
 # PsychHID('KbQueueStop') — 입력 이벤트 큐 수집 중단
 
+> 📘 원문 번역본: [PsychHID('KbQueueStop') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueStop.md)
+
 실행 중인 HID 입력 이벤트 큐의 이벤트 수집을 일시 중단합니다.
 
 ## 자주 쓰는 예시

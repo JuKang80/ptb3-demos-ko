@@ -1,5 +1,7 @@
 # Eyelink('GetTrackerVersion') — 연결된 트래커 버전 조회
 
+> 📘 원문 번역본: [Eyelink('GetTrackerVersion') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-GetTrackerVersion.md)
+
 연결된 EyeLink 트래커의 세대 번호와 소프트웨어 버전 문자열을 반환합니다.
 
 ## 자주 쓰는 예시

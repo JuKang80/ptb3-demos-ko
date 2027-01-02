@@ -1,5 +1,7 @@
 # PsychDataPixx — VPixx DataPixx 고수준 제어 드라이버
 
+> 📘 원문 번역본: [PsychDataPixx — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychDataPixx.md)
+
 VPixx DataPixx 장치의 연결 관리, 시각 자극 시작 시점(onset) 타임스탬프 기록, PSYNC 동기화, `PsychImaging` 기반 고정밀 비디오·스테레오 모드 연동을 담당하는 고수준 드라이버입니다.
 
 ## 자주 쓰는 예시

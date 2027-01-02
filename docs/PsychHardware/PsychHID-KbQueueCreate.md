@@ -1,5 +1,7 @@
 # PsychHID('KbQueueCreate') — 입력 이벤트 큐 생성
 
+> 📘 원문 번역본: [PsychHID('KbQueueCreate') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueCreate.md)
+
 키보드, 키패드, 마우스, 조이스틱, 터치스크린 등 HID 입력 장치의 이벤트를 백그라운드에서 수집할 큐를 생성합니다.
 
 ## 자주 쓰는 예시

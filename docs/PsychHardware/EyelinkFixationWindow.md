@@ -1,5 +1,7 @@
 # EyelinkFixationWindow — 응시 창(fixation window) 시선 검출 데모
 
+> 📘 원문 번역본: [EyelinkFixationWindow — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkFixationWindow.md)
+
 실시간 트래커 샘플을 이용해 참가자의 시선이 지정된 응시 창(fixation window) 안에 들어왔는지 Display PC에서 판별하는 데모입니다.
 
 ## 자주 쓰는 예시

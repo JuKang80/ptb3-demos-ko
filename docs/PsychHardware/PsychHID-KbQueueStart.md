@@ -1,5 +1,7 @@
 # PsychHID('KbQueueStart') — 입력 이벤트 큐 수집 시작
 
+> 📘 원문 번역본: [PsychHID('KbQueueStart') — 원문 충실 번역](../../docs-full-ko/PsychHardware/PsychHID-KbQueueStart.md)
+
 `PsychHID('KbQueueCreate')`로 생성한 HID 입력 이벤트 큐에서 이벤트 기록을 시작합니다.
 
 ## 자주 쓰는 예시

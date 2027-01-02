@@ -1,5 +1,7 @@
 # EyelinkLegacyDoTrackerSetup — 구형 트래커 설정 함수 (deprecated)
 
+> 📘 원문 번역본: [EyelinkLegacyDoTrackerSetup — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyelinkLegacyDoTrackerSetup.md)
+
 사용 중단(deprecated)되어 더 이상 유지보수되지 않는 구형 EyeLink 트래커 설정 함수입니다.
 
 ## 자주 쓰는 예시
