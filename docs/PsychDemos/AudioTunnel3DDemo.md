@@ -1,5 +1,7 @@
 # AudioTunnel3DDemo — OpenAL 3D 공간 음향 터널 데모
 
+> 📘 원문 번역본: [AudioTunnel3DDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/AudioTunnel3DDemo.md)
+
 OpenAL(MOAL)을 사용해 여러 음원이 배치된 터널 속을 걸어가는 듯한 3D 공간 음향 착각을 시연하는 데모입니다.
 
 ## 자주 쓰는 예시

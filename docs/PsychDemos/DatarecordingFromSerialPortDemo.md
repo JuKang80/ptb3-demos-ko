@@ -1,5 +1,7 @@
 # DatarecordingFromSerialPortDemo — 시리얼 포트 비동기 데이터 수집 템플릿
 
+> 📘 원문 번역본: [DatarecordingFromSerialPortDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DatarecordingFromSerialPortDemo.md)
+
 시리얼 포트나 USB-시리얼 변환기에 연결된 외부 장치(아이트래커, 데이터 수집 장치 등)의 스트리밍 패킷을 비동기 백그라운드로 기록하고 첫 바이트 수신 시각의 `GetSecs()` 타임스탬프를 붙이는 템플릿 데모입니다.
 
 ## 자주 쓰는 예시

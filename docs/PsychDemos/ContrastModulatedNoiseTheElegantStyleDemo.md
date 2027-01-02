@@ -1,5 +1,7 @@
 # ContrastModulatedNoiseTheElegantStyleDemo — 이미징 파이프라인 대비 변조 노이즈 데모
 
+> 📘 원문 번역본: [ContrastModulatedNoiseTheElegantStyleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ContrastModulatedNoiseTheElegantStyleDemo.md)
+
 Psychtoolbox 이미징 파이프라인과 고정밀 부동소수점 프레임버퍼(16bpc float)를 이용해 최신 그래픽 하드웨어에서 대비 변조 노이즈를 빠르고 정밀하게 그리는 데모입니다.
 
 ## 자주 쓰는 예시

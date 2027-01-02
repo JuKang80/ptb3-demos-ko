@@ -1,5 +1,7 @@
 # DrawMirroredTextDemo — OpenGL 변환으로 거울상 텍스트 그리기 데모
 
+> 📘 원문 번역본: [DrawMirroredTextDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawMirroredTextDemo.md)
+
 저수준 OpenGL 기하 변환(`glPushMatrix`, `glTranslate`, `glScale`, `glPopMatrix`)을 이용해 텍스트를 좌우 반전 또는 상하 반전 거울상으로 그리는 데모입니다. `Screen('TextBounds')`로 문자열 중심과 경계 상자를 구하고, 키를 누를 때마다 크기를 키우며 정상 텍스트와 거울상 텍스트를 함께 표시합니다.
 
 ## 자주 쓰는 예시

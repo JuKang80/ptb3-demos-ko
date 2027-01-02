@@ -1,5 +1,7 @@
 # AlphaImageDemo — 가우시안 마스크 이미지 블렌딩 데모
 
+> 📘 원문 번역본: [AlphaImageDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/AlphaImageDemo.md)
+
 `Screen('DrawTexture')`와 OpenGL Alpha 블렌딩을 사용해 마우스 커서 위치에 가우시안 투명도 마스크를 씌운 이미지를 표시하는 데모입니다.
 
 ## 자주 쓰는 예시

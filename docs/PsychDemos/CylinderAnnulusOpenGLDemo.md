@@ -1,5 +1,7 @@
 # CylinderAnnulusOpenGLDemo — 2D 텍스처 3D 원통 매핑 OpenGL 데모
 
+> 📘 원문 번역본: [CylinderAnnulusOpenGLDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/CylinderAnnulusOpenGLDemo.md)
+
 MATLAB에서 불러오거나 생성한 2D `Texture`를 `Screen('GetOpenGLTexture')`로 OpenGL에 넘겨 회전하는 3D 원통 표면에 입히는 데모입니다.
 
 ## 자주 쓰는 예시

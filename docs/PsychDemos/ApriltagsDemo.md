@@ -1,5 +1,7 @@
 # ApriltagsDemo — AprilTag 마커 3D 추적 데모
 
+> 📘 원문 번역본: [ApriltagsDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ApriltagsDemo.md)
+
 실시간 카메라 영상에서 `PsychCV` 내장 AprilTag 추적기로 기준 마커의 3D 위치·방향을 검출하고, OpenGL로 3D 물체를 겹쳐 시각화하는 최소 데모입니다.
 
 ## 자주 쓰는 예시

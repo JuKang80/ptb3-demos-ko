@@ -1,5 +1,7 @@
 # alcGetString — OpenAL 컨텍스트(ALC) 문자열 정보 조회
 
+> 📘 원문 번역본: [alcGetString — 원문 충실 번역](../../docs-full-ko/PsychSound/alcGetString.md)
+
 현재 활성 OpenAL 디바이스의 ALC 열거형 상수(`enum`)에 해당하는 문자열 정보를 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

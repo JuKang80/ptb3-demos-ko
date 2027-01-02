@@ -1,5 +1,7 @@
 # AlphaRotateDemo — 가우시안 마스크 회전 격자 데모
 
+> 📘 원문 번역본: [AlphaRotateDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/AlphaRotateDemo.md)
+
 `Screen('DrawTexture')`와 Alpha 블렌딩을 이용해 가우시안 투명도 마스크가 씌워진 회전 격자 자극을 표시하는 데모입니다.
 
 ## 자주 쓰는 예시

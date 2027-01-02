@@ -1,5 +1,7 @@
 # BasicSoundOutputDemo — PsychPortAudio 소리 재생 기본 데모
 
+> 📘 원문 번역본: [BasicSoundOutputDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicSoundOutputDemo.md)
+
 `PsychPortAudio`로 오디오 파일을 불러와 재생하고 키 입력으로 정지하는 가장 기본적인 소리 출력 데모입니다.
 
 ## 자주 쓰는 예시

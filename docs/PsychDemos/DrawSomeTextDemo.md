@@ -1,5 +1,7 @@
 # DrawSomeTextDemo — Screen('DrawText') 기본 텍스트 그리기 데모
 
+> 📘 원문 번역본: [DrawSomeTextDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawSomeTextDemo.md)
+
 `Screen('DrawText')`로 화면에 간단한 안내 문구를 표시하고 아무 키나 누를 때까지 대기하는 기본 예제입니다. `try`/`catch` 블록과 `sca`로 오류 발생 시에도 화면을 안전하게 복구합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DotDemo — Screen('DrawDots') 점 움직임 기본 데모
 
+> 📘 원문 번역본: [DotDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DotDemo.md)
+
 `Screen('DrawDots')`로 원형 고리 영역 안의 수많은 점이 움직이는 애니메이션을 그리는 점 운동 데모입니다. `showSprites` 옵션을 바꾸면 점 대신 스마일 `Texture` 스프라이트나 서브픽셀 위치의 사각형을 그려 부드러운 안티앨리어싱 효과를 확인할 수 있습니다.
 
 ## 자주 쓰는 예시

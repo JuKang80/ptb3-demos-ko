@@ -1,5 +1,7 @@
 # AdditiveBlendingForLinearSuperpositionTutorial — 선형 중첩용 가산 블렌딩 튜토리얼
 
+> 📘 원문 번역본: [AdditiveBlendingForLinearSuperpositionTutorial — 원문 충실 번역](../../docs-full-ko/PsychDemos/AdditiveBlendingForLinearSuperpositionTutorial.md)
+
 부동소수점 Texture와 소스 가중 가산 Alpha 블렌딩을 결합해 두 격자 자극의 휘도를 수학적으로 정확하게 선형 중첩하고, 고정밀 출력 장치를 시험하는 튜토리얼입니다.
 
 ## 자주 쓰는 예시

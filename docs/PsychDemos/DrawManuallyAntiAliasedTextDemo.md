@@ -1,5 +1,7 @@
 # DrawManuallyAntiAliasedTextDemo — 셰이더 기반 수동 안티앨리어싱 텍스트 데모
 
+> 📘 원문 번역본: [DrawManuallyAntiAliasedTextDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawManuallyAntiAliasedTextDemo.md)
+
 운영체제 내장 텍스트 안티앨리어싱을 쓸 수 없는 특수 환경에서 텍스트를 직접 부드럽게 그리는 데모입니다. 텍스트를 안티앨리어싱 없이 크게 오프스크린 창에 그린 뒤, Alpha 블렌딩·쌍선형 텍스처 필터링·GLSL 가우시안 블러 셰이더를 적용해 50% 크기로 축소해 화면에 표시합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # CalDemo — PsychCal 디스플레이 보정 구조·루틴 기본 데모
 
+> 📘 원문 번역본: [CalDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/CalDemo.md)
+
 `PsychCal` 색 보정 데이터 구조와 관련 보정 루틴의 기본 사용법을 대화식으로 보여 주는 데모 스크립트입니다.
 
 ## 자주 쓰는 예시

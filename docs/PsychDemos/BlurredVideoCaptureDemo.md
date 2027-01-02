@@ -1,5 +1,7 @@
 # BlurredVideoCaptureDemo — GPU 실시간 비디오 필터 데모
 
+> 📘 원문 번역본: [BlurredVideoCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BlurredVideoCaptureDemo.md)
+
 연결된 기본 카메라의 실시간 영상 스트림에 GPU 하드웨어 가속 2D 컨볼루션 필터(블러·에지 검출 등)를 적용해 표시하는 데모입니다.
 
 ## 자주 쓰는 예시

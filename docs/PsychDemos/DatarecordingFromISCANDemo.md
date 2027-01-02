@@ -1,5 +1,7 @@
 # DatarecordingFromISCANDemo — ISCAN 아이트래커 시리얼 데이터 수집 템플릿
 
+> 📘 원문 번역본: [DatarecordingFromISCANDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DatarecordingFromISCANDemo.md)
+
 시리얼 포트나 USB-시리얼 변환기에 연결된 ISCAN 아이트래커의 ASCII 스트리밍 데이터를 백그라운드로 수집하고 `GetSecs()` 타임스탬프를 기록하는 템플릿 데모입니다. 최대 1시간 분량의 수신 버퍼를 할당해 실시간(`while` 루프) 또는 세션 종료 후 오프라인으로 패킷을 읽어 냅니다.
 
 ## 자주 쓰는 예시

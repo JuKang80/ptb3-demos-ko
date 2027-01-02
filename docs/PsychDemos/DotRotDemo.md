@@ -1,5 +1,7 @@
 # DotRotDemo — 회전하는 점 패턴 애니메이션 데모
 
+> 📘 원문 번역본: [DotRotDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DotRotDemo.md)
+
 `Screen('DrawDots')`를 사용해 점들이 원형으로 회전하는 운동 패턴을 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

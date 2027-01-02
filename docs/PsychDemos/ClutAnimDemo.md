@@ -1,5 +1,7 @@
 # ClutAnimDemo — CLUT 애니메이션 격자 데모
 
+> 📘 원문 번역본: [ClutAnimDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ClutAnimDemo.md)
+
 `Screen('LoadNormalizedGammaTable')` 또는 `PsychImaging` 영상 처리 파이프라인의 `CLUT` 애니메이션 기능으로 움직이는 격자(grating)를 표시하는 데모입니다.
 
 ## 자주 쓰는 예시

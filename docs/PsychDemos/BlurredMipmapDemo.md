@@ -1,5 +1,7 @@
 # BlurredMipmapDemo — 적응형 밉매핑 실시간 영상 블러 데모
 
+> 📘 원문 번역본: [BlurredMipmapDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BlurredMipmapDemo.md)
+
 GLSL 셰이더와 GPU 가속 OpenGL 밉매핑을 이용해 실시간 카메라 영상이나 동영상에서 마우스(모의 시선) 주변은 선명하게, 멀어질수록 점진적으로 흐리게 그리는 데모입니다.
 
 ## 자주 쓰는 예시

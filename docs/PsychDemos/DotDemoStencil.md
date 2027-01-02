@@ -1,5 +1,7 @@
 # DotDemoStencil — 스텐실 버퍼를 적용한 점 움직임 데모
 
+> 📘 원문 번역본: [DotDemoStencil — 원문 충실 번역](../../docs-full-ko/PsychDemos/DotDemoStencil.md)
+
 `Screen('DrawDots')` 기반 점·스프라이트 애니메이션에 OpenGL 스텐실 버퍼(`GL.STENCIL_TEST`)를 결합해 영역 마스킹을 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

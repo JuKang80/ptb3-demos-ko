@@ -1,5 +1,7 @@
 # DrawHighQualityUnicodeTextDemo — 고품질 유니코드 텍스트 그리기 데모
 
+> 📘 원문 번역본: [DrawHighQualityUnicodeTextDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DrawHighQualityUnicodeTextDemo.md)
+
 고품질 안티앨리어싱 텍스트와 유니코드(Unicode)로 인코딩된 일본어 텍스트를 화면에 출력하는 방법을 보여 주는 데모입니다.
 
 ## 자주 쓰는 예시

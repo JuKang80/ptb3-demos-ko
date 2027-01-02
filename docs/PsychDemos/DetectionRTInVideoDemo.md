@@ -1,5 +1,7 @@
 # DetectionRTInVideoDemo — 동영상 사건 탐지 반응 시간 데모
 
+> 📘 원문 번역본: [DetectionRTInVideoDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DetectionRTInVideoDemo.md)
+
 동영상에서 특정 시각에 발생하는 사건을 참가자가 탐지할 때의 반응 시간(`reactionTime`)을 측정하는 데모입니다. 자동 동기화 오디오·영상 스트리밍 재생을 사용해 긴 동영상이나 소리가 포함된 동영상에서 프레임 표시와 키 입력 반응을 함께 기록합니다.
 
 ## 자주 쓰는 예시

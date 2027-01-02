@@ -1,5 +1,7 @@
 # BasicAMAndMixScheduleDemo — 소리 스케줄·볼륨·AM·믹싱 데모
 
+> 📘 원문 번역본: [BasicAMAndMixScheduleDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/BasicAMAndMixScheduleDemo.md)
+
 `PsychPortAudio` 마스터-슬레이브 오디오 장치로 다중 보이스 믹싱, 볼륨 조절, 진폭 변조(AM), 정밀 타이밍 소리 스케줄을 함께 시연하는 기본 데모입니다.
 
 ## 자주 쓰는 예시
