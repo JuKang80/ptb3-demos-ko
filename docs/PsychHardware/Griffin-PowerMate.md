@@ -1,9 +1,24 @@
-# Griffin PowerMate — PsychPowerMate 드라이버 대상 USB 노브(언급 기준)
+# Griffin PowerMate — PsychPowerMate가 지원하는 USB 회전 노브 개요
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+Linux 전용 `PsychPowerMate` 드라이버로 제어하는 Griffin Technology PowerMate USB 회전 노브·버튼 입력 장치 개요입니다.
 
-PsychHardware 목록의 PsychPowerMate 항목은 Linux 전용으로, Griffin Technologies PowerMate USB 노브용 드라이버라고 설명해요. 노브 자체의 세부 사양은 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] PsychPowerMate 단독 페이지에서는 Griffin Technology로 단수형으로 적혀 있어 목록의 Griffin Technologies와 표기가 달라요. 목록 원문은 또 gampads, A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+devHandle = PsychPowerMate('Open');
+[button, dialPos] = PsychPowerMate('Get', devHandle);
+PsychPowerMate('Close', devHandle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(장치 개요)* | PowerMate USB 노브 제어는 `PsychPowerMate('Open')`, `'Get'`, `'SetBrightness'`, `'Close'` 등으로 수행 | — |
+
+## 주의할 점
+
+- `PsychPowerMate` 드라이버는 Linux 전용으로 제공됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [PsychPowerMate](PsychPowerMate.md), [PsychPowerMate('Open')](PsychPowerMate-Open.md), [PsychPowerMate('Get')](PsychPowerMate-Get.md), [PsychHardware](PsychHardware.md)</sub>

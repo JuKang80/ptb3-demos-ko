@@ -1,11 +1,24 @@
-# EyelinkDemos — EyelinkToolbox 데모 폴더
+# EyelinkDemos — EyelinkToolbox 예제 및 데모 모음 폴더
 
-- 원문: https://psychtoolbox.org/docs/EyelinkDemos
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (폴더 소개 문서라 짧아요)
+EyeLink 시선 추적 실험 스크립트를 작성할 때 출발점으로 참고할 수 있는 공식 데모 모음 폴더입니다.
 
-EyelinkToolbox 함수 데모 모음 폴더예요. 자기 실험을 만들 때 출발점으로 삼을 수 있어요(`Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/Contents.m`).
+## 자주 쓰는 예시
 
-같이 보기: SR-RESEARCHDEMOS.
+```matlab
+help EyelinkDemos        % EyelinkDemos 폴더 안내 확인
+help SR-ResearchDemos    % SR-Research 공식 통합 데모 목록 확인
+```
 
-[역주] 원문 "Demos of eyelink toolbox functions and demos"는 demos가 중복된 문장이에요. 또 EyelinkToolbox 개요에 따르면 이 폴더 안에서는 EyelinkShortDemos가 시작하기 가장 좋고, SR-Research 데모 폴더는 조금 더 정교한 예제예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | 입문용 `EyelinkShortDemos`, 정교한 실전용 `SR-ResearchDemos`, 구형 논문 예제 `BRMIC` 하위 폴더로 구성 | — |
+
+## 주의할 점
+
+- 처음 시작할 때는 `EyelinkShortDemos`를 먼저 살펴보고, 실제 Data Viewer 연동이나 MRI·동영상·스테레오 실험을 구축할 때는 `SR-ResearchDemos`를 참고합니다.
+- 경로는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkDemos](https://psychtoolbox.org/docs/EyelinkDemos) · 확인: 2026-12-23 · 관련: [EyelinkToolbox](EyelinkToolbox.md), [EyelinkShortDemos](EyelinkShortDemos.md), [SR-ResearchDemos](SR-ResearchDemos.md), [Eyelink](Eyelink.md)</sub>

@@ -1,9 +1,23 @@
-# EyelinkEventExample — 이벤트 사용 예제
+# EyelinkEventExample — 시선 이벤트 기반 색상 변화 데모
 
-- 원문: https://psychtoolbox.org/docs/EyelinkEventExample
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+EyeLink 파싱 이벤트를 실시간으로 읽어 참가자가 대상 물체를 응시할 때 색이 바뀌고, 시선이 벗어나면 원래 색으로 복원되는 짧은 데모입니다.
 
-Eyelink와 Psychophysics Toolbox에서 이벤트를 쓰는 법을 보여 주는 짧은 MATLAB 예제 프로그램이에요. 피험자가 물체를 응시하면 색이 바뀌고, 시선이 벗어나면 원래대로 돌아가요. 호출 구문과 인자는 원문에 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-파일 위치는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/EyelinkShortDemos/EyelinkEventExample.m`예요.
+```matlab
+EyelinkEventExample
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(데모 스크립트)* | 별도 필수 인자 없이 EyeLink 이벤트 처리 흐름을 시연 | — |
+
+## 주의할 점
+
+- 경로는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkDemos/EyelinkShortDemos/EyelinkEventExample.m`입니다.
+- 시선 샘플 폴링 대신 이벤트 기반 상호작용 패턴을 빠르게 익힐 때 출발점으로 유용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkEventExample](https://psychtoolbox.org/docs/EyelinkEventExample) · 확인: 2026-12-25 · 관련: [EyelinkShortDemos](EyelinkShortDemos.md), [EyelinkDemos](EyelinkDemos.md), [Eyelink('GetNextDataType')](Eyelink-GetNextDataType.md), [Eyelink('GetFloatData')](Eyelink-GetFloatData.md)</sub>

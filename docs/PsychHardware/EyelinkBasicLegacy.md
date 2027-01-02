@@ -1,9 +1,24 @@
-# EyelinkBasicLegacy — 경고용으로 남긴 구식 기능 폴더
+# EyelinkBasicLegacy — 사용 중단(deprecated) EyeLink 레거시 폴더
 
-- 원문: https://psychtoolbox.org/docs/EyelinkBasic (EyelinkBasic 목록 설명 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 전체를 재구성)
+더 이상 권장되지 않는 구형 EyeLink 함수를 경고 안내용으로 보존해 둔 `EyelinkBasic` 하위 폴더입니다.
 
-EyelinkBasicLegacy는 더 이상 쓰지 않는(deprecated) 기능을 경고를 내기 위해 남겨 둔 것이라고 EyelinkBasic 목록에 적혀 있어요. EyelinkBasic 자체는 Eyelink 툴박스의 필수 함수 모음이라고 소개돼요.
+## 자주 쓰는 예시
 
-어떤 구식 함수가 들어 있고 어떤 경고를 내는지는 원문에 없어 미확인이에요. 호출 구문도 미확인이에요.
+```matlab
+% 신규 실험에서는 레거시 함수 대신 표준 EyelinkBasic 함수를 사용합니다.
+el = EyelinkInitDefaults(window);
+EyelinkDoTrackerSetup(el);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | `EyelinkLegacyDoTrackerSetup` 등 사용 중단(deprecated)된 구형 함수 모음 | — |
+
+## 주의할 점
+
+- 신규 실험 코드에서는 `EyelinkBasicLegacy`의 함수를 호출하지 말고 `EyelinkBasic`의 표준 함수를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkBasic](https://psychtoolbox.org/docs/EyelinkBasic) · 확인: 2026-12-26 · 관련: [EyelinkBasic](EyelinkBasic.md), [EyelinkLegacyDoTrackerSetup](EyelinkLegacyDoTrackerSetup.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md)</sub>

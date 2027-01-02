@@ -1,15 +1,25 @@
-# Eyelink('Verbosity') — 메시지 출력 수준 설정
+# Eyelink('Verbosity') — 드라이버 메시지 출력 수준 설정
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-Verbosity
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+EyeLink 드라이버가 명령 창에 출력하는 오류·경고·상태 메시지의 상세도(verbosity)를 조회하거나 변경합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-oldlevel = Eyelink('Verbosity' [,level]);
+oldLevel = Eyelink('Verbosity', 2);  % 오류와 경고만 출력
+% 작업 수행 후 이전 수준 복원
+Eyelink('Verbosity', oldLevel);
 ```
 
-오류·경고·상태 메시지의 출력 수준(verbosity)을 설정해요. `level`은 선택 인자로 새 수준이고, `oldlevel`은 이전 수준이에요.
+## 인자 한눈에 보기
 
-지원하는 수준은 0(아무것도 출력 안 함), 1(오류 출력), 2(경고도 출력), 3(일부 정보도 출력), 4(더 유용한 정보 출력, 기본값), 5보다 큰 값(매우 자세히 출력, 주로 드라이버 자체 디버깅용)이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `level` | 새 출력 수준(`0`=무출력, `1`=오류, `2`=경고 포함, `3`=일부 정보, `4`=유용한 정보, `>5`=드라이버 디버깅용 상세 출력) | 현재 수준만 반환(기본값 `4`) |
+| `oldlevel` *(반환)* | 변경 전 출력 수준 | — |
 
-[역주] 원문은 가장 자세한 수준을 ">5"로 적어 수준 5 자체의 동작은 미확인이에요. 원문 끝의 같이 보기 목록도 확인한 범위에서 비어 있어 미확인이에요.
+## 주의할 점
+
+- 실험 중 불필요한 콘솔 출력을 줄이려면 `1` 또는 `2`로 낮추고, 연결 문제를 디버깅할 때는 `>5` 값을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-Verbosity](https://psychtoolbox.org/docs/Eyelink-Verbosity) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('Initialize')](Eyelink-Initialize.md)</sub>

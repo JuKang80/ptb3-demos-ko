@@ -1,9 +1,23 @@
-# EyelinkShortDemos — 짧은 Eyelink 데모 폴더 안내
+# EyelinkShortDemos — 입문용 짧은 EyeLink 데모 폴더
 
-- 원문: https://psychtoolbox.org/docs/EyelinkToolbox (메인 페이지 폴더 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+EyelinkToolbox를 처음 시작할 때 가장 먼저 참고하기 좋은 간단한 예제 스크립트들을 모아 둔 `EyelinkDemos` 하위 폴더입니다.
 
-EyelinkToolbox 메인 페이지는 EyelinkShortDemos가 시작하기 가장 좋은 곳이며 비교적 간단한 데모들을 담고 있다고 해요. SR-Research 데모 폴더는 조금 더 정교한 예제이고, BRMIC 폴더는 BRMIC 논문(Cornelissen, Peters and Palmer 2002)에 실린 원래 예제를 담고 있는데 여러 면에서 구식이 됐지만 역사적 이유로 남겨 뒀다고 해요.
+## 자주 쓰는 예시
 
-[역주] EyelinkToolbox 메인 페이지의 EyelinkShortDemos 링크는 404였고(2026-12-24 확인), 단독 페이지 존재는 미확인이에요. 폴더 안 개별 데모 목록도 원문 메인 페이지에 없어 미확인이에요.
+```matlab
+EyelinkEventExample    % 짧은 이벤트 기반 데모 실행
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | 기본 EyeLink 연결·기록·이벤트 처리를 간결하게 보여 주는 입문 데모 모음 | — |
+
+## 주의할 점
+
+- 본격적인 Data Viewer 연동, 시선 연동(gaze-contingent), MRI·동영상·스테레오 패턴이 필요하면 `SR-ResearchDemos` 폴더를 참고합니다.
+- 구형 `BRMIC` 폴더는 2002년 원 논문 예제를 역사적 목적으로 보관한 것이므로 신규 개발에는 `EyelinkShortDemos`나 `SR-ResearchDemos`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkToolbox](https://psychtoolbox.org/docs/EyelinkToolbox) · 확인: 2026-12-24 · 관련: [EyelinkDemos](EyelinkDemos.md), [EyelinkToolbox](EyelinkToolbox.md), [EyelinkEventExample](EyelinkEventExample.md), [SR-ResearchDemos](SR-ResearchDemos.md)</sub>

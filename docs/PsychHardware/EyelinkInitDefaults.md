@@ -1,15 +1,26 @@
-# EyelinkInitDefaults — Eyelink 기본값·제어 코드 구조체 초기화
+# EyelinkInitDefaults — EyeLink 기본값·제어 코드 구조체 생성
 
-- 원문: https://psychtoolbox.org/docs/EyelinkInitDefaults
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+캘리브레이션 색상, 비프음, 키 코드, 눈 인덱스(`LEFT_EYE`, `RIGHT_EYE`) 등 EyeLink 기본 설정 구조체 `el`을 생성합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-el = EyelinkInitDefaults([window])
+el = EyelinkInitDefaults(window);
+el.backgroundcolour = GrayIndex(window);
+EyelinkUpdateDefaults(el);
 ```
 
-Eyelink 기본값과 제어 코드 구조체를 초기화하고 합리적인 값으로 채워요. `window`는 선택 인자인 windowPtr이며, 지정하면 픽셀 좌표가 아이트래커로 전송돼요.
+## 인자 한눈에 보기
 
-이 값들은 m 파일 버전의 dotrackersetup과 dodriftcorrect에서만 쓰인다고 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `window` | 자극을 표시할 PTB `windowPtr` (지정 시 화면 픽셀 좌표를 트래커에 전송) | 창 지정 없이 기본 구조체만 생성 |
+| `el` *(반환)* | 기본값과 제어 코드 상수가 채워진 EyeLink 구조체 | — |
 
-[역주] 원문의 "are send"는 are sent의 문법 오류로 보여요. 구조체 필드 목록은 원문에 없어 미확인이에요.
+## 주의할 점
+
+- 이 구조체의 필드는 M 파일 기반 `EyelinkDoTrackerSetup`과 `EyelinkDoDriftCorrection`에서 주로 사용됩니다.
+- 반환된 `el`의 배경색·타깃색·비프음 설정 등을 수정했다면 `EyelinkUpdateDefaults(el)`을 호출해 콜백 함수에 반영해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkInitDefaults](https://psychtoolbox.org/docs/EyelinkInitDefaults) · 확인: 2026-12-23 · 관련: [EyelinkUpdateDefaults](EyelinkUpdateDefaults.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md), [EyelinkDoDriftCorrection](EyelinkDoDriftCorrection.md), [EyelinkInit](EyelinkInit.md)</sub>

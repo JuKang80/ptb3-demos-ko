@@ -1,9 +1,23 @@
-# HoritaTitler('ClearLine') — 지정 행 지우기
+# HoritaTitler('ClearLine') — 자막기 지정 행 지우기
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기 화면에서 지정한 행(1~9행)의 텍스트만 지웁니다.
 
-`HoritaTitler('ClearLine' [, row])`
+## 자주 쓰는 예시
 
-화면의 지정한 행을 지워요. 행 번호를 생략하면 첫 행을 지워요. HORITA 화면은 9행이라 row는 9 이하여야 해요.
+```matlab
+HoritaTitler('ClearLine', 2);   % 2번 행 지우기
+HoritaTitler('ClearLine');      % 기본값 1번 행 지우기
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `row` | 지울 행 번호(`1`~`9`, HORITA 화면은 총 9행) | `1` (첫 행) |
+
+## 주의할 점
+
+- HORITA 화면은 최대 9행이므로 `row`는 `9` 이하의 정수로 지정해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('Clear')](HoritaTitler-Clear.md), [HoritaTitler('Write')](HoritaTitler-Write.md)</sub>

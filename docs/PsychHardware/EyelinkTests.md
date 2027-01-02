@@ -1,11 +1,22 @@
-# EyelinkTests — EyelinkToolbox 테스트 폴더 개요
+# EyelinkTests — EyelinkToolbox 기능 테스트 폴더
 
-- 원문: https://psychtoolbox.org/docs/EyelinkTests
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (폴더 소개 문서라 짧아요)
+EyelinkToolbox 주요 함수의 동작을 점검하기 위한 비포괄적(non-exhaustive) 테스트 스크립트 모음 폴더입니다.
 
-EyelinkToolbox 함수들의 비포괄적(non-exhaustive) 테스트 모음 폴더예요. 개별 테스트 목록은 원문에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-같이 보기: SR-RESEARCHDEMOS.
+```matlab
+help EyelinkTests
+```
 
-파일 위치는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkTests/Contents.m`예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(폴더 개요)* | `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkTests/` 하위 테스트 스크립트 모음 | — |
+
+## 주의할 점
+
+- 모든 기능을 망라하는 완전 테스트 스위트는 아니므로, 실제 실험 전에는 본인의 자극·타이밍·EDF 전송 흐름을 별도로 검증합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkTests](https://psychtoolbox.org/docs/EyelinkTests) · 확인: 2026-12-25 · 관련: [EyelinkToolbox](EyelinkToolbox.md), [Eyelink('TestSuite')](Eyelink-TestSuite.md), [SR-ResearchDemos](SR-ResearchDemos.md)</sub>

@@ -1,11 +1,23 @@
-# Eyelink_StereoPicture — 스테레오 제시 데모
+# Eyelink_StereoPicture — 스테레오 자극 제시 EyeLink 데모
 
-- 원문: https://psychtoolbox.org/docs/SR-ResearchDemos (메인 페이지 데모 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+분할 화면(split-screen) 또는 듀얼 모니터 구성에서 스테레오 이미지를 제시하며 양안 시선을 기록하고 캘리브레이션하는 SR-Research 데모입니다.
 
-스테레오 제시를 위한 EyeLink 통합 데모예요. 스테레오 자극을 제시하면서 눈 움직임을 수동적으로 기록하고, 분할 화면(split-screen) 모드와 듀얼 모니터 구성을 모두 지원해요. 각 시행은 스페이스바를 누르면 끝나요.
+## 자주 쓰는 예시
 
-Data Viewer 통합에서는 왼쪽 눈과 오른쪽 눈을 같은 눈 창 보기에 겹쳐 표시해요. 분할 화면의 양쪽이나 듀얼 모니터 구성의 두 모니터 모두에서 캘리브레이션하는 방법을 보여 줘요.
+```matlab
+% SR-ResearchDemos/StereoPicture 경로의 데모 실행
+% 분할 화면 또는 듀얼 모니터 양쪽 모두에서 캘리브레이션 진행
+```
 
-[역주] 메인 페이지의 StereoPicture 링크는 404였고(2026-12-24 확인), 단독 페이지 존재는 미확인이에요. 호출 구문과 인자는 원문 메인 페이지에 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(데모 스크립트)* | 분할 화면·듀얼 모니터 스테레오 자극 제시, 양쪽 뷰 캘리브레이션, Data Viewer 양안 겹침 표시 시연 | — |
+
+## 주의할 점
+
+- 각 시행은 스페이스바를 누르면 종료되며, Data Viewer 연동 시 좌안과 우안 시선을 동일한 눈 창 보기에 겹쳐 확인할 수 있도록 구성되어 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SR-ResearchDemos](https://psychtoolbox.org/docs/SR-ResearchDemos) · 확인: 2026-12-24 · 관련: [SR-ResearchDemos](SR-ResearchDemos.md), [Eyelink_SimplePicture](Eyelink_SimplePicture.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md)</sub>

@@ -1,15 +1,26 @@
-# EyelinkLegacyDoTrackerSetup — 구형 트래커 설정 (deprecated)
+# EyelinkLegacyDoTrackerSetup — 구형 트래커 설정 함수 (deprecated)
 
-- 원문: https://psychtoolbox.org/docs/EyelinkLegacyDoTrackerSetup
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+사용 중단(deprecated)되어 더 이상 유지보수되지 않는 구형 EyeLink 트래커 설정 함수입니다.
 
-`result = EyelinkLegacyDoTrackerSetup(el [, sendkey])`예요. 원문은 이 함수가 deprecated(사용 중단 권고)이고 유지보수되지 않으며 더 이상 권장되지 않는다고 밝히고, 현대적인 대안으로 `EyelinkDoTrackerSetup()`를 쓰라고 해요.
+## 자주 쓰는 예시
 
-- `el` — Eyelink 기본값이에요.
-- `sendkey` — 특정 모드로 바로 들어가게 정하는 선택 인자예요. 콜백 기반 트래커 설정용으로 `el.callback`이 정의돼 있으면 무시돼요.
-  - `'v'` 검증 시작, `'c'` 캘리브레이션 시작, `'d'` 드리프트 보정 시작, `13` 또는 `el.ENTER_KEY`는 'eye' 설정 이미지 표시예요.
+```matlab
+% 구형 EyelinkLegacyDoTrackerSetup 대신 표준 함수를 사용합니다.
+result = EyelinkDoTrackerSetup(el);
+```
 
-`el.targetbeep=1` 또는 `el.feedbackbeep=1`이고 `el.callback`이 기본 `PsychEyelinkDispatchCallback()`로 설정돼 있으면, 내부에서 Beeper()와 Snd()로 청각 피드백 톤을 재생해요. PsychPortAudio를 함께 쓰는 스크립트에서는 Snd 도움말을 읽어 PsychPortAudio와 Eyelink 피드백 소리가 제대로 함께 동작하게 하라고 안내해요.
+## 인자 한눈에 보기
 
-`result`의 의미는 원문에 없어 미확인이에요. 경로: `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/EyelinkBasicLegacy/EyelinkLegacyDoTrackerSetup.m`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `el` | `EyelinkInitDefaults`로 생성한 EyeLink 기본값 구조체 | 필수 |
+| `sendkey` | 진입 모드 키(`'c'`=캘리브레이션, `'v'`=검증, `'d'`=드리프트 보정, `13`/`el.ENTER_KEY`=카메라 영상; `el.callback` 사용 시 무시) | 기본 설정 화면으로 진입 |
+| `result` *(반환)* | 설정 종료 결과 코드 | — |
+
+## 주의할 점
+
+- 신규 및 기존 코드 모두 현대적인 대안인 `EyelinkDoTrackerSetup`으로 교체하는 것이 권장됩니다.
+- `el.targetbeep=1` 또는 `el.feedbackbeep=1`이고 기본 콜백을 쓰면 내부에서 `Beeper()`와 `Snd()`로 청각 피드백 음을 재생하므로, `PsychPortAudio`와 함께 쓸 때는 `Snd` 도움말을 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkLegacyDoTrackerSetup](https://psychtoolbox.org/docs/EyelinkLegacyDoTrackerSetup) · 확인: 2026-12-24 · 관련: [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md), [EyelinkBasicLegacy](EyelinkBasicLegacy.md), [Snd](../PsychBasic/Snd.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md)</sub>

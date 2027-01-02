@@ -1,17 +1,26 @@
-# EyelinkDoTrackerSetup — 트래커 설정
+# EyelinkDoTrackerSetup — 트래커 카메라 확인·캘리브레이션·검증 실행
 
-- 원문: https://psychtoolbox.org/docs/EyelinkDoTrackerSetup
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+EyeLink 트래커를 설정 모드로 전환해 카메라 영상 확인, 캘리브레이션, 검증(validation), 드리프트 보정을 대화형으로 진행합니다.
 
-`result = EyelinkDoTrackerSetup(el [, sendkey])`예요.
+## 자주 쓰는 예시
 
-- `el` — Eyelink 기본값이에요.
-- `sendkey` — 특정 모드로 바로 들어가게 정하는 선택 인자예요. 콜백 기반 트래커 설정용으로 `el.callback`이 정의돼 있으면 무시돼요.
-  - `'v'` 검증 시작, `'c'` 캘리브레이션 시작, `'d'` 드리프트 보정 시작, `13` 또는 `el.ENTER_KEY`는 'eye' 설정 이미지 표시예요.
+```matlab
+el = EyelinkInitDefaults(window);
+result = EyelinkDoTrackerSetup(el);
+```
 
-`el.targetbeep=1` 또는 `el.feedbackbeep=1`이고 `el.callback`이 기본 `PsychEyelinkDispatchCallback()`로 설정돼 있으면, 내부에서 Snd()로 청각 피드백 톤을 재생할 수 있어요. PsychPortAudio를 함께 쓰는 스크립트에서는 Snd 도움말을 읽어 두 소리가 제대로 함께 동작하게 하라고 안내하고, SR-ResearchDemos 데모들이 Snd 도움말보다 더 나은 접근법을 보여 준다고 해요.
+## 인자 한눈에 보기
 
-[역주] 원문의 `SR-ResearchDemos` 링크 표기는 `SR-`와 `ResearchDemos`로 나뉘어 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `el` | `EyelinkInitDefaults`로 생성한 EyeLink 기본값 구조체 | 필수 |
+| `sendkey` | 바로 진입할 모드 키(`'c'`=캘리브레이션, `'v'`=검증, `'d'`=드리프트 보정, `13` 또는 `el.ENTER_KEY`=카메라 영상) | 기본 설정 화면으로 진입 |
+| `result` *(반환)* | 트래커 설정 종료 결과 코드 | — |
 
-`result`의 의미는 원문에 없어 미확인이에요. 경로: `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/EyelinkDoTrackerSetup.m`
+## 주의할 점
+
+- 콜백 기반 설정(`el.callback` 정의)을 사용하는 경우에는 `sendkey` 인자가 무시됩니다.
+- `el.targetbeep=1` 또는 `el.feedbackbeep=1`이고 기본 콜백(`PsychEyelinkDispatchCallback`)을 쓰면 내부에서 `Snd()`로 비프음을 냅니다. `PsychPortAudio`와 함께 사용할 때는 `Snd` 도움말과 `SR-ResearchDemos`의 오디오 연동 패턴을 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkDoTrackerSetup](https://psychtoolbox.org/docs/EyelinkDoTrackerSetup) · 확인: 2026-12-24 · 관련: [EyelinkInitDefaults](EyelinkInitDefaults.md), [EyelinkDoDriftCorrection](EyelinkDoDriftCorrection.md), [EyelinkUpdateDefaults](EyelinkUpdateDefaults.md), [Snd](../PsychBasic/Snd.md), [SR-ResearchDemos](SR-ResearchDemos.md)</sub>

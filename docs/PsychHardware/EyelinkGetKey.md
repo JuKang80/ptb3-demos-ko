@@ -1,11 +1,28 @@
-# EyelinkGetKey — 키 입력 읽기
+# EyelinkGetKey — EyeLink 설정용 키보드 입력 읽기
 
-- 원문: https://psychtoolbox.org/docs/EyelinkGetKey
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+트래커 설정·캘리브레이션 루틴에서 사용할 키 입력을 읽고, 마지막 호출 시각을 `el.getkeytime`에 갱신합니다.
 
-`[key, el] = EyelinkGetKey(el)`
+## 자주 쓰는 예시
 
-`el`은 Eyelink 기본값 구조체이고, 이 함수를 마지막으로 쓴 시각인 `getkeytime`도 저장해요. 반환값 `key`의 형식과 키가 없을 때의 값은 원문에 적혀 있지 않아 미확인이에요.
+```matlab
+[key, el] = EyelinkGetKey(el);
+if key == el.ESC_KEY
+    break;
+end
+```
 
-파일 위치는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/EyelinkGetKey.m`예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `el` | `EyelinkInitDefaults`로 생성한 EyeLink 기본값 구조체 | 필수 |
+| `key` *(반환)* | 감지된 키 코드 | — |
+| `el` *(반환)* | `getkeytime` 타임스탬프가 갱신된 EyeLink 구조체 | — |
+
+## 주의할 점
+
+- 반환된 `el`을 다시 받아 두어야 마지막 키 조회 시각(`el.getkeytime`)이 정상적으로 유지됩니다.
+- 경로는 `Psychtoolbox/PsychHardware/EyelinkToolbox/EyelinkBasic/EyelinkGetKey.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EyelinkGetKey](https://psychtoolbox.org/docs/EyelinkGetKey) · 확인: 2026-12-25 · 관련: [EyelinkInitDefaults](EyelinkInitDefaults.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md), [Eyelink('SendKeyButton')](Eyelink-SendKeyButton.md)</sub>

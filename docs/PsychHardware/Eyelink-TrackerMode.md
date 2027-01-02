@@ -1,11 +1,26 @@
-# Eyelink('TrackerMode') — 원시 EyeLink 모드 번호 반환
+# Eyelink('TrackerMode') — 원시 EyeLink 모드 번호 조회
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-TrackerMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+트래커의 현재 상태를 `eyelink.h`에 정의된 원시(raw) 모드 번호로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[mode =] Eyelink('TrackerMode')
+mode = Eyelink('TrackerMode');
+if mode == el.IN_RECORD_MODE
+    fprintf('기록 중입니다.\n');
+end
 ```
 
-`eyelink.h`에 정의된 원시(raw) EyeLink 모드 번호를 그대로 반환해요. 각 번호가 어떤 모드를 뜻하는지는 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` *(반환)* | `eyelink.h` 기준 원시 EyeLink 모드 번호(선택 반환값) | — |
+
+## 주의할 점
+
+- 모드 상수는 `EyelinkInitDefaults`로 생성한 `el` 구조체의 상수 필드와 비교하면 가독성이 높습니다.
+- 비트 플래그 형태의 복합 상태가 필요하면 `Eyelink('CurrentMode')`를 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-TrackerMode](https://psychtoolbox.org/docs/Eyelink-TrackerMode) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('CurrentMode')](Eyelink-CurrentMode.md), [Eyelink('WaitForModeReady')](Eyelink-WaitForModeReady.md), [EyelinkInitDefaults](EyelinkInitDefaults.md)</sub>

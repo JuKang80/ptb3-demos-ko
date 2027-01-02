@@ -1,9 +1,23 @@
-# HoritaTitler('Reset') — 자막기 초기화
+# HoritaTitler('Reset') — HORITA 자막기 전체 초기화
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기를 리셋해 모든 내부 변수와 설정을 출고 기본값으로 되돌립니다.
 
-`HoritaTitler('Reset')`
+## 자주 쓰는 예시
 
-HORITA 자막기를 초기화해요. 초기화에 300ms가 필요하고, HORITA SCT-50의 모든 변수 데이터가 기본값으로 돌아가요.
+```matlab
+HoritaTitler('Open');
+HoritaTitler('Reset');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | HORITA SCT-50의 모든 변수 데이터를 기본값으로 초기화 | — |
+
+## 주의할 점
+
+- 리셋 완료까지 약 300ms가 소요되므로, 실험 시행 루프 내부가 아니라 시작·초기화 단계에서 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('Clear')](HoritaTitler-Clear.md), [HoritaTitler('Open')](HoritaTitler-Open.md)</sub>

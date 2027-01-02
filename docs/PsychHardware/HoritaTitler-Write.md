@@ -1,14 +1,26 @@
 # HoritaTitler('Write') — 지정 위치에 텍스트·숫자 쓰기
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기 화면(9행 20열)의 지정한 행·열 위치에 문자열이나 숫자를 출력합니다.
 
-`HoritaTitler('Write' [, 'text', row, column])`
-`HoritaTitler('Write' [, number, row, column])`
+## 자주 쓰는 예시
 
-화면의 지정 위치에 텍스트나 숫자를 써요. 위치는 001(왼쪽 위)부터 180(오른쪽 아래)까지 번호가 매겨져 있고, 전체 9행 20열을 쓸 수 있어요.
+```matlab
+HoritaTitler('Write', 'TRIAL', 1, 1);
+HoritaTitler('Write', 42, 1, 7);
+```
 
-텍스트는 자동으로 대문자로 변환돼요. 숫자는 mat2str(number)로 double 클래스에서 string 클래스로 변환돼요. row/column을 생략하거나 비워 두면 기본값으로 1행/1열에 써요.
-[역주] 원문은 column을 한 곳에서 "colum"으로 적었어요. text나 number를 생략하면 지정 위치에 빈 공백이 들어가요.
-[역주] 원문은 숫자 쪽 설명에서 position을 "porition"으로 적었어요. 텍스트가 한 행에 들어가지 않으면 잘려요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `text` / `number` | 출력할 문자열(자동 대문자 변환) 또는 숫자(`mat2str`로 문자열 변환) | 지정 위치에 빈 공백 출력 |
+| `row` | 출력할 행 번호(`1`~`9`) | `1` (첫 행) |
+| `column` | 출력할 열 번호(`1`~`20`) | `1` (첫 열) |
+
+## 주의할 점
+
+- 전체 화면은 9행 20열(위치 번호 001~180)이며, 한 행의 길이를 넘는 텍스트는 자동으로 잘립니다.
+- 현재 커서 위치에 이어서 쓰려면 `HoritaTitler('WriteCont')`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('WriteCont')](HoritaTitler-WriteCont.md), [HoritaTitler('ClearLine')](HoritaTitler-ClearLine.md)</sub>

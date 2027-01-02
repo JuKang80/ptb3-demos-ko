@@ -1,19 +1,29 @@
-# Eyelink('SendFile') — 트래커로 파일 보내기
+# Eyelink('SendFile') — 디스플레이 PC에서 트래커로 파일 전송
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-SendFile
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+Display PC의 로컬 파일(이미지·동영상 등)을 Host PC(아이트래커)로 업로드합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[status =] Eyelink('SendFile', src, dest, dest_is_path)
+status = Eyelink('SendFile', 'target.bmp', 'target.bmp', 0);
+if status < 0
+    error('트래커 파일 전송 실패 (코드 %d)', status);
+end
 ```
 
-Eyelink 트래커로 파일을 보내요. 원본과 목적지 파일 이름을 주어야 해요. 이 함수로 디스플레이 PC에서 호스트 트래커 PC로 이미지나 동영상을 올릴 수 있어요.
+## 인자 한눈에 보기
 
-- `src`: 확장자를 포함한 로컬 파일 이름이에요.
-- `dest`: 확장자를 포함해 쓸 아이트래커 파일 이름이에요.
-- `dest_is_path`: 0이 아니면 `dest`를 디렉터리 경로로 보고 그 뒤에 파일 이름을 붙여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `src` | 확장자를 포함한 로컬 원본 파일 경로 | 필수 |
+| `dest` | 확장자를 포함한 트래커 대상 파일 이름 또는 디렉터리 경로 | 필수 |
+| `dest_is_path` | `0`이 아니면 `dest`를 디렉터리 경로로 보고 원본 파일 이름을 뒤에 붙임 | 필수 |
+| `status` *(반환)* | 성공 시 전송된 파일 크기(바이트), 실패 시 음수 오류 코드(선택 반환값) | — |
 
-반환값은 전송된 파일 크기가 실제 파일 크기와 같으면 그 파일 크기예요. 트래커 ftpd에 연결하지 못하면 -1, 파일을 열지 못하면 -2, 트래커 ftpd에서 응답을 받지 못하면 -4, 전송된 파일 크기가 실제 파일 크기와 다르면 -5예요.
+## 주의할 점
 
-[역주] 반환값 -3의 의미는 원문에 없어 미확인이에요. 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+- 오류 코드는 `-1`(ftpd 연결 실패), `-2`(파일 열기 실패), `-4`(ftpd 응답 없음), `-5`(전송 크기 불일치)로 구분됩니다.
+- Host PC 화면에 백드롭 이미지를 직접 올릴 때는 `Eyelink('ImageTransfer')`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-SendFile](https://psychtoolbox.org/docs/Eyelink-SendFile) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('ReceiveFile')](Eyelink-ReceiveFile.md), [Eyelink('ImageTransfer')](Eyelink-ImageTransfer.md)</sub>

@@ -1,24 +1,28 @@
-# Eyelink — EyelinkToolbox 메인 함수와 하위 명령 목록
+# Eyelink — SR-Research EyeLink 제어 메인 MEX 함수
 
-- 원문: https://psychtoolbox.org/docs/Eyelink
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (하위 명령은 그룹별 대표만, 전체 목록은 원문 참조)
+MATLAB과 Octave에서 SR-Research EyeLink 시선 추적기의 연결, 파일 관리, 캘리브레이션, 시선 기록, 이벤트 전송을 제어하는 메인 MEX 함수입니다.
 
-EyelinkToolbox의 메인 함수예요. 일반 안내는 `help Eyelink`, 특정 하위 명령 설명은 명령 뒤에 물음표를 붙여 확인해요(예: `Eyelink('Initialize?')` 또는 `Eyelink Initialize?`). 버그를 발견하면 포럼에 보고하라고 안내해요.
+## 자주 쓰는 예시
 
-하위 명령 그룹은 대략 이렇게 나뉘어요.
+```matlab
+Eyelink('Initialize');                        % 트래커 연결
+Eyelink('OpenFile', 'sub01.edf');             % EDF 파일 열기
+Eyelink('StartRecording');                    % 시선 기록 시작
+Eyelink('Message', 'TRIAL_START %d', 1);      % 이벤트 마커 기록
+```
 
-- 연결: Initialize, InitializeDummy, IsConnected, SetAddress, Shutdown, Verbosity, TestSuite
-- 파일: OpenFile, CloseFile, ReceiveFile, SendFile
-- 캘리브레이션: StartSetup, DriftCorrStart, ApplyDriftCorr, TargetCheck, AcceptTrigger, CalMessage
-- 기록·데이터 취득: StartRecording, Stoprecording, CheckRecording, EyeAvailable, NewFloatSampleAvailable, NewestFloatSample, NewestFloatSampleRaw, GetNextDataType, GetFloatData, GetFloatDataRaw, GetQueuedData
-- 통신 기타: ButtonStates, Command, Message, SendKeyButton, TrackerTime, TimeOffset, RequestTime, ReadTime, TrackerMode, ReadFromTracker
-- 그 밖: WaitForModeReady, ImageModeDisplay, CurrentMode, CalResult, SetOfflineMode, GetTrackerVersion, ImageTransfer, EDKVersion, 속도·가속도 계산(CalculateOverallVelocityAndAcceleration 등)
+## 인자 한눈에 보기
 
-기본값이 적힌 항목으로는 OpenFile의 `dontOpenExisting=0`, StartSetup의 `stype=0`, DriftCorrStart의 `dtype=0, dodraw=1, allow_setup=0`, ImageTransfer의 위치·크기 인자 기본값 0이 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `subfunction` | 하위 명령 이름(`'Initialize'`, `'OpenFile'`, `'StartRecording'`, `'Message'`, `'Command'`, `'Shutdown'` 등) | 생략 시 전체 하위 명령 목록 출력 |
+| `varargin` | 선택한 하위 명령에 전달할 인자(개별 도움말은 `Eyelink('명령?')`로 확인) | 명령별 기본값 |
 
-Octave와 MATLAB 안에서 안구 운동 실험을 만들고 SR-Research Eyelink 시선 추적기를 제어하는 툴박스로, Psychtoolbox에 통합돼 그래픽과 소리는 Psychtoolbox 함수를 써요. 쓰려면 SR-Research 런타임 라이브러리와 EyeLink Developers Kit가 필요하고, 지원 정보·소프트웨어 다운로드를 위해 sr-support.com 무료 계정 등록을 안내해요.
+## 주의할 점
 
-함수 목록의 대괄호(예: [remport])는 행렬이 아니라 선택 인자 표시이며, 선택 인자는 앞의 것을 건너뛰지 않고 순서대로 넣어야 해요. 예제는 EyelinkDemos 폴더, 추가 정보는 EyelinkToolbox/contents.m을 보라고 해요.
+- 실행 전 SR-Research 런타임 라이브러리와 EyeLink Developers Kit(sr-support.com)가 설치되어 있어야 합니다.
+- 선택 인자를 지정할 때는 앞쪽 인자를 건너뛰지 않고 순서대로 전달해야 합니다.
+- 주요 명령군은 연결(`Initialize`, `Shutdown`), 파일(`OpenFile`, `ReceiveFile`), 캘리브레이션(`StartSetup`, `DriftCorrStart`), 기록·취득(`StartRecording`, `NewestFloatSample`, `GetQueuedData`), 통신(`Command`, `Message`, `TrackerTime`)으로 구성됩니다.
 
-[역주] 원문의 "ceate"는 create, "downlaods"는 downloads의 오타예요. 하위 명령 전체 목록과 각 기본값의 의미는 원문에서 직접 확인한 범위까지만 적었고, 나머지는 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink](https://psychtoolbox.org/docs/Eyelink) · 확인: 2026-12-23 · 관련: [EyelinkToolbox](EyelinkToolbox.md), [Eyelink('Initialize')](Eyelink-Initialize.md), [Eyelink('StartRecording')](Eyelink-StartRecording.md), [Eyelink('Message')](Eyelink-Message.md), [EyelinkDemos](EyelinkDemos.md)</sub>

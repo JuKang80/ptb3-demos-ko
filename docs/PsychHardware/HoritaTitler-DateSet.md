@@ -1,11 +1,24 @@
-# HoritaTitler('DateSet') — 날짜 설정
+# HoritaTitler('DateSet') — 자막기 내부 날짜 설정
 
-- 원문: https://psychtoolbox.org/docs/HoritaTitler
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+HORITA SCT-50 비디오 자막기의 날짜를 지정한 일·월·연도 또는 현재 MATLAB 시스템 시계 기준으로 설정합니다.
 
-`HoritaTitler('DateSet' [, 'day', 'month', 'year'])`
+## 자주 쓰는 예시
 
-날짜를 정해요. 월·일·연도는 각각 2자리여야 해요. 월·일·연도를 생략하거나 비워 두면 MATLAB clock 함수를 기준으로 시간을 정해요.
+```matlab
+HoritaTitler('DateSet');                    % MATLAB clock 기준 자동 설정
+HoritaTitler('DateSet', '02', '01', '27');  % 2자리 문자열로 직접 설정
+```
 
-[역주] 원문은 날짜를 정하는 명령인데도 마지막 문장에 "the time is set"(시간을 정한다)이라고 적혀 있어요. 맥락상 date(날짜)의 오기로 보여요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `day`, `month`, `year` | 각각 2자리 문자열로 지정하는 일·월·연도 | MATLAB `clock` 함수 기준 현재 날짜 |
+
+## 주의할 점
+
+- 일·월·연도를 지정할 때는 반드시 각각 2자리 문자열로 입력해야 합니다.
+- 날짜 설정과 화면 배치 위치를 한 번에 지정하려면 `HoritaTitler('DatePosit')`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/HoritaTitler](https://psychtoolbox.org/docs/HoritaTitler) · 확인: 2026-12-25 · 관련: [HoritaTitler](HoritaTitler.md), [HoritaTitler('DatePosit')](HoritaTitler-DatePosit.md), [HoritaTitler('DateFormat')](HoritaTitler-DateFormat.md), [HoritaTitler('TimeSet')](HoritaTitler-TimeSet.md)</sub>

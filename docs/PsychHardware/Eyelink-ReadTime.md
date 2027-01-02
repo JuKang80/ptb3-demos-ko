@@ -1,11 +1,25 @@
-# Eyelink('ReadTime') — 시간 요청에 대한 응답 확인
+# Eyelink('ReadTime') — 트래커 시간 요청 응답 읽기
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-ReadTime
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+앞서 보낸 `Eyelink('RequestTime')` 요청에 대해 트래커가 응답한 시간을 확인합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[time =] Eyelink('ReadTime')
+Eyelink('RequestTime');
+WaitSecs(0.05);
+trackerTime = Eyelink('ReadTime');
 ```
 
-`eyelink_request_time()`에 대한 응답이 왔는지 확인해요. 응답이 없으면 0을, 있으면 시간을 반환해요. 반환되는 시간의 단위는 원문에 적혀 있지 않아 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `time` *(반환)* | 트래커 응답 시간(응답이 아직 도착하지 않으면 `0`, 선택 반환값) | — |
+
+## 주의할 점
+
+- 단독으로 호출하지 않고 먼저 `Eyelink('RequestTime')`으로 시간 갱신 요청을 보낸 뒤 응답을 확인합니다.
+- 현재 트래커 시간이나 PC와의 시계 차이를 바로 읽을 때는 `Eyelink('TrackerTime')`과 `Eyelink('TimeOffset')`을 함께 활용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-ReadTime](https://psychtoolbox.org/docs/Eyelink-ReadTime) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('RequestTime')](Eyelink-RequestTime.md), [Eyelink('TrackerTime')](Eyelink-TrackerTime.md), [Eyelink('TimeOffset')](Eyelink-TimeOffset.md)</sub>

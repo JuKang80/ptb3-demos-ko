@@ -1,16 +1,24 @@
-# Eyelink_SimpleVideo — 간단한 동영상 제시 데모
+# Eyelink_SimpleVideo — 동영상 자극 및 애니메이션 타깃 EyeLink 데모
 
-- 원문: https://psychtoolbox.org/docs/SR-ResearchDemos (메인 페이지 데모 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+동영상 자극 재생 중 시선을 기록하고, 캘리브레이션·드리프트 보정 타깃을 동영상 파일로 교체하는 방법을 보여 주는 SR-Research 데모입니다.
 
-EyeLink 통합과 애니메이션 캘리브레이션/드리프트 체크·보정 타깃을 쓰는 간단한 동영상 데모예요. 각 시행에서는 동영상 자극이 화면에 제시되는 동안 눈 움직임을 기록해요. 각 시행은 스페이스바를 누르거나 동영상 재생이 끝나면 종료되고, 3개 시행마다 서로 다른 드리프트 체크·보정 애니메이션 타깃을 써요.
+## 자주 쓰는 예시
 
-Data Viewer의 'Trial Play Back Animation' 보기에서 동영상 파일을 재생할 수 있게 메시지를 보내는 방법을 보여 줘요.
+```matlab
+% SR-ResearchDemos/SimpleVideo 경로의 데모 실행
+% 스페이스바 입력 또는 동영상 재생 종료 시 각 시행 종료
+```
 
-애니메이션 타깃 사용법으로는 다음을 보여 줘요.
+## 인자 한눈에 보기
 
-- 기본 캘리브레이션/검증/드리프트 체크(또는 드리프트 보정) 타깃을 동영상 파일로 교체하기
-- 시행마다 드리프트 체크·보정 동영상 파일 갱신하기
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(데모 스크립트)* | 동영상 자극 제시, 3시행마다 교체되는 애니메이션 드리프트 타깃, Data Viewer 동영상 재생 메시지 기록 시연 | — |
 
-[역주] 메인 페이지의 SimpleVideo 링크는 404였고(2026-12-24 확인), 단독 페이지 존재는 미확인이에요. 호출 구문과 인자는 원문 메인 페이지에 없어 미확인이에요.
+## 주의할 점
+
+- 영유아·아동 실험 등에서 시선 집중을 돕기 위해 기본 타깃을 애니메이션 동영상으로 교체하고 시행마다 갱신하는 패턴을 참고할 수 있습니다.
+- Data Viewer의 `Trial Play Back Animation` 보기에서 동영상 자극을 함께 재생하도록 메시지를 기록하는 형식을 보여 줍니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/SR-ResearchDemos](https://psychtoolbox.org/docs/SR-ResearchDemos) · 확인: 2026-12-24 · 관련: [SR-ResearchDemos](SR-ResearchDemos.md), [Eyelink_SimplePicture](Eyelink_SimplePicture.md), [Eyelink('Message')](Eyelink-Message.md)</sub>
