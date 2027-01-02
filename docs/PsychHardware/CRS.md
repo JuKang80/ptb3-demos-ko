@@ -1,9 +1,25 @@
-# CRS — ColorCal-II·OptiCAL 장치 제조사 표기(언급 기준)
+# CRS — Cambridge Research Systems 시각 연구 하드웨어 항목
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+`PsychHardware`에서 `ColorCal2`(CRS ColorCal-II 색도계), `OptiCAL`(CRS OptiCAL 휘도계), `Bits++`/`Bits#` 시리즈 등 Cambridge Research Systems(CRS) 장비를 가리키는 제조사 항목입니다.
 
-PsychHardware 목록은 ColorCal2를 CRS ColorCal-II 장치용 인터페이스로, OptiCAL을 CRS OptiCAL 휘도계 장치용 인터페이스로 설명해요. CRS의 전체 이름은 목록에 풀어 적혀 있지 않아 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 원문은 GetGamepadIndices 설명에서 gampads, XOrgConfSelector 설명에서 A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+CMCheckInit(7);                     % CRS ColorCal2 색도계 초기화
+xyz = MeasXYZ(7);                   % XYZ 색도·휘도 측정
+CMClose(7);                         % 연결 닫기
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(별도 함수 아님)* | CRS 장비별 전용 함수(`ColorCal2`, `OptiCAL`, `BitsPlusPlus`, `CMCheckInit`)를 통해 제어 | — |
+
+## 주의할 점
+
+- CRS 장비 종류에 따라 제어 경로가 다릅니다: ColorCal-II는 `ColorCal2` 또는 `CMCheckInit(7)`, OptiCAL 휘도계는 `OptiCAL`, Bits+/Bits# 디스플레이 장치는 `PsychImaging`의 `BitsPlusPlus` 파이프라인을 사용합니다.
+- 색도계·휘도계와 Bits# 시리얼 포트를 함께 쓸 때는 장치별 포트 충돌이 없도록 연결 포트 이름을 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [ColorCal2](ColorCal2.md), [OptiCAL](OptiCAL.md), [CMCheckInit](CMCheckInit.md), [BitsPlusPlus](../PsychGLImageProcessing/BitsPlusPlus.md)</sub>

@@ -1,56 +1,36 @@
-# VBLSyncTest — 수직 귀선 동기화 테스트
+# VBLSyncTest — VBL 동기화 및 Flip 타이밍 정밀 진단 테스트
 
-- 원문: https://psychtoolbox.org/docs/VBLSyncTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+현재 시스템에서 `Screen('Flip')`이 모니터 VBL에 얼마나 정확히 동기화되는지 측정하고 5~6개의 진단 그래프로 시각화하는 대표 타이밍 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-VBLSyncTest([n=600][, numifis=0][, loadjitter=0][, clearmode=0][, stereo=0][, flushpipe=0][, synchronous=0][, usedpixx=0][, usevulkan=0][, gpumeasure=0][, screenNumber=max])
+VBLSyncTest;                                     % 기본 600프레임 VBL 동기화 테스트
+VBLSyncTest(1000, 0, 0.6, 0, 0, 1, 0);           % 1000프레임, 매 VBL Flip, 부하 지터 0.6 IFI, DrawingFinished 사용
+VBLSyncTest(100, 10, 6, 1, 0, 1, 0);             % 10 IFI마다 Flip(프레임버퍼 유지)
 ```
 
-Psychtoolbox가 수직 귀선(vertical retrace, VBL)에 동기화되는지 테스트하고, 옛 `Screen('WaitBlanking')` 동작을 `Screen('Flip')`으로 구현하는 법을 보여줘요.
+## 인자 한눈에 보기
 
-이 스크립트는 PTB가 특정 하드웨어 구성에서 자극 시작 시점과 Matlab/Octave 실행을 수직 귀선(수직 블랭크 또는 VBL이라고도 함)에 얼마나 잘 동기화하는지 테스트하는 수단을 제공해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `n` | 측정할 애니메이션 프레임 수 | `600` |
+| `numifis` | Flip 사이 대기할 모니터 새로고침 간격(IFI) 수 (`0`이면 매 VBL) | `0` |
+| `loadjitter` | 프레임마다 추가할 무작위 연산 부하 최대치(IFI 단위) | `0` |
+| `clearmode` | Flip 후 백버퍼 처리 (`0`=배경색 지움, `1`=유지, `2`=정리 생략) | `0` |
+| `stereo` | `1`이면 프레임 순차 스테레오 출력 타이밍 테스트 | `0` |
+| `flushpipe` | `1`이면 `Screen('DrawingFinished')` 힌트 사용 | `0` |
+| `synchronous` | `1`이면 그리기 완료까지 동기 대기(GPU 시간 측정용, 실실험 비권장) | `0` |
+| `usedpixx` | `1`=DataPixx/ViewPixx/ProPixx 외부 타임스탬프 검증, `2`=시계 왜곡 보정 포함 | `0` |
+| `usevulkan` | `1`이면 OpenGL 대신 Vulkan 디스플레이 백엔드 사용 | `0` |
+| `gpumeasure` | `1`이면 프레임별 OpenGL GPU 처리 시간 측정 | `0` |
+| `screenNumber` | 테스트할 화면 번호 | `max` |
 
-스크립트는 먼저 이중 버퍼링 전체 화면 창을 열어요. 그다음 모니터 보정 타이밍 루프를 수행해 실제 모니터 새로고침 간격(IFI)을 추정해요. `ifi = 1.0 / Screen('NominalFramerate')` 공식은 실제 IFI에 가까운 ifi를 반환하지만 실제 값에서 조금 벗어나요. 그래픽 카드 내부 시계 회로 제조의 피할 수 없는 지터와, 컴퓨터 전원 공급·작동 온도의 불안정성과 변화가 일으키는 표류·지터 때문이에요. 안전하게 하려고 타이밍 루프를 써서 연속된 모니터 새로고침 간격 여러 개의 IFI 평균으로 실제 IFI를 계산해요.
+## 주의할 점
 
-보정 후에는 간단한 애니메이션이 보여요. 화면 왼쪽 위 모서리에서 오른쪽 아래 모서리로 이동하는 깜빡이는 직사각형이에요. `n` 프레임 동안 지속되는 이 애니메이션 중 타이밍 동작에 대한 정보를 수집해요.
+- 결과 그래프 1(연속 VBL 간격)은 지터가 ±1 ms 미만이어야 프레임 드롭 없는 정상 상태이며, 그래프 5(자극 시작과 Flip 반환 차이)는 정상 하드웨어에서 1~2 ms 미만(빠른 시스템에서는 음수)이 이상적입니다.
+- `synchronous=1`은 벤치마킹·디버깅 전용으로 그래프 6(누적 GPU 그리기 시간)을 출력하지만, 실제 실험에서는 병렬 처리를 막아 성능을 크게 떨어뜨리므로 사용하지 않습니다.
+- `VBLSyncTest.m` 코드는 `Screen('Flip')`과 `Screen('DrawingFinished')`의 정석 사용 예제이므로 실험 스크립트 작성 시 참고하면 좋습니다.
 
-끝에서는 해당 구성의 타이밍 동작을 평가할 수 있는 그래프 몇 개가 보여요.
-
-다른 조건에서 PTB 동작을 평가하려고 다른 부하와 자극 제시 타이밍을 시뮬레이션하도록 다음 파라미터를 바꿀 수 있어요.
-
-## 파라미터
-
-- `n` — 가져올 샘플 수예요. 예를 들어 n=1000이면 1000 프레임으로 이뤄진 애니메이션을 그려요.
-- `numifis` — Flip 사이 모니터 새로고침 간격(IFI) 수예요. 0이면 각 수직 귀선에서 Flip하며, 이는 옛 PTB 1.0.50 동작이에요. numifis>0 값이면 `Screen('Flip')`이 수직 귀선에 맞춰 후면·전면 버퍼를 뒤집기 전에 'numifis' 모니터 새로고침 간격을 기다려요. 이는 옛 MacOS9-PTB의 `Screen('WaitBlanking', windowPtr, numifis); Screen('CopyWindow', windowPtr, myOffscreenWindowwithStimulusPtr);` 코드 조각과 대략 동등해요.
-- `loadjitter` — 0ms와 loadjitter 모니터 새로고침 간격 사이 무작위 지속 시간의 시뮬레이션 부하예요. KbCheck, GetMouse, Matlab 계산 등 다른 Matlab 코드 실행을 시뮬레이션하려고 지정한 시간만큼 기다려요.
-- `clearmode` — Flip 후 Flip 동작을 바꿔요. 0이면 Flip 후 자극 그리기 표면을 배경색으로 지워요. PTB 1.0.50에서 볼 수 있는 동작으로, Flip 후 빈 이미지로 시작해 완전히 새 자극을 그릴 수 있어요. 1이면 Flip 후 지우지 않고 자극 이미지 내용을 유지해 자극을 점진적으로 업데이트·그릴 수 있어요. 2이면 Flip 후 그리기 표면을 지우지도 유지하지도 않고 정리 작업을 사용자에게 맡겨요. 정확히는 그리기 표면에 방금 화면에 보여준 자극 이미지가 들어 있어요. Flip을 종이 앞면과 뒷면을 뒤집는 것으로 생각하라고 해요. 현재 앞면은 피험자에게 자극을 보여주고, 현재 뒷면은 그리는 곳이에요. clearmode 2이면 Flip이 일어나기 전 앞면이었던 뒷면을 업데이트할 수 있어요. 이 모드는 매우 빠듯한 마감으로 자극을 그릴 때 모드 1이나 2에 필요한 약 0.5~2ms 시간을 절약하려 할 때 유용해요.
-- `stereo` — 입체 자극 표시 타이밍을 테스트해요. 0이면 표준 단안 표시를 보여줘요. 1이면 OS-X 입체 출력 기능을 써서 입체 자극을 보여줘요. OS-X는 각 모니터 새로고침마다 왼쪽 눈용 이미지와 오른쪽 눈용 이미지 두 개를 빠르게 번갈아 보여주면서 LCD 셔터 안경용 적절한 제어 신호를 생성해요. CrystalEyes 셔터 안경 등 MacOS-X 호환 입체 디스플레이 하드웨어에서 동작해야 해요.
-- `flushpipe` — 제시 타이밍을 개선하려고 그리기 명령 종료를 표시해요. PTB에는 제대로 쓰면 자극 그리기를 최적화하는 힌트를 PTB에 주는 새 명령 `Screen('DrawingFinished')`가 있어요. 이를 통해 더 높은 모니터 새로고침 간격에서 더 복잡한 자극을 신뢰할 수 있는 제시 타이밍으로 그릴 수 있어요. flushpipe는 이 새 명령 사용을 켜고 꺼요. 0이면 그리기 명령 종료를 표시하지 않고, 1이면 타이밍 개선을 위해 표시해요.
-- `synchronous` — 0이면 `Screen('DrawingFinished')`에서 그리기 완료를 기다리지 않아요. 1이면 완료를 기다리며, 벤치마킹과 디버깅에 유용하지만 실제 실험에서는 성능을 크게 떨어뜨려요.
-- `usedpixx` — 1이면 `Screen('Flip')` 타임스탬핑 정확성 테스트로 자극 시작 시점의 외부 타임스탬핑에 DataPixx/ViewPixx/ProPixx 장치를 써요. 기본값 0으로 비활성화돼 있어요. 2이면 컴퓨터와 DataPixx 장치 사이 시계 왜곡도 추가로 보정해요.
-- `usevulkan` — 1이면 OpenGL 디스플레이 백엔드 대신 Vulkan 디스플레이 백엔드를 쓰려 해요. `help PsychVulkan`을 보라고 해요.
-- `gpumeasure` — 1이면 주어진 프레임의 모든 OpenGL 처리에 쓴 GPU 시간을 측정하려 해요.
-- `screenNumber` — 테스트에 기본값(max)이 아닌 다른 화면을 써요.
-
-## 예시
-
-- `VBLSyncTest(1000, 0, 0.6, 0, 0, 1, 0)` — 연속 1000 프레임을 렌더링하고, 각 귀선에서 Flip하며, 각 Flip 후 0.6 프레임 지속 시간만큼 멈춰요. Flip 후 프레임버퍼를 지우고, 입체 출력을 쓰지 않으며, 새 "DrawingFinished" 명령을 써요.
-- `VBLSyncTest(100, 10, 6, 1, 0, 1, 0)` — 100 프레임을 렌더링하고, 10번째 모니터 새로고침 간격마다만 Flip하며(10 새로고침 간격 "WaitBlanking"), 각 Flip 후 6 프레임 지속 시간만큼 멈춰요. Flip 후 프레임버퍼를 지우지 않고, 입체 출력을 쓰지 않으며, 새 "DrawingFinished" 명령을 써요.
-- `VBLSyncTest(100, 10, 6, 1, 1, 1, 0)` — 100 프레임을 렌더링하고, 10번째 모니터 새로고침 간격마다만 Flip하며, 각 Flip 후 6 프레임 지속 시간만큼 멈춰요. Flip 후 프레임버퍼를 지우지 않고, "frame-sequential stereo"를 통한 입체 출력을 쓰며, 새 "DrawingFinished" 명령을 써요.
-
-## 그림
-
-- 그림 1은 연속 Flip의 VBL 시작 사이 시간 델타를 보여줘요. 이 값은 Flip에 지정한 요청 델타에 가까워야 해요. 예를 들어 100Hz 모니터에서 numifis=0이나 numifis=1로 설정하면 델타는 1000ms/100Hz=10ms에 가까워야 해요. numifis=2이면 모니터 새로고침 간격 두 개, 즉 20ms에 가까워야 해요. 녹색 수평선은 모니터 주사율(refresh rate)과 'numifis' 값에 맞는 적절한 델타 값을 나타내고, 파란 그래프는 측정한 델타를 보여줘요. +/- 1ms 미만의 지터는 건너뛴 프레임 없이 적절한 자극 제시 타이밍을 나타내요.
-- 그림 2는 Flip이 내부 타임스탬프를 가져갔을 때 래스터빔 위치를 보여줘요. 값은 보통 화면 높이보다 커야 해요. 예를 들어 1200x1024픽셀 모니터 해상도에서는 1024보다 커야 해요. 1024보다 훨씬 작은 값(예: <100)도 괜찮아요. 컴퓨터가 꽤 느리거나 평면 패널에 연결됐다는 뜻일 뿐이에요. 0과 1024 사이에 무작위로 분포한 값이 많으면 동기화 문제를 나타내요.
-- 그림 3은 요청한 제시 마감과 실제 제시 마감(VBL 시작) 사이 추정 차이를 보여줘요. 양수 값은 마감 놓침을 나타내고 마감을 얼마나 놓쳤는지 알려줘요. 음수(또는 0) 값은 마감을 맞췄음을 나타내요. 이 값의 부호는 타이밍 평가에 유용하지만, 값 자체는 'Flips' 구현의 C 소스 코드와 논리를 읽고 완전히 이해할 수 있는 사람에게만 의미가 있다고 해요.
-- 그림 4는 추정 VBL 시작과 Flip 명령이 Matlab으로 반환되는 것 사이 차이(ms)를 보여줘요. Flip을 실행할 때 OpenGL, 운영체제, Psychtoolbox의 처리 오버헤드를 어느 정도 나타내며, 데이터 수집 장치 시작을 VBL에 동기화하려 할 때 타이밍 지연의 하한이기도 해요.
-- 그림 5는 추정 자극 시작 시점(수직 귀선 종료, 스캔 빔이 화면 위쪽에서 시작)과 Flip 종료 사이 차이(ms)를 보여줘요. 소리 재생, 데이터 수집 장치(fMRI, MEG, EEG 등) 트리거를 자극 시작 시점에 동기화하려 할 때 핵심 값이에요. 얼마나 잘 동기화할 수 있는지 감을 줘야 해요. 빠른 컴퓨터에서는 음수 값이 보고될 수 있어요. Flip이 시간보다 앞서 반환되는 경우(모니터가 아직 귀선 상태)예요. 무언가를 트리거하는 Matlab 코드가 추가 지연을 더하므로 괜찮다고 해요. 값은 합리적으로 현대적이고 올바르게 구성된 하드웨어에서 1~2ms 미만이어야 해요.
-- 그림 6은 'synchronous=1' 플래그일 때만 표시돼요. 마지막 Flip부터 DrawingFinished 명령까지 모든 그리기 명령의 총 누적 시간을 보여줘요. 그래픽 하드웨어가 자극을 그리려고 얼마나 열심히 일해야 하는지, 주어진 시간 제약 안에서 하드웨어로 자극을 그릴 수 있는지 감을 줘요. 정상 실험 중(sync 플래그 없음)에는 tic과 toc로 측정한 Matlab 코드 실행 시간과 그리기 명령 실행 시간이 합쳐지지 않아요. 그래픽 하드웨어가 Matlab 코드와 병렬로 동작하기 때문이에요.
-
-최상의 제시 타이밍을 얻는 예시로 이 M-File 코드를 주의 깊게 읽으라고 해요.
-
-원본 파일은 `Psychtoolbox/PsychTests/VBLSyncTest.m`이에요.
-
-[역주] 원문은 "KbChecks", "higher monitor refesh intervals", "'Flips' implementation"으로 적어요. KbCheck, refresh, Flip's의 표기예요. clearmode 2 설명의 "mode 1 or 2"는 문맥상 mode 1이나 0으로 보여 실제 의도는 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/VBLSyncTest](https://psychtoolbox.org/docs/VBLSyncTest) · 확인: 2026-12-25 · 관련: [Screen('Flip')](../Screen/Flip.md), [Screen('DrawingFinished')](../Screen/DrawingFinished.md), [Screen('GetFlipInterval')](../Screen/GetFlipInterval.md), [PerceptualVBLSyncTest](PerceptualVBLSyncTest.md), [SyncTrouble](../SyncTrouble.md)</sub>

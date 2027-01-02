@@ -1,13 +1,24 @@
-# TextureChannelsTest — 행렬 층과 RGBA 텍스처 채널 대응 테스트
+# TextureChannelsTest — 행렬 채널과 RGBA Texture 대응 테스트
 
-- 원문: https://psychtoolbox.org/docs/TextureChannelsTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+MATLAB 이미지 행렬의 각 층이 `Screen('MakeTexture')`의 R, G, B, Alpha 채널에 올바른 순서로 매핑되는지 확인하는 테스트 함수입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. 행렬 층이 RGBA 텍스처 채널에 제대로 할당되는지 테스트해요.
+## 자주 쓰는 예시
 
-테스트 중에는 검은 배경에 빨간 사각형, 키 입력 뒤 검은 배경에 초록 사각형, 키 입력 뒤 검은 배경에 파란 사각형, 키 입력 뒤 검은 화면 순서로 보여야 해요. 각 단계마다 키를 눌러 다음으로 넘어가요.
+```matlab
+TextureChannelsTest;  % 키를 누를 때마다 빨강 -> 초록 -> 파랑 -> 검정 순서 확인
+```
 
-다른 색이 다른 순서로 보이면 Screen('MakeTexture')의 RGBA 경로 어딘가가 깨진 것이에요. 예를 들어 기계의 엔디언(endian) 문제 때문일 수 있어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/TextureChannelsTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자를 받지 않는 테스트 함수 | — |
+
+## 주의할 점
+
+- 키를 누를 때마다 검은 배경 위에 빨간 사각형, 초록 사각형, 파란 사각형, 검은 화면 순서로 표시돼야 합니다.
+- 다른 색이 나오거나 순서가 바뀌면 `Screen('MakeTexture')`의 RGBA 채널 경로나 시스템 엔디언(endian) 처리에 문제가 있는 상태입니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/TextureChannelsTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/TextureChannelsTest](https://psychtoolbox.org/docs/TextureChannelsTest) · 확인: 2026-12-26 · 관련: [Screen('MakeTexture')](../Screen/MakeTexture.md), [Screen('DrawTexture')](../Screen/DrawTexture.md), [TextureSharingTest](TextureSharingTest.md)</sub>

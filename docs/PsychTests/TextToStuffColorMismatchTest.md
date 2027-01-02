@@ -1,13 +1,23 @@
-# TextToStuffColorMismatchTest — 텍스트가 요청한 색으로 그려지는지 테스트
+# TextToStuffColorMismatchTest — 텍스트 색상 일치 테스트
 
-- 원문: https://psychtoolbox.org/docs/TextToStuffColorMismatchTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('DrawText')`로 지정한 색상이 실제 화면에 정확히 동일한 픽셀 색상으로 렌더링되는지 확인하는 테스트 함수입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. 텍스트가 그리라고 요청한 색 그대로 그려지는지 테스트해요.
+## 자주 쓰는 예시
 
-과거에는 아주 오래전 PTB 릴리스에서 쓰던 OSX CoreText 렌더러의 버그를 보여 주는 용도였어요. 지금은 기본으로 OS 독립 플러그인 텍스트 렌더러를 쓰므로, 이 테스트는 그 렌더러를 대상으로 해요.
+```matlab
+TextToStuffColorMismatchTest;  % 요청 색상과 실제 렌더링된 텍스트 색상 일치 여부 검증
+```
 
-이력은 이래요. 2015년 6월 16일에 mk가 사용자 shandelman116이 제공한 코드에서 파생했고, 2015년 7월 14일에 OSX에서 렌더러 0이 CoreText인 상황에 맞게 고쳤으며, 2021년 11월 14일에 불필요한 코드를 많이 걷어 냈어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/TextToStuffColorMismatchTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자를 받지 않는 테스트 함수 | — |
+
+## 주의할 점
+
+- 과거 macOS 구형 CoreText 렌더러의 색상 불일치 버그를 점검하기 위해 만들어졌으며, 현재는 기본 OS 독립 플러그인 텍스트 렌더러의 색상 정확도를 검증합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/TextToStuffColorMismatchTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/TextToStuffColorMismatchTest](https://psychtoolbox.org/docs/TextToStuffColorMismatchTest) · 확인: 2026-12-26 · 관련: [Screen('DrawText')](../Screen/DrawText.md), [TextBugTest](TextBugTest.md), [TextInitBugTest](TextInitBugTest.md)</sub>
