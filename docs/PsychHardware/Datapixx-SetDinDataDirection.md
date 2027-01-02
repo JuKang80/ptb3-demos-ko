@@ -1,13 +1,23 @@
 # Datapixx('SetDinDataDirection') — 디지털 입력 방향 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetDinDataDirection
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+DIN 핀의 입출력 방향을 설정해 최대 3.3V 출력으로 구동할 비트를 지정합니다.
 
-`Datapixx('SetDinDataDirection', directionMask);`
+## 자주 쓰는 예시
 
-DIN은 주로 디지털 입력 시스템으로 쓰이지만, 이 입출력을 뒤집어 최대 3.3V까지 출력을 구동할 수도 있어요. 비트를 출력으로 설정하려면 `directionMask`의 대응 비트를 세우세요.
+```matlab
+Datapixx('SetDinDataDirection', hex2dec('0000FF'));  % 하위 8비트 DIN 핀을 출력으로 전환
+Datapixx('SetDinDataOut', 1);                        % 출력 핀에 값 구동
+```
 
-예제는 `DatapixxSimonGame`, `DatapixxDin*Demo` 파일들을 보세요.
+## 인자 한눈에 보기
 
-같이 보기: `SetDinDataOut`, `GetDinStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `directionMask` | 출력으로 전환할 비트를 `1`로 세운 비트마스크 | 필수 |
+
+## 주의할 점
+
+- DIN은 기본이 디지털 입력이며, `directionMask`에 세운 비트만 최대 3.3V 출력 구동용으로 방향이 바뀝니다. 예시는 `DatapixxSimonGame`, `DatapixxDin*Demo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetDinDataDirection](https://psychtoolbox.org/docs/Datapixx-SetDinDataDirection) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetDinDataOut')](Datapixx-SetDinDataOut.md), [Datapixx('GetDinStatus')](Datapixx-GetDinStatus.md)</sub>

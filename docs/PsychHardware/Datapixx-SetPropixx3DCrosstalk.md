@@ -1,13 +1,23 @@
 # Datapixx('SetPropixx3DCrosstalk') — PROPixx 3D 양안 크로스토크 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetPropixx3DCrosstalk
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx 3D에서 관측된 왼쪽·오른쪽 눈 크로스토크 비율을 설정해 반대쪽 눈 이미지에서 해당 비율만큼 빼 줍니다.
 
-`Datapixx('SetPropixx3DCrosstalk', crosstalk);`
+## 자주 쓰는 예시
 
-관측된 3D 왼쪽/오른쪽 눈 크로스토크(crosstalk)를 설정해요(범위 0-1). PROPixx가 반대쪽 눈 이미지에서 왼쪽/오른쪽 눈 이미지의 이만큼을 빼요. 3D 응용에서 크로스토크 대부분을 없앨 수 있어요.
+```matlab
+Datapixx('SetPropixx3DCrosstalk', 0.05);   % 양안 크로스토크 5% 보정
+Datapixx('RegWrRd');
+```
 
-시퀀서 모드 RB3D에서만 동작해요.
+## 인자 한눈에 보기
 
-같이 보기: `SetPropixx3DCrosstalkLR`, `SetPropixx3DCrosstalkRL`, `GetVideoStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `crosstalk` | 반대쪽 눈 이미지에서 뺄 크로스토크 비율(`0`~`1`) | 필수 |
+
+## 주의할 점
+
+- 시퀀서 모드 `RB3D`에서만 동작합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetPropixx3DCrosstalk](https://psychtoolbox.org/docs/Datapixx-SetPropixx3DCrosstalk) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetPropixx3DCrosstalkLR')](Datapixx-SetPropixx3DCrosstalkLR.md), [Datapixx('SetPropixx3DCrosstalkRL')](Datapixx-SetPropixx3DCrosstalkRL.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>
