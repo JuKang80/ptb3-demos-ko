@@ -1,5 +1,7 @@
 # HDRViewer — HDR 이미지 뷰어
 
+> 📘 원문 번역본: [HDRViewer — 원문 충실 번역](../../docs-full-ko/PsychDemos/HDRViewer.md)
+
 호환되는 HDR 디스플레이에서 고동적범위(HDR) 이미지를 불러와 확인하는 뷰어 데모입니다. 폴더 내 이미지를 차례로 넘겨 보며 강도 조절, 영역 확대, 커서 위치의 RGB 니트(nits) 측정까지 지원합니다.
 
 ## 자주 쓰는 예시

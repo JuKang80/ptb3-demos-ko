@@ -1,5 +1,7 @@
 # GPUFFTDemo1 — GPGPU 2D-FFT 정적 이미지 필터링 벤치마크 데모
 
+> 📘 원문 번역본: [GPUFFTDemo1 — 원문 충실 번역](../../docs-full-ko/PsychDemos/GPUFFTDemo1.md)
+
 `GPUmat` 툴박스를 이용해 Psychtoolbox 부동소수점 `Texture`를 GPU 행렬(`GPUsingle`)로 넘기고, CUDA 가속 2D-FFT 저역 통과 필터링과 역 FFT를 수행한 뒤 다시 `Texture`로 표시합니다. 비교를 위해 CPU의 일반 MATLAB/Octave FFT 성능도 함께 측정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DriftDemo5 — 알파 블렌딩과 색 버퍼 마스킹 이중 격자 데모
 
+> 📘 원문 번역본: [DriftDemo5 — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftDemo5.md)
+
 `Screen('DrawTexture')`와 알파 블렌딩, 색 버퍼 마스킹을 결합해 원형 조리개 안의 이동 격자와 그 바깥 고리(annulus)에 방향이 다른 두 번째 이동 격자를 함께 그리는 데모입니다. 셰이더 없이도 구형 하드웨어에서 중심-주변(center-surround) 이중 격자를 구현하는 방법을 보여 줍니다.
 
 ## 자주 쓰는 예시

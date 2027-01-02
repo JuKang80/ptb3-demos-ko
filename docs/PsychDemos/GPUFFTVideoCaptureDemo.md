@@ -1,5 +1,7 @@
 # GPUFFTVideoCaptureDemo — GPGPU 2D-FFT 라이브 카메라 필터링 데모
 
+> 📘 원문 번역본: [GPUFFTVideoCaptureDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GPUFFTVideoCaptureDemo.md)
+
 실시간 비디오 캡처(카메라) 영상에 `GPUmat` 기반 2D-FFT 저역 통과 필터링과 역 FFT를 적용해 화면에 표시합니다. `usegpu=0`을 주면 CPU의 일반 MATLAB/Octave FFT와 성능을 비교할 수 있습니다.
 
 ## 자주 쓰는 예시

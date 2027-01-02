@@ -1,5 +1,7 @@
 # FDFDemo — moglFDF 형태 없는 점 필드(SFM) 자극 데모
 
+> 📘 원문 번역본: [FDFDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/FDFDemo.md)
+
 `moglFDF` 함수로 형태 없는 점 필드(formless dot field)를 렌더링해 회전하는 3D 구에서 "움직임에서 오는 구조(structure from motion)" 지각을 유도하는 데모입니다. 실행 중 키보드로 회전 정지, 디버그 시각화, 텍스처 색상, 점 밀도와 수명을 실시간 조절할 수 있습니다.
 
 ## 자주 쓰는 예시

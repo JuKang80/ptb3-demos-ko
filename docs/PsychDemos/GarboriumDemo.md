@@ -1,5 +1,7 @@
 # GarboriumDemo — 다수의 가보 패치 고속 중첩 그리기 데모
 
+> 📘 원문 번역본: [GarboriumDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GarboriumDemo.md)
+
 `Screen('DrawTextures')`와 알파 블렌딩, 부동소수점 이미징 파이프라인을 결합해 위치·크기·방향이 다른 수백 개의 가보(Gabor) 패치를 수학적으로 정확하게 선형 중첩해 그리는 데모입니다.
 
 ## 자주 쓰는 예시

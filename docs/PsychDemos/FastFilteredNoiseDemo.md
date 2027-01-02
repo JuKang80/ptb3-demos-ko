@@ -1,5 +1,7 @@
 # FastFilteredNoiseDemo — GLSL 셰이더 실시간 노이즈 필터링·벤치마크 데모
 
+> 📘 원문 번역본: [FastFilteredNoiseDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/FastFilteredNoiseDemo.md)
+
 GLSL 프래그먼트 셰이더(`CreateGLOperator`)로 무작위 노이즈 패치를 실시간 생성·컨볼루션 필터링해 그리는 고속 데모입니다. `syncToVBL=0`과 다양한 패치 크기·커널 크기를 조합해 시스템 그래픽 처리 성능을 벤치마크할 수 있습니다.
 
 ## 자주 쓰는 예시
