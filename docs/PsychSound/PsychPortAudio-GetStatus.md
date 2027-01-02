@@ -1,5 +1,7 @@
 # PsychPortAudio('GetStatus') — 오디오 장치 상태·타이밍 조회
 
+> 📘 원문 번역본: [PsychPortAudio('GetStatus') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-GetStatus.md)
+
 오디오 장치 `pahandle`의 재생·녹음 활성 여부, 실제 시작·종료 시각 추정치, 지연 시간, CPU 부하, 드롭아웃 횟수 등을 담은 구조체 `status`를 반환합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychPortAudio('Open') — 사운드 드라이버 초기화와 오디오 장치 열기
 
+> 📘 원문 번역본: [PsychPortAudio('Open') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Open.md)
+
 `InitializePsychSound`로 `PsychPortAudio` 드라이버를 불러온 뒤, `PsychPortAudio('Open')`으로 오디오 장치를 열어 핸들 `pahandle`을 반환합니다.
 
 ## 자주 쓰는 예시

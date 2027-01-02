@@ -1,5 +1,7 @@
 # PsychPortAudio('AddToSchedule') — 오디오 재생 스케줄에 항목 추가
 
+> 📘 원문 번역본: [PsychPortAudio('AddToSchedule') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-AddToSchedule.md)
+
 `UseSchedule`로 생성해 활성화한 오디오 장치 `pahandle`의 재생 스케줄에 새 버퍼 슬롯이나 타이밍 제어 명령 슬롯을 추가합니다. 추가 성공 여부 `success`와 남은 빈 슬롯 수 `freeslots`를 반환합니다.
 
 ## 자주 쓰는 예시

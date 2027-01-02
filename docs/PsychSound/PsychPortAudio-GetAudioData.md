@@ -1,5 +1,7 @@
 # PsychPortAudio('GetAudioData') — 캡처한 오디오 데이터 가져오기
 
+> 📘 원문 번역본: [PsychPortAudio('GetAudioData') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-GetAudioData.md)
+
 오디오 장치 `pahandle`에서 녹음 중인 오디오 데이터를 가져오거나, 캡처 시작 전에 내부 녹음 버퍼를 미리 할당합니다. 오디오 행렬과 절대 샘플 위치, 오버플로 여부, 캡처 시작 시각 추정치를 반환합니다.
 
 ## 자주 쓰는 예시

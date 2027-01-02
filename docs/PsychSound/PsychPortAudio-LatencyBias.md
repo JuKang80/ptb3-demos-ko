@@ -1,5 +1,7 @@
 # PsychPortAudio('LatencyBias') — 오디오 지연 바이어스 설정·조회
 
+> 📘 원문 번역본: [PsychPortAudio('LatencyBias') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-LatencyBias.md)
+
 오디오 장치 `pahandle`의 지연 바이어스를 초 단위 `biasSecs`로 설정하고 이전 바이어스 값 `oldBias`를 반환합니다. 내부 예상 지연 계산이 실측과 어긋날 때 타이밍을 보정합니다.
 
 ## 자주 쓰는 예시

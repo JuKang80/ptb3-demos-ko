@@ -1,5 +1,7 @@
 # PsychPortAudio('Version') — 드라이버 버전 조회
 
+> 📘 원문 번역본: [PsychPortAudio('Version') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Version.md)
+
 현재 설치된 `PsychPortAudio` 드라이버의 버전 정보를 MATLAB 구조체로 반환합니다.
 
 ## 자주 쓰는 예시

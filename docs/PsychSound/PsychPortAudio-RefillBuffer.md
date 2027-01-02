@@ -1,5 +1,7 @@
 # PsychPortAudio('RefillBuffer') — 재생 버퍼 일부 다시 채우기
 
+> 📘 원문 번역본: [PsychPortAudio('RefillBuffer') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-RefillBuffer.md)
+
 PortAudio 오디오 장치 `pahandle`의 기존 재생 버퍼 일부를 새 오디오 데이터 `bufferdata`로 덮어씁니다.
 
 ## 자주 쓰는 예시

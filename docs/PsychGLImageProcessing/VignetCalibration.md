@@ -1,5 +1,7 @@
 # VignetCalibration — 디스플레이 비네팅(주변부 휘도 감쇠) 보정 캘리브레이션
 
+> 📘 원문 번역본: [VignetCalibration — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/VignetCalibration.md)
+
 화면 주변부가 어두워지는 비네팅(vignetting) 휘도 불균일을 가우시안 또는 지수 함수로 근사해 대화형으로 보정하고, 픽셀별 게인 행렬 캘리브레이션 파일을 저장합니다.
 
 ## 자주 쓰는 예시

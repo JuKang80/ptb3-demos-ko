@@ -1,5 +1,7 @@
 # PsychPortAudio('Verbosity') — 메시지 출력 수준 설정·조회
 
+> 📘 원문 번역본: [PsychPortAudio('Verbosity') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Verbosity.md)
+
 `PsychPortAudio`가 명령 창에 출력하는 오류·경고·상태 메시지의 상세 수준을 `level`로 설정하고 이전 수준 `oldLevel`을 반환합니다.
 
 ## 자주 쓰는 예시

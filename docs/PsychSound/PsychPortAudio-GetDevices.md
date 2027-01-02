@@ -1,5 +1,7 @@
 # PsychPortAudio('GetDevices') — 사용 가능한 오디오 장치 목록 조회
 
+> 📘 원문 번역본: [PsychPortAudio('GetDevices') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-GetDevices.md)
+
 시스템에서 사용 가능한 PortAudio 오디오 장치 정보를 구조체 배열 `devices`로 반환합니다. 특정 오디오 API 종류나 장치 인덱스만 골라 조회할 수도 있습니다.
 
 ## 자주 쓰는 예시

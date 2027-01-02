@@ -1,5 +1,7 @@
 # PsychPortAudio('EngineTunables') — 저수준 오디오 드라이버 파라미터 조회·설정
 
+> 📘 원문 번역본: [PsychPortAudio('EngineTunables') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-EngineTunables.md)
+
 `PsychPortAudio`의 저수준 조정 파라미터를 조회하고 선택적으로 변경합니다. 기본값이 대부분의 환경에 최적화되어 있으므로 OS·하드웨어·드라이버 버그를 우회하거나 특수 구성이 필요할 때만 사용합니다.
 
 ## 자주 쓰는 예시

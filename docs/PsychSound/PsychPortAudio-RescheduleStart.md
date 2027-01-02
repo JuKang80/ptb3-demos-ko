@@ -1,5 +1,7 @@
 # PsychPortAudio('RescheduleStart') — 예약된 시작 시각 바꾸기
 
+> 📘 원문 번역본: [PsychPortAudio('RescheduleStart') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-RescheduleStart.md)
+
 `Start`로 미래 시각에 예약해 둔 오디오 장치 `pahandle`이 실제 재생을 시작하기 전에 새 시작 시각 `when`으로 다시 예약합니다. `waitForStart`를 켜면 첫 샘플이 스피커에 닿은 시각 추정치 `startTime`을 반환합니다.
 
 ## 자주 쓰는 예시

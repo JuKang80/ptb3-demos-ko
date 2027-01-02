@@ -1,5 +1,7 @@
 # PsychPortAudio('RunMode') — 장치 실행 모드 설정·조회
 
+> 📘 원문 번역본: [PsychPortAudio('RunMode') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-RunMode.md)
+
 오디오 장치 `pahandle`의 유휴 대기 실행 모드를 `runMode`로 설정하고 이전 모드 `oldRunMode`를 반환합니다.
 
 ## 자주 쓰는 예시

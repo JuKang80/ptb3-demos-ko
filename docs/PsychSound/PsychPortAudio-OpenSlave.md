@@ -1,5 +1,7 @@
 # PsychPortAudio('OpenSlave') — 가상 슬레이브 오디오 장치 열기
 
+> 📘 원문 번역본: [PsychPortAudio('OpenSlave') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-OpenSlave.md)
+
 마스터 오디오 장치 `pamaster`에 연결된 가상 슬레이브 장치를 열어 핸들 `pahandle`을 반환합니다. 하나의 물리 사운드카드에서 여러 독립 사운드트랙을 믹싱하거나 채널 부분집합을 독립 제어할 때 사용합니다.
 
 ## 자주 쓰는 예시
