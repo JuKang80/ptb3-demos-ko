@@ -1,5 +1,7 @@
 # PsychPortAudio — 고음질·고정밀 사운드 드라이버
 
+> 📘 원문 번역본: [PsychPortAudio — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio.md)
+
 PortAudio 라이브러리 기반의 Psychtoolbox-3 표준 사운드 드라이버로, 기존 `SND()`와 다른 사운드 드라이버를 대체합니다. 저지연 재생·예약 시작·비동기 배경 재생·다채널 캡처·스케줄 믹싱을 지원합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alBuffer3i — OpenAL 버퍼 정수 3성분 속성 설정
 
+> 📘 원문 번역본: [alBuffer3i — 원문 충실 번역](../../docs-full-ko/PsychSound/alBuffer3i.md)
+
 OpenAL 오디오 버퍼(`bid`)에 정수 3개 값으로 구성된 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

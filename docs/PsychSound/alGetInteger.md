@@ -1,5 +1,7 @@
 # alGetInteger — OpenAL 정수 상태 값 조회
 
+> 📘 원문 번역본: [alGetInteger — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetInteger.md)
+
 지정한 OpenAL 전역 상태 매개변수(`param`)의 정수(`int`) 값을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

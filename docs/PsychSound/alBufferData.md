@@ -1,5 +1,7 @@
 # alBufferData — OpenAL 버퍼에 오디오 데이터 적재
 
+> 📘 원문 번역본: [alBufferData — 원문 충실 번역](../../docs-full-ko/PsychSound/alBufferData.md)
+
 OpenAL 오디오 버퍼(`bid`)에 PCM 오디오 파형 데이터를 채우는 MOAL 인터페이스 함수입니다. `alGenBuffers`로 만든 버퍼에 포맷, 바이트 크기, 샘플레이트를 지정해 사운드를 올립니다.
 
 ## 자주 쓰는 예시

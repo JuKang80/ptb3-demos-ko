@@ -1,5 +1,7 @@
 # alGetIntegerv — OpenAL 정수 상태 벡터 조회
 
+> 📘 원문 번역본: [alGetIntegerv — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetIntegerv.md)
+
 지정한 OpenAL 전역 상태 매개변수(`param`)의 정수 값을 `int32` 벡터(`data`)로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

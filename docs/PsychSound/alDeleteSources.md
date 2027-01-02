@@ -1,5 +1,7 @@
 # alDeleteSources — OpenAL 오디오 소스 삭제
 
+> 📘 원문 번역본: [alDeleteSources — 원문 충실 번역](../../docs-full-ko/PsychSound/alDeleteSources.md)
+
 `alGenSources`로 생성한 OpenAL 오디오 소스 `n`개를 삭제하고 관련 자원을 해제하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

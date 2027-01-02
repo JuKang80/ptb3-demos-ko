@@ -1,5 +1,7 @@
 # alDopplerFactor — OpenAL 도플러 효과 배율 설정
 
+> 📘 원문 번역본: [alDopplerFactor — 원문 충실 번역](../../docs-full-ko/PsychSound/alDopplerFactor.md)
+
 OpenAL 3D 오디오에서 음원과 청자의 상대 속도에 따른 도플러 효과 강도 배율(`value`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

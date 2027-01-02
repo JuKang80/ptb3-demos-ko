@@ -1,5 +1,7 @@
 # alGetError — OpenAL 현재 오류 코드 조회 및 초기화
 
+> 📘 원문 번역본: [alGetError — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetError.md)
+
 OpenAL 호출 과정에서 발생한 현재 오류 상태 코드(`ALenum`)를 반환하고 오류 플래그를 `AL.NO_ERROR`로 초기화하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alDistanceModel — OpenAL 거리 감쇠 모델 설정
 
+> 📘 원문 번역본: [alDistanceModel — 원문 충실 번역](../../docs-full-ko/PsychSound/alDistanceModel.md)
+
 3D 오디오에서 음원과 청자 사이의 거리에 따라 소리가 줄어드는 거리 감쇠 모델(`distanceModel`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

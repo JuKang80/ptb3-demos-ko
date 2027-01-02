@@ -1,5 +1,7 @@
 # alBufferf — OpenAL 버퍼 단일 부동소수점 속성 설정
 
+> 📘 원문 번역본: [alBufferf — 원문 충실 번역](../../docs-full-ko/PsychSound/alBufferf.md)
+
 OpenAL 오디오 버퍼(`bid`)의 단일 부동소수점 속성(`param`)을 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

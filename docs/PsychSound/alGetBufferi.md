@@ -1,5 +1,7 @@
 # alGetBufferi — OpenAL 버퍼 단일 정수 속성 조회
 
+> 📘 원문 번역본: [alGetBufferi — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetBufferi.md)
+
 OpenAL 오디오 버퍼(`bid`)의 단일 정수 속성(`param`, 예: 샘플레이트·비트 깊이·채널 수·바이트 크기)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

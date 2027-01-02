@@ -1,5 +1,7 @@
 # PsychPortAudio('Volume') — 오디오 출력 볼륨 설정·조회
 
+> 📘 원문 번역본: [PsychPortAudio('Volume') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Volume.md)
+
 오디오 장치 `pahandle`의 전역 볼륨(`masterVolume`)과 슬레이브 장치의 채널별 볼륨(`channelVolumes`)을 설정하고 이전 볼륨 값을 반환합니다.
 
 ## 자주 쓰는 예시
