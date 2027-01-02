@@ -1,13 +1,24 @@
-# PupilDiameterTest — 휘도로 동공 지름을 계산하는 공식 비교 테스트
+# PupilDiameterTest — 휘도 기반 동공 지름 공식 비교 테스트
 
-- 원문: https://psychtoolbox.org/docs/PupilDiameterTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+휘도(luminance)에서 동공 지름을 추정하는 세 가지 공식(`Pokorny_Smith`, `Moon_Spencer`, `DeGroot_Gebhard`)과 유효 트롤랜드(effective trolands) 계산 결과를 그래프로 비교하는 테스트 스크립트입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. PsychTests 목록 설명으로는 휘도(luminance)에서 동공 지름을 계산하는 함수들을 테스트하고, 단독 페이지 본문으로는 그 계산 공식들을 서로 비교한다고 적혀 있어요.
+## 자주 쓰는 예시
 
-[역주] 원문 본문은 "pupil diamter"로 적혀 있어요. diameter의 오타로 보여요.
+```matlab
+PupilDiameterTest;  % 휘도 구간(10^-5 ~ 10^4)별 동공 지름과 트롤랜드 비교 그래프 출력
+```
 
-원문 이력에는 4/2/99에 dhb가 작성했고, 5/8/99에 새 호출 형식에 맞게 갱신했으며, 4/25/02에 awi와 dgp가 첫 번째 그림이 나타나지 않게 막던 명령을 제거했다고 적혀 있어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/PupilDiameterTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 스크립트 형태로 실행되며 별도 입력 인자를 받지 않음 | — |
+
+## 주의할 점
+
+- 실행하면 `figure(1)`에 휘도별 동공 지름 비교 곡선(`PupilDiameterFromLum`)을, `figure(2)`에 트롤랜드와 유효 트롤랜드 비교 곡선(`EffectiveTrolandsFromLum`)을 덮어 그려 기존 1·2번 그림 창을 초기화합니다.
+- `lums`, `diamsPS`, `diamsMS`, `diamsDG`, `trolands0` 등의 변수가 현재 작업 공간에 생성됩니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/PupilDiameterTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PupilDiameterTest](https://psychtoolbox.org/docs/PupilDiameterTest) · 확인: 2026-12-26 · 관련: [TrolandTest](TrolandTest.md), [CIEConeFundamentalsTest](CIEConeFundamentalsTest.md)</sub>

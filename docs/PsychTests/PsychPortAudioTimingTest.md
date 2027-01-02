@@ -1,25 +1,32 @@
 # PsychPortAudioTimingTest — PsychPortAudio 소리 시작 타이밍 테스트
 
-- 원문: https://psychtoolbox.org/docs/PsychPortAudioTimingTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+화면의 흑백 전환과 동기화해 10회 신호음을 출력하며 `PsychPortAudio`의 소리 시작 지연과 타이밍 신뢰도를 외부 측정 장비(포토다이오드·마이크·오실로스코프 또는 DataPixx)로 검증하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychPortAudioTimingTest([exactstart=1][, deviceid=-1][, latbias=0][, waitframes][, useDPixx=0][, triggerLevel=0.01][, reqlatencyclass=2])
+PsychPortAudioTimingTest;                                 % 기본 예약 시작 모드로 10회 시행 실행
+PsychPortAudioTimingTest(0, -1, 0, [], 1, 0.02);          % DataPixx로 즉시 시작 절대 지연 자동 측정
+PsychPortAudioTimingTest(1, -1, 0, [], 2, 0.05, 2);       % DataPixx 캡처 파형을 그려 triggerLevel 확인
 ```
 
-PsychPortAudio 사운드 드라이버의 소리 시작 타이밍 신뢰도와 소리 시작 지연을 위한 테스트 스크립트예요. 드라이버를 낮은 지연과 높은 타이밍 정밀도로 설정한 뒤, 화면의 흑백 전환과 정확히 동기화해 삐 소리를 내려고 시도하는 시행을 열 번 실행해요.
+## 인자 한눈에 보기
 
-쓰려면 측정 장비가 필요해요. CRT 디스플레이 왼쪽 위 모서리에 붙인 포토다이오드, 스피커에 붙인 마이크, 다이오드와 마이크 신호를 기록하고 재는 오실로그래프예요. 일부 파라미터는 조정이 필요할 수 있어요. 최상의 결과를 위해 'help InitializePsychSound'에 설명된 설정을 갖추라고 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `exactstart` | `0`: 즉시 시작해 절대 지연 측정, `1`: 예약된 소리 시작 시각의 정확도 측정 | `1` |
+| `deviceid` | 출력 오디오 장치 인덱스(`-1`: 자동 선택, `0` 이상: `PsychPortAudio('GetDevices')` 장치 지정) | `-1` |
+| `latbias` | 실측으로 구한 하드웨어 고유 지연 편향 보정값(초) | `0` |
+| `waitframes` | 신호음과 화면 깜빡임 전 대기할 VBL 주사 간격 수 | 안전한 기본값 자동 설정 |
+| `useDPixx` | `0`: DataPixx 미사용, `1`: DataPixx로 실제 시청각 시작 시각 차이 자동 측정, `2`: 캡처 파형까지 함께 플롯 | `0` |
+| `triggerLevel` | DataPixx가 소리 시작을 감지할 진폭 임계값(`exactstart=0`일 때 기본값 `0.01`, 그 외 자동 보정; 실무 권장 범위 `0.01~0.1`) | `0.01` 또는 자동 보정 |
+| `reqlatencyclass` | `PsychPortAudio` 지연·독점 접근 등급(`2`: 저지연·고정밀 배타적 접근) | `2` |
 
-선택 파라미터는 이래요.
+## 주의할 점
 
-- `exactstart` — 0이면 즉시 시작해 절대 지연을 재고, 1이면 예약된 소리 시작의 정확도를 테스트해요(기본값).
-- `deviceid` — -1이면 최적 장치를 자동 선택하고(기본값), 0 이상이면 지정한 출력 장치를 골라요. 장치 목록은 PsychPortAudio('GetDevices')를 보라고 안내해요.
-- `latbias` — 하드웨어 고유의 지연 편향이에요. 측정으로 정해야 하며, 제공하면 PA가 이를 보정할 수 있어요. 단위는 초이고 기본값은 0이에요.
-- `waitframes` — 삐 소리와 번쩍임을 내기 전에 기다리는 시간으로, 비디오 주사 간격 단위예요. 생략하면 보통 안전한 값이 기본값이에요.
-- `useDPixx` — 1이면 DataPixx 장치로 시각 자극 시작 시점에 대한 실제 오디오 시작 시각을 자동 측정하고, 0이면 DataPixx를 쓰지 않아요(기본값).
-- `triggerLevel` — DataPixx가 소리 시작을 감지할 소리 신호 진폭이에요. `exactstart`가 0이면 기본값은 최대 진폭의 1%인 0.01이고, 그렇지 않으면 보정으로 자동 감지해요. 설정에 따라 조정이 필요할 가능성이 커요. DataPixx가 측정한 오디오 시작 델타가 PsychPortAudio가 보고한 예상 델타보다 훨씬 낮거나 거의 0이면 `triggerLevel`이 너무 낮을 수 있으니, 신호와 잡음을 구별하는 데 도움이 되는지 약간 더 높은 임계값을 시도해 보라고 해요. 너무 높은 값은 스크립트를 멈추게 할 수 있어요. 실제로는 0.01에서 0.1 사이의 값이 좋은 결과를 낸다고 해요. `useDPixx` 플래그를 2로 설정하면 DataPixx가 캡처한 파형도 그려 `triggerLevel` 선택에 도움이 될 수 있어요.
-- `reqlatencyclass` — reqlatencyclass 파라미터 설정을 덮어써요. 기본값으로는 낮은 지연·높은 타이밍 정밀도 모드를 위한 배타적 장치 접근인 reqlatencyclass = 2를 써요.
+- DataPixx 없이 실측하려면 CRT 왼쪽 위 모서리에 부착한 포토다이오드, 스피커용 마이크, 두 신호를 기록할 오실로스코프가 필요하며, 최적 결과를 위해 `help InitializePsychSound` 안내에 따라 오디오 시스템을 먼저 설정합니다.
+- DataPixx 측정 시 오디오 시작 편차가 `PsychPortAudio` 보고치보다 비정상적으로 낮거나 `0`에 가까우면 `triggerLevel`이 너무 낮아 잡음에 트리거된 것이므로 값을 높여야 합니다. 반대로 임계값이 너무 높으면 신호를 감지하지 못해 스크립트가 대기 상태에 멈출 수 있으므로 `useDPixx = 2`로 파형을 보며 조정합니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/PsychPortAudioTimingTest.m`입니다.
 
-[역주] 원문은 오실로그래프를 oszillograph로 표기해요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPortAudioTimingTest](https://psychtoolbox.org/docs/PsychPortAudioTimingTest) · 확인: 2026-12-25 · 관련: [PsychPortAudio](../PsychSound/PsychPortAudio.md), [PsychPortAudio('GetDevices')](../PsychSound/PsychPortAudio-GetDevices.md), [PsychPortAudioDataPixxTimingTest](PsychPortAudioDataPixxTimingTest.md), [Datapixx](../PsychHardware/Datapixx.md)</sub>

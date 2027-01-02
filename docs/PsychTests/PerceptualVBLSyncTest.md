@@ -1,26 +1,33 @@
-# PerceptualVBLSyncTest — 수직 귀선 동기화 지각 테스트
+# PerceptualVBLSyncTest — VBL 동기화 육안 지각 테스트
 
-- 원문: https://psychtoolbox.org/docs/PerceptualVBLSyncTest
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성
+`Screen('Flip')`과 `Screen('WaitBlanking')`이 모니터 VBL(vertical blanking)에 정상 동기화되는지 균일한 깜빡임과 티어링(tearing) 유무로 육안 확인하는 테스트 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PerceptualVBLSyncTest([screen=max][, stereomode=0][, fullscreen=1][, doublebuffer=1][, maxduration=10][, vblSync=1][, testdualheadsync=0][, useVulkan=0])
+PerceptualVBLSyncTest;                             % 최대 번호 화면에서 기본 VBL 동기화 확인
+PerceptualVBLSyncTest([0 1], 0, 1, 1, 10, 0, 1);   % 듀얼 디스플레이 위상 동기화 육안 점검
+PerceptualVBLSyncTest(max(Screen('Screens')), 0, 1, 1, 10, 1, 0, 1);  % Vulkan 백엔드로 테스트
 ```
 
-`Screen('Flip')`와 `Screen('WaitBlanking')`가 수직 귀선(vertical retrace)에 동기화되는지 눈으로 확인하는 테스트예요.
+## 인자 한눈에 보기
 
-- `screen` — 화면 핸들 하나, 또는 생략하면 최대 id 디스플레이를 써요. stereomode 10에서는 `[0 1]`처럼 핸들 벡터 두 개를 줄 수 있어요. stereomode가 10이 아니어도 화면 두 개 벡터를 주면 두 디스플레이에 별도 온스크린 창이 열리고 multiflip 모드 2로 Flip해요. 첫 디스플레이는 VBL에, 둘째는 첫째의 버퍼 스왑에 동기화돼요.
-- `stereomode` — 기본값 0(스테레오 없음)이에요.
-- `fullscreen` — 기본값 1이에요. 전체 화면이 아니면 버퍼 스왑 동기화를 제대로 기대할 수 없어요.
-- `doublebuffer` — 기본값 1이에요. 단일 버퍼 모드에서는 귀선 동기화가 없어서 동기화 실패 시 티어링을 흉내 낼 수 있어요.
-- `maxduration` — 키 입력이나 이 시간(초, 기본값 10)이 지날 때까지 실행해요.
-- `vblSync` — 1이면 버퍼 스왑을 모니터 수직 귀선에 동기화하고, 0이면 즉시 스왑해 보통 티어링이 생겨요.
-- `testdualheadsync` — 0이 아니고 `vblSync`가 0이면 비디오 스캔아웃 위치가 디스플레이 높이 절반에 닿을 때까지 기다렸다 스왑해요. 디스플레이들이 제대로 동기화됐으면 높이 절반쯤에 정적인 균열선이 보이고, 선이 떠돌거나 디스플레이마다 세로 위치가 어긋나면 동기화가 안 된 거예요. 이 로직은 여러 디스플레이에 걸친 단일 X-Screen인 Linux에서 개발·테스트됐고, 다른 운영체제·구성에는 맞지 않을 수 있어요.
-- `useVulkan` — 1이면 OpenGL 대신 Vulkan 디스플레이 백엔드를 써요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `screen` | 단일 화면 번호, 또는 듀얼 화면 벡터(예: `[0 1]`; `stereomode=10` 스테레오 출력 또는 multiflip 모드 2 듀얼 동기화 점검) | 가장 큰 번호의 화면 |
+| `stereomode` | 스테레오 출력 모드 (`0`: 스테레오 미사용) | `0` |
+| `fullscreen` | 전체 화면 제시 여부 (`1`: 전체 화면, `0`: 창 모드) | `1` |
+| `doublebuffer` | 이중 버퍼링 사용 여부 (`0`이면 VBL 동기화 없이 티어링 현상을 의도적으로 재현) | `1` |
+| `maxduration` | 최대 실행 시간(초; 중간에 키를 누르면 즉시 종료) | `10` |
+| `vblSync` | `1`이면 VBL에 맞춰 버퍼 스왑, `0`이면 즉시 스왑(티어링 발생) | `1` |
+| `testdualheadsync` | `0`이 아니고 `vblSync=0`일 때 화면 절반 높이에서 스왑해 듀얼 디스플레이 위상 일치 확인 | `0` |
+| `useVulkan` | `1`이면 OpenGL 대신 Vulkan 디스플레이 백엔드 사용 | `0` |
 
-정상이라면 균열이나 이상한 무늬 없이 균일하게 깜빡이는 회색 배경이 보여요. 불균일하게 깜빡이면 자극 시작 시점의 수직 귀선 동기화가 그래픽 하드웨어나 드라이버 문제로 안 되는 거예요. 노란 가로선 무늬가 보인다면 화면 맨 위쪽에 촘촘히 몰려 있어야 하고, 중간·아래쪽이나 무작위로 흩어지면 드라이버 버그나 배경 작업(바이러스 스캐너, Spotlight 색인 등) 때문인 나쁜 타이밍을 의심해요.
+## 주의할 점
 
-원본 파일은 `Psychtoolbox/PsychTests/PerceptualVBLSyncTest.m`이에요.
+- 정상 상태에서는 균열이나 이상 무늬 없이 균일하게 깜빡이는 회색 화면이 보입니다. 노란 가로선 무늬는 화면 맨 위쪽에 촘촘히 모여 있어야 정상이며, 화면 중간·아래쪽에 흩어지거나 깜빡임이 불균일하면 그래픽 드라이버 문제나 백그라운드 작업(바이러스 스캐너, Spotlight 색인 등)으로 인한 타이밍 오류를 의심합니다.
+- 전체 화면 모드(`fullscreen = 1`)가 아니면 정상적인 VBL 버퍼 스왑 동기화를 기대할 수 없습니다.
+- `testdualheadsync` 로직은 다중 디스플레이를 단일 X-Screen으로 묶은 Linux 환경 기준으로 설계되어 다른 OS·구성에서는 결과가 달라질 수 있습니다. 파일 위치는 `Psychtoolbox/PsychTests/PerceptualVBLSyncTest.m`입니다.
 
-[역주] 원문은 "bufferswaps", "imhogenous", "homogenous"로 적어요. buffer swaps, inhomogeneous, homogeneous의 표기예요.
+---
+<sub>출처: [psychtoolbox.org/docs/PerceptualVBLSyncTest](https://psychtoolbox.org/docs/PerceptualVBLSyncTest) · 확인: 2026-12-25 · 관련: [Flip](../Screen/Flip.md), [WaitBlanking](../Screen/WaitBlanking.md), [VBLSyncTest](VBLSyncTest.md), [GraphicsDisplaySyncAcrossDualHeadsTest](GraphicsDisplaySyncAcrossDualHeadsTest.md)</sub>

@@ -1,11 +1,24 @@
-# PutImageTest — NormalizedHighresColorRange와 PutImage 테스트
+# PutImageTest — NormalizedHighresColorRange 환경 PutImage 테스트
 
-- 원문: https://psychtoolbox.org/docs/PutImageTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+`PsychImaging`의 `'NormalizedHighresColorRange'` 모드에서 `Screen('PutImage')`가 정규화 부동소수점(`0~1`)과 `uint8`(`0~255`) 이미지를 올바르게 표시하는지 확인하는 회귀 테스트 함수입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. 'NormalizedHighresColorRange'와 함께 쓸 때 Screen('PutImage')가 제대로 동작하는지 테스트해요.
+## 자주 쓰는 예시
 
-Denis Pelli의 PutImageBug.m에서 파생됐어요. 2017년 6월 이전 PTB 릴리스에서는 기대대로 동작하지 않았고, 지금은 버그 수정이 올바른지 확인하는 테스트예요.
+```matlab
+PutImageTest;  % 0~1 부동소수점 그라데이션과 0~255 uint8 그라데이션을 순서대로 표시
+```
 
-원본 파일은 `Psychtoolbox/PsychTests/PutImageTest.m`이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 별도 입력 인자 없이 화면 0에서 전체 화면 테스트 실행 | — |
+
+## 주의할 점
+
+- 화면에 첫 번째 그라데이션(`0~1` 부동소수점)이 나타나면 마우스를 클릭해 두 번째 그라데이션(`uint8` `0~255`)으로 넘어가고, 다시 클릭하면 창을 닫고 종료합니다.
+- 2017년 6월 이전 PTB 버전의 `Screen('PutImage')` 정규화 색상 범위 버그 수정을 검증하기 위해 Denis Pelli의 `PutImageBug.m`에서 파생된 테스트입니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/PutImageTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PutImageTest](https://psychtoolbox.org/docs/PutImageTest) · 확인: 2026-12-26 · 관련: [PutImage](../Screen/PutImage.md), [PsychImaging](../PsychImaging.md), [MakeTexture](../Screen/MakeTexture.md)</sub>

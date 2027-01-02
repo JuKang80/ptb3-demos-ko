@@ -1,13 +1,24 @@
-# MonoImageToSRGBTest — 흑백 이미지를 컬러 이미지로 바꾸는 루틴 테스트
+# MonoImageToSRGBTest — 흑백 이미지의 sRGB 컬러 변환 테스트
 
-- 원문: https://psychtoolbox.org/docs/MonoImageToSRGBTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌·설명 재구성
+흑백(monochrome) 이미지를 지정한 색도(chromaticity)의 sRGB 컬러 이미지로 변환하는 `MonoImageToSRGB` 루틴의 동작을 시각적으로 확인하는 테스트 스크립트입니다.
 
-호출 구문은 원문에 따로 적혀 있지 않아 미확인이에요. 흑백(monochrome) 이미지를 컬러 이미지로 변환하는 작은 루틴이 대략 제대로 동작하는지 테스트해요.
+## 자주 쓰는 예시
 
-[역주] 원문에 "litte"로 적혀 있는데, 문맥상 "little"의 오타로 보여요.
+```matlab
+MonoImageToSRGBTest;  % 테스트 흑백 이미지를 sRGB로 변환해 원본과 나란히 표시
+```
 
-원문 이력에는 6/15/11에 dhb와 ms가 작성했다고 적혀 있어요.
+## 인자 한눈에 보기
 
-원본 파일은 `Psychtoolbox/PsychTests/MonoImageToSRGBTest.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 스크립트 형태로 실행되며 별도 입력 인자를 받지 않음 | — |
+
+## 주의할 점
+
+- 스크립트 시작 시 `clear; close all;`을 호출해 작업 공간 변수와 열려 있는 그림 창을 모두 초기화하므로, 저장하지 않은 작업이 있을 때 주의합니다.
+- `PsychDemos/konijntjes1024x768gray.jpg` 샘플 이미지와 `MonoImageToSRGB` 함수가 MATLAB 경로에 있어야 정상 실행됩니다.
+- 파일 위치는 `Psychtoolbox/PsychTests/MonoImageToSRGBTest.m`입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/MonoImageToSRGBTest](https://psychtoolbox.org/docs/MonoImageToSRGBTest) · 확인: 2026-12-26 · 관련: [LabLuvTest](LabLuvTest.md), [Color3DLUTTest](Color3DLUTTest.md)</sub>
