@@ -1,5 +1,7 @@
 # BitsPlusPackColorImage — Bits++ Color++용 컬러 이미지 패킹
 
+> 📘 원문 번역본: [BitsPlusPackColorImage — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusPackColorImage.md)
+
 입력 컬러 이미지를 Cambridge Research Systems Bits++의 Color++ 출력 형식(인접 두 픽셀에 상위/하위 바이트 분할)으로 변환하는 함수입니다.
 
 ## 자주 쓰는 예시

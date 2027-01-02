@@ -1,5 +1,7 @@
 # DaqDReadBit — USB-1608FS 디지털 포트 개별 비트 읽기
 
+> 📘 원문 번역본: [DaqDReadBit — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDReadBit.md)
+
 USB-1608FS의 단일 DIO 포트에서 지정한 비트 번호의 현재 디지털 상태를 읽어 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

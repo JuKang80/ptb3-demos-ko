@@ -1,5 +1,7 @@
 # DaqAOutScan — 클록 기반 아날로그 출력 파형 연속 송출
 
+> 📘 원문 번역본: [DaqAOutScan — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAOutScan.md)
+
 USB-1208FS의 아날로그 출력 채널 1~2개에 샘플링된 전압 파형 행렬을 지정한 속도로 연속 출력하는 함수입니다.
 
 ## 자주 쓰는 예시

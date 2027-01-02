@@ -1,5 +1,7 @@
 # DaqDOut — 디지털 포트에 8비트 값 출력
 
+> 📘 원문 번역본: [DaqDOut — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDOut.md)
+
 출력 방향으로 설정된 USB Daq 장치의 디지털 입출력(DIO) 포트에 `0`~`255` 범위의 8비트 값을 쓰는 함수입니다.
 
 ## 자주 쓰는 예시

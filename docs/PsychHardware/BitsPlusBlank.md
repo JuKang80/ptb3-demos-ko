@@ -1,5 +1,7 @@
 # BitsPlusBlank — Bits++ CLUT를 0으로 초기화
 
+> 📘 원문 번역본: [BitsPlusBlank — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusBlank.md)
+
 화면을 보호하거나 출력 강도를 완전히 차단하기 위해 Cambridge Research Systems Bits++ 장치의 CLUT 값을 모두 `0`으로 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

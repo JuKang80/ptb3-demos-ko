@@ -1,5 +1,7 @@
 # DaqGetStatus — Daq 장치 현재 상태 조회
 
+> 📘 원문 번역본: [DaqGetStatus — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqGetStatus.md)
+
 USB-1208FS 등 Daq 장치의 동기화 모드, 외부 트리거 에지, 프로그램 메모리 업데이트 모드 상태를 구조체로 읽어 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # BitsPlusCSFDemo — 고비트 깊이 대비 민감도(CSF) 비교 데모
 
+> 📘 원문 번역본: [BitsPlusCSFDemo — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusCSFDemo.md)
+
 표준 8 bpc 출력과 10~16 bpc 고비트 깊이 출력 모드(Mono++, DataPixx M16, 네이티브 10/16 bpc 등)의 대비 해상도 차이를 Campbell-Robson CSF 차트나 선형 그라디언트로 비교하는 데모 함수입니다.
 
 ## 자주 쓰는 예시

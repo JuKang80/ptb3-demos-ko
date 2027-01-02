@@ -1,5 +1,7 @@
 # DaqPins — Daq 장치 40핀 스크루 터미널 배치표
 
+> 📘 원문 번역본: [DaqPins — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqPins.md)
+
 USB-1208FS, USB-1408FS, USB-1608FS의 아날로그·디지털·동기화·트리거·카운터 스크루 터미널 핀 번호를 정리한 하드웨어 배선 참고 문서입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DaqBlinkLED — Daq 장치 본체 LED 깜빡이기
 
+> 📘 원문 번역본: [DaqBlinkLED — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqBlinkLED.md)
+
 USB 데이터 수집 장치 본체의 LED를 깜빡여 연결 상태와 물리적 장치 위치를 육안으로 확인하는 함수입니다.
 
 ## 자주 쓰는 예시

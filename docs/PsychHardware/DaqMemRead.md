@@ -1,5 +1,7 @@
 # DaqMemRead — 설정 메모리(EEPROM) 읽기
 
+> 📘 원문 번역본: [DaqMemRead — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqMemRead.md)
+
 USB-1208FS 장치 내부의 비휘발성 설정 메모리(EEPROM)에서 지정한 주소부터 원하는 바이트 수만큼 데이터를 읽어 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx — VPixx DataPixx 저수준 제어 MEX
 
+> 📘 원문 번역본: [Datapixx — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx.md)
+
 VPixx Technologies의 DATAPixx·VIEWPixx·PROPixx 계열 하드웨어의 DAC·ADC·디지털 I/O·오디오·비디오·터치·레지스터 동기화를 저수준으로 제어하는 MEX 함수입니다.
 
 ## 자주 쓰는 예시

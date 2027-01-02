@@ -1,5 +1,7 @@
 # DaqHelp — 모든 Daq 함수 도움말 일괄 출력
 
+> 📘 원문 번역본: [DaqHelp — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqHelp.md)
+
 `PsychHardware/Daq/` 폴더의 주요 Daq 함수 도움말을 MATLAB 명령 창에 차례대로 출력하는 스크립트입니다.
 
 ## 자주 쓰는 예시

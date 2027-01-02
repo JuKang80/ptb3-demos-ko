@@ -1,5 +1,7 @@
 # DaqFunctions — Daq 툴박스 함수 목록
 
+> 📘 원문 번역본: [DaqFunctions — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqFunctions.md)
+
 Measurement Computing USB 데이터 수집 장치를 제어하는 Daq 툴박스의 전체 함수를 아날로그·디지털·제어·메모리 영역별로 정리한 안내 문서입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DaqAIn — 아날로그 입력 채널 전압 1회 읽기
 
+> 📘 원문 번역본: [DaqAIn — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAIn.md)
+
 USB-1208FS·USB-1608FS의 지정한 아날로그 입력 채널에서 현재 전압(V)을 1회 측정해 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

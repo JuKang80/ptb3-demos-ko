@@ -1,5 +1,7 @@
 # Datapixx('DisableAdcFreeRunning') — ADC 프리러닝 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableAdcFreeRunning') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableAdcFreeRunning.md)
+
 아날로그-디지털 변환기(ADC)의 200kHz 연속 프리러닝(free-running) 변환을 끄고, ADC 스케줄이 요청하는 정확한 시점에만 변환을 시작하도록 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

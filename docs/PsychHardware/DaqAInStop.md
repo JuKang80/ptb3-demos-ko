@@ -1,5 +1,7 @@
 # DaqAInStop — 아날로그 입력 스캔 강제 중단
 
+> 📘 원문 번역본: [DaqAInStop — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAInStop.md)
+
 진행 중인 USB-1208FS 아날로그 입력 스캔을 즉시 중단시키는 저수준 명령 함수입니다.
 
 ## 자주 쓰는 예시

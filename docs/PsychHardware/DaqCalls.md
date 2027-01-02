@@ -1,5 +1,7 @@
 # DaqCalls — Daq 툴박스 전체 함수 호출 요약 및 모델 호환표
 
+> 📘 원문 번역본: [DaqCalls — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqCalls.md)
+
 Daq 툴박스의 아날로그·디지털·카운터·메모리 제어 함수 목록과 USB-1208FS·USB-1608FS 간 지원 여부를 한눈에 정리한 참고 문서입니다.
 
 ## 자주 쓰는 예시

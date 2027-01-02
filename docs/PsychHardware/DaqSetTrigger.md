@@ -1,5 +1,7 @@
 # DaqSetTrigger — 아날로그 입력 외부 트리거 에지 설정
 
+> 📘 원문 번역본: [DaqSetTrigger — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqSetTrigger.md)
+
 USB-1208FS의 아날로그 입력 스캔을 시작할 외부 트리거 신호가 상승 에지 또는 하강 에지 중 어느 쪽에 반응할지 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

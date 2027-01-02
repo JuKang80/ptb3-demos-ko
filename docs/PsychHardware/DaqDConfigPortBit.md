@@ -1,5 +1,7 @@
 # DaqDConfigPortBit — USB-1608FS 디지털 포트 개별 비트 방향 설정
 
+> 📘 원문 번역본: [DaqDConfigPortBit — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDConfigPortBit.md)
+
 USB-1608FS의 단일 DIO 포트에서 개별 비트(`0`~`7`)의 입출력 방향을 각각 출력(`0`) 또는 입력(`1`)으로 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # CMClose — 색 측정기 연결 닫기
 
+> 📘 원문 번역본: [CMClose — 원문 충실 번역](../../docs-full-ko/PsychHardware/CMClose.md)
+
 `CMCheckInit`으로 열어 둔 색 측정기 인터페이스를 안전하게 종료하고 시리얼·USB 포트를 해제하는 함수입니다.
 
 ## 자주 쓰는 예시

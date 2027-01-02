@@ -1,5 +1,7 @@
 # BitsLutStereoDemo — Bits++ LUT 애니메이션 스테레오 데모
 
+> 📘 원문 번역본: [BitsLutStereoDemo — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsLutStereoDemo.md)
+
 미리 계산한 Texture 기반 영상을 표시하면서 하드웨어 CLUT를 별도로 애니메이션하고, T-Lock 패킷으로 FE-1 셔터 고글을 동기 제어하는 Cambridge Research Systems Bits++ 스테레오 데모 스크립트입니다.
 
 ## 자주 쓰는 예시

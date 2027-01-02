@@ -1,5 +1,7 @@
 # BitsPlusPackMonoImage — Bits++ Mono++용 14비트 단색 이미지 패킹
 
+> 📘 원문 번역본: [BitsPlusPackMonoImage — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusPackMonoImage.md)
+
 단색(grayscale) 이미지를 Cambridge Research Systems Bits++ Mono++ 모드에서 요구하는 14비트 RGB 패킹 이미지(상위 8비트 빨강, 하위 6비트 초록, 파랑 0)로 변환하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DaqDeviceIndex — 연결된 Daq 장치 인덱스 목록 조회
 
+> 📘 원문 번역본: [DaqDeviceIndex — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDeviceIndex.md)
+
 컴퓨터에 연결된 USB-1024LS, USB-1208FS, USB-1408FS, USB-1608FS 장치의 대표 인터페이스(인터페이스 0) 인덱스를 배열로 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

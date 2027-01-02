@@ -1,5 +1,7 @@
 # DaqReadCode — 프로그램 메모리 읽기
 
+> 📘 원문 번역본: [DaqReadCode — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqReadCode.md)
+
 USB-1208FS의 프로그램 메모리에서 지정한 24비트 주소부터 원하는 바이트 수만큼 데이터를 읽어 반환하는 저수준 함수입니다.
 
 ## 자주 쓰는 예시

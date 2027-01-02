@@ -1,5 +1,7 @@
 # DaqSetCal — CAL(보정) 기준 전압 출력 설정
 
+> 📘 원문 번역본: [DaqSetCal — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqSetCal.md)
+
 USB-1208FS·USB-1608FS의 보정 단자(CAL 핀)에서 출력할 기준 전압을 켜거나 단계별로 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

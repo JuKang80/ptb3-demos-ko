@@ -1,5 +1,7 @@
 # DaqWriteSerialNumber — 장치 일련번호 새로 쓰기
 
+> 📘 원문 번역본: [DaqWriteSerialNumber — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqWriteSerialNumber.md)
+
 USB-1208FS 장치에 8바이트 문자열 형태의 새 일련번호를 기록해 같은 컴퓨터에 연결된 여러 장치를 구분할 수 있게 하는 함수입니다.
 
 ## 자주 쓰는 예시

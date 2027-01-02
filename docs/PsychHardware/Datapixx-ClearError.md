@@ -1,5 +1,7 @@
 # Datapixx('ClearError') — 저수준 전역 오류 상태 초기화
 
+> 📘 원문 번역본: [Datapixx('ClearError') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-ClearError.md)
+
 DATAPixx 저수준 라이브러리에 기록된 전역 오류 상태를 지우는 하위 명령입니다.
 
 ## 자주 쓰는 예시

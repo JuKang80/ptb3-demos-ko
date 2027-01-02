@@ -1,5 +1,7 @@
 # BitsPlusMovieDemo — Bits++ CLUT 애니메이션 역위상 격자 데모
 
+> 📘 원문 번역본: [BitsPlusMovieDemo — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusMovieDemo.md)
+
 Cambridge Research Systems Bits++ 박스를 이용해 룩업 테이블(CLUT) 애니메이션 방식으로 역위상(counterphase) 깜빡이는 격자 자극을 제시하는 데모 스크립트입니다.
 
 ## 자주 쓰는 예시
