@@ -1,5 +1,7 @@
 # SetCompressedStereoSideBySideParameters — HDMI 압축 Side-by-Side 스테레오 배치 조정
 
+> 📘 원문 번역본: [SetCompressedStereoSideBySideParameters — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/SetCompressedStereoSideBySideParameters.md)
+
 좌우안 프레임을 가로로 절반 압축해 한 프레임버퍼에 나란히 배치하는 HDMI 압축 Side-by-Side 스테레오의 오프셋과 배율 매개변수를 변경합니다.
 
 ## 자주 쓰는 예시

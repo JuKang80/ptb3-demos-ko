@@ -1,5 +1,7 @@
 # DisplayUndistortionLabRiggerMouseStim — 마우스 평면 시각 자극용 기하학 보정 템플릿
 
+> 📘 원문 번역본: [DisplayUndistortionLabRiggerMouseStim — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionLabRiggerMouseStim.md)
+
 단일 평면 모니터로 마우스 시각 자극을 제시할 때 필요한 시야 왜곡 보정 행렬을 LabRigger 방식으로 계산해 `DisplayUndistortionCSV` 호환 캘리브레이션 파일로 저장하는 템플릿 함수입니다.
 
 ## 자주 쓰는 예시

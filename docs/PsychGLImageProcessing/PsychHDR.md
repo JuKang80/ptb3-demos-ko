@@ -1,5 +1,7 @@
 # PsychHDR — HDR(고동적범위) 디스플레이 출력 설정 및 런타임 제어
 
+> 📘 원문 번역본: [PsychHDR — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/PsychHDR.md)
+
 `PsychImaging('AddTask', 'General', 'EnableHDR')`로 활성화한 HDR-10 디스플레이 출력의 지원 여부 확인, 디스플레이 HDR 속성 조회, 메타데이터 갱신, 로컬 디밍 제어를 수행합니다.
 
 ## 자주 쓰는 예시

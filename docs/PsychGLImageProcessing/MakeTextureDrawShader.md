@@ -1,5 +1,7 @@
 # MakeTextureDrawShader — DrawTexture용 특수 알파·오프셋 텍스처 셰이더 생성
 
+> 📘 원문 번역본: [MakeTextureDrawShader — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/MakeTextureDrawShader.md)
+
 `Screen('MakeTexture')` 또는 `Screen('DrawTexture(s)')`에 연결해 RGB 색상만 독립적으로 스크롤·이동하면서 알파 마스크를 고정하거나 프리멀티플라이드 알파를 적용하는 GLSL 셰이더를 생성합니다.
 
 ## 자주 쓰는 예시

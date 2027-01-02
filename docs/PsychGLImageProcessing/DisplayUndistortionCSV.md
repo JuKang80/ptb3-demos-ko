@@ -1,5 +1,7 @@
 # DisplayUndistortionCSV — NVidia Warp API 호환 CSV 워프 메쉬 가져오기
 
+> 📘 원문 번역본: [DisplayUndistortionCSV — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/DisplayUndistortionCSV.md)
+
 세미콜론(`;`) 구분 ASCII CSV 파일에 정의된 사각형 워프 메쉬(NVidia Warp API 호환 형식)를 불러와 PTB 기하학 왜곡 보정 파일로 변환합니다.
 
 ## 자주 쓰는 예시
