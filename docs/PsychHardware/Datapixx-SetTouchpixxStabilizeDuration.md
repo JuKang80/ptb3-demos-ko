@@ -1,15 +1,25 @@
 # Datapixx('SetTouchpixxStabilizeDuration') — TOUCHPixx 좌표 안정화 시간 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetTouchpixxStabilizeDuration
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+`GetTouchpixxCoordinates`가 터치를 인식하기 전에 x·y 좌표가 안정 상태를 유지해야 하는 최소 시간(초)을 설정합니다.
 
-`Datapixx('SetTouchpixxStabilizeDuration', duration);`
+## 자주 쓰는 예시
 
-`GetTouchpixxCoordinates`에서 터치로 인식되기 전에 TOUCHPixx 패널 좌표가 안정돼 있어야 하는 시간을 초 단위로 설정해요. 저항식 패널을 부드러운 물체(예: 손가락)로 아주 가볍게 터치하면 패널이 계산한 x/y 터치 좌표에 지터가 생길 수 있어요. `GetTouchpixxCoordinates`가 반환하는 데이터에서 이 지터를 없애려면, 측정된 x/y 좌표가 터치로 인식되기 전에 안정돼 있어야 하는 시간 구간을 지정할 수 있어요. 이 매개변수의 초기값은 0으로, 필터링되지 않은 x/y 좌표를 반환해요. 적당한 값은 0.01(10밀리초)이에요.
+```matlab
+Datapixx('SetTouchpixxStabilizeDuration', 0.01);   % 10ms 안정화 필터 적용
+[x, y] = Datapixx('GetTouchpixxCoordinates');
+```
 
-이 기능은 `GetTouchpixxCoordinates`가 반환하는 좌표에만 영향을 줘요. 로깅으로 반환되는 값은 절대 필터링되지 않아요. 안정화는 소프트웨어로 구현되므로, 안정화 구간 동안 `GetTouchpixxCoordinates`를 반복해서 호출해야 해요.
+## 인자 한눈에 보기
 
-예제는 `Touchpixx*Demo` 파일들을 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `duration` | 터치 인식 전 x·y 좌표가 안정되어야 하는 시간 구간(초, 초기값 `0`=필터 없음, 보통 `0.01`) | 필수 |
 
-같이 보기: `EnableTouchpixx`, `GetTouchpixxCoordinates`, `SetTouchpixxLog`, `GetTouchpixxStatus`
+## 주의할 점
+
+- 손가락 등 부드러운 물체로 저항식 패널을 가볍게 터치할 때 생기는 x·y 좌표 지터를 줄이는 데 사용합니다.
+- 이 설정은 `GetTouchpixxCoordinates` 반환값에만 적용되며, 터치 로깅(`ReadTouchpixxLog`) 데이터는 필터링되지 않습니다.
+- 안정화는 소프트웨어로 처리되므로 안정화 구간 동안 `GetTouchpixxCoordinates`를 반복 호출해야 합니다. 예제는 `Touchpixx*Demo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetTouchpixxStabilizeDuration](https://psychtoolbox.org/docs/Datapixx-SetTouchpixxStabilizeDuration) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableTouchpixx')](Datapixx-EnableTouchpixx.md), [Datapixx('GetTouchpixxCoordinates')](Datapixx-GetTouchpixxCoordinates.md), [Datapixx('SetTouchpixxLog')](Datapixx-SetTouchpixxLog.md), [Datapixx('GetTouchpixxStatus')](Datapixx-GetTouchpixxStatus.md)</sub>

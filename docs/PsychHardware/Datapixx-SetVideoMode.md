@@ -1,24 +1,26 @@
 # Datapixx('SetVideoMode') — 비디오 처리 모드 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+Datapixx가 입력받은 디지털 DVI 데이터를 아날로그 VGA RGB로 변환하는 비디오 처리 모드를 선택합니다.
 
-`Datapixx('SetVideoMode' [, mode=0]);`
+## 자주 쓰는 예시
 
-Datapixx 비디오 처리 모드를 설정해요.
+```matlab
+Datapixx('SetVideoMode', 2);   % M16(16비트 모노크롬 + CLUT 오버레이) 모드
+Datapixx('RegWrRd');
+Datapixx('SetVideoMode', 0);   % 기본 C24(8비트 RGB 패스스루) 복원
+```
 
-Datapixx는 디지털 DVI 데이터를 입력받아 아날로그 비디오를 출력해요. 비디오 `mode`는 디지털 데이터를 아날로그 RGB로 어떻게 변환할지를 정해요. `mode`는 다음 값 중 하나를 취할 수 있어요.
+## 인자 한눈에 보기
 
-- 0: C24, DVI 8비트 RGB에서 VGA RGB로 그대로 통과시켜요.
-- 1: L48, DVI RED[7:0]을 256개 항목의 16비트 RGB 색상 룩업 테이블 인덱스로 써요.
-- 2: M16, DVI RED[7:0]과 GREEN[7:0]을 이어 붙여 VGA 16비트 값을 만들고 세 RGB 성분 모두에 보내요. 이 모드에는 파란 성분으로 인덱싱하는 256개 항목의 색상 룩업 테이블 오버레이도 들어 있어요. 파란 성분을 0으로 설정하면 16비트 모노크롬 데이터가 비쳐 보여요.
-- 3: C48, 짝수/홀수 픽셀 RED/GREEN/BLUE[7:0]을 이어 붙여 수평 해상도의 절반으로 16비트 RGB 성분을 만들어요.
-- 5: L48D, DVI RED[7:4]와 GREEN[7:4]를 이어 붙여 256개 항목의 16비트 RGB 색상 룩업 테이블에 대한 8비트 인덱스를 만들어요.
-- 6: M16D, DVI RED[7:3], GREEN[7:3], BLUE[7:2]를 이어 붙여 VGA 16비트 값을 만들고 세 RGB 성분 모두에 보내요.
-- 7: C36D, 짝수/홀수 픽셀 RED/GREEN/BLUE[7:2]를 이어 붙여 수평 해상도의 절반으로 12비트 RGB 성분을 만들어요.
-- 8: RB24, DVI RED[7:0]과 GREEN[7:4]를 이어 붙여 12비트 RED 값을 만들고, DVI BLUE[7:0]과 GREEN[3:0]을 이어 붙여 12비트 BLUE 값을 만들며, GREEN은 0으로 강제해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 비디오 처리 모드 번호(`0`=C24, `1`=L48, `2`=M16, `3`=C48, `5`=L48D, `6`=M16D, `7`=C36D, `8`=RB24) | `0` |
 
-원문 목록에는 모드 4가 없어요. 모드 4의 의미는 미확인이에요.
+## 주의할 점
 
-같이 보기: `SetVideoGreyscaleMode`, `SetVideoHorizontalSplit`, `SetVideoVerticalStereo`, `SetVideoClut`
+- 주요 모드: `0`(C24: 8비트 RGB 그대로 통과), `1`(L48: RED[7:0]으로 256×16비트 RGB CLUT 인덱싱), `2`(M16: RED+GREEN 16비트 모노크롬 + BLUE CLUT 오버레이, BLUE=0일 때 모노크롬 투과), `3`(C48: 짝·홀수 픽셀 결합으로 가로 절반 해상도 16비트 RGB).
+- 12~16비트 확장 모드: `5`(L48D: RED[7:4]+GREEN[7:4] CLUT 인덱스), `6`(M16D: RED[7:3]+GREEN[7:3]+BLUE[7:2] 16비트 모노크롬), `7`(C36D: 짝·홀수 픽셀 결합 가로 절반 12비트 RGB), `8`(RB24: 12비트 RED·BLUE 출력, GREEN=0 고정).
+- CLUT를 쓰는 모드(`L48`, `M16`, `L48D`)는 `SetVideoClut`로 룩업 테이블을 함께 설정합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoMode](https://psychtoolbox.org/docs/Datapixx-SetVideoMode) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetVideoGreyscaleMode')](Datapixx-SetVideoGreyscaleMode.md), [Datapixx('SetVideoHorizontalSplit')](Datapixx-SetVideoHorizontalSplit.md), [Datapixx('SetVideoVerticalStereo')](Datapixx-SetVideoVerticalStereo.md), [Datapixx('SetVideoClut')](Datapixx-SetVideoClut.md)</sub>

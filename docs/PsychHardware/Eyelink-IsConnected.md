@@ -1,15 +1,25 @@
 # Eyelink('IsConnected') — Eyelink 연결 상태 확인
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-IsConnected
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+현재 EyeLink 트래커와의 연결 상태(일반·더미·브로드캐스트·미연결)를 정수 코드로 확인합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-status = Eyelink('IsConnected')
+status = Eyelink('IsConnected');
+if status == 0
+    error('EyeLink가 연결되어 있지 않습니다.');
+end
 ```
 
-Eyelink가 (아직) 연결돼 있는지 확인해요.
+## 인자 한눈에 보기
 
-반환값은 연결돼 있으면 1, 더미 연결이면 -1, 브로드캐스트 연결이면 2, 연결돼 있지 않으면 0이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `status` *(반환)* | 연결 상태(`1`=일반 연결, `-1`=더미 연결, `2`=브로드캐스트 연결, `0`=미연결) | — |
 
-같이 보기: Initialize
+## 주의할 점
+
+- 더미 모드(`-1`)도 `status ~= 0`이므로 실제 하드웨어 연결만 판별하려면 `status == 1`로 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-IsConnected](https://psychtoolbox.org/docs/Eyelink-IsConnected) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('Initialize')](Eyelink-Initialize.md), [Eyelink('InitializeDummy')](Eyelink-InitializeDummy.md)</sub>

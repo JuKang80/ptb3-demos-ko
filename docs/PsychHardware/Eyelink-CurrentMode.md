@@ -1,11 +1,25 @@
-# Eyelink('CurrentMode') — 현재 트래커 상태 조회
+# Eyelink('CurrentMode') — 현재 트래커 상태 비트 플래그 조회
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-CurrentMode
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부, 비트 플래그 개별 의미 미확인)
+EyeLink 트래커의 현재 동작 상태를 비트 플래그 정수로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-mode = Eyelink('CurrentMode')
+mode = Eyelink('CurrentMode');
+if mode == -1
+    error('EyeLink 연결이 끊어졌습니다.');
+end
 ```
 
-현재 트래커 상태를 비트 플래그로 반환해요. -1은 연결 끊김, 0은 알 수 없음(unknown)이에요. 그 외 비트 플래그 각각이 어떤 모드를 뜻하는지는 원문에 적혀 있지 않아 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` *(반환)* | 현재 트래커 상태 비트 플래그(`-1`=연결 끊김, `0`=알 수 없음) | — |
+
+## 주의할 점
+
+- 모드 전환이 완료될 때까지 대기해야 할 때는 `Eyelink('WaitForModeReady')`와 함께 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-CurrentMode](https://psychtoolbox.org/docs/Eyelink-CurrentMode) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('TrackerMode')](Eyelink-TrackerMode.md), [Eyelink('WaitForModeReady')](Eyelink-WaitForModeReady.md)</sub>

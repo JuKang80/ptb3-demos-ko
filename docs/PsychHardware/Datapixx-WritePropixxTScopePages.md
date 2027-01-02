@@ -1,20 +1,26 @@
 # Datapixx('WritePropixxTScopePages') — T-Scope 이미지 페이지 쓰기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-WritePropixxTScopePages
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx T-Scope 모드에서 고속 재생할 이진 이미지 1장 이상을 PROPixx 내부 RAM에 내려받습니다.
 
-`Datapixx('WritePropixxTScopePages', pageIndex, pageData);`
+## 자주 쓰는 예시
 
-[역주] Datapixx 개요 페이지의 사용법에는 `pageData, pageIndex [, nPages=1]` 순서로 적혀 있어 단독 페이지 구문과 인자 순서·개수가 달라요. 어느 쪽이 실제 구현과 맞는지는 미확인이라 단독 페이지 구문을 기준으로 옮겼어요.
+```matlab
+pageData = zeros(1, 259200, 'uint8');   % 1920x1080비트(259,200바이트) 1페이지
+Datapixx('WritePropixxTScopePages', 1, pageData);
+```
 
-T-Scope 이미지 1장 이상을 PROPixx RAM에 내려받는 명령이에요. T-Scope 이미지 한 장은 1920 × 1080비트 = 2,073,600비트 = 259,200바이트예요. 이미지는 리틀 엔디언(little-endian)으로 저장돼서, 0번 바이트의 0번 비트가 왼쪽 위 픽셀을 제어해요.
+## 인자 한눈에 보기
 
-T-Scope 영상에 쓸 수 있는 최대 페이지 수는 PROPixx RAM 용량에 달렸어요. 현재 PROPixx에는 RAM이 2GB 들어 있고, 위쪽 32MB가 예약돼 있어 T-Scope에는 2016MB가 남아요. T-Scope 페이지는 PROPixx 안에 256kB 경계에 맞춰 저장되므로 최대 8064페이지를 쓸 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pageIndex` | 쓰기를 시작할 PROPixx RAM 페이지 인덱스(`1`~`8064`) | 필수 |
+| `pageData` | `uint8`(unsigned char) 이미지 데이터 배열(`259,200`바이트의 정수 배, 크기로 페이지 수 결정) | 필수 |
 
-- `pageIndex`: 쓰기를 시작할 위치예요(범위 1–8064).
-- `pageData`: 쓸 데이터를 담은 unsigned char 배열이에요. 크기는 259,200바이트의 정수 배여야 하고, 그 크기가 쓸 페이지 수를 정해요.
+## 주의할 점
 
-예시는 `Propixx10kHzTScopeDemo.m`을 보세요.
+- T-Scope 이미지 1장은 `1920 × 1080`비트(`259,200`바이트)이며 리틀 엔디언(little-endian)으로 저장되어 0번 바이트의 0번 비트가 왼쪽 위 픽셀을 제어합니다.
+- PROPixx의 2GB RAM 중 예약 32MB를 제외한 2016MB를 256kB 경계로 정렬해 최대 `8064`페이지를 저장할 수 있습니다.
+- 예시는 `Propixx10kHzTScopeDemo.m`을 참고합니다.
 
-같이 보기: `EnablePropixxTScope`, `EnablePropixxTScopePrepRequest`, `SetPropixxTScopeSchedule`, `StartPropixxTScopeSchedule`
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-WritePropixxTScopePages](https://psychtoolbox.org/docs/Datapixx-WritePropixxTScopePages) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnablePropixxTScope')](Datapixx-EnablePropixxTScope.md), [Datapixx('EnablePropixxTScopePrepRequest')](Datapixx-EnablePropixxTScopePrepRequest.md), [Datapixx('SetPropixxTScopeSchedule')](Datapixx-SetPropixxTScopeSchedule.md), [Datapixx('StartPropixxTScopeSchedule')](Datapixx-StartPropixxTScopeSchedule.md)</sub>

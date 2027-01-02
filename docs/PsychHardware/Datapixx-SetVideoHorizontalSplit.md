@@ -1,18 +1,24 @@
 # Datapixx('SetVideoHorizontalSplit') — 이중 비디오 출력 구동 방식 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalSplit
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+Datapixx의 독립 아날로그 출력 두 개(VGA1·VGA2)에 동일 이미지를 복제(MIRROR)할지, 좌·우 절반을 분할(SPLIT)할지 설정합니다.
 
-`Datapixx('SetVideoHorizontalSplit', mode(0=MIRROR,1=SPLIT,2=AUTO));`
+## 자주 쓰는 예시
 
-Datapixx에는 VGA1과 VGA2라는 서로 독립적인 아날로그 비디오 출력이 두 개 있어요. 이 이중 비디오 출력을 구동하는 방식은 두 가지예요. "mirror" 모드에서는 두 출력이 같은 이미지를 받아요. 검사자가 검사 중에 자기 자극 콘솔을 갖는 데 쓸 수 있어요. "split" 모드에서는 이미지 왼쪽 절반이 VGA1에, 오른쪽 절반이 VGA2에 표시돼요. 완벽하게 동기화된 이중 디스플레이가 만들어져서 하플로스코프 같은 응용에 이상적이에요. `SetVideoHorizontalSplit`의 `mode`는 다음 값 중 하나를 취할 수 있어요.
+```matlab
+Datapixx('SetVideoHorizontalSplit', 1);   % 0=MIRROR, 1=SPLIT, 2=AUTO
+Datapixx('RegWrRd');
+```
 
-- 0: MIRROR, VGA1과 VGA2가 동일한 이미지를 받아요.
-- 1: SPLIT, VGA1/2가 이미지의 왼쪽/오른쪽 절반을 받아요.
-- 2: AUTO(기본값), 수평 해상도가 수직 해상도의 최소 두 배일 때 Datapixx가 자동으로 SPLIT으로 전환해요.
+## 인자 한눈에 보기
 
-원문은 independant로 적어요.
-[역주] independent의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 이중 출력 모드(`0`=MIRROR: VGA1·VGA2 동일 이미지, `1`=SPLIT: VGA1 왼쪽/VGA2 오른쪽 절반, `2`=AUTO: 가로 해상도가 세로의 2배 이상이면 자동 SPLIT) | 필수(장치 기본 `2`) |
 
-같이 보기: `SetVideoMode`, `GetVideoStatus`
+## 주의할 점
+
+- MIRROR 모드는 실험자용 콘솔 모니터 복제에, SPLIT 모드는 하플로스코프(haploscope) 등 완벽히 동기화된 이중 디스플레이 구성에 적합합니다.
+- 현재 수평 분할 상태는 `GetVideoStatus`로 확인할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoHorizontalSplit](https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalSplit) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetVideoMode')](Datapixx-SetVideoMode.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>

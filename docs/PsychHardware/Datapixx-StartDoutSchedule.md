@@ -1,16 +1,25 @@
 # Datapixx('StartDoutSchedule') — 디지털 출력 스케줄 시작
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-StartDoutSchedule
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+미리 설정한 디지털 출력 파형 재생 스케줄의 실행을 시작하도록 레지스터 캐시에 예약합니다.
 
-`Datapixx('StartDoutSchedule');`
+## 자주 쓰는 예시
 
-디지털 출력 파형 재생 스케줄 실행을 시작해요. 실제 하드웨어 스케줄은 다음 `RegWr`* 명령으로 시작되고, 그 뒤 첫 파형 샘플은 `SetDoutSchedule`에서 지정한 `scheduleOnset`이 지난 뒤 디지털 출력에 도달해요.
+```matlab
+Datapixx('SetDoutSchedule', 0, 1000, 1000);   % 1kHz, 1000프레임 설정
+Datapixx('StartDoutSchedule');
+Datapixx('RegWrRd');                          % 실제 하드웨어 스케줄 개시
+```
 
-`StartDoutSchedule` 호출마다 그 앞에 `SetDoutSchedule` 호출이 있어야 해요(즉 `StartDoutSchedule`을 여러 번 호출하면 각각 자기 `SetDoutSchedule` 호출이 필요해요).
-[역주] 원문은 이 문장에서 preceeded로 적고, 닫는 괄호 위치도 어긋나 있어요. preceded의 오타예요.
+## 인자 한눈에 보기
 
-예제는 `DatapixxDout*Demo` 파일들을 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 이 명령은 입력 인자와 반환값이 없습니다 | — |
 
-같이 보기: `SetDoutSchedule`, `StopDoutSchedule`, `GetDoutStatus`
+## 주의할 점
+
+- 실제 하드웨어 스케줄은 다음 `RegWr*` 명령 시점에 시작되며, `SetDoutSchedule`의 `scheduleOnset` 경과 후 첫 파형 샘플이 디지털 출력에 도달합니다.
+- `StartDoutSchedule`를 여러 번 호출할 때는 매 호출마다 직전에 `SetDoutSchedule` 호출이 선행해야 합니다. 예제는 `DatapixxDout*Demo`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-StartDoutSchedule](https://psychtoolbox.org/docs/Datapixx-StartDoutSchedule) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetDoutSchedule')](Datapixx-SetDoutSchedule.md), [Datapixx('StopDoutSchedule')](Datapixx-StopDoutSchedule.md), [Datapixx('GetDoutStatus')](Datapixx-GetDoutStatus.md)</sub>

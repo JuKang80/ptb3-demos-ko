@@ -1,9 +1,23 @@
 # DatapixxAudioKey('Close') — 오디오 서브시스템 닫기
 
-- 원문: https://psychtoolbox.org/docs/DatapixxAudioKey
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+진행 중인 오디오 수집 작업을 모두 중단하고 `DatapixxAudioKey` 오디오 서브시스템을 닫습니다.
 
-`DatapixxAudioKey('Close');`
+## 자주 쓰는 예시
 
-실행 중인 수집 작업을 중단한 뒤 오디오 서브시스템을 닫아요.
+```matlab
+DatapixxAudioKey('StopCapture');
+DatapixxAudioKey('Close');   % 오디오 서브시스템 종료
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 이 명령은 입력 인자와 반환값이 없습니다 | — |
+
+## 주의할 점
+
+- 실험 종료 시 `Open`과 짝지어 호출해 오디오 수집 자원을 정리합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DatapixxAudioKey](https://psychtoolbox.org/docs/DatapixxAudioKey) · 확인: 2026-12-25 · 관련: [DatapixxAudioKey](DatapixxAudioKey.md), [DatapixxAudioKey('Open')](DatapixxAudioKey-Open.md), [DatapixxAudioKey('StopCapture')](DatapixxAudioKey-StopCapture.md)</sub>

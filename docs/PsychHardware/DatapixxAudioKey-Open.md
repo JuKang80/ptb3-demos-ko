@@ -1,13 +1,27 @@
 # DatapixxAudioKey('Open') — 오디오 녹음 시스템 열기
 
-- 원문: https://psychtoolbox.org/docs/DatapixxAudioKey
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+음성 반응(Voice Key) 캡처용 Datapixx 오디오 입력 시스템을 샘플링 속도·채널·입력 단자·게인 설정과 함께 엽니다.
 
-`DatapixxAudioKey('Open' [, sampleRate][, lrMode][, inputJack][, inputGain]);`
+## 자주 쓰는 예시
 
-녹음용 오디오 시스템을 열어요. 실행 중인 오디오 수집 작업은 중단돼요. 샘플링은 선택 인자 `sampleRate`(8000Hz~96kHz 사이)로 하고, 오디오 입력 채널 수는 `lrMode`로 정해요(0=모노: 왼쪽·오른쪽 채널 평균, 1=왼쪽 채널만, 2=오른쪽 채널만, 3=스테레오).
+```matlab
+DatapixxAudioKey('Open', 48000, 0, 1, 1);   % 48kHz, 모노(좌우 평균), 마이크 입력
+DatapixxAudioKey('Close');
+```
 
-선택 인자 `inputJack`으로 오디오 입력을 고르고(1=마이크, 2=라인 입력), `inputGain`으로 입력 앰프 게인을 정해요. `inputJack`을 지정하지 않았고 미리 선택된 입력도 없으면 기본값은 마이크 입력이에요.
+## 인자 한눈에 보기
 
-[역주] 원문은 "96Khz"로 표기해요. 단위 표기는 kHz가 맞아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sampleRate` | 오디오 샘플링 속도(`8000`Hz~`96000`Hz 범위) | 기본 샘플링 속도 |
+| `lrMode` | 입력 채널 모드(`0`=모노 좌우 평균, `1`=왼쪽만, `2`=오른쪽만, `3`=스테레오) | 기본 모드 |
+| `inputJack` | 오디오 입력 단자(`1`=마이크, `2`=라인 입력) | `1`(마이크, 사전 선택 없을 때) |
+| `inputGain` | 입력 앰프 게인 | 기본 게인 |
+
+## 주의할 점
+
+- 호출 시 이미 실행 중인 오디오 수집 작업이 있으면 즉시 중단됩니다.
+- 사용을 마친 뒤에는 `DatapixxAudioKey('Close')`로 오디오 서브시스템을 닫습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DatapixxAudioKey](https://psychtoolbox.org/docs/DatapixxAudioKey) · 확인: 2026-12-25 · 관련: [DatapixxAudioKey](DatapixxAudioKey.md), [DatapixxAudioKey('Close')](DatapixxAudioKey-Close.md), [DatapixxAudioKey('CaptureNow')](DatapixxAudioKey-CaptureNow.md), [DatapixxAudioKey('TriggerLevel')](DatapixxAudioKey-TriggerLevel.md)</sub>

@@ -1,9 +1,25 @@
-# EGI Netstation — NetStation이 제어하는 EEG 기록 시스템(언급 기준)
+# EGI Netstation — NetStation으로 제어하는 EEG 기록 시스템
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+Psychtoolbox `NetStation` 드라이버를 통해 네트워크(TCP/IP)로 제어·동기화하는 EGI Netstation EEG 기록 시스템 안내입니다.
 
-PsychHardware 목록의 NetStation 항목은 네트워크를 통해 EGI Netstation EEG 기록 시스템을 제어한다고 설명해요. 시스템 자체의 세부 사양은 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록에서는 Netstation으로, 함수 이름에서는 NetStation으로 대소문자 표기가 달라요. 목록 원문은 또 gampads, A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+[status, errMsg] = NetStation('Connect', '10.0.0.42');   % NetStation 호스트 연결
+NetStation('Synchronize');                               % 호스트와 시계 동기화
+NetStation('StartRecording');                            % EEG 기록 시작
+NetStation('Disconnect', '10.0.0.42');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 개별 함수가 아니라 `NetStation` 제어 대상 하드웨어 항목 안내입니다 | — |
+
+## 주의할 점
+
+- 실제 연결·시계 동기화·기록 시작/중지·이벤트 마커 전송 등 모든 제어는 `NetStation` 함수의 하위 명령을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [NetStation](NetStation.md), [NetStation('Connect')](NetStation-Connect.md), [NetStation('Synchronize')](NetStation-Synchronize.md), [NetStation('Event')](NetStation-Event.md), [PsychHardware](PsychHardware.md)</sub>

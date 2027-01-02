@@ -1,15 +1,26 @@
 # Datapixx('SetVideoPixelSyncLine') — 픽셀 동기 래스터 라인 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoPixelSyncLine
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+픽셀 동기(Pixel Sync) 트리거 픽셀 시퀀스를 특정 래스터 라인에서만 인식할지, 해당 라인을 검게 가릴지 설정합니다.
 
-`Datapixx('SetVideoPixelSyncLine', rasterLine [, singleLine=1] [, blankLine=1]);`
+## 자주 쓰는 예시
 
-픽셀 동기 래스터 라인 동작을 설정해요. Datapixx 레지스터 캐시 쓰기는 사용자가 정한 픽셀 시퀀스가 나타날 때까지 늦출 수 있어요. 덕분에 신호 입력이나 출력을 마이크로초 정밀도로 비디오에 동기화할 수 있어요. Datapixx를 리셋한 뒤의 기본 동작은 비디오 프레임 안 어디에서든 픽셀 시퀀스를 인식하는 것이고, 이 명령은 픽셀 시퀀스를 래스터 라인 하나에서만 인식할지 설정해요.
+```matlab
+Datapixx('SetVideoPixelSyncLine', 0, 1, 1);   % 0번 라인에서만 인식하고 검게 숨김
+Datapixx('RegWrRd');
+```
 
-- `rasterLine`: 래스터 라인을 지정해요.
-- `singleLine`: 기본값 1이면 픽셀 동기를 `rasterLine`에서만 인식해요. 0을 넘기면 어느 래스터 라인에서든 픽셀 시퀀스를 인식해요.
-- `blankLine`: 기본값 1이면 `rasterLine`을 항상 검게 표시해요. 디스플레이를 보는 사람에게 픽셀 시퀀스가 있는 것을 사실상 숨기는 셈이에요. 0을 넘기면 `rasterLine`을 보통 비디오로 표시해요.
+## 인자 한눈에 보기
 
-같이 보기: `RegWrPixelSync`, `GetVideoStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `rasterLine` | 픽셀 시퀀스를 감지할 대상 래스터 라인 번호 | 필수 |
+| `singleLine` | `1`이면 `rasterLine`에서만 인식, `0`이면 모든 래스터 라인에서 인식 | `1` |
+| `blankLine` | `1`이면 `rasterLine`을 항상 검게 표시해 시퀀스를 숨김, `0`이면 일반 비디오 표시 | `1` |
+
+## 주의할 점
+
+- 픽셀 동기를 이용하면 지정 픽셀 시퀀스가 나타날 때까지 레지스터 캐시 쓰기를 지연시켜 입출력을 마이크로초 정밀도로 비디오에 동기화할 수 있습니다.
+- Datapixx 리셋 직후 기본 동작은 비디오 프레임 어디에서나 픽셀 시퀀스를 인식하는 것입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoPixelSyncLine](https://psychtoolbox.org/docs/Datapixx-SetVideoPixelSyncLine) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('RegWrPixelSync')](Datapixx-RegWrPixelSync.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>

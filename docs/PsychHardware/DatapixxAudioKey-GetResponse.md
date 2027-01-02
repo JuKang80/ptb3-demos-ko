@@ -1,19 +1,27 @@
-# DatapixxAudioKey('GetResponse') — 캡처된 오디오 데이터 가져오기
+# DatapixxAudioKey('GetResponse') — 캡처된 오디오 데이터와 시작 시각 조회
 
-- 원문: https://psychtoolbox.org/docs/DatapixxAudioKey
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+실행 중인 오디오 캡처에서 녹음된 파형 데이터와 트리거 수준을 처음 넘은 반응 시작 시각을 가져옵니다.
 
-`[audiodata, onsetTimeSecs] = DatapixxAudioKey('GetResponse'[, amountSecs=current][, blocking=1][, stopCapture=0]);`
+## 자주 쓰는 예시
 
-실행 중인 캡처 작업에서 사용 가능한 캡처 오디오 데이터를 가져오려고 시도해요. `DatapixxAudioKey('CaptureNow')`로 캡처를 시작했거나, `DatapixxAudioKey('CaptureAtFlip')`로 특정 flipCount에 시작을 예약하고 그 Flip이 임박한 뒤, 즉 해당 Flip 명령이 이미 호출된 뒤에만 불러요. 너무 일찍 부르면 오류가 나요.
+```matlab
+[audioData, reactionTime] = DatapixxAudioKey('GetResponse', 2, 1, 1);   % 2초 분량 대기 후 캡처 중지
+```
 
-선택 인자 `amountSecs`는 정확히 그만큼 초 분량의 오디오 데이터를 반환하라고 드라이버에 요청해요. 기본값으로는 호출 시점에 사용 가능한 만큼을 반환해요. `amountSecs`를 지정했는데 요청한 양이 아직 없으면 선택 인자 `blocking` 플래그가 동작을 정해요. 1(기본값)이면 지정한 양이 사용 가능해질 때까지 기다리고, 0이면 빈 [] 반환값으로 돌아와 나중에 다시 시도할 수 있어요. 선택 인자 `stopCapture` 플래그를 1로 두면 오디오 캡처를 멈추고, 기본값 0이면 수동으로 멈추거나 스스로 멈출 때까지 캡처가 계속돼요.
+## 인자 한눈에 보기
 
-`audiodata`는 캡처된 오디오 데이터의 벡터 또는 행렬이에요. 모노 녹음이면 1행, 스테레오 녹음 모드이면 오디오 채널마다 한 행씩 2행 행렬이에요. 각 값은 [-1 ; 1] 범위의 오디오 신호 샘플이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `amountSecs` | 반환받을 오디오 데이터 길이(초) | 호출 시점 가용 전체 |
+| `blocking` | 요청 분량이 부족할 때 동작(`1`=충족될 때까지 대기, `0`=빈 `[]` 즉시 반환) | `1` |
+| `stopCapture` | 데이터 반환과 동시에 캡처를 멈출지 여부(`1`=중지, `0`=계속 캡처) | `0` |
+| `audiodata` *(반환)* | `[-1, 1]` 범위 오디오 파형(모노 1행, 스테레오 2행) | — |
+| `onsetTimeSecs` *(반환)* | 캡처 시작 후 `TriggerLevel`을 처음 초과한 시점(초, 음성 반응 시작 시각) | — |
 
-`onsetTimeSecs`는 `DatapixxAudioKey('TriggerLevel')`로 정한 음량 수준을 처음 넘은 시점이 캡처 시작 후 몇 초인지예요. 예를 들어 참가자의 음성 반응 시작 때문일 수 있어요.
+## 주의할 점
 
-`readOffset`은 다음 호출에서 읽을 다음 샘플의 샘플 인덱스예요.
+- `CaptureNow`로 캡처를 시작했거나 `CaptureAtFlip`으로 예약한 대상 `Screen('Flip')` 호출이 실행된 뒤에만 호출해야 하며, 그 이전에 호출하면 오류가 발생합니다.
+- 비차단(`blocking=0`) 폴링으로 데이터를 나눠 읽을 때는 빈 배열 `[]` 반환 여부를 확인하며 재시도합니다.
 
-[역주] 호출 구문에는 반환값이 `audiodata`, `onsetTimeSecs` 두 개만 적혀 있는데 설명에는 `readOffset`도 나와요. `readOffset`이 실제로 반환되는지는 원문만으로 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/DatapixxAudioKey](https://psychtoolbox.org/docs/DatapixxAudioKey) · 확인: 2026-12-25 · 관련: [DatapixxAudioKey](DatapixxAudioKey.md), [DatapixxAudioKey('CaptureNow')](DatapixxAudioKey-CaptureNow.md), [DatapixxAudioKey('CaptureAtFlip')](DatapixxAudioKey-CaptureAtFlip.md), [DatapixxAudioKey('TriggerLevel')](DatapixxAudioKey-TriggerLevel.md)</sub>

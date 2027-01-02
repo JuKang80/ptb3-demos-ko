@@ -1,17 +1,27 @@
 # Eyelink('InitializeDummy') — 더미 모드로 Eyelink 초기화
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-InitializeDummy
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+실제 EyeLink 트래커 연결 없이 디버깅용 더미(dummy) 모드로 Eyelink 시스템을 초기화합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[status =] Eyelink('InitializeDummy' [, displayCallbackFunction])
+status = Eyelink('InitializeDummy', 'PsychEyelinkDispatchCallback');
+if status ~= 0
+    error('EyeLink 더미 초기화 실패');
+end
 ```
 
-실제 트래커 없이 더미(dummy) 모드로 Eyelink를 초기화해요. 디버깅할 때 유용해요.
+## 인자 한눈에 보기
 
-선택 인자 `displayCallbackFunction`은 eyelink 콜백을 처리할, 경로상의 m 파일 이름을 등록해요. 보통 PTB에 카메라 이미지를 표시하는 'PsychEyelinkDispatchCallback'예요. 이 인자를 생략하면 콜백이 생성되지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `displayCallbackFunction` | EyeLink 콜백을 처리할 경로상의 M 파일 이름(보통 `'PsychEyelinkDispatchCallback'`) | 콜백 미등록 |
+| `status` *(반환)* | 초기화 결과(`0`=성공, `-1`=오류, 선택 반환값) | — |
 
-반환값은 정상이면 0, 오류면 -1이에요.
+## 주의할 점
 
-[역주] 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+- 트래커 하드웨어가 없는 개발 PC에서 실험 스크립트 흐름과 화면 표시를 테스트할 때 유용합니다.
+- 더미 모드로 초기화되면 `Eyelink('IsConnected')`는 `-1`을 반환합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-InitializeDummy](https://psychtoolbox.org/docs/Eyelink-InitializeDummy) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('Initialize')](Eyelink-Initialize.md), [Eyelink('IsConnected')](Eyelink-IsConnected.md), [Eyelink('Shutdown')](Eyelink-Shutdown.md)</sub>

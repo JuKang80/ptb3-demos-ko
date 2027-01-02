@@ -1,17 +1,25 @@
 # Datapixx('StartPropixxTScopeSchedule') — T-Scope 스케줄 시작
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-StartPropixxTScopeSchedule
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+미리 설정한 PROPixx T-Scope 이미지 재생 스케줄의 실행을 시작하도록 레지스터 캐시에 예약합니다.
 
-`Datapixx('StartPropixxTScopeSchedule');`
+## 자주 쓰는 예시
 
-PROPixx T-Scope 스케줄 실행을 시작하는 명령이에요. 실제 하드웨어 스케줄은 다음 `RegWr*` 명령으로 개시되고, 그 뒤 `SetPropixxTScopeSchedule`에 지정한 `scheduleOnset`이 지나면 첫 T-Scope 이미지가 커버 페이지를 교체해요.
+```matlab
+Datapixx('SetPropixxTScopeSchedule', 0, 1000, 1000, 1, 1000);
+Datapixx('StartPropixxTScopeSchedule');
+Datapixx('RegWrRd');   % 실제 하드웨어 스케줄 개시
+```
 
-`StartPropixxTScopeSchedule`를 호출할 때마다 그 앞에 `SetPropixxTScopeSchedule` 호출이 있어야 해요. 즉 `StartPropixxTScopeSchedule`를 여러 번 호출하면 각각에 대응하는 `SetPropixxTScopeSchedule` 호출이 따로 필요해요.
+## 인자 한눈에 보기
 
-[역주] 원문은 "preceeded"로 적혀 있고 닫는 괄호가 하나 더 붙어 있어요. 바른 철자는 "preceded"예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(없음)* | 이 명령은 입력 인자와 반환값이 없습니다 | — |
 
-예시는 `Propixx10kHzTScopeDemo.m`을 보세요.
+## 주의할 점
 
-같이 보기: `SetPropixxTScopeSchedule`, `StopPropixxTScopeSchedule`, `EnablePropixxTScope`, `EnablePropixxTScopePrepRequest`, `WritePropixxTScopePages`
+- 실제 하드웨어 스케줄은 다음 `RegWr*` 명령 시점에 시작되며, `SetPropixxTScopeSchedule`의 `scheduleOnset` 경과 후 첫 T-Scope 이미지가 커버 페이지를 교체합니다.
+- `StartPropixxTScopeSchedule`를 여러 번 호출할 때는 매 호출마다 직전에 `SetPropixxTScopeSchedule`을 먼저 호출해야 합니다. 예시는 `Propixx10kHzTScopeDemo.m`을 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-StartPropixxTScopeSchedule](https://psychtoolbox.org/docs/Datapixx-StartPropixxTScopeSchedule) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetPropixxTScopeSchedule')](Datapixx-SetPropixxTScopeSchedule.md), [Datapixx('StopPropixxTScopeSchedule')](Datapixx-StopPropixxTScopeSchedule.md), [Datapixx('EnablePropixxTScope')](Datapixx-EnablePropixxTScope.md), [Datapixx('EnablePropixxTScopePrepRequest')](Datapixx-EnablePropixxTScopePrepRequest.md), [Datapixx('WritePropixxTScopePages')](Datapixx-WritePropixxTScopePages.md)</sub>
