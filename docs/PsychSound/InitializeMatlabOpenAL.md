@@ -1,5 +1,7 @@
 # InitializeMatlabOpenAL — MATLAB용 OpenAL 래퍼(MOAL) 초기화
 
+> 📘 원문 번역본: [InitializeMatlabOpenAL — 원문 충실 번역](../../docs-full-ko/PsychSound/InitializeMatlabOpenAL.md)
+
 저수준 OpenAL 사운드 명령을 제공하는 MOAL(`moalcore`) 환경을 초기화하고 OpenAL 상수를 MATLAB 작업공간에 올립니다. OpenAL 사운드 명령을 쓰기 전 스크립트 맨 앞에서 호출합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychPortAudio('SetLoop') — 버퍼 재생 구간 제한
 
+> 📘 원문 번역본: [PsychPortAudio('SetLoop') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-SetLoop.md)
+
 오디오 장치 `pahandle`의 현재 재생 버퍼에서 실제로 재생할 시작·끝 구간을 지정합니다. `pahandle`만 넘기면 재생 구간을 버퍼 전체로 초기화합니다.
 
 ## 자주 쓰는 예시

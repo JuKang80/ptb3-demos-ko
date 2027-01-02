@@ -1,5 +1,7 @@
 # PsychPortAudio('DeleteBuffer') — 동적 오디오 재생 버퍼 삭제
 
+> 📘 원문 번역본: [PsychPortAudio('DeleteBuffer') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-DeleteBuffer.md)
+
 `CreateBuffer`로 만든 기존 동적 오디오 재생 버퍼를 삭제합니다. `bufferhandle`을 생략하면 생성된 모든 동적 버퍼를 한꺼번에 삭제합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychPortAudio('Start') — 오디오 재생·녹음 시작
 
+> 📘 원문 번역본: [PsychPortAudio('Start') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Start.md)
+
 오디오 장치 `pahandle`의 재생(출력 장치), 녹음(캡처 장치), 또는 둘 다(전이중 장치)를 시작합니다. `waitForStart`를 켜면 첫 오디오 샘플이 스피커에 닿은 시각 추정치 `startTime`을 반환합니다.
 
 ## 자주 쓰는 예시

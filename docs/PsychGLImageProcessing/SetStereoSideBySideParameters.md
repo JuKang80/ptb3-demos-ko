@@ -1,5 +1,7 @@
 # SetStereoSideBySideParameters — 나란히(Side-by-Side) 스테레오 배치·배율 조정
 
+> 📘 원문 번역본: [SetStereoSideBySideParameters — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/SetStereoSideBySideParameters.md)
+
 스테레오 모드 `4`(비압축 좌우) 또는 `5`(교차 좌우)로 연 창의 좌안·우안 이미지 오프셋, 배율, 합성 셰이더 및 좌표 단위를 변경합니다.
 
 ## 자주 쓰는 예시

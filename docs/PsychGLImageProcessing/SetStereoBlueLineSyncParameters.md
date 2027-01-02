@@ -1,5 +1,7 @@
 # SetStereoBlueLineSyncParameters — 프레임 순차 스테레오 셔터 안경 동기화 선 설정
 
+> 📘 원문 번역본: [SetStereoBlueLineSyncParameters — 원문 충실 번역](../../docs-full-ko/PsychGLImageProcessing/SetStereoBlueLineSyncParameters.md)
+
 프레임 순차 스테레오 모드(셔터 안경·CrystalEyes 등)에서 화면 하단에 그려지는 좌우안 동기화 선(blue line sync)의 수직 위치, 가로 길이 비율, 색상을 설정하거나 활성화합니다.
 
 ## 자주 쓰는 예시

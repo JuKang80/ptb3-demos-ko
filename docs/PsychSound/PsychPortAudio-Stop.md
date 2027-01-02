@@ -1,5 +1,7 @@
 # PsychPortAudio('Stop') — 오디오 재생·녹음 멈추기
 
+> 📘 원문 번역본: [PsychPortAudio('Stop') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Stop.md)
+
 오디오 장치 `pahandle`의 재생 또는 녹음을 중지하거나 자연 종료까지 대기합니다. 실제 시작 시각 추정치, 최종 위치, 버퍼 오류 횟수(`xruns`), 추정 종료 시각을 반환합니다.
 
 ## 자주 쓰는 예시

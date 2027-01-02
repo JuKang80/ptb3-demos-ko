@@ -1,5 +1,7 @@
 # PsychPortAudio('Close') — 오디오 장치 닫기
 
+> 📘 원문 번역본: [PsychPortAudio('Close') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-Close.md)
+
 열려 있는 PortAudio 오디오 장치를 닫습니다. 핸들을 생략하면 열려 있는 모든 오디오 장치를 닫고 드라이버를 종료합니다.
 
 ## 자주 쓰는 예시

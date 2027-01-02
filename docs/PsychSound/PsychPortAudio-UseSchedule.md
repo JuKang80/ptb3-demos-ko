@@ -1,5 +1,7 @@
 # PsychPortAudio('UseSchedule') — 오디오 재생 스케줄 켜기·끄기
 
+> 📘 원문 번역본: [PsychPortAudio('UseSchedule') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-UseSchedule.md)
+
 오디오 장치 `pahandle`에서 여러 소리 버퍼를 차례로 재생하는 재생 스케줄(플레이리스트) 기능을 켜거나 끄고, 기존 스케줄을 비우거나 재활성화합니다.
 
 ## 자주 쓰는 예시

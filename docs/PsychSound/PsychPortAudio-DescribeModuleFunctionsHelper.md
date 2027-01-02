@@ -1,5 +1,7 @@
 # PsychPortAudio('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
+> 📘 원문 번역본: [PsychPortAudio('DescribeModuleFunctionsHelper') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-DescribeModuleFunctionsHelper.md)
+
 `PsychPortAudio` 모듈이 지원하는 모든 하위 명령 이름 목록을 반환하거나, 특정 하위 명령의 호출 구문·도움말·관련 항목 텍스트를 조회합니다.
 
 ## 자주 쓰는 예시

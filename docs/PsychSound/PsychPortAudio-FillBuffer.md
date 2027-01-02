@@ -1,5 +1,7 @@
 # PsychPortAudio('FillBuffer') — 재생 버퍼에 오디오 데이터 채우기
 
+> 📘 원문 번역본: [PsychPortAudio('FillBuffer') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-FillBuffer.md)
+
 PortAudio 오디오 장치 `pahandle`의 표준 재생 버퍼에 오디오 데이터를 채우거나 재생 중 스트리밍 방식으로 데이터를 이어 채웁니다. 언더플로 여부와 다음 샘플 위치·예측 시작 시각을 반환합니다.
 
 ## 자주 쓰는 예시

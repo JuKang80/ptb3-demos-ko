@@ -1,5 +1,7 @@
 # PsychPortAudio('CreateBuffer') — 동적 오디오 재생 버퍼 생성
 
+> 📘 원문 번역본: [PsychPortAudio('CreateBuffer') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-CreateBuffer.md)
+
 PortAudio 오디오 장치용 동적 재생 버퍼를 만들고 초기 오디오 데이터로 채운 뒤 `bufferhandle`을 반환합니다. 만든 버퍼는 `AddToSchedule`로 재생 스케줄에 붙여 사용하며, 여러 장치나 스케줄에서 동시에 재사용할 수 있습니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # PsychPortAudio('DirectInputMonitoring') — 직접 입력 모니터링 설정
 
+> 📘 원문 번역본: [PsychPortAudio('DirectInputMonitoring') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-DirectInputMonitoring.md)
+
 사운드카드 입력 신호를 중간 처리 없이 출력 단자로 바로 되돌리는 하드웨어 직접 입력 모니터링(direct input monitoring)을 설정합니다. 현재 드라이버 빌드에서는 실제로 동작하지 않으며 하위 호환성 유지를 위해서만 남아 있습니다.
 
 ## 자주 쓰는 예시

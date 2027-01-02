@@ -1,5 +1,7 @@
 # PsychPortAudio('SetOpMode') — 장치 동작 모드 재정의·조회
 
+> 📘 원문 번역본: [PsychPortAudio('SetOpMode') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-SetOpMode.md)
+
 열려 있는 오디오 장치 `pahandle`의 기본 동작 모드를 `opModeOverride`로 재정의하고 이전·현재 모드 `oldOpMode`를 반환합니다.
 
 ## 자주 쓰는 예시

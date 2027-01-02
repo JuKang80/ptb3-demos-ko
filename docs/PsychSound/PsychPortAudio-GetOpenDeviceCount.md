@@ -1,5 +1,7 @@
 # PsychPortAudio('GetOpenDeviceCount') — 열린 오디오 장치 수 조회
 
+> 📘 원문 번역본: [PsychPortAudio('GetOpenDeviceCount') — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychPortAudio-GetOpenDeviceCount.md)
+
 현재 열려 있는 `PsychPortAudio` 오디오 장치의 개수를 반환합니다.
 
 ## 자주 쓰는 예시

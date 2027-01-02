@@ -1,5 +1,7 @@
 # MOAL — MATLAB용 OpenAL 래퍼 툴박스 개요
 
+> 📘 원문 번역본: [MOAL — 원문 충실 번역](../../docs-full-ko/PsychSound/MOAL.md)
+
 C 언어 방식 그대로 모든 OpenAL 사운드 명령을 MATLAB에서 호출할 수 있게 해 주는 M-파일 래퍼와 MEX 인터페이스(`moalcore`) 툴박스 폴더입니다.
 
 ## 자주 쓰는 예시
