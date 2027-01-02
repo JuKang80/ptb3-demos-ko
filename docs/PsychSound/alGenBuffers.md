@@ -1,5 +1,7 @@
 # alGenBuffers — OpenAL 오디오 버퍼 생성
 
+> 📘 원문 번역본: [alGenBuffers — 원문 충실 번역](../../docs-full-ko/PsychSound/alGenBuffers.md)
+
 지정한 개수(`n`)만큼 OpenAL 오디오 버퍼를 생성하고 버퍼 ID 배열을 반환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

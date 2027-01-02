@@ -1,5 +1,7 @@
 # alGenSources — OpenAL 오디오 소스 생성
 
+> 📘 원문 번역본: [alGenSources — 원문 충실 번역](../../docs-full-ko/PsychSound/alGenSources.md)
+
 지정한 개수(`n`)만큼 OpenAL 오디오 소스를 생성하고 소스 ID 배열을 반환하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

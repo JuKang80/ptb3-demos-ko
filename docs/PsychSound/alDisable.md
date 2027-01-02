@@ -1,5 +1,7 @@
 # alDisable — OpenAL 기능 비활성화
 
+> 📘 원문 번역본: [alDisable — 원문 충실 번역](../../docs-full-ko/PsychSound/alDisable.md)
+
 지정한 OpenAL 기능(`capability`)을 비활성화하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

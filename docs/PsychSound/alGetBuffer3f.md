@@ -1,5 +1,7 @@
 # alGetBuffer3f — OpenAL 버퍼 부동소수점 3성분 속성 조회
 
+> 📘 원문 번역본: [alGetBuffer3f — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetBuffer3f.md)
+
 OpenAL 오디오 버퍼(`bid`)에서 부동소수점 3개 값으로 구성된 속성(`param`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alDeleteBuffers — OpenAL 오디오 버퍼 삭제
 
+> 📘 원문 번역본: [alDeleteBuffers — 원문 충실 번역](../../docs-full-ko/PsychSound/alDeleteBuffers.md)
+
 `alGenBuffers`로 생성한 OpenAL 오디오 버퍼 `n`개를 삭제하고 메모리를 해제하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

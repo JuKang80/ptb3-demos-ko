@@ -1,5 +1,7 @@
 # alDopplerVelocity — OpenAL 도플러 전파 속도 설정
 
+> 📘 원문 번역본: [alDopplerVelocity — 원문 충실 번역](../../docs-full-ko/PsychSound/alDopplerVelocity.md)
+
 OpenAL 도플러 효과 계산에 사용하는 전파 속도(`value`)를 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

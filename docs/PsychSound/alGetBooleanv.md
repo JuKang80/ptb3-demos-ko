@@ -1,5 +1,7 @@
 # alGetBooleanv — OpenAL 불리언 상태 값 조회 (배열 인터페이스)
 
+> 📘 원문 번역본: [alGetBooleanv — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetBooleanv.md)
+
 지정한 OpenAL 전역 상태 매개변수(`param`)의 불리언 값을 `uint8` 스칼라로 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

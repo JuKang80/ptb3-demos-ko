@@ -1,5 +1,7 @@
 # PsychSound — 사운드 폴더 개요 (PsychPortAudio·OpenAL)
 
+> 📘 원문 번역본: [PsychSound — 원문 충실 번역](../../docs-full-ko/PsychSound/PsychSound.md)
+
 `PsychPortAudio`와 `OpenAL`에 기반한 Psychtoolbox 사운드 함수 폴더입니다. 일반적인 오디오 재생·캡처에는 `PsychPortAudio`를, 3차원 공간화 사운드 출력에는 `MOAL`(OpenAL 래퍼)을 사용합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alBufferfv — OpenAL 버퍼 부동소수점 벡터 속성 설정
 
+> 📘 원문 번역본: [alBufferfv — 원문 충실 번역](../../docs-full-ko/PsychSound/alBufferfv.md)
+
 OpenAL 오디오 버퍼(`bid`)의 속성(`param`)을 부동소수점 배열(`values`)로 설정하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # alGetEnumValue — OpenAL 열거형 이름으로 상수 값 조회
 
+> 📘 원문 번역본: [alGetEnumValue — 원문 충실 번역](../../docs-full-ko/PsychSound/alGetEnumValue.md)
+
 OpenAL 열거형 상수의 이름 문자열(`ename`)에 대응하는 정수 상수 값(`ALenum`)을 조회하는 MOAL 인터페이스 함수입니다.
 
 ## 자주 쓰는 예시
