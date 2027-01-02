@@ -1,5 +1,7 @@
 # Datapixx('GetDacNumChannels') — DAC 출력 채널 수 조회
 
+> 📘 원문 번역본: [Datapixx('GetDacNumChannels') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDacNumChannels.md)
+
 연결된 Datapixx 장치의 디지털-아날로그 변환(DAC) 출력 채널 수를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

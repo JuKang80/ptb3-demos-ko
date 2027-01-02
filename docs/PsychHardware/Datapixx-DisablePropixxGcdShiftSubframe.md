@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxGcdShiftSubframe') — PROPixx GCD 서브프레임 이동 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxGcdShiftSubframe') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxGcdShiftSubframe.md)
+
 프레임 제시 도중 PROPixx DLP 서브프레임 단위로 영상을 이동하는 시선 조건부 디스플레이(GCD) 서브프레임 이동 모드를 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시

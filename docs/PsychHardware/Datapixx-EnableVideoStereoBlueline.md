@@ -1,5 +1,7 @@
 # Datapixx('EnableVideoStereoBlueline') — 스테레오 블루라인 코드 해석 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVideoStereoBlueline') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVideoStereoBlueline.md)
+
 비디오 프레임의 맨 아래 래스터 줄을 VESA 3D 왼쪽·오른쪽 눈 동기화 블루라인 코드로 해석하도록 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

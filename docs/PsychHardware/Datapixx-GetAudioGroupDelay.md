@@ -1,5 +1,7 @@
 # Datapixx('GetAudioGroupDelay') — 오디오 출력 군지연 조회
 
+> 📘 원문 번역본: [Datapixx('GetAudioGroupDelay') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetAudioGroupDelay.md)
+
 지정한 샘플레이트에서 오디오 샘플이 CODEC으로 전달된 뒤 `Audio OUT` 잭에 최대 출력으로 나타나기까지의 군지연(group delay)을 초 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

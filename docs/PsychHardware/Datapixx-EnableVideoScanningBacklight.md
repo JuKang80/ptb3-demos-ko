@@ -1,5 +1,7 @@
 # Datapixx('EnableVideoScanningBacklight') — VIEWPixx 스캐닝 백라이트 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVideoScanningBacklight') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVideoScanningBacklight.md)
+
 VIEWPixx의 LED 백라이트를 LCD 픽셀 갱신 주기에 맞춰 순차 스캔하도록 켜서 픽셀 상승·하강 시간으로 인한 시각 아티팩트를 줄이는 하위 명령입니다.
 
 ## 자주 쓰는 예시

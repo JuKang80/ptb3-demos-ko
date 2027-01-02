@@ -1,5 +1,7 @@
 # Datapixx('EnableDoutDinLoopback') — DOUT-DIN 내부 루프백 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableDoutDinLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableDoutDinLoopback.md)
+
 디지털 출력(DOUT)에 설정한 비트 값을 대응하는 디지털 입력(DIN) 비트로 내부 연결해 복잡한 트리거나 디지털 파형을 DIN 로깅 시스템으로 검증할 수 있게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

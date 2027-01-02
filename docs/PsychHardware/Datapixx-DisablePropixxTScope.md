@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxTScope') — PROPixx T-Scope 서브시스템 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxTScope') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxTScope.md)
+
 PROPixx의 초고속 T-Scope(순간노출) 서브시스템을 종료하고 일반 비디오 영상 표시 모드로 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

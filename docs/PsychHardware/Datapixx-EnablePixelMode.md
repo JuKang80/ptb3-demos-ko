@@ -1,5 +1,7 @@
 # Datapixx('EnablePixelMode') — 왼쪽 위 픽셀 기반 디지털 출력 모드 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePixelMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePixelMode.md)
+
 화면 왼쪽 위 첫 번째 픽셀의 24비트 RGB 값을 디지털 출력(DOUT) 트리거 신호로 실시간 변환해 출력하는 픽셀 모드를 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

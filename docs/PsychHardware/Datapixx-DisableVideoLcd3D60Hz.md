@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoLcd3D60Hz') — LCD 3D 60Hz 픽셀 구동 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoLcd3D60Hz') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoLcd3D60Hz.md)
+
 VIEWPixx/3D에서 3D·60Hz 깜빡임 자극용 2프레임 주기 극성 반전 모드를 끄고, 일반 1프레임 주기 LCD 픽셀 극성 반전으로 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

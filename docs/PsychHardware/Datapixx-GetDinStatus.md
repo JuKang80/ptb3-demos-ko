@@ -1,5 +1,7 @@
 # Datapixx('GetDinStatus') — 디지털 입력 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetDinStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDinStatus.md)
+
 디지털 입력(DIN)의 루프백·입출력 방향·디바운스 설정과 전이 로그 버퍼 상태를 담은 구조체를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

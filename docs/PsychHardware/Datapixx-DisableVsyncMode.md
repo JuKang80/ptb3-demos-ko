@@ -1,5 +1,7 @@
 # Datapixx('DisableVsyncMode') — 디지털 출력 Vsync 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVsyncMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVsyncMode.md)
+
 디지털 출력의 Vsync 동기화 모드를 끄고 디지털 출력(DOUT)을 일반 동작 상태로 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

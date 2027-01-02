@@ -1,5 +1,7 @@
 # Datapixx('GetDoutValues') — 디지털 출력 24비트 값 조회
 
+> 📘 원문 번역본: [Datapixx('GetDoutValues') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDoutValues.md)
+
 디지털 출력(DOUT) 24비트의 현재 출력 값을 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('GetAdcVoltages') — ADC 최근 샘플 전압 조회
 
+> 📘 원문 번역본: [Datapixx('GetAdcVoltages') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetAdcVoltages.md)
+
 모든 ADC 입력 채널과 차동 기준 입력 채널에서 가장 최근에 샘플링된 전압을 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

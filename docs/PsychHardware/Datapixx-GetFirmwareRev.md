@@ -1,5 +1,7 @@
 # Datapixx('GetFirmwareRev') — Datapixx 펌웨어 리비전 조회
 
+> 📘 원문 번역본: [Datapixx('GetFirmwareRev') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetFirmwareRev.md)
+
 연결된 Datapixx 장치에 설치된 펌웨어 리비전을 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

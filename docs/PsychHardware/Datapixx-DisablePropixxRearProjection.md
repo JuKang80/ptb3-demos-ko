@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxRearProjection') — PROPixx 후면 투사 반전 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxRearProjection') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxRearProjection.md)
+
 PROPixx 프로젝터의 후면 투사 모드를 꺼서 투사 이미지의 좌우 반전을 해제하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

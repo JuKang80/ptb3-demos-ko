@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxGcdShiftHardware') — PROPixx GCD 하드웨어 이동 제어 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxGcdShiftHardware') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxGcdShiftHardware.md)
+
 PROPixx 시선 조건부 디스플레이(GCD)의 하드웨어 입력 기반 이동 제어를 끄고, 소프트웨어 함수로 이동 값을 직접 제어할 수 있도록 전환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

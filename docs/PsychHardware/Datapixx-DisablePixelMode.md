@@ -1,5 +1,7 @@
 # Datapixx('DisablePixelMode') — 디지털 출력 픽셀 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePixelMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePixelMode.md)
+
 화면 왼쪽 위 픽셀 값으로 디지털 출력을 제어하는 픽셀 모드를 끄고, 디지털 출력(DOUT)을 일반 동작으로 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

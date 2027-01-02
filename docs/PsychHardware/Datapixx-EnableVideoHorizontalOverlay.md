@@ -1,5 +1,7 @@
 # Datapixx('EnableVideoHorizontalOverlay') — 비디오 수평 오버레이 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVideoHorizontalOverlay') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVideoHorizontalOverlay.md)
+
 비디오 프레임의 왼쪽 절반과 오른쪽 절반을 두 이미지로 취급해 지정한 사각형 영역에서 알파 블렌딩으로 합성해 전체 화면에 표시하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

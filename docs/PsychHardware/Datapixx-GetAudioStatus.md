@@ -1,5 +1,7 @@
 # Datapixx('GetAudioStatus') — 오디오 재생 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetAudioStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetAudioStatus.md)
+
 오디오 파형 재생 스케줄, 좌·우 채널 볼륨, 버퍼 프레임 위치 및 스트리밍 오류 횟수를 담은 구조체를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

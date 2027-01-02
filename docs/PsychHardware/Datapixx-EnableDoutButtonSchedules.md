@@ -1,5 +1,7 @@
 # Datapixx('EnableDoutButtonSchedules') — 버튼 입력으로 디지털 출력 스케줄 자동 시작
 
+> 📘 원문 번역본: [Datapixx('EnableDoutButtonSchedules') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableDoutButtonSchedules.md)
+
 디지털 입력(`DIN0`~`DIN15`)에서 하강 에지(falling edge)가 감지될 때마다 해당 입력에 매핑된 디지털 출력(DOUT) 스케줄을 자동으로 시작하도록 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoScanningBacklight') — 스캐닝 백라이트 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoScanningBacklight') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoScanningBacklight.md)
+
 VIEWPixx의 LED 백라이트 스캐닝 모드를 끄고 백라이트가 연속으로 계속 켜져 있는 상태로 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

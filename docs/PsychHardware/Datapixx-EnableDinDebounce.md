@@ -1,5 +1,7 @@
 # Datapixx('EnableDinDebounce') — 디지털 입력 30ms 디바운스 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableDinDebounce') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableDinDebounce.md)
+
 디지털 입력(DIN)에서 첫 전이를 즉시 기록한 뒤 이어지는 30ms 동안의 후속 전이를 무시해 버튼 박스의 접점 떨림(contact bounce) 잡음을 제거하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

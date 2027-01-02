@@ -1,5 +1,7 @@
 # Datapixx('DisableDinDebounce') — 디지털 입력 디바운스 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableDinDebounce') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableDinDebounce.md)
+
 디지털 입력(DIN)에 적용된 30ms 디바운스 구간을 꺼서 병렬 포트 데이터처럼 빠르게 변하는 디지털 입력 전이를 모두 기록할 수 있게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxSoftwareTestPatternLoad') — PROPixx 비디오 입력 DRAM 직접 적재 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxSoftwareTestPatternLoad') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxSoftwareTestPatternLoad.md)
+
 현재 비디오 입력을 PROPixx 내부 DRAM에 직접 실어 GCD·T-Scope 모드로 재생하는 테스트 패턴 적재 모드를 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시

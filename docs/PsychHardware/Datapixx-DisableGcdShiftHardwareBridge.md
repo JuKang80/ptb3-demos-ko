@@ -1,5 +1,7 @@
 # Datapixx('DisableGcdShiftHardwareBridge') — PROPixx 시선 위치 하드웨어 브리지 전송 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableGcdShiftHardwareBridge') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableGcdShiftHardwareBridge.md)
+
 PROPixx 컨트롤러가 비디오 신호를 통해 PROPixx 프로젝터로 시선 위치(GCD) 정보를 전송하는 하드웨어 브리지 기능을 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시

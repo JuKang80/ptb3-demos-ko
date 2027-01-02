@@ -1,5 +1,7 @@
 # Datapixx('EnableDacAdcLoopback') — DAC-ADC 내부 루프백 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableDacAdcLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableDacAdcLoopback.md)
+
 DAC 출력 채널에 설정한 전압을 ADC 입력 채널로 내부 연결해 시뮬레이션 아날로그 파형으로 수집·분석 코드를 테스트할 수 있게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

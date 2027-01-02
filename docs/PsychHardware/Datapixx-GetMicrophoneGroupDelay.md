@@ -1,5 +1,7 @@
 # Datapixx('GetMicrophoneGroupDelay') — 마이크 입력 군지연 조회
 
+> 📘 원문 번역본: [Datapixx('GetMicrophoneGroupDelay') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetMicrophoneGroupDelay.md)
+
 지정한 샘플레이트에서 `MIC IN` 잭에 입력된 전압이 오디오 입력 스케줄에 획득되기까지의 군지연(group delay)을 초 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

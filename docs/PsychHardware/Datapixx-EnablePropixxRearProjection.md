@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxRearProjection') — PROPixx 후면 투사 반전 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxRearProjection') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxRearProjection.md)
+
 후면 투사 스크린 환경에 맞춰 PROPixx 투사 이미지를 좌우(가로)로 뒤집는 하위 명령입니다.
 
 ## 자주 쓰는 예시

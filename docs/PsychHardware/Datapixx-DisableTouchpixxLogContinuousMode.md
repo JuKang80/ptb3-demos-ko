@@ -1,5 +1,7 @@
 # Datapixx('DisableTouchpixxLogContinuousMode') — TOUCHPixx 연속 로깅 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableTouchpixxLogContinuousMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableTouchpixxLogContinuousMode.md)
+
 TOUCHPixx 터치 로그가 드래그 중 연속 좌표를 모두 기록하지 않고, 처음 눌림(press)과 뗌(release) 이벤트만 반환하도록 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

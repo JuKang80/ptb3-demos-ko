@@ -1,5 +1,7 @@
 # Datapixx('GetDinDataOut') — DIN 핀 출력 구동값 조회
 
+> 📘 원문 번역본: [Datapixx('GetDinDataOut') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDinDataOut.md)
+
 `SetDinDataDirection`으로 출력 모드가 활성화된 디지털 입력(DIN) 핀들에 현재 구동되고 있는 출력 데이터를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

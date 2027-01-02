@@ -1,5 +1,7 @@
 # Datapixx('GetMicrophoneStatus') — 오디오 입력 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetMicrophoneStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetMicrophoneStatus.md)
+
 마이크·라인 입력 소스, 게인, 루프백 여부와 오디오 획득 스케줄 및 버퍼 상태를 담은 구조체를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

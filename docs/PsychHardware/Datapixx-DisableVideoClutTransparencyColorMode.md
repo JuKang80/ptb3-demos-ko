@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoClutTransparencyColorMode') — CLUT 투명색 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoClutTransparencyColorMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoClutTransparencyColorMode.md)
+
 M16 비디오 모드에서 `SetVideoClut` 오버레이의 투명색 처리를 꺼서 모든 오버레이 픽셀이 아래 이미지를 항상 덮어쓰도록 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시
