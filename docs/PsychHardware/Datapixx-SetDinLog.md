@@ -1,5 +1,7 @@
 # Datapixx('SetDinLog') — 디지털 입력 전이 로깅 설정
 
+> 📘 원문 번역본: [Datapixx('SetDinLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDinLog.md)
+
 디지털 입력의 상승·하강 에지를 마이크로초 정밀도 시간 태그와 함께 기록할 로그 버퍼를 초기화합니다.
 
 ## 자주 쓰는 예시

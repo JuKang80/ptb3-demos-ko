@@ -1,5 +1,7 @@
 # Datapixx('SetPropixx3DCrosstalkLR') — PROPixx 3D 왼쪽→오른쪽 크로스토크 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixx3DCrosstalkLR') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixx3DCrosstalkLR.md)
+
 PROPixx 3D에서 오른쪽 눈 이미지에서 뺄 왼쪽 눈 이미지의 크로스토크 비율을 설정합니다.
 
 ## 자주 쓰는 예시

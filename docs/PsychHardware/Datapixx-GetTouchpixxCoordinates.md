@@ -1,5 +1,7 @@
 # Datapixx('GetTouchpixxCoordinates') — TOUCHPixx 현재 터치 좌표 읽기
 
+> 📘 원문 번역본: [Datapixx('GetTouchpixxCoordinates') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetTouchpixxCoordinates.md)
+
 현재 TOUCHPixx 패널이 터치되고 있는 정규화된 `(x, y)` 좌표를 2원소 벡터로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

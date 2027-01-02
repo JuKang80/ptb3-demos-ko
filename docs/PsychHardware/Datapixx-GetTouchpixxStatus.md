@@ -1,5 +1,7 @@
 # Datapixx('GetTouchpixxStatus') — TOUCHPixx 터치 패널 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetTouchpixxStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetTouchpixxStatus.md)
+
 TOUCHPixx 터치 패널의 활성 여부, 현재 눌림·좌표 및 터치 로그 버퍼 상태를 담은 구조체를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

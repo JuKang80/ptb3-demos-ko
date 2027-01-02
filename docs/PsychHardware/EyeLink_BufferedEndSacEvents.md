@@ -1,5 +1,7 @@
 # EyeLink_BufferedEndSacEvents — 버퍼 도약 종료 이벤트 시선 연동 데모
 
+> 📘 원문 번역본: [EyeLink_BufferedEndSacEvents — 원문 충실 번역](../../docs-full-ko/PsychHardware/EyeLink_BufferedEndSacEvents.md)
+
 EyeLink 버퍼에서 `ENDSACC`(도약 종료) 이벤트를 온라인으로 읽어 빨간 시선 연동 점의 위치를 갱신하는 데모 스크립트입니다.
 
 ## 자주 쓰는 예시

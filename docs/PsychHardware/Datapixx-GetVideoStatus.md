@@ -1,5 +1,7 @@
 # Datapixx('GetVideoStatus') — 비디오 입력·출력 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetVideoStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetVideoStatus.md)
+
 비디오 해상도·주사율, 스테레오·오버레이·픽셀 동기화·VIEWPixx 백라이트·PROPixx 설정 등 비디오 상태 전반을 구조체로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

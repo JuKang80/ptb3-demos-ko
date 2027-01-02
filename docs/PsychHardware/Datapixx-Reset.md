@@ -1,5 +1,7 @@
 # Datapixx('Reset') — DATAPixx 하드웨어 리셋 후 USB 재연결
 
+> 📘 원문 번역본: [Datapixx('Reset') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-Reset.md)
+
 DATAPixx 하드웨어를 200마이크로초 동안 리셋하고 USB 연결을 끊었다가 다시 연결합니다.
 
 ## 자주 쓰는 예시

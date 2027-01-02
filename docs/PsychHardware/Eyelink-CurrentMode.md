@@ -1,5 +1,7 @@
 # Eyelink('CurrentMode') — 현재 트래커 상태 비트 플래그 조회
 
+> 📘 원문 번역본: [Eyelink('CurrentMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-CurrentMode.md)
+
 EyeLink 트래커의 현재 동작 상태를 비트 플래그 정수로 반환합니다.
 
 ## 자주 쓰는 예시

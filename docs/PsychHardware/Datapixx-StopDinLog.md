@@ -1,5 +1,7 @@
 # Datapixx('StopDinLog') — 디지털 입력 전이 로깅 중지
 
+> 📘 원문 번역본: [Datapixx('StopDinLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StopDinLog.md)
+
 디지털 입력 비트 0~15의 전이 로깅을 중지하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxSleep') — PROPixx 절전 모드
 
+> 📘 원문 번역본: [Datapixx('SetPropixxSleep') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxSleep.md)
+
 PROPixx를 에너지 절약 수면 모드로 전환합니다.
 
 ## 자주 쓰는 예시

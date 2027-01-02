@@ -1,5 +1,7 @@
 # Datapixx('SetDinDataOut') — 디지털 입력 핀 출력값 설정
 
+> 📘 원문 번역본: [Datapixx('SetDinDataOut') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDinDataOut.md)
+
 출력 방향으로 전환된 DIN 핀에 구동할 논리 값을 설정합니다.
 
 ## 자주 쓰는 예시

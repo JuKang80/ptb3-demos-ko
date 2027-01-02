@@ -1,5 +1,7 @@
 # Datapixx('SetAudioVolume') — 오디오 재생 볼륨 설정
 
+> 📘 원문 번역본: [Datapixx('SetAudioVolume') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetAudioVolume.md)
+
 Datapixx의 3.5mm 스테레오 잭과 내부 스피커의 좌/우 오디오 재생 볼륨을 설정합니다.
 
 ## 자주 쓰는 예시

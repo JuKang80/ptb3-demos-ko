@@ -1,5 +1,7 @@
 # Datapixx('SelectDevice') — 대상 VPixx 장치 선택
 
+> 📘 원문 번역본: [Datapixx('SelectDevice') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SelectDevice.md)
+
 VPixx 하드웨어 장치가 여러 대 연결된 환경에서 이후 작업의 대상이 될 특정 장치를 선택합니다.
 
 ## 자주 쓰는 예시

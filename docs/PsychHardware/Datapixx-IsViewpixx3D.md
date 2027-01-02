@@ -1,5 +1,7 @@
 # Datapixx('IsViewpixx3D') — VIEWPixx/3D 내장 여부 조회
 
+> 📘 원문 번역본: [Datapixx('IsViewpixx3D') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-IsViewpixx3D.md)
+
 DATAPixx가 VIEWPixx/3D 디스플레이에 내장되어 있는지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

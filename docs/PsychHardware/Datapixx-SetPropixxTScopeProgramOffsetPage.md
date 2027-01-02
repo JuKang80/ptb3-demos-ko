@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxTScopeProgramOffsetPage') — T-Scope 프로그램 오프셋 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxTScopeProgramOffsetPage') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxTScopeProgramOffsetPage.md)
+
 PROPixx T-Scope 모드에서 사용할 프로그램 페이지 오프셋을 설정합니다.
 
 ## 자주 쓰는 예시

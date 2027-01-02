@@ -1,5 +1,7 @@
 # Eyelink('ApplyDriftCorr') — 드리프트 보정값 적용
 
+> 📘 원문 번역본: [Eyelink('ApplyDriftCorr') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-ApplyDriftCorr.md)
+
 가장 최근 드리프트 보정(drift correction)에서 측정한 오프셋 보정값을 EyeLink 트래커에 적용합니다.
 
 ## 자주 쓰는 예시

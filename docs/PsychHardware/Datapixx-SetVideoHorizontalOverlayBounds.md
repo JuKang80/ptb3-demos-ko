@@ -1,5 +1,7 @@
 # Datapixx('SetVideoHorizontalOverlayBounds') — 수평 오버레이 합성 영역 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoHorizontalOverlayBounds') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoHorizontalOverlayBounds.md)
+
 수평 오버레이 모드에서 비디오 프레임 왼쪽 절반 위에 오른쪽 절반 이미지를 합성할 직사각형 영역을 지정합니다.
 
 ## 자주 쓰는 예시

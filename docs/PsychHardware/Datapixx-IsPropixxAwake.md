@@ -1,5 +1,7 @@
 # Datapixx('IsPropixxAwake') — PROPixx 절전 해제 상태 확인
 
+> 📘 원문 번역본: [Datapixx('IsPropixxAwake') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-IsPropixxAwake.md)
+
 PROPixx 프로젝터가 절전 모드가 아닌 활성(깨어 있는) 상태인지 확인하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

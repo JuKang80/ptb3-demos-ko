@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxLedMask') — PROPixx LED 마스크 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxLedMask') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxLedMask.md)
+
 비트마스크 값으로 PROPixx의 빨강·초록·파랑 LED 중 끌 색을 선택합니다.
 
 ## 자주 쓰는 예시

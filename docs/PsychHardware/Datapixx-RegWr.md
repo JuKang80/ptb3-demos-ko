@@ -1,5 +1,7 @@
 # Datapixx('RegWr') — 레지스터 캐시 변경을 장치에 즉시 쓰기
 
+> 📘 원문 번역본: [Datapixx('RegWr') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-RegWr.md)
+
 호스트 로컬 레지스터 캐시에 쌓인 `Set*`·`Enable*`·`Disable*` 변경 사항을 USB로 Datapixx 장치에 즉시 전송해 반영하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

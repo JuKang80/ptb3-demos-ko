@@ -1,5 +1,7 @@
 # Datapixx('SetGcdShiftHardwareTransform') — 하드웨어 입력과 픽셀 이동 변환 정하기
 
+> 📘 원문 번역본: [Datapixx('SetGcdShiftHardwareTransform') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetGcdShiftHardwareTransform.md)
+
 시선 조건부 디스플레이에서 PROPixx 컨트롤러가 하드웨어 입력을 X/Y 픽셀 이동량으로 바꿀 때 적용하는 게인과 오프셋을 설정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Eyelink('GetFloatDataRaw') — 원시 센서 데이터를 포함한 항목 조회
 
+> 📘 원문 번역본: [Eyelink('GetFloatDataRaw') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-GetFloatDataRaw.md)
+
 `Eyelink('GetFloatData')`와 동일하게 버퍼 항목을 복사하되, 샘플일 때 원시 동공·각막 반사(raw) 구조체를 함께 반환합니다.
 
 ## 자주 쓰는 예시

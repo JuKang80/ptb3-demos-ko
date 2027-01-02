@@ -1,5 +1,7 @@
 # Datapixx('ReadDinLog') — 디지털 입력 전이 로그 읽기
 
+> 📘 원문 번역본: [Datapixx('ReadDinLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-ReadDinLog.md)
+
 Datapixx 내부 로그 버퍼에 기록된 디지털 입력(DIN 0~15) 상태 전이 값과 타임태그를 로컬 호스트로 올려받는 하위 명령입니다.
 
 ## 자주 쓰는 예시

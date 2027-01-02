@@ -1,5 +1,7 @@
 # Datapixx('SetVideoGreyscaleMode') — 단일 색상 채널 회색조 표시 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoGreyscaleMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoGreyscaleMode.md)
+
 지정한 한 색상 채널만 사용해 디스플레이에 회색조 이미지를 출력하도록 설정합니다.
 
 ## 자주 쓰는 예시

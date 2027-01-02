@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxTScopeMode') — T-Scope 모드 설정
 
+> 📘 원문 번역본: [Datapixx('SetPropixxTScopeMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxTScopeMode.md)
+
 PROPixx T-Scope의 이미지 제시 모드를 설정합니다.
 
 ## 자주 쓰는 예시

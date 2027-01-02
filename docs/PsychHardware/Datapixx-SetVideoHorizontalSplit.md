@@ -1,5 +1,7 @@
 # Datapixx('SetVideoHorizontalSplit') — 이중 비디오 출력 구동 방식 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoHorizontalSplit') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoHorizontalSplit.md)
+
 Datapixx의 독립 아날로그 출력 두 개(VGA1·VGA2)에 동일 이미지를 복제(MIRROR)할지, 좌·우 절반을 분할(SPLIT)할지 설정합니다.
 
 ## 자주 쓰는 예시

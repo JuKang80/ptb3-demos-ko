@@ -1,5 +1,7 @@
 # Datapixx('StartDinLog') — 디지털 입력 전이 로깅 시작
 
+> 📘 원문 번역본: [Datapixx('StartDinLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StartDinLog.md)
+
 디지털 입력 비트 0~15의 상승·하강 에지 전이와 타임태그 기록을 시작하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetVideoClut') — 색상 룩업 테이블(CLUT) 전송
 
+> 📘 원문 번역본: [Datapixx('SetVideoClut') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoClut.md)
+
 256행 × 3열 색상 룩업 테이블(CLUT)을 Datapixx로 전송해 하드웨어 비디오 DAC 출력 색상을 정의합니다.
 
 ## 자주 쓰는 예시

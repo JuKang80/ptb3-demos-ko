@@ -1,5 +1,7 @@
 # Eyelink('Command') — 트래커로 링크 명령 전송
 
+> 📘 원문 번역본: [Eyelink('Command') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-Command.md)
+
 `printf()` 형식 문자열로 EyeLink 트래커에 설정·제어용 링크 명령을 전송하고 실행 결과를 받습니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('ReadAdcBuffer') — ADC 수집 버퍼 데이터 읽기
 
+> 📘 원문 번역본: [Datapixx('ReadAdcBuffer') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-ReadAdcBuffer.md)
+
 Datapixx 내부 수집 버퍼에 저장된 ADC 전압 데이터와 타임태그를 로컬 호스트로 올려받는 하위 명령입니다.
 
 ## 자주 쓰는 예시

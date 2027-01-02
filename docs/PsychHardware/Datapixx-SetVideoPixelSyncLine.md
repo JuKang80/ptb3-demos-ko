@@ -1,5 +1,7 @@
 # Datapixx('SetVideoPixelSyncLine') — 픽셀 동기 래스터 라인 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoPixelSyncLine') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoPixelSyncLine.md)
+
 픽셀 동기(Pixel Sync) 트리거 픽셀 시퀀스를 특정 래스터 라인에서만 인식할지, 해당 라인을 검게 가릴지 설정합니다.
 
 ## 자주 쓰는 예시

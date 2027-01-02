@@ -1,5 +1,7 @@
 # Datapixx('SetVideoBacklightIntensity') — 백라이트 강도 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoBacklightIntensity') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoBacklightIntensity.md)
+
 VIEWPixx 디스플레이의 LED 백라이트 강도를 `0`에서 `1` 사이 값으로 조절합니다.
 
 ## 자주 쓰는 예시

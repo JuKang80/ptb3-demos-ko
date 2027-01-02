@@ -1,5 +1,7 @@
 # DatapixxBasic — VPixx 장치 기본 지원 폴더
 
+> 📘 원문 번역본: [DatapixxBasic — 원문 충실 번역](../../docs-full-ko/PsychHardware/DatapixxBasic.md)
+
 VPixx Technologies의 DATAPixx·PROPixx·ResponsePixx 장치를 제어하는 핵심 저수준·고수준 지원 루틴이 모여 있는 폴더입니다.
 
 ## 자주 쓰는 예시

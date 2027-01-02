@@ -1,5 +1,7 @@
 # Datapixx('SetGcdShiftHardwareMode') — 하드웨어 브리지 모드 정하기
 
+> 📘 원문 번역본: [Datapixx('SetGcdShiftHardwareMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetGcdShiftHardwareMode.md)
+
 비디오 신호로 PROPixx에 정보를 전달할 때 사용하는 PROPixx 컨트롤러의 X/Y 입력 소스를 지정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('StopMicrophoneSchedule') — 오디오 획득 스케줄 중지
 
+> 📘 원문 번역본: [Datapixx('StopMicrophoneSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StopMicrophoneSchedule.md)
+
 실행 중인 마이크 오디오 획득 스케줄을 중지하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

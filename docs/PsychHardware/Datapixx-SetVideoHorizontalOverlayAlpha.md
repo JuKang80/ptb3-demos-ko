@@ -1,5 +1,7 @@
 # Datapixx('SetVideoHorizontalOverlayAlpha') — 수평 오버레이 알파 함수 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoHorizontalOverlayAlpha') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoHorizontalOverlayAlpha.md)
+
 수평 오버레이 모드에서 비디오 프레임 좌·우 절반 이미지를 블렌딩할 분리 가능 2차원 알파 테이블을 설정합니다.
 
 ## 자주 쓰는 예시

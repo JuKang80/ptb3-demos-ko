@@ -1,5 +1,7 @@
 # Datapixx('SetMicrophoneSource') — 오디오 입력 소스 설정
 
+> 📘 원문 번역본: [Datapixx('SetMicrophoneSource') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetMicrophoneSource.md)
+
 Datapixx 오디오 입력을 받을 커넥터(마이크 또는 라인 레벨 입력)와 증폭 게인을 설정합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetDinDataDirection') — 디지털 입력 방향 설정
 
+> 📘 원문 번역본: [Datapixx('SetDinDataDirection') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetDinDataDirection.md)
+
 DIN 핀의 입출력 방향을 설정해 최대 3.3V 출력으로 구동할 비트를 지정합니다.
 
 ## 자주 쓰는 예시

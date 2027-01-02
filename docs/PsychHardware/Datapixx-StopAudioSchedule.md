@@ -1,5 +1,7 @@
 # Datapixx('StopAudioSchedule') — 오디오 파형 재생 스케줄 중지
 
+> 📘 원문 번역본: [Datapixx('StopAudioSchedule') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-StopAudioSchedule.md)
+
 실행 중인 오디오 파형 재생 스케줄을 중지하도록 레지스터 캐시에 예약합니다.
 
 ## 자주 쓰는 예시

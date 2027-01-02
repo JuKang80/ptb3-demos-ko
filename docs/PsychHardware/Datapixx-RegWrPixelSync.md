@@ -1,5 +1,7 @@
 # Datapixx('RegWrPixelSync') — 지정 픽셀 시퀀스에 맞춰 레지스터 쓰기
 
+> 📘 원문 번역본: [Datapixx('RegWrPixelSync') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-RegWrPixelSync.md)
+
 지정한 RGB 픽셀 시퀀스가 비디오 디스플레이에 나타나는 순간에 마이크로초 정밀도로 로컬 레지스터 캐시 변경을 Datapixx에 쓰는 비차단 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetVideoClutTransparencyColor') — 투명하게 비칠 CLUT 색상 지정
 
+> 📘 원문 번역본: [Datapixx('SetVideoClutTransparencyColor') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoClutTransparencyColor.md)
+
 M16 비디오 모드 오버레이에서 아래쪽 회색조 이미지가 비쳐 보이게 할 투명 CLUT 색상을 지정합니다.
 
 ## 자주 쓰는 예시

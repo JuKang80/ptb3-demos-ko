@@ -1,5 +1,7 @@
 # Datapixx('SetTouchpixxLog') — TOUCHPixx 터치 패널 로깅 설정
 
+> 📘 원문 번역본: [Datapixx('SetTouchpixxLog') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetTouchpixxLog.md)
+
 TOUCHPixx 터치 패널의 눌림·이동·해제 좌표와 타임태그를 기록할 내부 RAM 로그 버퍼를 초기화합니다.
 
 ## 자주 쓰는 예시

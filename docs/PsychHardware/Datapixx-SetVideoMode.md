@@ -1,5 +1,7 @@
 # Datapixx('SetVideoMode') — 비디오 처리 모드 설정
 
+> 📘 원문 번역본: [Datapixx('SetVideoMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetVideoMode.md)
+
 Datapixx가 입력받은 디지털 DVI 데이터를 아날로그 VGA RGB로 변환하는 비디오 처리 모드를 선택합니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('SetPropixxTScopeProgram') — T-Scope 마이크로코드 프로그램 전송
 
+> 📘 원문 번역본: [Datapixx('SetPropixxTScopeProgram') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-SetPropixxTScopeProgram.md)
+
 PROPixx T-Scope 시스템에 프레임 인덱스와 제시 횟수로 구성된 마이크로코드 프로그램을 전송합니다.
 
 ## 자주 쓰는 예시

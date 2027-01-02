@@ -1,5 +1,7 @@
 # Datapixx('ResetAll') — 모든 장치 하드웨어 리셋 후 USB 재연결
 
+> 📘 원문 번역본: [Datapixx('ResetAll') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-ResetAll.md)
+
 연결된 모든 DATAPixx 계열 장치를 차례로 200마이크로초 동안 리셋하고 USB 연결을 끊었다가 다시 연결합니다.
 
 ## 자주 쓰는 예시

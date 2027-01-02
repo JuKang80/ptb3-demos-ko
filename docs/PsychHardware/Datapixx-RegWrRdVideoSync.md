@@ -1,5 +1,7 @@
 # Datapixx('RegWrRdVideoSync') — 다음 수직 동기 펄스에서 쓰고 다시 읽기
 
+> 📘 원문 번역본: [Datapixx('RegWrRdVideoSync') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-RegWrRdVideoSync.md)
+
 다음 비디오 수직 동기 펄스의 앞부분(leading edge)에서 로컬 레지스터 캐시 변경을 Datapixx에 쓰고, 새 레지스터 스냅샷이 로컬 캐시로 돌아올 때까지 대기합니다.
 
 ## 자주 쓰는 예시

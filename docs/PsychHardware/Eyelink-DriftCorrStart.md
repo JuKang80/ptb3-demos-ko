@@ -1,5 +1,7 @@
 # Eyelink('DriftCorrStart') — 드리프트 보정 시작
 
+> 📘 원문 번역본: [Eyelink('DriftCorrStart') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Eyelink-DriftCorrStart.md)
+
 지정한 화면 좌표 `(x, y)`에 목표를 두고 EyeLink 드리프트 보정(drift correction) 절차를 시작합니다.
 
 ## 자주 쓰는 예시
