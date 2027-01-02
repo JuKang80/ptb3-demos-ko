@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxTScopePrepRequest') — PROPixx T-Scope 현재 페이지 종료
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxTScopePrepRequest') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxTScopePrepRequest.md)
+
 PROPixx의 현재 페이지에서 진행 중인 T-Scope(순간노출) 영상 준비·표시 요청을 종료하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

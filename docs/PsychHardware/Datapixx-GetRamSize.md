@@ -1,5 +1,7 @@
 # Datapixx('GetRamSize') — 내부 RAM 용량 조회
 
+> 📘 원문 번역본: [Datapixx('GetRamSize') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetRamSize.md)
+
 연결된 Datapixx 장치의 내부 RAM 용량을 바이트 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

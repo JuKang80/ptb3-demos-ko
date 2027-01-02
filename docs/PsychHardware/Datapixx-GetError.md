@@ -1,5 +1,7 @@
 # Datapixx('GetError') — 저수준 라이브러리 전역 오류 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetError') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetError.md)
+
 Datapixx 저수준 라이브러리의 현재 전역 오류 상태 값을 읽어 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

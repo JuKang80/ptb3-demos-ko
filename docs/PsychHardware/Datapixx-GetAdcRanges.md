@@ -1,5 +1,7 @@
 # Datapixx('GetAdcRanges') — ADC 채널별 입력 전압 범위 조회
 
+> 📘 원문 번역본: [Datapixx('GetAdcRanges') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetAdcRanges.md)
+
 모든 ADC 입력 채널이 지원하는 최소·최대 입력 전압 범위를 2차원 배열로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

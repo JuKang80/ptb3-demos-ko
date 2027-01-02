@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxLampLed') — PROPixx LED 광원 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxLampLed') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxLampLed.md)
+
 PROPixx 프로젝터의 LED 광원을 켜서 투사 출력을 활성화하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

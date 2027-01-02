@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxSoftwareTestPatternLoad') — 비디오 입력 DRAM 직접 적재 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxSoftwareTestPatternLoad') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxSoftwareTestPatternLoad.md)
+
 현재 들어오는 비디오 입력을 PROPixx DRAM에 직접 실어 이후 GCD 또는 T-Scope 모드로 재생할 수 있게 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

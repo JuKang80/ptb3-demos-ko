@@ -1,5 +1,7 @@
 # Datapixx('GetDinValues') — 디지털 입력 24비트 값 조회
 
+> 📘 원문 번역본: [Datapixx('GetDinValues') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDinValues.md)
+
 디지털 입력(DIN) 24비트의 현재 상태를 정수 비트마스크로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

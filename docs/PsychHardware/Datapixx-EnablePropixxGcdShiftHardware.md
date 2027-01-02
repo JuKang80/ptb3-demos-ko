@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxGcdShiftHardware') — PROPixx GCD 하드웨어 이동 제어 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxGcdShiftHardware') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxGcdShiftHardware.md)
+
 PROPixx 시선 조건부 디스플레이(GCD)의 화면 이동 값을 호스트가 아닌 디지털·아날로그 하드웨어 입력으로 직접 제어하도록 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

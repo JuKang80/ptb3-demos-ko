@@ -1,5 +1,7 @@
 # Datapixx('GetDacVoltages') — DAC 채널별 설정 전압 조회
 
+> 📘 원문 번역본: [Datapixx('GetDacVoltages') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDacVoltages.md)
+
 모든 DAC 출력 채널에 현재 프로그래밍되어 있는 전압 목록을 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

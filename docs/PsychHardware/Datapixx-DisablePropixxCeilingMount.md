@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxCeilingMount') — PROPixx 천장 마운트 반전 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxCeilingMount') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxCeilingMount.md)
+
 PROPixx 프로젝터의 천장 마운트 모드를 꺼서 투사 이미지의 가로·세로 반전을 해제하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

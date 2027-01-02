@@ -1,5 +1,7 @@
 # Datapixx('EnableAudioLoopback') — 오디오 출력-입력 내부 루프백 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableAudioLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableAudioLoopback.md)
+
 오디오 출력 시스템에서 재생 중인 신호를 오디오 입력 시스템으로 직접 되돌려 받는 내부 루프백 모드를 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

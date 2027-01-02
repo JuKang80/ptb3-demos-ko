@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxTScope') — PROPixx T-Scope 서브시스템 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxTScope') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxTScope.md)
+
 초고속 자극 제시용 PROPixx T-Scope 서브시스템을 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

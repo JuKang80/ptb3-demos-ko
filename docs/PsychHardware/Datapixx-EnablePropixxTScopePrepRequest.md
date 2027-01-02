@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxTScopePrepRequest') — PROPixx T-Scope 표지 페이지 불러오기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxTScopePrepRequest') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxTScopePrepRequest.md)
+
 현재 비디오 프레임이 끝날 때까지 기다린 뒤 T-Scope 영상의 표지 페이지(cover page)를 불러와 화면에 표시하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

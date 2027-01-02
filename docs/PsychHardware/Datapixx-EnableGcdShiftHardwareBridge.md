@@ -1,5 +1,7 @@
 # Datapixx('EnableGcdShiftHardwareBridge') — PROPixx 시선 위치 하드웨어 브리지 전송 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableGcdShiftHardwareBridge') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableGcdShiftHardwareBridge.md)
+
 PROPixx 컨트롤러가 비디오 신호의 각 수평 라인 끝부분을 이용해 PROPixx 프로젝터로 시선 위치(GCD) 정보를 실시간 전송하도록 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('EnableVsyncMode') — 디지털 출력 23번 VSYNC 모드 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVsyncMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVsyncMode.md)
+
 그래픽 카드의 VSYNC 신호를 디지털 출력 23번(핀 25)으로 직접 내보내도록 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

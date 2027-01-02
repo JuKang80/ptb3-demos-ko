@@ -1,5 +1,7 @@
 # Datapixx('DisableDoutDinLoopback') — DOUT-DIN 내부 루프백 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableDoutDinLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableDoutDinLoopback.md)
+
 디지털 출력(DOUT)에서 디지털 입력(DIN)으로 이어지는 내부 루프백을 끄고, DIN이 외부 DB-25 커넥터의 실제 신호를 읽도록 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

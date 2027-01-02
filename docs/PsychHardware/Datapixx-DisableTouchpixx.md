@@ -1,5 +1,7 @@
 # Datapixx('DisableTouchpixx') — TOUCHPixx 터치 패널 비활성화
 
+> 📘 원문 번역본: [Datapixx('DisableTouchpixx') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableTouchpixx.md)
+
 VIEWPixx에 장착된 TOUCHPixx 터치 패널 하드웨어 하위 시스템을 비활성화하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

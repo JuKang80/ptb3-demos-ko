@@ -1,5 +1,7 @@
 # Datapixx('EnableTouchpixx') — TOUCHPixx 터치 패널 활성화
 
+> 📘 원문 번역본: [Datapixx('EnableTouchpixx') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableTouchpixx.md)
+
 TOUCHPixx 저항식 또는 정전식 터치 패널 하드웨어 하위 시스템을 켜서 터치 좌표 측정과 로깅을 시작할 수 있게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

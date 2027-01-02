@@ -1,5 +1,7 @@
 # Datapixx('EnableTouchpixxLogContinuousMode') — TOUCHPixx 연속 로깅 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableTouchpixxLogContinuousMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableTouchpixxLogContinuousMode.md)
+
 터치 패널을 누르고 있는 동안 위치 좌표와 타임태그를 200Hz 속도로 연속 기록하도록 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

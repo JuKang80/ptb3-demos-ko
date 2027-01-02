@@ -1,5 +1,7 @@
 # Datapixx('GetAdcNumChannels') — ADC 입력 채널 수 조회
 
+> 📘 원문 번역본: [Datapixx('GetAdcNumChannels') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetAdcNumChannels.md)
+
 연결된 Datapixx 장치의 아날로그-디지털 변환(ADC) 입력 채널 수를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('EnableVideoClutTransparencyColorMode') — CLUT 오버레이 투명색 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVideoClutTransparencyColorMode') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVideoClutTransparencyColorMode.md)
+
 M16 비디오 모드에서 특정 CLUT 색상을 투명하게 처리해 그 아래 M16 자극 픽셀이 비쳐 보이게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('EnableVideoLcd3D60Hz') — LCD 3D 60Hz 픽셀 극성 반전 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableVideoLcd3D60Hz') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableVideoLcd3D60Hz.md)
+
 120Hz VIEWPixx/3D에서 프레임 순차 3D 정지 이미지나 60Hz 깜빡임 자극을 제시할 때 LCD 픽셀의 DC 누적과 잔상을 막도록 픽셀 극성 반전 주기를 2프레임마다 1회로 바꾸는 하위 명령입니다.
 
 ## 자주 쓰는 예시

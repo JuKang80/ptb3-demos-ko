@@ -1,5 +1,7 @@
 # Datapixx('EnableAdcFreeRunning') — ADC 프리러닝 모드 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableAdcFreeRunning') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableAdcFreeRunning.md)
+
 아날로그-디지털 변환기(ADC)가 시스템 최대 속도인 200kHz로 연속 변환하는 프리러닝(free-running) 모드를 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

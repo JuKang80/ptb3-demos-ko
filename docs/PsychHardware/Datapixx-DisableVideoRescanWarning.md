@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoRescanWarning') — 60Hz 리스캔 경고 사각형 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoRescanWarning') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoRescanWarning.md)
+
 비디오가 60Hz 리스캐닝(rescanning) 모드로 동작 중임을 알리는 빨간색 깜빡임 경고 사각형 표시를 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시

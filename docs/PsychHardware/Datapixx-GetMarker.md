@@ -1,5 +1,7 @@
 # Datapixx('GetMarker') — 마지막 SetMarker 시각 조회
 
+> 📘 원문 번역본: [Datapixx('GetMarker') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetMarker.md)
+
 `SetMarker`가 마지막으로 실행된 시각을 배정밀도(double) 초 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

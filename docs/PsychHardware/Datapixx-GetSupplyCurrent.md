@@ -1,5 +1,7 @@
 # Datapixx('GetSupplyCurrent') — +5V 외부 어댑터 공급 전류 조회
 
+> 📘 원문 번역본: [Datapixx('GetSupplyCurrent') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetSupplyCurrent.md)
+
 외부 +5V AC 어댑터에서 Datapixx로 공급되는 전류를 암페어(A) 단위로 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

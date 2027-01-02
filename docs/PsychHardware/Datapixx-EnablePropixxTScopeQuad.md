@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxTScopeQuad') — PROPixx T-Scope Quad 모드 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxTScopeQuad') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxTScopeQuad.md)
+
 PROPixx T-Scope Quad 모드를 켜서 업로드한 이미지의 한 사분면만 한 번에 제시하도록 설정하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

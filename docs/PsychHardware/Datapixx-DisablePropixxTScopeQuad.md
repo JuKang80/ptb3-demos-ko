@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxTScopeQuad') — PROPixx T-Scope Quad 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxTScopeQuad') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxTScopeQuad.md)
+
 PROPixx T-Scope의 4분할(Quad) 제시 모드를 꺼서 전체 이미지를 한 번에 제시하도록 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

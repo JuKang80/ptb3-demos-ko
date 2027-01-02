@@ -1,0 +1,24 @@
+# Datapixx('DisableTouchpixxLogContinuousMode') — 원문 충실 번역
+
+> 배지: `요약본` | `원문 번역본`
+> 원문: https://psychtoolbox.org/docs/Datapixx-DisableTouchpixxLogContinuousMode
+> 확인 날짜: 2027-01-02
+> 번역 범위: 전문 (원문 요약·생략 없음)
+> 저작권·출처: Psychtoolbox-3 공식 문서 원문 기반 (Psychtoolbox-3 팀, MIT)
+> 요약본: [Datapixx('DisableTouchpixxLogContinuousMode') — TOUCHPixx 연속 로깅 모드 끄기](../../docs/PsychHardware/Datapixx-DisableTouchpixxLogContinuousMode.md)
+
+---
+
+##### Psychtoolbox > Datapixx.{mex*} 하위 함수
+
+```matlab
+Datapixx('DisableTouchpixxLogContinuousMode');
+```
+
+TOUCHPixx 로깅이 최초 누름(press)과 뗌(release) 이벤트만 반환하도록 합니다.
+
+예시는 `Touchpixx*Demo` 파일들을 참고하십시오.
+
+### 관련 항목 (See also)
+
+`EnableTouchpixx`, `GetTouchpixxCoordinates`, `SetTouchpixxLog`, `EnableTouchpixxLogContinuousMode`, `GetTouchpixxStatus`

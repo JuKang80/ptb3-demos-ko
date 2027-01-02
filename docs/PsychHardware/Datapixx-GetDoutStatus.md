@@ -1,5 +1,7 @@
 # Datapixx('GetDoutStatus') — 디지털 출력 상태 조회
 
+> 📘 원문 번역본: [Datapixx('GetDoutStatus') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-GetDoutStatus.md)
+
 디지털 출력(DOUT)의 버튼 스케줄·백라이트 펄스 설정과 파형 재생 스케줄 및 버퍼 상태를 담은 구조체를 반환하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

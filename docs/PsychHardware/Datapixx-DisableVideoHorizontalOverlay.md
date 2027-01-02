@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoHorizontalOverlay') — 비디오 수평 오버레이 블렌딩 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoHorizontalOverlay') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoHorizontalOverlay.md)
+
 비디오 프레임의 왼쪽 절반과 오른쪽 절반을 알파 블렌딩해 합성하는 수평 오버레이 기능을 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시

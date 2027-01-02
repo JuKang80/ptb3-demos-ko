@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxGcdShift') — PROPixx GCD 프레임 단위 이동 모드 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxGcdShift') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxGcdShift.md)
+
 PROPixx 시선 조건부 디스플레이(Gaze Contingent Display, GCD)의 프레임 단위 이미지 이동 모드를 꺼서 영상이 가로·세로로 이동하지 않게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

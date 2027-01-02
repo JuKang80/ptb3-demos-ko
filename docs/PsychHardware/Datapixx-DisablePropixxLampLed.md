@@ -1,5 +1,7 @@
 # Datapixx('DisablePropixxLampLed') — PROPixx LED 광원 끄기
 
+> 📘 원문 번역본: [Datapixx('DisablePropixxLampLed') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisablePropixxLampLed.md)
+
 PROPixx 프로젝터의 LED 광원을 꺼서 화면 투사를 차단하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

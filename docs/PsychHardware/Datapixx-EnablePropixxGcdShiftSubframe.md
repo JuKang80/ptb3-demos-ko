@@ -1,5 +1,7 @@
 # Datapixx('EnablePropixxGcdShiftSubframe') — PROPixx GCD 서브프레임 이동 켜기
 
+> 📘 원문 번역본: [Datapixx('EnablePropixxGcdShiftSubframe') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnablePropixxGcdShiftSubframe.md)
+
 프레임이 제시되는 동안 PROPixx DLP 서브프레임마다 투사 이미지를 가로·세로로 이동하는 시선 조건부(GCD) 모드를 켜는 하위 명령입니다.
 
 ## 자주 쓰는 예시

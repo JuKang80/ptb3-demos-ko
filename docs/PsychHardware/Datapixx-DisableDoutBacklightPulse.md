@@ -1,5 +1,7 @@
 # Datapixx('DisableDoutBacklightPulse') — DOUT 백라이트 펄스 제어 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableDoutBacklightPulse') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableDoutBacklightPulse.md)
+
 VIEWPixx LCD 백라이트 LED가 디지털 출력(DOUT15) 상태의 영향을 받지 않고 일반 상태로 동작하도록 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

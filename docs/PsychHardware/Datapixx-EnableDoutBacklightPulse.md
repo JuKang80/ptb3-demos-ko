@@ -1,5 +1,7 @@
 # Datapixx('EnableDoutBacklightPulse') — DOUT15 연동 백라이트 펄스 제어 켜기
 
+> 📘 원문 번역본: [Datapixx('EnableDoutBacklightPulse') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-EnableDoutBacklightPulse.md)
+
 VIEWPixx LCD의 LED 백라이트가 디지털 출력 비트 `DOUT15` 상태에 맞춰 켜지고 꺼지도록 연결해 마이크로초 정밀도의 순간노출(tachistoscopic) 자극 제시를 가능하게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

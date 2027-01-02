@@ -1,5 +1,7 @@
 # Datapixx('DisableVideoStereoBlueline') — 스테레오 블루라인 해석 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableVideoStereoBlueline') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableVideoStereoBlueline.md)
+
 화면 맨 아래 래스터 줄의 블루라인 신호를 VESA 3D 좌·우안 코드로 해석하는 기능을 끄고, VESA 3D 출력이 비디오 내용에 의존하지 않게 하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

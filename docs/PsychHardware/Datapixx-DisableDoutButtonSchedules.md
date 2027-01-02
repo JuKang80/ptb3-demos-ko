@@ -1,5 +1,7 @@
 # Datapixx('DisableDoutButtonSchedules') — 버튼 연동 디지털 출력 스케줄 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableDoutButtonSchedules') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableDoutButtonSchedules.md)
+
 `EnableDoutButtonSchedules`로 활성화한 버튼 입력 연동 디지털 출력(DOUT) 스케줄 기능을 끄는 하위 명령입니다.
 
 ## 자주 쓰는 예시
