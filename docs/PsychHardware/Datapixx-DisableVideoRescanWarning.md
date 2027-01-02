@@ -1,14 +1,25 @@
-# Datapixx('DisableVideoRescanWarning') — 리스캔 경고 끄기
+# Datapixx('DisableVideoRescanWarning') — 60Hz 리스캔 경고 사각형 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisableVideoRescanWarning
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+비디오가 60Hz 리스캐닝(rescanning) 모드로 동작 중임을 알리는 빨간색 깜빡임 경고 사각형 표시를 끄는 하위 명령입니다.
 
-`Datapixx('DisableVideoRescanWarning');`
+## 자주 쓰는 예시
 
-비디오가 60 Hz 리스캐닝 모드에 있다는 것을 사용자에게 알리는, 빨갛게 깜빡이는 경고 사각형을 꺼요.
+```matlab
+Datapixx('Open');
+Datapixx('DisableVideoRescanWarning');  % 60Hz 리스캔 빨간 경고 사각형 숨기기
+Datapixx('RegWrRd');
+```
 
-원문은 informsthe로 적고, 설명 끝에는 마침표가 없어요.
-[역주] informs the의 띄어쓰기 누락과 문장 부호 누락이에요.
+## 인자 한눈에 보기
 
-같이 보기: `EnableVideoRescanWarning`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisableVideoRescanWarning'`만 전달 | — |
+
+## 주의할 점
+
+- 60Hz 리스캔 모드에서 경고 표시가 시각 자극을 방해하지 않도록 끌 때 사용하며, 다시 표시하려면 `EnableVideoRescanWarning`을 호출합니다.
+- 변경 사항을 적용하려면 `RegWrRd`를 함께 호출해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisableVideoRescanWarning](https://psychtoolbox.org/docs/Datapixx-DisableVideoRescanWarning) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableVideoRescanWarning')](Datapixx-EnableVideoRescanWarning.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

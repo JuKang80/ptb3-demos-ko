@@ -1,15 +1,26 @@
-# DaqDeviceIndex — 연결된 Daq 장치 목록 반환
+# DaqDeviceIndex — 연결된 Daq 장치 인덱스 목록 조회
 
-- 원문: https://psychtoolbox.org/docs/DaqDeviceIndex
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성
+컴퓨터에 연결된 USB-1024LS, USB-1208FS, USB-1408FS, USB-1608FS 장치의 대표 인터페이스(인터페이스 0) 인덱스를 배열로 반환하는 함수입니다.
 
-`daq = DaqDeviceIndex([DeviceName][, ShowInterfaceNumberWarning=1])` — USB-1024LS, -1208FS, -1408FS, -1608FS daq를 모두 나열해 돌려줘요.
+## 자주 쓰는 예시
 
-주의: GNU/Linux와 MS-Windows에서는 잘 동작하지만 Apple OSX에서는, 특히 DAQ 장치가 여러 개 연결됐을 때 매우 불안정해요. 차라리 적절한 daq 인덱스를 추측하는 편이 나을 수 있어요.
+```matlab
+daqDevices = DaqDeviceIndex;                        % 연결된 모든 Daq 장치 인덱스 조회
+daqDevice = DaqDeviceIndex('USB-1208FS', 0);        % 특정 모델만 경고 없이 조회
+if isempty(daqDevices), error('Daq 장치를 찾을 수 없습니다.'); end
+```
 
-기술 노트: PsychHID('Devices')를 호출하면 USB-1208FS/1408FS 박스 하나가 같은 일련번호를 공유하는 HID "장치" 네 개로 나타나요. 인터페이스 0, 1, 2, 3이며 보통 장치 목록에 역순으로 나타나요. 거의 모든 명령은 인터페이스 0만 쓰므로, 이 함수는 인터페이스 0을 골라 전체를 대표하게 해요. 모든 Daq 루틴은 인터페이스 0 장치만 지정자로 받기를 기대하고, 다른 인터페이스에 접근해야 하는 소수 루틴은 자동으로 처리해요.
+## 인자 한눈에 보기
 
-추가 설명: 위 설명은 1208FS와 1408FS에는 맞지만 1608FS에는 맞지 않아요. Leopard에서 PsychHID가 찾는 1608FS 장치 수는 다섯에서 일곱까지 들쭉날쭉한데, 올바른 인터페이스 수는 일곱으로 보여요. 1208FS와 마찬가지로 대부분 통신은 인터페이스 0으로 이뤄지지만, DaqAInScan처럼 데이터를 수집할 때는 출력이 인터페이스 1부터 6을 거쳐요. PsychHID의 인터페이스 열거가 불안정해서, 장치 열거가 제대로 끝나려면 이 함수를 여러 번 실행해야 할 수 있어요(사이에 DaqReset 호출과 아마 "clear PsychHID"도 필요해요). DaqTest에서 1608을 테스트하려는데 이 함수가 올바른 인터페이스 수를 돌려주지 않으면 사용자에게 경고하므로, 그 경고를 억제하는 플래그로 두 번째 선택 인자를 추가했어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceName` | 조회할 특정 Daq 장치 이름 문자열 | 연결된 모든 지원 Daq 조회 |
+| `ShowInterfaceNumberWarning` | USB-1608FS 인터페이스 수 불일치 경고 표시 여부(`1`=표시, `0`=숨김) | `1` |
 
-같이 보기: Daq, DaqFunctions, DaqPins, DaqTest, PsychHIDTest, DaqFind, DaqDIn, DaqDOut, DaqAIn, DaqAOut, DaqAInScan, DaqAOutScan.
+## 주의할 점
+
+- USB-1208FS/1408FS는 HID 장치 4개(인터페이스 0~3), USB-1608FS는 7개로 열거되며, 모든 Daq 함수는 이 함수가 반환하는 인터페이스 0 인덱스를 입력으로 받습니다.
+- macOS에서는 특히 여러 Daq 장치를 동시에 연결하거나 USB-1608FS를 열거할 때 불안정할 수 있으므로, 인식에 실패하면 `DaqReset`과 `clear PsychHID`를 실행한 뒤 다시 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqDeviceIndex](https://psychtoolbox.org/docs/DaqDeviceIndex) · 확인: 2026-12-23 · 관련: [DaqFind](DaqFind.md), [DaqReset](DaqReset.md), [Daq](Daq.md), [DaqFunctions](DaqFunctions.md), [DaqPins](DaqPins.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

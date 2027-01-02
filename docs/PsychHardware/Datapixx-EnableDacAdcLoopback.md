@@ -1,20 +1,25 @@
-# Datapixx('EnableDacAdcLoopback') — DAC 출력에서 ADC 입력으로 내부 루프백 켜기
+# Datapixx('EnableDacAdcLoopback') — DAC-ADC 내부 루프백 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnableDacAdcLoopback
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+DAC 출력 채널에 설정한 전압을 ADC 입력 채널로 내부 연결해 시뮬레이션 아날로그 파형으로 수집·분석 코드를 테스트할 수 있게 하는 하위 명령입니다.
 
-`Datapixx('EnableDacAdcLoopback')` — DAC 출력에서 ADC 입력으로 가는 내부 루프백(loopback)을 켜요. DAC 출력 채널에 프로그램한 전압이 ADC 입력 채널에 그대로 나타나요. 아날로그 수집·분석 루틴을 개발할 때 편리한 기능으로, DAC 스케줄러에서 재생되는 시뮬레이션 아날로그 파형으로 루틴을 테스트할 수 있어요.
+## 자주 쓰는 예시
 
-시스템에는 ADC 채널이 DAC 채널보다 많아서 다음 루프백 매핑을 사용해요.
+```matlab
+Datapixx('Open');
+Datapixx('EnableDacAdcLoopback');   % DAC→ADC 내부 루프백 켜기
+Datapixx('RegWrRd');                % 하드웨어 레지스터에 적용
+```
 
-[역주] 원문 "the following loopback mapping used"는 동사(is)가 빠진 표기예요.
+## 인자 한눈에 보기
 
-- DAC0이 ADC0/2/4/6/8/10/12/14를 구동해요.
-- DAC1이 ADC1/3/5/7/9/11/13/15를 구동해요.
-- DAC2가 REF0을 구동해요.
-- DAC3이 REF1을 구동해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnableDacAdcLoopback'`만 전달 | — |
 
-예제는 `DatapixxAdc*Demo` 파일들을 보세요.
+## 주의할 점
 
-같이 보기: `DisableDacAdcLoopback`, `GetAdcStatus`
+- 내부 채널 매핑은 고정되어 있습니다: `DAC0` → 짝수 `ADC0/2/4/6/8/10/12/14`, `DAC1` → 홀수 `ADC1/3/5/7/9/11/13/15`, `DAC2` → `REF0`, `DAC3` → `REF1`.
+- 테스트가 끝나고 실제 외부 아날로그 입력을 측정할 때는 `DisableDacAdcLoopback`으로 반드시 해제합니다(예제: `DatapixxAdc*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnableDacAdcLoopback](https://psychtoolbox.org/docs/Datapixx-EnableDacAdcLoopback) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisableDacAdcLoopback')](Datapixx-DisableDacAdcLoopback.md), [Datapixx('GetAdcStatus')](Datapixx-GetAdcStatus.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

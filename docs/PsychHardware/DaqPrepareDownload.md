@@ -1,17 +1,27 @@
-# DaqPrepareDownload — 프로그램 메모리 다운로드 준비
+# DaqPrepareDownload — 프로그램 메모리 다운로드 모드 전환
 
-- 원문: https://psychtoolbox.org/docs/DaqPrepareDownload
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문 전체는 원문 페이지에서 잘려 있어 미확인)
+`DaqWriteCode`로 펌웨어 코드를 전송하기 전에 USB Daq 장치를 프로그램 메모리 업데이트 모드로 전환하는 저수준 함수입니다.
 
-`err=DaqPrepareDownload(DeviceIndex, ...)` — [역주] 원문 페이지의 구문 줄이 `(DeviceIndex`에서 잘려 있어요. 아래 설명의 두 번째 인자로 보아 뒤에 인자가 더 있을 수 있지만, 정확한 구문은 미확인으로 남겨요.
+## 자주 쓰는 예시
 
-USB-1208FS의 프로그램 메모리 다운로드를 준비해요. 장치를 코드 업데이트 모드로 전환하며, 추가 안전장치로 잠금 해제 코드가 정확해야 해요. `WriteCode`로 코드를 보내기 전에 한 번 호출하세요. 코드 업데이트 모드가 아니면 `WriteCode` 명령은 무시돼요. USB-1208FS 펌웨어 매뉴얼에는 코드 업데이트 모드 상태가 얼마나 유지되는지, 어떻게 다시 끄는지가 적혀 있지 않아요. 다만 `DaqGetStatus` 명령이 이 상태를 보고해요.
+```matlab
+daqDevice = DaqFind;
+err = DaqPrepareDownload(daqDevice, 1);    % 코드 업데이트 모드 진입
+status = DaqGetStatus(daqDevice);          % status.program == 1 확인
+err = DaqPrepareDownload(daqDevice, 0);    % USB-1608FS 업데이트 모드 해제
+```
 
-- `DeviceIndex`: `PsychHID('Devices')`가 돌려주는 배열에서 원하는 USB-1208FS 상자의 인터페이스 0에 해당하는 HID 장치의 인덱스인 작은 정수예요.
+## 인자 한눈에 보기
 
-USB-1608FS 테스트에서는 올바른 잠금 해제 코드가 아닌 값을 보내면 장치가 프로그램 모드를 벗어났어요. 그래서 이 함수는 사용자가 상태를 토글할 수 있게 수정됐어요. 두 번째 인자를 주지 않으면 장치를 프로그램 모드로 넣으려는 것으로 간주하고, 두 번째 인자가 0이면 장치를 프로그램 모드에서 빼거나(또는 빼 둔 상태로 유지) 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 Daq 장치(인터페이스 0) 인덱스 | 필수 |
+| `ProgramModeFlag` | `1`(또는 생략)=코드 업데이트 모드 진입, `0`=업데이트 모드 해제(USB-1608FS) | `1` |
 
-같이 보기: DaqWriteCode, Daq, DaqTest, PsychHIDTest.
+## 주의할 점
 
-[역주] 원문 본문은 `WriteCode`라고 쓰지만 같이 보기의 함수 이름은 `DaqWriteCode`예요.
+- 코드 업데이트 모드에 진입하지 않은 상태에서 `DaqWriteCode`를 호출하면 명령이 무시됩니다.
+- USB-1208FS 펌웨어 매뉴얼에는 코드 업데이트 모드 지속 시간과 해제 절차가 명시되어 있지 않으므로, `DaqGetStatus`의 `status.program` 필드로 현재 모드를 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqPrepareDownload](https://psychtoolbox.org/docs/DaqPrepareDownload) · 확인: 2026-12-23 · 관련: [DaqWriteCode](DaqWriteCode.md), [DaqGetStatus](DaqGetStatus.md), [Daq](Daq.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

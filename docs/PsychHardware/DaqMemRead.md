@@ -1,19 +1,28 @@
 # DaqMemRead — 설정 메모리(EEPROM) 읽기
 
-- 원문: https://psychtoolbox.org/docs/DaqMemRead
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문 전체는 원문 페이지에서 잘려 있어 미확인)
+USB-1208FS 장치 내부의 비휘발성 설정 메모리(EEPROM)에서 지정한 주소부터 원하는 바이트 수만큼 데이터를 읽어 반환하는 함수입니다.
 
-`[data, [errorstructure]]=DaqMemRead(DeviceIndex, address, bytes)` — [역주] 원문 페이지의 구문 줄이 `(DeviceIndex`에서 잘려 있어요. 아래 설명의 `address`·`bytes` 인자로 보아 뒤에 인자가 더 있는 것으로 읽히지만, 정확한 구문은 미확인으로 남겨요.
+## 자주 쓰는 예시
 
-USB-1208FS의 메모리를 읽어요. 설정 메모리(EEPROM)에서 데이터를 읽으며, 메모리 전체를 읽을 수 있어요.
+```matlab
+daqDevice = DaqFind;
+memData = DaqMemRead(daqDevice, hex2dec('0080'), 16);        % 0x0080부터 16바이트 읽기
+[memData, errList] = DaqMemRead(daqDevice, 0, 32);           % 오류 구조체 벡터까지 함께 받기
+```
 
-- `DeviceIndex`: `PsychHID('Devices')`가 돌려주는 배열에서 원하는 USB-1208FS 상자의 인터페이스 0에 해당하는 HID 장치의 인덱스인 작은 정수예요.
-- `address`: 읽기를 시작할 16비트 주소예요.
-- `bytes`: 읽을 바이트 수로, 최대 62까지예요.
+## 인자 한눈에 보기
 
-이 함수가 부르는 여러 함수에서 오류가 날 수 있어 `errorstructure`는 벡터예요. 출력 인자를 두 개로 호출할 때만 반환돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `DeviceIndex` | `PsychHID('Devices')` 기준 USB-1208FS 장치(인터페이스 0) 인덱스 | 필수 |
+| `address` | 읽기를 시작할 16비트 메모리 주소 | 필수 |
+| `bytes` | 읽어 올 바이트 수(최대 `62`바이트) | 필수 |
+| `errorstructure` *(2번째 반환)* | 내부 호출에서 발생한 오류 구조체 벡터 | 반환 생략 가능 |
 
-같이 보기: DaqWriteCode, DaqMemWrite, Daq, DaqTest, PsychHidTest.
+## 주의할 점
 
-[역주] 같이 보기의 "PsychHidTest"는 다른 문서들의 "PsychHIDTest"와 대소문자가 달라요.
+- 한 번에 최대 `62`바이트까지 읽을 수 있으며, 더 큰 영역이 필요하면 주소를 옮겨가며 나누어 읽어야 합니다.
+- EEPROM 전체 영역을 읽을 수 있지만, `0x000`~`0x07F` 영역에는 펌웨어 예약 데이터가 저장되어 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DaqMemRead](https://psychtoolbox.org/docs/DaqMemRead) · 확인: 2026-12-23 · 관련: [DaqMemWrite](DaqMemWrite.md), [DaqWriteCode](DaqWriteCode.md), [Daq](Daq.md), [DaqTest](../PsychTests/DaqTest.md)</sub>

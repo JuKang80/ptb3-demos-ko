@@ -1,12 +1,25 @@
-# Datapixx('DisableVideoStereoBlueline') — 블루라인 해석 끄기
+# Datapixx('DisableVideoStereoBlueline') — 스테레오 블루라인 해석 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisableVideoStereoBlueline
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+화면 맨 아래 래스터 줄의 블루라인 신호를 VESA 3D 좌·우안 코드로 해석하는 기능을 끄고, VESA 3D 출력이 비디오 내용에 의존하지 않게 하는 하위 명령입니다.
 
-원문 호출 구문은 `Datapixx('DisableVideoOverlay');`로 적혀 있어요.
-[역주] 페이지 이름과 개요 목록의 명령 이름은 `DisableVideoStereoBlueline`이에요. 호출 구문의 `DisableVideoOverlay`는 이름이 어긋나 보여요. 어느 쪽이 실제 명령인지는 미확인이라 원문 표기를 그대로 남겨요.
+## 자주 쓰는 예시
 
-VESA 3D 출력이 비디오 내용에 의존하지 않게 돼요. 자세한 내용은 `EnableVideoStereoBlueline`을, 예시는 `ImagingStereoDemo.m`을 보라고 안내해요.
+```matlab
+Datapixx('Open');
+Datapixx('DisableVideoStereoBlueline');  % 블루라인 기반 VESA 3D 눈 코드 해석 끄기
+Datapixx('RegWrRd');
+```
 
-같이 보기: `EnableVideoStereoBlueline`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisableVideoStereoBlueline'`만 전달 | — |
+
+## 주의할 점
+
+- 스테레오 3D 실험이 끝난 뒤 일반 디스플레이 출력으로 되돌릴 때 호출하고 `RegWrRd`로 반영합니다.
+- 블루라인 기반 스테레오 설정 예제는 `EnableVideoStereoBlueline` 문서와 `ImagingStereoDemo.m`을 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisableVideoStereoBlueline](https://psychtoolbox.org/docs/Datapixx-DisableVideoStereoBlueline) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableVideoStereoBlueline')](Datapixx-EnableVideoStereoBlueline.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

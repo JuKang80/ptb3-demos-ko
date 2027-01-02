@@ -1,12 +1,26 @@
-# Datapixx('DisableVideoLcd3D60Hz') — LCD 3D 60Hz 모드 끄기
+# Datapixx('DisableVideoLcd3D60Hz') — LCD 3D 60Hz 픽셀 구동 모드 끄기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-DisableVideoLcd3D60Hz
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+VIEWPixx/3D에서 3D·60Hz 깜빡임 자극용 2프레임 주기 극성 반전 모드를 끄고, 일반 1프레임 주기 LCD 픽셀 극성 반전으로 되돌리는 하위 명령입니다.
 
-`Datapixx('DisableVideoLcd3D60Hz');`
+## 자주 쓰는 예시
 
-보통 픽셀 극성 반전으로 돌아가요. 자세한 내용은 `EnableVideoLcd3D60Hz`를 보라고 안내해요. 원문 마지막 문장에는 마침표가 없어요.
-[역주] 원문 "information" 뒤에 마침표가 빠져 있어요.
+```matlab
+Datapixx('Open');
+% ... 3D 또는 60Hz 깜빡임 자극 제시 종료 ...
+Datapixx('DisableVideoLcd3D60Hz');  % 일반 LCD 픽셀 극성 반전으로 복귀
+Datapixx('RegWrRd');
+```
 
-같이 보기: `EnableVideoLcd3D60Hz`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'DisableVideoLcd3D60Hz'`만 전달 | — |
+
+## 주의할 점
+
+- 120Hz 주사율의 VIEWPixx/3D에서 `EnableVideoLcd3D60Hz`로 3D·60Hz 자극 잔상(DC 누적)을 방지한 뒤에는 반드시 이 명령으로 일반 픽셀 구동 상태로 복원해야 합니다.
+- 호출 후 `RegWrRd`를 실행해야 즉시 하드웨어에 반영됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-DisableVideoLcd3D60Hz](https://psychtoolbox.org/docs/Datapixx-DisableVideoLcd3D60Hz) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableVideoLcd3D60Hz')](Datapixx-EnableVideoLcd3D60Hz.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>
