@@ -1,18 +1,26 @@
 # PsychOpenXRCore('PresenterThreadEnable') — 비동기 백그라운드 프레젠터 스레드 켜기·끄기
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXRCore-PresenterThreadEnable
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+OpenXR 장치의 시각 갱신 루프를 백그라운드에서 독립적으로 구동하는 비동기 프레젠터 스레드 사용 여부를 조회하거나 설정합니다.
 
-`oldEnable = PsychOpenXRCore('PresenterThreadEnable', openxrPtr [, enableThread]);`
+## 자주 쓰는 예시
 
-OpenXR 장치 `openxrPtr`의 비동기 백그라운드 프레젠터 스레드를 켜거나 꺼요.
+```matlab
+oldEnable = PsychOpenXRCore('PresenterThreadEnable', openxrPtr);
+PsychOpenXRCore('PresenterThreadEnable', openxrPtr, 1);
+```
 
-이 스레드는 일부 OpenXR 런타임의 일부 상황에서, 사용자 스크립트가 활성 추적 → 렌더링 → 표시 루프를 돌리지 않거나 너무 느리게·일시 정지와 함께 돌릴 때 안정적인 시각 자극을 제공하기 위해 필요해요. 시간 지정 자극 표시나 어느 정도 합리적인 자극 시작 시점 타임스탬핑에도 필요할 수 있어요. 이는 모두 사용 중인 OpenXR 런타임에 크게 달려 있어요. 가능하면 더 나은 성능을 위해 스레드를 피해야 해요.
+## 인자 한눈에 보기
 
-현재 설정을 `oldEnable`로 반환하고, 선택적으로 새 설정을 `enableThread`로 지정할 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openxrPtr` | OpenXR 장치 핸들 | 필수 |
+| `enableThread` | `0`=스레드 끄고 스크립트 동기 방식 사용, `1`=백그라운드 시각 갱신 스레드 켜기 | 현재 설정 조회만 수행 |
+| `oldEnable` *(반환)* | 변경 전 스레드 활성 상태(`0` 또는 `1`) | — |
 
-- 0 = 스레드를 끄고, 모든 작업을 사용자 스크립트가 구동하는 동기 방식으로 해요.
-- 1 = 사용자 스크립트와 독립적으로 시각 갱신 루프를 구동하는 스레드를 켜요.
+## 주의할 점
 
-같이 보기: Start, Stop, GetTrackingState, NeedLocateForProjectionLayers
+- 스크립트가 추적·렌더링·표시 루프를 돌리지 않거나 느리게 돌릴 때, 또는 일부 OpenXR 런타임에서 시간 지정 표시와 합리적인 onset 타임스탬핑이 필요할 때 사용합니다.
+- 성능 면에서는 불리할 수 있으므로 런타임이 요구하지 않는다면 가급적 비활성화(`0`) 상태를 유지합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXRCore-PresenterThreadEnable](https://psychtoolbox.org/docs/PsychOpenXRCore-PresenterThreadEnable) · 확인: 2026-12-24 · 관련: [PsychOpenXRCore](PsychOpenXRCore.md), [PsychOpenXRCore('Start')](PsychOpenXRCore-Start.md), [PsychOpenXRCore('Stop')](PsychOpenXRCore-Stop.md), [PsychOpenXRCore('GetTrackingState')](PsychOpenXRCore-GetTrackingState.md), [PsychOpenXRCore('NeedLocateForProjectionLayers')](PsychOpenXRCore-NeedLocateForProjectionLayers.md)</sub>

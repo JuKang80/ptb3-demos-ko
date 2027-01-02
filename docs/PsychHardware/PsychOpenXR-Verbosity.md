@@ -1,9 +1,24 @@
 # PsychOpenXR('Verbosity') — 드라이버 메시지 상세도 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`PsychOpenXR` 드라이버의 상태·경고·오류 메시지 출력 상세도를 조회하거나 설정합니다.
 
-`oldverbosity = PsychOpenXR('Verbosity' [, newverbosity]);`
+## 자주 쓰는 예시
 
-드라이버 상태·경고·오류 메시지의 상세도를 조회·설정해요. `newverbosity`는 선택적인 새 상세도이고, `oldverbosity`는 바꾸기 전 현재 상세도예요. 유효한 값은 0=조용함, 1=오류만, 2=경고, 3=정보, 4=디버그예요.
+```matlab
+oldVerbosity = PsychOpenXR('Verbosity');
+PsychOpenXR('Verbosity', 2);   % 오류와 경고만 출력
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `newverbosity` | 새 출력 상세도(`0`=조용함, `1`=오류만, `2`=경고, `3`=정보, `4`=디버그) | 현재 설정 조회만 수행 |
+| `oldverbosity` *(반환)* | 변경 전 현재 출력 상세도 | — |
+
+## 주의할 점
+
+- 문제 진단 시에만 `3`~`4`로 높이고, 일반 실험에서는 경고·오류를 확인할 수 있도록 `2` 이상을 유지하는 편이 안전합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXR](https://psychtoolbox.org/docs/PsychOpenXR) · 확인: 2026-12-24 · 관련: [PsychOpenXR](PsychVRToolbox/PsychOpenXR.md), [PsychOpenXRCore('Verbosity')](PsychOpenXRCore-Verbosity.md)</sub>

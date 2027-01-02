@@ -1,11 +1,25 @@
 # PsychPhotodiode('Start') — 오디오 캡처 즉시 시작
 
-- 원문: https://psychtoolbox.org/docs/PsychPhotodiode
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+포토다이오드 신호 녹음을 시스템이 허용하는 최소 지연으로 즉시 시작하고 시작 시각을 반환합니다.
 
-`startTime = PsychPhotodiode('Start', pdiode [, maxDurationSecs=3]);`
+## 자주 쓰는 예시
 
-오디오 캡처를 즉시, 즉 시스템에서 가능한 최소 지연으로 시작해요. 반환값 `startTime`은 캡처가 실제로 시작됐거나 시작될 예정인 시점의 타임스탬프예요.
+```matlab
+startTime = PsychPhotodiode('Start', pdiode, 5);   % 최대 5초 동안 캡처
+```
 
-`maxDurationSecs`는 캡처 지속 시간의 상한을 정해요. 지정한 초가 지나면 캡처가 자동으로 멈추고, 생략하면 기본값 3초 동안 캡처해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pdiode` | `PsychPhotodiode('Open')`으로 연 포토다이오드 핸들 | 필수 |
+| `maxDurationSecs` | 캡처 최대 지속 시간(초; 도달 시 자동 정지) | `3` |
+| `startTime` *(반환)* | 캡처가 실제 시작됐거나 시작될 예정인 시점의 타임스탬프(초) | — |
+
+## 주의할 점
+
+- `PsychPhotodiode('WaitSignal')`을 호출하기 전에 반드시 먼저 `Start`로 캡처를 시작해야 합니다.
+- 지정한 `maxDurationSecs`가 지나면 캡처가 자동으로 멈추므로, 자극 제시와 신호 검출까지의 최대 예상 시간보다 넉넉하게 설정합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPhotodiode](https://psychtoolbox.org/docs/PsychPhotodiode) · 확인: 2026-12-25 · 관련: [PsychPhotodiode](PsychPhotodiode.md), [PsychPhotodiode('Open')](PsychPhotodiode-Open.md), [PsychPhotodiode('WaitSignal')](PsychPhotodiode-WaitSignal.md), [PsychPhotodiode('Stop')](PsychPhotodiode-Stop.md)</sub>

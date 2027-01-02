@@ -1,15 +1,23 @@
 # PsychOpenXRCore('Stop') — 사용자 스크립트 구동 머리 추적 중지
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXRCore-Stop
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+OpenXR 장치에서 사용자 스크립트가 구동하는 머리 위치·방향 추적 동작을 중지합니다.
 
-`PsychOpenXRCore('Stop', openxrPtr);`
+## 자주 쓰는 예시
 
-OpenXR 장치 `openxrPtr`에서 사용자 스크립트가 구동하는 머리 방향·위치 추적 동작을 중지해요.
+```matlab
+PsychOpenXRCore('Stop', openxrPtr);
+```
 
-이는 사용자 스크립트의 애니메이션 루프가 멈췄거나 곧 멈출 예정이고, 낮은 프레임률로 돌거나, 'GetTrackingState' 호출, 즉 PsychVRHMD('PrepareRender')를 피한다는 신호예요. 즉 스크립트가 추적되는 3D 콘텐츠를 제대로 표시하기 위해 필요한 처리를 맡지 않아요. 드라이버는 이 경우, 사용하는 하드웨어와 OpenXR·운영체제 소프트웨어 구성이 허용한다면, 장치 디스플레이에 안정적인 화면을 제공하기 위해 필요한 단계를 스스로 맡으려고 해요. 결과는 달라질 수 있어요.
+## 인자 한눈에 보기
 
-[역주] 원문에 "ie."라고 적혀 있어요. "i.e."의 표기예요. 또 "user-scripts"에는 소유격 아포스트로피가 빠져 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openxrPtr` | OpenXR 장치 핸들 | 필수 |
 
-같이 보기: Start, GetTrackingState
+## 주의할 점
+
+- 애니메이션 루프가 멈추거나 느려져 `GetTrackingState`(`PsychVRHMD('PrepareRender')`)를 계속 호출하지 않을 때 호출해 드라이버에 알립니다.
+- 이 상태에서 드라이버는 하드웨어·OpenXR 런타임·OS 구성이 허용하는 범위 내에서 안정적인 화면 유지를 자체적으로 시도하지만, 실제 결과는 환경마다 다를 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXRCore-Stop](https://psychtoolbox.org/docs/PsychOpenXRCore-Stop) · 확인: 2026-12-24 · 관련: [PsychOpenXRCore](PsychOpenXRCore.md), [PsychOpenXRCore('Start')](PsychOpenXRCore-Start.md), [PsychOpenXRCore('GetTrackingState')](PsychOpenXRCore-GetTrackingState.md), [PsychVRHMD('PrepareRender')](PsychVRHMD-PrepareRender.md)</sub>
