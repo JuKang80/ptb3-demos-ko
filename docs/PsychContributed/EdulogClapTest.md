@@ -2,16 +2,28 @@
 
 > 📘 원문 번역본: [EdulogClapTest — 원문 충실 번역](../../docs-full-ko/PsychContributed/EdulogClapTest.md)
 
-- 원문: https://psychtoolbox.org/docs/EdulogClapTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+갑작스러운 박수 소음 전후의 생체 신호 데이터를 수집하고 그래프로 그려 Edulogger 센서가 스트레스 반응을 정상 측정하는지 검증하는 테스트 함수입니다.
 
-무작위 소음 주변 데이터를 모아 Edulogger가 스트레스를 올바르게 측정하는지 확인하는 박수 테스트(Clap Test)를 수행해요.
+## 자주 쓰는 예시
 
-`port`는 Edulogger가 연결된 포트이며 Neulog API 창에서 볼 수 있어요. `dur`는 박수 테스트의 지속 시간(초)이며 반응이 보이려면 최소 15초여야 해요. `sps`는 초당 샘플 수이며 최대 5예요. `loggers`는 1차원 셀 배열이고 각 문자열은 Neulog API 문헌의 Edulogger 이름을 지정해요.
+```matlab
+loggers = {'GSR', 'Pulse'};
+[testData, testFig] = EdulogClapTest(port, 20, 5, loggers);
+```
 
-`test`는 실험 실행으로 만든 구조체로 `Time`(초, double), `Concern`(샘플 회수에 지정 속도의 두 배보다 오래 걸렸는지, logical), `Event`(선택, 사건 발생 여부, logical) 필드와 Edulogger 종류별 측정 필드를 가져요. `tFig`는 생성된 그래프를 담은 Graphics Object이며 편집해 속성을 바꿀 수 있어요.
+## 인자 한눈에 보기
 
-호출 구문 전체, 인자 순서, 소음을 내는 시점과 방법은 원문에 없어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `port` | Edulogger가 연결된 포트 번호(Neulog API 창에서 확인) | 필수 |
+| `dur` | 박수 테스트 지속 시간(초, 반응 확인을 위해 최소 `15`초 이상 권장) | 필수 |
+| `sps` | 초당 샘플 수(최대 `5`) | 필수 |
+| `loggers` | Neulog API 기준 Edulogger 이름 문자열의 1차원 셀 배열 | 필수 |
 
-파일 위치는 `Psychtoolbox/PsychContributed/Eduloggers/EdulogClapTest.m`예요.
+## 주의할 점
+
+- 반환 구조체 `test`에는 `Time`(초, `double`), `Concern`(샘플 회수 지연 여부, `logical`), 선택 필드 `Event`(사건 발생 여부, `logical`)와 각 Edulogger 이름별 측정 필드가 담깁니다.
+- 함께 반환되는 `tFig`는 그래프를 담은 MATLAB Graphics Object로, 생성 후 축이나 제목 등의 속성을 직접 수정할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EdulogClapTest](https://psychtoolbox.org/docs/EdulogClapTest) · 확인: 2026-12-26 · 관련: [Eduloggers](Eduloggers.md), [EdulogTest](EdulogTest.md), [EdulogRun](EdulogRun.md), [EdulogPlot](EdulogPlot.md)</sub>

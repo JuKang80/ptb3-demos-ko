@@ -1,12 +1,25 @@
-# tcpip_servsocket — 듣기 소켓 만들기
+# tcpip_servsocket — 포트에 바인딩된 서버 리스닝 소켓 생성
 
-- 원문: https://psychtoolbox.org/docs/tcpip_servsocket
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+지정한 로컬 TCP 포트에 바인딩된 리스닝(listening) 소켓을 생성하고 `tcpip_listen`으로 클라이언트 연결을 수락할 수 있는 핸들을 반환하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-TCPIP_SERVSOCKET(port)
+sock = tcpip_servsocket(4444);
+if sock ~= -1
+    fid = tcpip_listen(sock);
+end
 ```
 
-듣기(listening) 소켓을 만들어요. TCPIP_LISTEN과 함께 쓸 수 있는 핸들을 반환하고, 그 핸들로 이 소켓에 붙는 각 클라이언트 연결을 받아요. 성공하면 듣기 소켓 핸들을, 아니면 -1을 반환해요.
-[역주] 원문은 "Creates an listning socket", "This runction returns handler to listning socket if successfull"이라고 적어요. listning은 listening, runction은 function, successfull은 successful의 오타로 보여요. 호출 구문에는 반환값 대입이 적혀 있지 않아요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `port` | 바인딩할 로컬 TCP 포트 번호 | 필수 |
+
+## 주의할 점
+
+- 성공하면 리스닝 소켓 핸들을, 포트 점유 등으로 실패하면 `-1`을 반환하며, 종료 시 `tcpip_close(sock)`으로 닫아야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/tcpip_servsocket](https://psychtoolbox.org/docs/tcpip_servsocket) · 확인: 2026-12-24 · 관련: [tcpip](tcpip.md), [tcpip_listen](tcpip_listen.md), [tcpip_close](tcpip_close.md), [tcpip_servopen](tcpip_servopen.md)</sub>

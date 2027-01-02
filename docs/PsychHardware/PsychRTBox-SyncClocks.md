@@ -1,13 +1,24 @@
-# PsychRTBox('SyncClocks') — 시계 동기화
+# PsychRTBox('SyncClocks') — 호스트·박스 시계 동기화
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+호스트 컴퓨터(`GetSecs`)와 RTBox 내부 시계를 동기화하고 동기화 시점과 정확도 상한(`syncResult`) 및 현재 `clockRatio`를 반환하는 명령입니다.
 
-`[syncResult, clockRatio] = PsychRTBox('SyncClocks' [, handle]);`
+## 자주 쓰는 예시
 
-호스트 컴퓨터와 박스의 시계를 동기화하거나 다시 동기화해요. 결과는 `syncResult`에, 현재 clockRatio는 `clockRatio`에 돌려줘요. 이 루틴은 PsychRTBox('ClockRatio')를 호출할 때 자동으로 수행되지만, 시행 사이에 언제든 반복해 정확도를 더 높일 수 있어요. 대신 호출마다 약 0.5~1초가 추가로 들어요. 보통 큰 시행 블록 시작 때 실행하고, 아주 정확한 타이밍을 원하면 각 시행 시작 전에 실행해요.
+```matlab
+[syncResult, clockRatio] = PsychRTBox('SyncClocks', boxHandle);
+maxErrorSecs = syncResult(3);  % 동기화 오차 상한(초)
+```
 
-`syncResult`에는 세 값이 들어 있어요. `syncResult(1)`은 시계 동기화 시점의 호스트 시간(GetSecs), `syncResult(2)`는 동기화 시점의 박스 시간, `syncResult(3)`은 동기화 정확도의 신뢰 구간이에요. 이 값(초 단위)은 박스에서 보고되는 모든 타임스탬프에 들어갈 수 있는 오차의 믿을 만한 상한을 제공해요. 실제 오차는 훨씬 작을 수 있고, 이건 확인할 수 있는 상한일 뿐이에요.
+## 인자 한눈에 보기
 
-잘 동작하는 시스템에서는 보통 밀리초 미만, 예컨대 0.0003초(0.3밀리초) 범위가 나와요. 잡음이 많은 시스템에서는 약 0.001초(1밀리초) 정도예요. 2밀리초보다 나쁘면 반응시간 측정 실험을 실행하기 전에 고쳐야 할 시스템 설정 문제가 있다는 뜻이에요. 기본값으로는 0.5초 안에 최대 오차 1.3밀리초 정확도로 보정하지 못하면 동기화 절차가 오류로 중단돼요. 이 기본 제약은 PsychRTBox('SyncConstraints') 호출로 바꿀 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+
+## 주의할 점
+
+- `syncResult`는 `[호스트 GetSecs 시각, 박스 시각, 정확도 신뢰 구간(초)]` 3원소 벡터이며, 정상 시스템에서는 0.3~1 ms 수준이고 2 ms를 넘으면 시스템 설정 점검이 필요합니다.
+- 호출당 약 0.5~1초가 걸리므로 큰 블록 시작 전이나 고정밀 시행 전에 실행하며, 기본 제약(0.5초 내 오차 1.3 ms 이하)을 만족하지 못하면 오류로 중단됩니다(제약 변경은 `'SyncConstraints'`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('SyncConstraints')](PsychRTBox-SyncConstraints.md), [PsychRTBox('ClockRatio')](PsychRTBox-ClockRatio.md)</sub>

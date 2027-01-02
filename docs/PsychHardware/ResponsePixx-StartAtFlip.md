@@ -1,17 +1,27 @@
-# ResponsePixx('StartAtFlip') — Flip에 맞춰 반응 수집 시작 예약
+# ResponsePixx('StartAtFlip') — Flip에 동기화해 버튼 반응 수집 시작 예약
 
-- 원문: https://psychtoolbox.org/docs/ResponsePixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+향후 실행될 `Screen('Flip')` 또는 `Screen('AsyncFlipBegin')`의 시각 자극 시작 시점에 정확히 동기화해 ResponsePixx 버튼 로깅과 조명 변경을 예약하는 명령입니다.
 
-`ResponsePixx('StartAtFlip' [, flipCount=next][, clearLog=0][, buttonLightState][, buttonLightIntensity]);`
+## 자주 쓰는 예시
 
-앞으로 올 Screen('Flip')이나 Screen('AsyncFlipBegin') 명령의 시각 자극 시작 시점에 맞춰 반응 수집 시작을 예약해요.
+```matlab
+ResponsePixx('StartAtFlip', [], 1, [1 1 0 0 0], 0.8);  % 다음 Flip에서 로그 초기화 후 수집 시작
+vbl = Screen('Flip', window);
+```
 
-첫 번째 선택 인자 `flipCount`를 빼면 모든 매개변수가 ResponsePixx('StartNow', ...)와 같아요. `flipCount`는 어느 Screen('Flip')에서 수집을 시작할지 정해요. 생략하거나 0 또는 []로 설정하면 다음 Flip 명령에서 수집을 시작하고, 아니면 지정한 `flipCount`의 Flip 명령에서 시작해요. 현재 flipCount는 PsychDatapixx('FlipCount')로 조회할 수 있다고 원문은 적어요.
-[역주] PsychDataPixx의 표기 차이로 보여요.
+## 인자 한눈에 보기
 
-예를 들어 `flipCount = PsychDatapixx('FlipCount') + 10;`으로 설정하면 지금부터 열 번째 Flip 명령 호출에서 수집을 시작해요. 원문은 열 번째를 "10'th"라고 적어요.
-[역주] 10th가 맞는 표기예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `flipCount` | 수집을 시작할 대상 Flip 번호(`PsychDataPixx('FlipCount')` 기준; `0` 또는 `[]`은 다음 Flip) | 다음 Flip |
+| `clearLog` | `1`이면 새 수집 시작 전 기존 버튼 로그 삭제 | `0` |
+| `buttonLightState` | 버튼별 조명 켜기/끄기 벡터(예: `[0 1 0 0 1]`) | 기존 조명 상태 유지 |
+| `buttonLightIntensity` | 버튼 조명 밝기(`0.0`~`1.0`) | 기존 밝기 유지 |
 
-이 함수는 시작 타임스탬프를 반환하지 않아요. 수집이 미래에 일어나므로 타임스탬프도 그때에야 얻을 수 있기 때문이에요.
+## 주의할 점
+
+- 실제 수집 시작이 미래 Flip 시점에 일어나므로 타임스탬프를 반환하지 않습니다.
+- `'StartAtFlip'`/`'StopAtFlip'`과 `'StartNow'`/`'StopNow'`는 같은 스크립트에서 섞어 쓰지 않는 것이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ResponsePixx](https://psychtoolbox.org/docs/ResponsePixx) · 확인: 2026-12-25 · 관련: [ResponsePixx](ResponsePixx.md), [ResponsePixx('StopAtFlip')](ResponsePixx-StopAtFlip.md), [ResponsePixx('StartNow')](ResponsePixx-StartNow.md), [PsychDataPixx('FlipCount')](PsychDataPixx-FlipCount.md)</sub>

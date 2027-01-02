@@ -1,15 +1,23 @@
-# PsychRTBox('EngageLightTrigger') — 빛 트리거 입력 원샷 수신 걸기
+# PsychRTBox('EngageLightTrigger') — 빛 트리거 원샷 수신 대기
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox의 포토다이오드 빛 트리거 입력을 1회(one-shot) 수신 상태로 즉시 무장하고, 첫 빛 펄스를 감지하면 자동으로 비활성화되게 하는 명령입니다.
 
-`sendTime = PsychRTBox('EngageLightTrigger' [, handle]);`
+## 자주 쓰는 예시
 
-[역주] 원문은 이 명령의 따옴표를 `PsychRTBox('EngageLightTrigger [, handle])`처럼 닫지 않은 채 적었어요. 명령 이름 뒤 따옴표가 빠진 오타로 보여요.
+```matlab
+sendTime = PsychRTBox('EngageLightTrigger', boxHandle);
+```
 
-포토다이오드 빛 트리거 입력을 원샷(one-shot) 수신 상태로 걸어요. 요청을 박스에 제출한 직후 바로 돌아오며, 트리거 입력이 실제로 활성화되기까지 최악 5ms 걸릴 수 있어요. 실제로 활성화될 때까지 기다리고 싶으면 `PsychRTBox('Enable', handle, 'lighton')`처럼 부르라고 원문은 안내해요. 그 함수는 트리거가 실제로 활성화될 때까지 기다려요.
+## 인자 한눈에 보기
 
-트리거를 한 번 받으면 박스가 트리거 입력을 자동으로 비활성화해, 다시 활성화하기 전까지 추가 트리거를 받지 않아요. 'Enable'으로 한 번 켜 두면 'Start'나 'Clear'를 부를 때마다 다시 활성화돼요. 실행 도중에 트리거를 켜고 싶을 때 이 함수가 맞아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
 
-빛 트리거가 자동 비활성화되는 이유는, 자극이 표시된 뒤 CRT 모니터가 영상 주사율(refresh rate)마다(예: 100Hz) 트리거 신호를 반복해서 만들기 때문이에요. 보통 필요한 건 자극 시작 시점의 정해진 타임스탬프 하나뿐이라, 박스는 첫 빛 트리거만 받고 나머지를 막아요.
+## 주의할 점
+
+- 요청을 보낸 직후 즉시 반환되며 실제 하드웨어 활성화까지 최악 5 ms가 걸릴 수 있습니다(완료까지 대기하려면 `PsychRTBox('Enable', boxHandle, 'lighton')` 사용).
+- CRT 모니터처럼 주사율마다 반복되는 광신호에서 자극 시작 첫 펄스만 잡기 위해 1회 수신 후 자동 비활성화됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('Enable')](PsychRTBox-Enable.md), [PsychRTBox('EngagePulseTrigger')](PsychRTBox-EngagePulseTrigger.md), [PsychRTBox('EngageTRTrigger')](PsychRTBox-EngageTRTrigger.md)</sub>

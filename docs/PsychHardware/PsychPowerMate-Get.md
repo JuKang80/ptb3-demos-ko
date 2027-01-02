@@ -1,9 +1,23 @@
 # PsychPowerMate('Get') — 버튼·다이얼 위치 폴링
 
-- 원문: https://psychtoolbox.org/docs/PsychPowerMate
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+Griffin PowerMate의 현재 버튼 눌림 상태와 회전 노브(다이얼) 위치를 즉시 폴링해 반환하는 명령입니다.
 
-`[button, dialPos] = PsychPowerMate('Get', handle);`
+## 자주 쓰는 예시
 
-`handle`로 지정한 PowerMate를 폴링해서 버튼 상태 `button`(1 = 눌림, 0 = 놓임)과 회전 노브인 다이얼의 현재 위치 `dialPos`를 반환해요. 노브에는 정해진 0 위치가 없어 한 방향으로 끝없이 돌릴 수 있어요. 한 방향으로 돌리면 `dialPos`가 늘고, 반대 방향으로 돌리면 줄어요. 위치 보고의 정확도와 해상도는 메인 페이지 위쪽 설명을 참고하세요.
+```matlab
+[button, dialPos] = PsychPowerMate('Get', handle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychPowerMate('Open')`으로 연 PowerMate 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- 반환값 `button`은 `1`(눌림) 또는 `0`(놓임)이며, `dialPos`는 기준 0점이 없어 회전 방향에 따라 무한히 증감합니다.
+- macOS와 Windows에서는 내부 버퍼가 작아 위치 손실을 막으려면 루프 안에서 `'Get'`을 자주 호출해야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPowerMate](https://psychtoolbox.org/docs/PsychPowerMate) · 확인: 2026-12-25 · 관련: [PsychPowerMate](PsychPowerMate.md), [PsychPowerMate('Open')](PsychPowerMate-Open.md), [PsychPowerMate('WaitButton')](PsychPowerMate-WaitButton.md), [PsychPowerMate('WaitRotate')](PsychPowerMate-WaitRotate.md)</sub>

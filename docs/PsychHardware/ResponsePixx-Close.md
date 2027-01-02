@@ -1,9 +1,22 @@
-# ResponsePixx('Close') — ResponsePixx 닫기
+# ResponsePixx('Close') — ResponsePixx 연결 닫기
 
-- 원문: https://psychtoolbox.org/docs/ResponsePixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+진행 중인 ResponsePixx 버튼 반응 로깅을 모두 중단하고 버튼 조명을 끈 뒤 DataPixx 디지털 입력 포트를 초기화하는 명령입니다.
 
-`ResponsePixx('Close');`
+## 자주 쓰는 예시
 
-실행 중인 로깅 작업을 모두 멈춘 뒤 ResponsePixx를 닫아요. 버튼 조명을 끄고 Datapixx의 디지털 입력 포트를 리셋해요.
+```matlab
+ResponsePixx('Close');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 로깅 종료, 버튼 조명 끄기, DataPixx 디지털 입력 포트 리셋 수행 | — |
+
+## 주의할 점
+
+- 실험 종료 또는 예외 처리 블록에서 호출해 버튼 조명과 DataPixx 디지털 입력 상태를 깨끗하게 정리합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/ResponsePixx](https://psychtoolbox.org/docs/ResponsePixx) · 확인: 2026-12-25 · 관련: [ResponsePixx](ResponsePixx.md), [ResponsePixx('Open')](ResponsePixx-Open.md), [ResponsePixx('StopNow')](ResponsePixx-StopNow.md)</sub>

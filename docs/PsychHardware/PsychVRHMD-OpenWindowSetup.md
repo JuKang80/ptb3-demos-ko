@@ -1,9 +1,28 @@
-# PsychVRHMD('OpenWindowSetup') — 창 열기 직전 특수 파라미터 계산
+# PsychVRHMD('OpenWindowSetup') — 온스크린 창 열기 직전 HMD 파라미터 계산
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`Screen('OpenWindow')` 실행 직전에 HMD별 특수 오버라이드 사각형, 플래그, 멀티샘플 설정을 계산하고 사전 준비를 수행하는 내부 연동 명령입니다.
 
-`[winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample] = PsychVRHMD('OpenWindowSetup', hmd, screenid, winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample);`
+## 자주 쓰는 예시
 
-특정 HMD에 필요한 대로, 주어진 입력·출력 인자에 대한 특수 오버라이드 파라미터를 계산해요. `Screen('OpenWindow')` 명령이 실행되기 직전에 필요한 다른 준비 단계도 수행해요. 사용자가 제공한 hmd, screenid, winRect 등과 함께 `PsychImaging('OpenWindow')`의 일부로 호출돼요.
+```matlab
+[winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample] = ...
+    PsychVRHMD('OpenWindowSetup', hmd, screenNumber, winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+| `screenid` | 창을 열 대상 화면 번호 | 필수 |
+| `winRect` | 요청한 창 사각형 좌표 | 필수 |
+| `ovrfbOverrideRect` | 프레임버퍼 오버라이드 사각형 | 필수 |
+| `ovrSpecialFlags` | `OpenWindow` 특수 플래그 | 필수 |
+| `ovrMultiSample` | 멀티샘플링 수준 | 필수 |
+
+## 주의할 점
+
+- 일반적으로 `PsychImaging('OpenWindow', ...)` 내부에서 자동으로 호출되므로 일반 사용자가 직접 호출할 필요는 없습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychImaging](../PsychImaging.md), [OpenWindow](../Screen/OpenWindow.md)</sub>

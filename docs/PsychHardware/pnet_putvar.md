@@ -1,15 +1,25 @@
-# pnet_putvar — pnet 연결로 MATLAB 변수 보내기
+# pnet_putvar — pnet 연결로 MATLAB 변수 전송
 
 > 📘 원문 번역본: [pnet_putvar — 원문 충실 번역](../../docs-full-ko/PsychHardware/pnet_putvar.md)
 
-- 원문: https://psychtoolbox.org/docs/pnet_putvar
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성
+숫자 배열, 셀 배열, 구조체, 객체 등 임의 타입의 MATLAB 변수들을 `pnet` TCP 연결(또는 단일 UDP 패킷)을 통해 원격 MATLAB 세션으로 전송하는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-pnet_putvar(con,variable1,variable2...)
+pnet_putvar(con, trialData, responseMatrix);
 ```
 
-어떤 타입의 matlab 변수든 PNET 연결로 보내요. TCP 연결로 matlab 변수를 보내며, 변수는 PNET_GETVAR로 받아야 해요. 원문은 "The variablea must be recived with PNET_GETVAR"라고 적어요.
-[역주] variablea는 variables, recived는 received의 오타예요. 변수들이 UDP 패킷 하나에 들어가면 UDP 패킷으로도 쓸 수 있어요. 원문은 "Se also: PNET_GETVAR, PNET, PNET_REMOTE"라고 적어요.
-[역주] Se는 See의 오타로 보여요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `con` | `pnet`으로 연 TCP 연결 또는 UDP 소켓 핸들 | 필수 |
+| `variable1, variable2, ...` | 전송할 MATLAB 변수(임의 개수·타입) | 1개 이상 필수 |
+
+## 주의할 점
+
+- 수신 측에서는 반드시 `pnet_getvar(con)`으로 변수를 받아야 하며, UDP 패킷으로 전송할 때는 전체 변수가 단일 패킷 한도 내에 수용되어야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/pnet_putvar](https://psychtoolbox.org/docs/pnet_putvar) · 확인: 2026-12-24 · 관련: [pnet_getvar](pnet_getvar.md), [pnet](pnet.md), [pnet_remote](pnet_remote.md)</sub>

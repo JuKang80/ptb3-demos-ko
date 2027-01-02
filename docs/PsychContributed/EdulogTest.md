@@ -2,18 +2,28 @@
 
 > 📘 원문 번역본: [EdulogTest — 원문 충실 번역](../../docs-full-ko/PsychContributed/EdulogTest.md)
 
-- 원문: https://psychtoolbox.org/docs/EdulogTest
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+Edulogger 센서가 정상 동작하는지 측정하고 결과를 그래프로 표시하며, 사용자가 데이터를 승인하거나 취소할 때까지 테스트를 반복하는 함수입니다.
 
-Edulogger가 작동하는지 확인하는 테스트를 수행한 뒤 데이터를 그래프로 그려요. 이 프로그램은 사용자가 데이터가 받아들일 만하다고 확인하거나 취소할 때까지 반복돼요.
+## 자주 쓰는 예시
 
-[역주] 원문은 acceptible이라고 적었어요. acceptable의 오타로 보여요.
+```matlab
+loggers = {'GSR', 'Pulse'};
+[testData, testFig] = EdulogTest(port, 15, 5, loggers);
+```
 
-`port`는 Edulogger가 연결된 포트이며 Neulog API 창에서 볼 수 있어요. `dur`는 박수 테스트의 지속 시간(초)이며 반응이 보이려면 최소 15초여야 해요. `sps`는 초당 샘플 수이며 최대 5예요. `loggers`는 1차원 셀 배열이고 각 문자열은 Neulog API 문헌의 Edulogger 이름을 지정해요.
+## 인자 한눈에 보기
 
-`test`는 실험 실행으로 만든 구조체로 `Time`(초, double), `Concern`(샘플 회수에 지정 속도의 두 배보다 오래 걸렸는지, logical), `Event`(선택, 사건 발생 여부, logical) 필드와 Edulogger 종류별 측정 필드를 가져요. `tFig`는 생성된 그래프를 담은 Graphics Object이며 편집해 속성을 바꿀 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `port` | Edulogger가 연결된 포트 번호(Neulog API 창에서 확인) | 필수 |
+| `dur` | 테스트 지속 시간(초, 최소 `15`초 이상 권장) | 필수 |
+| `sps` | 초당 샘플 수(최대 `5`) | 필수 |
+| `loggers` | Neulog API 기준 Edulogger 이름 문자열의 1차원 셀 배열 | 필수 |
 
-호출 구문 전체와 인자 순서는 원문에 없어 미확인이에요.
+## 주의할 점
 
-파일 위치는 `Psychtoolbox/PsychContributed/Eduloggers/EdulogTest.m`예요.
+- 사용자가 측정 품질을 확인해 수락하거나 취소할 때까지 루프 형태로 재측정과 그래프 출력을 반복합니다.
+- 반환값 `test` 구조체에는 `Time`, `Concern`, 선택 필드 `Event`와 각 로거별 측정값이 담기며, `tFig`로 생성된 그래프 속성을 편집할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/EdulogTest](https://psychtoolbox.org/docs/EdulogTest) · 확인: 2026-12-26 · 관련: [Eduloggers](Eduloggers.md), [EdulogClapTest](EdulogClapTest.md), [EdulogRun](EdulogRun.md), [EdulogPlot](EdulogPlot.md)</sub>

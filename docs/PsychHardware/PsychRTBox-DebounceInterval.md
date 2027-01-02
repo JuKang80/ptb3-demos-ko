@@ -1,17 +1,25 @@
-# PsychRTBox('DebounceInterval') — 버튼 디바운스 구간 조회·설정
+# PsychRTBox('DebounceInterval') — 소프트웨어 버튼 디바운스 구간 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+버튼 상태 변화 직후 발생하는 기계적 바운싱 중복 이벤트를 무시할 디바운스 구간(초)을 전체 또는 버튼 4개별로 조회·설정하는 명령입니다.
 
-`oldIntervals = PsychRTBox('DebounceInterval' [, handle] [, debounceSecs]);`
+## 자주 쓰는 예시
 
-현재 버튼 디바운스 구간을 버튼별 4원소 벡터 `oldIntervals`로 조회하고, 선택 인자 `debounceSecs`(초 단위)로 새 구간을 설정해요. `debounceSecs`는 스칼라로 주면 모든 버튼에 같은 설정이 적용되고, `[0.1, 0.1, 0.1, 0.1]` 같은 4원소 행 벡터로 주면 버튼마다 따로 정할 수 있어요.
+```matlab
+oldIntervals = PsychRTBox('DebounceInterval', boxHandle, 0.05);              % 전체 50 ms
+oldIntervals = PsychRTBox('DebounceInterval', boxHandle, [0.1 0.1 0.1 0.1]); % 버튼별 지정
+```
 
-내장 디바운서는 디바운스 구간 안에 여러 버튼 반응(누름·뗌)이 기록·보고되는 것을 막아요. 버튼 상태가 바뀐 뒤에는 첫 상태 변화의 종류(누름인지 뗌인지), 어느 버튼인지, 타임스탬프만 보고돼요. 첫 변화 뒤 `debounceSecs`초 안에 일어난 다른 상태 변화는 무시되고, 그 시간이 지나면 이후 상태 변화가 다시 보고돼요.
+## 인자 한눈에 보기
 
-기본 디바운스 구간은 0.050초, 즉 50ms예요. 참가자가 버튼을 아주 빠르게 또는 세게 누르거나 뗄 때 버튼 바운싱이 생기는데, 이런 빠른 중복 이벤트를 무시하지 않으면 겉보기 버튼 반응이 여러 개 생겨 실험 스크립트와 데이터 분석에서 다루기 번거로워요. 파일럿에서 한 번 누른 것처럼 보이는 반응이 여러 개로 기록되면 이 함수로 디바운스 구간을 더 크게 잡아 보라고 원문은 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `debounceSecs` | 디바운스 구간(초; 스칼라 또는 버튼 4개용 행 벡터, 기본 `0.050`초) | 현재 4원소 설정 벡터만 조회 |
 
-디바운싱은 `PsychRTBox('ButtonDown')` 함수에는 적용되지 않아요. 또 펌웨어 1.3 이하 버전에는 끌 수 없는 0.3ms 하드웨어 디바운서가 따로 있어, 여기서 구간을 0으로 설정해도 하드웨어 자체에서 최소 0.3ms 디바운스 구간이 남아요. 이후 펌웨어 버전은 하드웨어 디바운스 구간을 더 세밀하게 조절하는 `PsychRTBox('HardwareDebounce')` 명령을 지원해요.
+## 주의할 점
 
-[역주] 원문의 "seonds"와 "hazzle"은 각각 seconds와 hassle의 오타예요.
+- 디바운싱은 `PsychRTBox('ButtonDown')` 즉시 조회에는 적용되지 않습니다.
+- 펌웨어 1.3 이하에는 해제할 수 없는 0.3 ms 하드웨어 디바운서가 있으며, 이후 펌웨어의 하드웨어 디바운스는 `PsychRTBox('HardwareDebounce')`로 별도 조정합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('HardwareDebounce')](PsychRTBox-HardwareDebounce.md), [PsychRTBox('ButtonDown')](PsychRTBox-ButtonDown.md)</sub>

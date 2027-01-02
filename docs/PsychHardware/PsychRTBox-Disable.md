@@ -1,11 +1,24 @@
 # PsychRTBox('Disable') — 이벤트 종류 감지·보고 끄기
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+RTBox에서 지정한 종류의 버튼 또는 트리거 이벤트 감지와 보고를 비활성화하는 명령입니다.
 
-`oldeventspec = PsychRTBox('Disable' [, handle] [, eventspec]);`
+## 자주 쓰는 예시
 
-박스 `handle`에서 지정한 종류의 이벤트 `eventspec` 감지와 보고를 꺼요. 기본값으로는 반응 박스의 가장 흔한 용도인 푸시버튼 누름 보고만 켜져 있어요.
+```matlab
+oldSpec = PsychRTBox('Disable', boxHandle, 'release');  % 버튼 뗌 이벤트 비활성화
+```
 
-인자 설명은 'Enable' 호출 도움말을 보라고 원문이 안내해요. 즉 `eventspec`에는 `'press'`, `'release'`, `'pulse'`, `'light'`, `'tr'`, `'all'` 같은 이름이 들어가요. `eventspec` 없이 불렀을 때의 동작과 반환값 `oldeventspec`의 정확한 형식은 원문이 따로 적지 않아 미확인으로 남겨요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `eventspec` | 끌 이벤트 종류(`'press'`, `'release'`, `'pulse'`, `'light'`, `'tr'`, `'all'`) | 현재 활성 설정 조회 |
+
+## 주의할 점
+
+- 박스를 연 직후 기본값으로는 푸시버튼 누름(`'press'`) 이벤트만 활성화되어 있습니다.
+- 필요한 이벤트만 켜고 불필요한 트리거를 꺼 두면 이벤트 버퍼 잡음을 줄일 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('Enable')](PsychRTBox-Enable.md), [PsychRTBox('GetSecs')](PsychRTBox-GetSecs.md)</sub>

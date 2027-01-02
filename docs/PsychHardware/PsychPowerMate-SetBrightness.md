@@ -1,11 +1,23 @@
-# PsychPowerMate('SetBrightness') — LED 밝기 설정
+# PsychPowerMate('SetBrightness') — PowerMate LED 밝기 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychPowerMate
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+연결된 Griffin PowerMate 노브의 내장 LED 밝기를 `0`~`255` 범위로 설정하는 명령입니다.
 
-`PsychPowerMate('SetBrightness', handle, level);`
+## 자주 쓰는 예시
 
-`handle`로 지정한 PowerMate의 LED 밝기를 `level`로 바꿔요. `level`은 0에서 255 사이예요. Linux에서는 현재 `handle`이 무시돼요.
+```matlab
+PsychPowerMate('SetBrightness', handle, 128);  % LED 밝기를 중간 수준으로 설정
+```
 
-[역주] 메인 페이지 주의 사항에는 Windows에서는 LED 밝기 설정이 동작하지 않는다고 적혀 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychPowerMate('Open')`으로 연 PowerMate 장치 핸들 | 필수 |
+| `level` | LED 밝기 수준(`0`~`255`) | 필수 |
+
+## 주의할 점
+
+- Linux에서는 현재 `handle` 인자가 무시되며, Windows에서는 LED 밝기 설정이 동작하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPowerMate](https://psychtoolbox.org/docs/PsychPowerMate) · 확인: 2026-12-25 · 관련: [PsychPowerMate](PsychPowerMate.md), [PsychPowerMate('Open')](PsychPowerMate-Open.md)</sub>

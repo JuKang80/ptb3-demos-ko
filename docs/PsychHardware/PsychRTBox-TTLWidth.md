@@ -1,13 +1,25 @@
-# PsychRTBox('TTLWidth') — TTL 펄스 폭 조회·설정
+# PsychRTBox('TTLWidth') — TTL 출력 펄스 폭 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+`PsychRTBox('TTL')`로 출력하는 TTL 펄스의 지속 시간(초)을 조회하거나 설정하는 명령입니다.
 
-`[oldValue] = PsychRTBox('TTLWidth' [, handle][, widthSecs]);`
+## 자주 쓰는 예시
 
-TTL 펄스 폭을 초 단위로 조회하거나 설정해요. 장치를 열었을 때 기본 폭은 0.97e-3초예요. 실제 폭에는 작은 변동이 있을 수 있어요. 지원 범위는 0.14e-3초부터 35e-3초까지이고, 무한 폭 `inf`도 지원해요. 무한 폭이면 다음 `PsychRTBox('TTL')` 명령(예: `PsychRTBox('TTL',0)`)으로 바꿀 때까지 TTL이 유지돼요.
+```matlab
+oldWidth = PsychRTBox('TTLWidth', boxHandle, 0.005);  % 5 ms 펄스 폭 설정
+oldWidth = PsychRTBox('TTLWidth', boxHandle, inf);    % 다음 TTL 호출까지 상태 유지
+```
 
-[역주] 원문은 기본값 0.97e-3초를 "97 microseconds"라고 적었지만 0.97e-3초는 970마이크로초예요. 숫자 쪽이 맞는지는 미확인으로 남겨요.
+## 인자 한눈에 보기
 
-이 함수는 EEG 이벤트 코드 포트를 지원하는 v3.0 이후 RTBox에서만 지원해요. 버전 5.0 미만에서는 DB-25 17~24번 핀의 TTL 폭을 박스 내부 가변저항(potentiometer)이 정하고, 버전 5 이상에서는 그 폭도 `TTLWidth` 명령으로 정해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | RTBox 장치 핸들 | 열린 단일 박스 사용 |
+| `widthSecs` | 펄스 폭(초; 지원 범위 `0.14e-3`~`35e-3`초 또는 `inf`, 초기 기본값 `0.97e-3`초) | 현재 폭만 조회 |
+
+## 주의할 점
+
+- `widthSecs`를 `inf`로 설정하면 다음 `PsychRTBox('TTL', ...)` 호출(예: 코드 `0` 전송) 전까지 출력 레벨이 유지됩니다.
+- v3.0 이후 RTBox에서만 지원되며, v5.0 미만에서는 DB-25 17~24번 핀 폭을 박스 내부 가변저항으로 조절하고 v5.0 이상에서는 이 명령으로 제어합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-25 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('TTL')](PsychRTBox-TTL.md), [PsychRTBox('TTLResting')](PsychRTBox-TTLResting.md)</sub>

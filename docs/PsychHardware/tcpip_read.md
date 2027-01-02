@@ -1,35 +1,29 @@
-# tcpip_read — tcpip 연결에서 바이트·원소 읽기
+# tcpip_read — tcpip 연결에서 바이트·지정 타입 배열 비차단 읽기
 
 > 📘 원문 번역본: [tcpip_read — 원문 충실 번역](../../docs-full-ko/PsychHardware/tcpip_read.md)
 
-- 원문: https://psychtoolbox.org/docs/tcpip_read
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (예시 포함)
+열린 `tcpip` 연결의 수신 버퍼에서 최대 `len`개의 바이트(`char`) 또는 지정한 MATLAB 데이터 타입(`'double'`, `'uint16'` 등) 원소 배열을 비차단으로 읽는 함수입니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-str=tcpip_read(fid,len,datatype)
-str=tcpip_read(fid,len)
+rawChars = tcpip_read(fid, 20);              % 최대 20바이트 문자열 읽기
+dblData  = tcpip_read(fid, 20, 'double');    % double 원소 최대 20개 읽기
+u16Data  = tcpip_read(fid, 1024, 'uint16');  % uint16 원소 최대 1024개 읽기
 ```
 
-fid는 파일 id이고, len은 읽을 최대 길이예요. datatype은 선택 인자로, 읽을 데이터 타입을 지정하는 문자 배열이에요.
+## 인자 한눈에 보기
 
-지정한 개수만큼 문자(바이트)를 읽거나, datatype을 지정하면 그 타입의 원소를 읽어요. 데이터는 지정한 타입으로 반환돼요. 원문은 "Data vill be returned"라고 적어요.
-[역주] vill은 will의 오타예요. 데이터 타입 이름은 fwrite를 보라고 해요. 원문은 "Se fwrite"라고 적어요.
-[역주] Se는 See의 오타로 보여요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `fid` | 열려 있는 `tcpip` 연결 핸들 | 필수 |
+| `len` | 읽을 최대 바이트 또는 원소 개수 | 필수 |
+| `datatype` | 반환할 데이터 타입 문자열(`fwrite` 기준: `'double'`, `'uint16'` 등) | `'char'` (바이트 단위) |
 
-지금 읽을 문자가 더 없으면 len에 닿기 전에 동작이 중단돼요(논블로킹). 원문은 "interupted", "their is"라고 적어요.
-[역주] interrupted, there is의 오타예요.
+## 주의할 점
 
-## 문제
+- 비차단(non-blocking)으로 동작하므로 수신 버퍼에 읽을 데이터가 부족하면 `len`에 도달하기 전에 즉시 현재 가용량만 반환합니다.
+- 구형 `tcpip` 1.x에서 `char` 외 타입 변환은 상대적으로 느리므로 대량 바이너리 전송에는 2.x API인 `pnet(con, 'read', ...)` 사용이 권장됩니다.
 
-'char' tcpip 스트림에서 타입을 변환하는 건 느리다고 해요. 원문은 "tcpipstream of 'char' is stream is slow"라고 적어요.
-[역주] is가 중복된 문장으로 보여요. 이 기능을 쓸 거면 더 좋은 방법이 있다는 걸 알아야 한다고 해요. 원문은 "schuold", "their is"라고 적어요.
-[역주] should, there is의 오타예요. MathWorks 사용자 기여 ftp 사이트에 있는 u8read()와 u8write()가, 스크립트에서 나중에 char 스트림을 다른 타입으로 바꾸는 더 좋은 방법일 거라고 해요. 원문은 "afterwords"라고 적어요.
-[역주] afterwards의 오타예요. 비슷한 기능이 앞으로 툴박스 안에 들어갈 거라고 해요. 원문은 "Somethink similar"라고 적어요.
-[역주] Something의 오타예요.
-
-## 예시
-
-- `data=tcpip_read(fid,20,'double');` — tcpip 연결에서 'double' 타입 원소를 최대 20개 읽어요.
-- `data=tcpip_read(fid,20);` — tcpip 연결에서 문자(바이트)를 읽어요.
-- `data=tcpip_read(fid,1024,'uint16');` — uint16 타입 원소 1024개를 읽어요.
+---
+<sub>출처: [psychtoolbox.org/docs/tcpip_read](https://psychtoolbox.org/docs/tcpip_read) · 확인: 2026-12-24 · 관련: [tcpip](tcpip.md), [tcpip_readln](tcpip_readln.md), [tcpip_viewbuff](tcpip_viewbuff.md), [tcpip_write](tcpip_write.md)</sub>

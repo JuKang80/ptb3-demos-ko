@@ -1,9 +1,23 @@
-# PsychRTBox('BoxInfo') — 박스 정보 구조체
+# PsychRTBox('BoxInfo') — RTBox 상태·파라미터 구조체 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+열린 RTBox 장치의 내부 상태와 설정 파라미터를 담은 구조체 `devinfo`를 반환하거나, 수정한 구조체를 드라이버에 적용하는 명령입니다.
 
-`devinfo = PsychRTBox('BoxInfo' [, handle] [, newdevinfo]);`
+## 자주 쓰는 예시
 
-RTBox `handle`의 현재 상태와 파라미터 설정에 관한 모든 정보를 담은 구조체 `devinfo`를 돌려줘요. 선택적으로 `newdevinfo`로 업데이트된 파라미터가 든 새 구조체를 설정할 수도 있어요. 이 함수는 주로 드라이버 자체를 디버깅하고 벤치마크할 때 유용해요. `devinfo`에 든 정보 대부분은 사용자 목적에는 쓸모가 없을 거라고 해요.
+```matlab
+devinfo = PsychRTBox('BoxInfo', boxHandle);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `handle` | `PsychRTBox('Open')`으로 연 RTBox 핸들 | 열린 단일 박스 사용 |
+| `newdevinfo` | 업데이트된 파라미터를 담은 새 `devinfo` 구조체 | 현재 정보만 조회 |
+
+## 주의할 점
+
+- 주로 드라이버 자체의 디버깅과 벤치마크를 위해 제공되며, 일반 실험 스크립트에서는 대부분 필드를 직접 수정할 필요가 없습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('Open')](PsychRTBox-Open.md), [PsychRTBox('Verbosity')](PsychRTBox-Verbosity.md)</sub>

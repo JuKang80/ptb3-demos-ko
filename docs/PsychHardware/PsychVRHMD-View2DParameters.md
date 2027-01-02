@@ -1,19 +1,26 @@
-# PsychVRHMD('View2DParameters') — 2D 쿼드 뷰 파라미터 조회·설정
+# PsychVRHMD('View2DParameters') — 2D 쿼드 뷰 위치·크기·방향 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychVRHMD
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`'Monoscopic'`, `'Stereoscopic'` 모드 또는 3D 정지 구간의 2D 쿼드 뷰에 대해 눈별 가상 스크린의 3D 위치(m), 크기(m), 방향(쿼터니언 또는 z축 회전각)을 조회·설정하는 명령입니다.
 
-`[oldPosition, oldSize, oldOrientation] = PsychVRHMD('View2DParameters', hmd, eye [, position][, size][, orientation]);`
+## 자주 쓰는 예시
 
-HMD의 눈 `eye`에 대한 2D 쿼드 뷰 파라미터를 조회하거나 지정해요. 이런 2D 쿼드 뷰는 'Monoscopic'(양쪽 눈 같은 뷰)이나 'Stereoscopic'(눈마다 뷰 하나) 모드에서 쓰이고, 3D 모드에서 스크립트가 Stop 상태이며 사용자가 투영 뷰 대신 2D 쿼드 뷰 사용을 요청한 경우에도 쓰여요. 현재 또는 이전 위치·크기 설정을 `oldPosition`과 `oldSize`로 반환해요.
+```matlab
+[oldPos, oldSize, oldOri] = PsychVRHMD('View2DParameters', hmd, 0, [0 0 -0.5], [0.8 1.0], 0);
+```
 
-`eye`는 필수이며 0=왼쪽 눈 또는 단안 뷰, 1=스테레오 모드의 오른쪽 눈이에요. 새 설정을 선택적으로 지정할 수 있어요.
+## 인자 한눈에 보기
 
-`position`은 피험자 눈에 대한 가상 뷰스크린 중심의 3D 위치로 단위는 미터예요. 예를 들어 `[0, 0, -0.5]`는 광축 기준 x,y 오프셋 0, 눈에서 0.5미터 떨어진 곳에 뷰 중심을 둬요. 비어 있거나 생략하면 위치가 바뀌지 않아요. 세션 시작 기본 위치는 중심에 편안한 시청 거리만큼 떨어져 있어, 정면을 똑바로 보며 양눈을 평행하게 두면 자극 이미지 중심이 주시 방향에 위치해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | VR HMD 장치 핸들 | 필수 |
+| `eye` | 대상 눈(`0`=왼쪽 눈 또는 단안 뷰, `1`=스테레오 오른쪽 눈) | 필수 |
+| `position` | 눈 기준 가상 스크린 중심 3D 좌표 `[x, y, z]`(미터) | 변경 안 함 |
+| `size` | 가상 스크린 크기 `[width, height]`(미터; 기본 높이 1 m, 종횡비 유지) | 변경 안 함 |
+| `orientation` | 4원소 쿼터니언 `[rx, ry, rz, rw]` 또는 z축 회전 각도(도) | 변경 안 함 |
 
-`size`는 가상 뷰스크린 크기로 단위는 미터예요. 예를 들어 `[0.8, 1]`은 겉보기 너비 0.8미터, 높이 1미터예요. 생략하거나 비어 있으면 크기가 바뀌지 않아요. 기본 크기는 높이 1미터이고 너비는 스크립트가 그리는 Psychtoolbox 온스크린 창의 종횡비를 유지하도록 조정돼, 그린 원이 타원이 아니라 실제로 원형으로 보여요.
+## 주의할 점
 
-`orientation`은 공간 방향을 인코딩한 4원소 쿼터니언 벡터 `[rx, ry, rz, rw]`예요. 가장 단순하고 흔한 경우로는 z축(광축, 시선 방향) 기준 도 단위 회전 각도를 쓸 수 있어요(예: 22.3은 22.3도 회전).
+- 초기 기본 위치는 정면 주시 방향의 편안한 시청 거리이며, 기본 크기는 높이 1 m를 기준으로 온스크린 창 종횡비를 유지해 도형 왜곡을 방지합니다.
 
-[역주] 원문에 "Iow." 표기가 있어 i.e.로 보이지만 실제 의도는 미확인이에요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychVRHMD](https://psychtoolbox.org/docs/PsychVRHMD) · 확인: 2026-12-24 · 관련: [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md), [PsychVRHMD('Stop')](PsychVRHMD-Stop.md), [PsychVRHMD('SetupRenderingParameters')](PsychVRHMD-SetupRenderingParameters.md)</sub>

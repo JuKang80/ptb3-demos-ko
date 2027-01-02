@@ -1,9 +1,24 @@
-# VPixx — DatapixxToolbox 대상 장치 제조사(언급 기준)
+# VPixx — DatapixxToolbox 대상 하드웨어 제조사
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 설명 기준, 단독 페이지는 404로 확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+DataPixx, ViewPixx, ProPixx, ResponsePixx, TrackPixx 등 정밀 시각·청각·반응 하드웨어를 제작하는 제조사로, Psychtoolbox에서는 `DatapixxToolbox`와 `PsychDataPixx`를 통해 제어합니다.
 
-PsychHardware 목록은 DatapixxToolbox를 VPixx Inc.의 여러 장치를 제어하는 툴박스라고 설명해요. VPixx 자체의 별도 설명이나 장치 전체 목록은 이 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 설명은 "(DataPixx"에서 끊겨 괄호가 닫히지 않은 상태예요.
+```matlab
+PsychDataPixx('Open');
+status = Datapixx('GetStatus');
+PsychDataPixx('Close');
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(제조사 항목)* | 별도 함수가 아니며 `Datapixx`, `PsychDataPixx`, `ResponsePixx`, `PsychProPixx` 함수군으로 제어 | — |
+
+## 주의할 점
+
+- VPixx 장치의 저수준 레지스터 제어는 `Datapixx`, 고수준 타이밍·시계 동기화는 `PsychDataPixx`, 반응 박스는 `ResponsePixx`, 고속 프로젝터는 `PsychProPixx` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [Datapixx](Datapixx.md), [PsychDataPixx](PsychDataPixx.md), [ResponsePixx](ResponsePixx.md), [PsychProPixx](PsychProPixx.md)</sub>

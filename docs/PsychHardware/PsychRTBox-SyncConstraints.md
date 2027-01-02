@@ -1,19 +1,26 @@
-# PsychRTBox('SyncConstraints') — 동기화 제약 설정
+# PsychRTBox('SyncConstraints') — 시계 동기화 허용 오차·시간 제약 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychRTBox (메인 페이지 하위 명령 설명)
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 설명 기준, 단독 페이지 미확인)
+`PsychRTBox('SyncClocks')`가 허용할 최대 소요 시간, 조기 종료 기준, 최소 요구 정밀도 및 동기화 알고리즘을 설정하고 이전 설정을 반환하는 명령입니다.
 
-`[oldmaxDurationSecs, oldgoodEnoughSecs, oldrequiredSecs, oldsyncMethod] = PsychRTBox('SyncConstraints'[, maxDurationSecs][, goodEnoughSecs][, requiredSecs][, syncMethod]);`
+## 자주 쓰는 예시
 
-PsychRTBox('SyncClocks') 호출 때 적용할 제약을 바꿔요. 선택적으로 이전 설정을 돌려줘요.
+```matlab
+[oldMax, oldGood, oldReq, oldMethod] = PsychRTBox('SyncConstraints', 0.5, 0.0005, 0.0013, 1);
+```
 
-`maxDurationSecs`는 'SyncClocks' 호출을 최대 주어진 초 수까지로 제한해요. 보정은 늦어도 그 시간이 지나면 중단되고, 성공하지 못한 경우에는 오류 메시지와 함께 중단돼요. 기본값으로 시간은 0.5초로 제한돼요.
+## 인자 한눈에 보기
 
-`goodEnoughSecs`는 결과가 최대 `goodEnoughSecs` 오차보다 정확하면 `maxDurationSecs`가 지나기 전에 보정을 끝내게 해요. 기본값은 0초라서 보정은 항상 `maxDurationSecs`만큼 걸려요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `maxDurationSecs` | 동기화 시도 최대 제한 시간(초) | `0.5` |
+| `goodEnoughSecs` | 이 오차(초) 이하에 도달하면 조기 종료(`0`이면 제한 시간 끝까지 수행) | `0` |
+| `requiredSecs` | 보정에 허용할 샘플의 최대 불확실성(초, 미달 시 오류) | `0.0013` (1.3 ms) |
+| `syncMethod` | 동기화 방식(`0`=prewrite, `1`=postwrite, `2`=average) | `1` |
 
-`requiredSecs`는 불확실성이 최대 `requiredSecs`인 샘플만 보정에 쓰게 해요. `maxDurationSecs` 안에 요구 정밀도의 샘플을 하나도 얻지 못하면 호출이 오류로 실패하며, 시스템 설정이 요구하는 타이밍 정밀도를 제공하지 못함을 알려요. 기본값으로 최소 요구 정밀도는 0.0013초, 즉 최대 1.3밀리초 오차를 허용해요.
+## 주의할 점
 
-`syncMethod`는 사용할 동기화 방법을 골라요. 방법 0(prewrite sync), 방법 1(postwrite sync), 방법 2(average) 중 하나예요. 방법 차이를 알려면 이 파일 소스 코드의 `syncClocks` 서브루틴을 보라고 해요. 세 방법 모두 튼튼하고 돌려주는 신뢰 구간 안에서 정확하며 보통 1밀리초보다 좋아요. 지금까지는 방법 1이 테스트 설정에서 가장 좋은 결과를 내서 현재 드라이버 릴리스의 기본값이에요. 다만 방법 0이 조금 더 나은지, 기본값을 바꿀 가치가 있는지는 아직 평가 중이라고 해요.
+- `maxDurationSecs` 안에 `requiredSecs` 이하 정밀도 샘플을 하나도 얻지 못하면 `'SyncClocks'`가 오류로 중단되어 타이밍 이상을 알립니다.
+- 세 가지 `syncMethod` 모두 반환 신뢰 구간 내에서 1 ms 미만 정밀도를 제공하며, 기본값은 테스트 성능이 우수한 `1`(postwrite sync)입니다.
 
-[역주] 원문은 "unsuccessfull"로 unsuccessful의 오타를 적어요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychRTBox](https://psychtoolbox.org/docs/PsychRTBox) · 확인: 2026-12-24 · 관련: [PsychRTBox](PsychRTBox.md), [PsychRTBox('SyncClocks')](PsychRTBox-SyncClocks.md), [PsychRTBox('ClockRatio')](PsychRTBox-ClockRatio.md)</sub>
