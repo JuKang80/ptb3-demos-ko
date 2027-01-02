@@ -1,11 +1,25 @@
-# Datapixx('EnableVideoScanningBacklight') — 스캐닝 백라이트 켜기
+# Datapixx('EnableVideoScanningBacklight') — VIEWPixx 스캐닝 백라이트 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnableVideoScanningBacklight
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+VIEWPixx의 LED 백라이트를 LCD 픽셀 갱신 주기에 맞춰 순차 스캔하도록 켜서 픽셀 상승·하강 시간으로 인한 시각 아티팩트를 줄이는 하위 명령입니다.
 
-`Datapixx('EnableVideoScanningBacklight');`
+## 자주 쓰는 예시
 
-VIEWPixx에는 LCD 픽셀 갱신과 동기해 스캔할 수 있는 LED 백라이트가 들어 있어요. 스캐닝 백라이트는 LCD 픽셀의 상승·하강 시간 때문에 생기는 시각적 아티팩트를 줄여요.
+```matlab
+Datapixx('Open');
+Datapixx('EnableVideoScanningBacklight');  % LCD 동기 스캐닝 백라이트 켜기
+Datapixx('RegWrRd');
+```
 
-같이 보기: `DisableVideoScanningBacklight`, `SetVideoBacklightIntensity`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnableVideoScanningBacklight'`만 전달 | — |
+
+## 주의할 점
+
+- 스캐닝 백라이트 강도는 `SetVideoBacklightIntensity`로 조절하며, 해제하려면 `DisableVideoScanningBacklight`를 호출합니다.
+- 호출 후 `RegWrRd`를 실행해야 VIEWPixx에 반영됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnableVideoScanningBacklight](https://psychtoolbox.org/docs/Datapixx-EnableVideoScanningBacklight) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisableVideoScanningBacklight')](Datapixx-DisableVideoScanningBacklight.md), [Datapixx('SetVideoBacklightIntensity')](Datapixx-SetVideoBacklightIntensity.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

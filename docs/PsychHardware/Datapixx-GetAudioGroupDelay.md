@@ -1,17 +1,26 @@
 # Datapixx('GetAudioGroupDelay') — 오디오 출력 군지연 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetAudioGroupDelay
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 샘플레이트에서 오디오 샘플이 CODEC으로 전달된 뒤 `Audio OUT` 잭에 최대 출력으로 나타나기까지의 군지연(group delay)을 초 단위로 반환하는 하위 명령입니다.
 
-`delay = Datapixx('GetAudioGroupDelay', sampleRate);`
+## 자주 쓰는 예시
 
-Datapixx Audio OUT 군지연(group delay)을 초 단위로 반환해요.
+```matlab
+sampleRate = 48000;
+audioDelay = Datapixx('GetAudioGroupDelay', sampleRate);  % 군지연(초)
+onsetTime = max(0, 0.1 - audioDelay);                     % 정밀 시작 시각 보정
+```
 
-스케줄이 데이터 샘플을 CODEC으로 보낸 시점부터, 그 샘플이 Datapixx의 "Audio OUT" 잭에서 최대 출력이 되는 시점까지의 시간이에요.
+## 인자 한눈에 보기
 
-CODEC이 동작하는 방식 때문에 이 지연은 샘플레이트의 함수예요. 오디오 자극 타이밍을 가장 정밀하게 맞추려면, `SetAudioSchedule`을 호출하기 전에 이 값을 `scheduleOnset` 매개변수에서 뺄 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sampleRate` | 오디오 재생 샘플레이트(Hz) | 필수 |
+| `delay` *(반환)* | `Audio OUT` 출력 군지연 시간(초) | — |
 
-예제는 `DatapixxAudioFeedbackDemo`를 보세요.
+## 주의할 점
 
-같이 보기: `InitAudio`, `SetAudioSchedule`
+- CODEC 특성상 군지연은 `sampleRate`에 따라 달라집니다.
+- 오디오 자극 타이밍을 가장 정밀하게 맞추려면 `SetAudioSchedule` 호출 전에 `scheduleOnset`에서 이 값을 빼서 보정합니다(예제: `DatapixxAudioFeedbackDemo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetAudioGroupDelay](https://psychtoolbox.org/docs/Datapixx-GetAudioGroupDelay) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('InitAudio')](Datapixx-InitAudio.md), [Datapixx('SetAudioSchedule')](Datapixx-SetAudioSchedule.md), [Datapixx('GetMicrophoneGroupDelay')](Datapixx-GetMicrophoneGroupDelay.md)</sub>

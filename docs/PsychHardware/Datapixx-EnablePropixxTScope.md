@@ -1,13 +1,24 @@
 # Datapixx('EnablePropixxTScope') — PROPixx T-Scope 서브시스템 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnablePropixxTScope
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+초고속 자극 제시용 PROPixx T-Scope 서브시스템을 켜는 하위 명령입니다.
 
-`Datapixx('EnablePropixxTScope');`
+## 자주 쓰는 예시
 
-PROPixx T-Scope 서브시스템을 켜는 명령이에요. 켜면 들어오는 영상의 정상 표시는 종료돼요. 내부적으로 `RegWrRd` 호출이 포함돼 있어요.
+```matlab
+Datapixx('Open');
+Datapixx('EnablePropixxTScope');  % T-Scope 모드 진입(내부적으로 RegWrRd 포함)
+```
 
-예시는 `Propixx10kHzTScopeDemo.m`을 보세요.
+## 인자 한눈에 보기
 
-같이 보기: `DisablePropixxTScope`, `EnablePropixxTScopePrepRequest`, `WritePropixxTScopePages`, `SetPropixxTScopeSchedule`, `StartPropixxTScopeSchedule`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnablePropixxTScope'`만 전달 | — |
+
+## 주의할 점
+
+- T-Scope를 켜면 일반 비디오 입력 영상의 정상 표시가 중단되며, 정상 출력으로 돌아가려면 `DisablePropixxTScope`를 호출합니다.
+- 내부적으로 `RegWrRd` 호출이 포함되어 있어 별도로 `RegWrRd`를 호출하지 않아도 적용됩니다(예제: `Propixx10kHzTScopeDemo.m`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnablePropixxTScope](https://psychtoolbox.org/docs/Datapixx-EnablePropixxTScope) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisablePropixxTScope')](Datapixx-DisablePropixxTScope.md), [Datapixx('EnablePropixxTScopePrepRequest')](Datapixx-EnablePropixxTScopePrepRequest.md), [Datapixx('WritePropixxTScopePages')](Datapixx-WritePropixxTScopePages.md), [Datapixx('SetPropixxTScopeSchedule')](Datapixx-SetPropixxTScopeSchedule.md), [Datapixx('StartPropixxTScopeSchedule')](Datapixx-StartPropixxTScopeSchedule.md)</sub>

@@ -1,13 +1,25 @@
-# Datapixx('GetTouchpixxCoordinates') — TOUCHPixx 터치 좌표 읽기
+# Datapixx('GetTouchpixxCoordinates') — TOUCHPixx 현재 터치 좌표 읽기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetTouchpixxCoordinates
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+현재 TOUCHPixx 패널이 터치되고 있는 정규화된 `(x, y)` 좌표를 2원소 벡터로 반환하는 하위 명령입니다.
 
-`coordinates = Datapixx('GetTouchpixxCoordinates');`
+## 자주 쓰는 예시
 
-현재 터치 중인 TOUCHPixx x/y 위치를 담은 2원소 벡터를 반환해요. 각 x/y 좌표는 0~1 범위예요. 좌표 공간의 원점은 터치 패널의 왼쪽 위 모서리예요. 패널을 현재 터치하고 있지 않으면 (0,0)이 반환돼요. `SetTouchpixxStabilizeDuration`으로 최소 요구 터치 지속 시간을 지정할 수 있어요.
+```matlab
+Datapixx('RegWrRd');
+touchCoords = Datapixx('GetTouchpixxCoordinates');  % [x, y], 각 0~1 범위
+isTouched = any(touchCoords > 0);
+```
 
-예제는 `Touchpixx*Demo` 파일들을 보세요.
+## 인자 한눈에 보기
 
-같이 보기: `EnableTouchpixx`, `SetTouchpixxStabilizeDuration`, `SetTouchpixxLog`, `GetTouchpixxStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `coordinates` *(반환)* | 정규화된 `[x, y]` 터치 좌표(각 `0`~`1`, 미터치 시 `[0, 0]`) | — |
+
+## 주의할 점
+
+- 좌표 공간의 원점 `(0, 0)`은 터치 패널의 왼쪽 위 모서리이며, 현재 터치되지 않은 상태에서도 `(0, 0)`을 반환합니다.
+- 터치 인식 전 최소 안정화 시간은 `SetTouchpixxStabilizeDuration`으로 설정하며, 실시간 좌표를 읽으려면 직전에 `RegWrRd`를 호출합니다(예제: `Touchpixx*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetTouchpixxCoordinates](https://psychtoolbox.org/docs/Datapixx-GetTouchpixxCoordinates) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableTouchpixx')](Datapixx-EnableTouchpixx.md), [Datapixx('SetTouchpixxStabilizeDuration')](Datapixx-SetTouchpixxStabilizeDuration.md), [Datapixx('SetTouchpixxLog')](Datapixx-SetTouchpixxLog.md), [Datapixx('GetTouchpixxStatus')](Datapixx-GetTouchpixxStatus.md)</sub>

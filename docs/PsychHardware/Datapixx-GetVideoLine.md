@@ -1,16 +1,25 @@
-# Datapixx('GetVideoLine') — 비디오 라인 픽셀 읽기
+# Datapixx('GetVideoLine') — 최상단 비디오 래스터 라인 픽셀 읽기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetVideoLine
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+가장 최근 비디오 프레임의 맨 위 래스터 라인 픽셀 값을 Datapixx 내부 라인 버퍼에서 로컬 호스트로 읽어오는 하위 명령입니다.
 
-`pixels = Datapixx('GetVideoLine' [, nPixels=HORIZONTAL_RESOLUTION]);`
+## 자주 쓰는 예시
 
-Datapixx 내부 비디오 수신 라인 버퍼의 픽셀을 로컬 호스트로 올려요. 올리는 픽셀은 가장 최근 비디오 프레임의 맨 위 래스터 라인 시작 부분이에요.
+```matlab
+topLineRgb = Datapixx('GetVideoLine', 8);  % 최상단 왼쪽 8픽셀의 RGB(3×8) 읽기
+```
 
-- `nPixels`: 올릴 픽셀 수예요. 기본값은 디스플레이의 수평 해상도예요. 수평 해상도보다 크면 수평 블랭킹 구간에 받은 디지털 비디오 데이터까지, 경우에 따라 다음 래스터 라인까지 반환 픽셀에 들어가요. 요청할 수 있는 최대 픽셀 수는 2048이에요.
-- `pixels`: 픽셀마다 열 하나, 빨강·초록·파랑 성분마다 행 하나인 2차원 배열로 반환돼요. 각 데이터는 8비트 부호 없는 픽셀 성분 값이에요.
+## 인자 한눈에 보기
 
-`GetVideoLine`은 내부 라인 버퍼 쓰기와 비동기예요. 맨 위 래스터 라인이 두 비디오 프레임 사이에서 바뀌고, 새 맨 위 래스터 라인을 받는 동안 `GetVideoLine`이 실행되면 반환 데이터가 옛 데이터와 새 데이터의 조합일 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `nPixels` | 읽어올 픽셀 수(최대 `2048`) | 디스플레이 수평 해상도 |
+| `pixels` *(반환)* | `3 × nPixels` 2차원 배열(행=R/G/B 8비트 부호 없는 값, 열=픽셀) | — |
 
-같이 보기: 원문에 없음
+## 주의할 점
+
+- 디스플레이 감마 테이블로 인해 프레임 버퍼 값과 실제 전송 픽셀 값이 다를 수 있으므로 `RegWrPixelSync`·`RegWrRdPixelSync`용 `pixelSequence`를 확인할 때 이 함수를 사용합니다.
+- `nPixels`가 수평 해상도보다 크면 수평 블랭킹 구간 데이터나 다음 래스터 라인 픽셀까지 포함됩니다.
+- 내부 라인 버퍼 쓰기와 비동기로 동작하므로 프레임 경계에서 최상단 줄이 바뀌는 도중 호출하면 이전·새 프레임 데이터가 섞일 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetVideoLine](https://psychtoolbox.org/docs/Datapixx-GetVideoLine) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('RegWrPixelSync')](Datapixx-RegWrPixelSync.md), [Datapixx('RegWrRdPixelSync')](Datapixx-RegWrRdPixelSync.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>

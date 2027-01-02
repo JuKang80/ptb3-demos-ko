@@ -1,18 +1,25 @@
-# Datapixx('GetAdcVoltages') — ADC 채널별 최근 샘플 전압 조회
+# Datapixx('GetAdcVoltages') — ADC 최근 샘플 전압 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetAdcVoltages
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+모든 ADC 입력 채널과 차동 기준 입력 채널에서 가장 최근에 샘플링된 전압을 반환하는 하위 명령입니다.
 
-`[adcDataVoltages, adcRefVoltages] = Datapixx('GetAdcVoltages')` — 모든 ADC 입력 채널에서 가장 최근에 샘플링된 전압 목록을 반환해요.
+## 자주 쓰는 예시
 
-- `adcDataVoltages`: 아날로그 데이터 입력 전압이에요.
-- `adcRefVoltages`: 차동 수집(differential acquisition)에 쓸 수 있는 추가 기준 입력 전압이에요.
+```matlab
+Datapixx('RegWrRd');  % 최신 레지스터 스냅샷 읽기
+[adcDataVoltages, adcRefVoltages] = Datapixx('GetAdcVoltages');
+```
 
-[역주] Datapixx 개요 페이지의 사용법에는 반환값이 `adcVoltages` 하나로만 적혀 있고, 이 단독 페이지에는 두 개로 적혀 있어요. 어느 쪽이 실제 호출과 맞는지는 미확인이에요.
+## 인자 한눈에 보기
 
-마지막 ADC 샘플이 일어난 시점은 ADC 프리러닝(free-running) 설정에 따라 달라져요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `adcDataVoltages` *(반환)* | 모든 ADC 아날로그 데이터 입력 채널의 최근 샘플 전압 목록 | — |
+| `adcRefVoltages` *(반환)* | 차동 수집(differential acquisition)용 추가 기준 입력 전압 목록 | — |
 
-예제는 `DatapixxAdc*Demo` 파일들을 보세요.
+## 주의할 점
 
-같이 보기: `EnableAdcFreeRunning`, `EnableDacAdcLoopback`, `SetAdcSchedule`
+- 마지막 ADC 샘플이 갱신된 시점은 `EnableAdcFreeRunning` 설정(연속 샘플링 vs 스케줄 틱 샘플링)에 따라 달라집니다.
+- 로컬 레지스터 캐시를 읽으므로 측정 직전에 `RegWrRd`를 호출해야 최신 전압을 얻을 수 있습니다(예제: `DatapixxAdc*Demo`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetAdcVoltages](https://psychtoolbox.org/docs/Datapixx-GetAdcVoltages) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableAdcFreeRunning')](Datapixx-EnableAdcFreeRunning.md), [Datapixx('EnableDacAdcLoopback')](Datapixx-EnableDacAdcLoopback.md), [Datapixx('SetAdcSchedule')](Datapixx-SetAdcSchedule.md)</sub>

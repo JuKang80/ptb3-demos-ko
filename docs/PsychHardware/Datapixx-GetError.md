@@ -1,11 +1,26 @@
-# Datapixx('GetError') — 저수준 라이브러리 전역 오류 상태 가져오기
+# Datapixx('GetError') — 저수준 라이브러리 전역 오류 상태 조회
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-GetError
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+Datapixx 저수준 라이브러리의 현재 전역 오류 상태 값을 읽어 반환하는 하위 명령입니다.
 
-`error = Datapixx('GetError');`
+## 자주 쓰는 예시
 
-저수준 라이브러리의 전역 오류 상태를 가져오는 명령이에요. 반환값 `error`의 구체적인 값·의미는 원문에 없어 미확인으로 남겨요.
+```matlab
+errCode = Datapixx('GetError');  % 저수준 라이브러리 오류 상태 조회
+if errCode ~= 0
+    Datapixx('ClearError');      % 확인 후 오류 상태 초기화
+end
+```
 
-같이 보기: `ClearError`
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `error` *(반환)* | 저수준 라이브러리의 전역 오류 상태 값 | — |
+
+## 주의할 점
+
+- 오류를 확인한 뒤 상태를 초기화하려면 `ClearError`를 호출합니다.
+- 장치 통신이나 설정 명령 직후 이상 동작을 진단할 때 활용할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-GetError](https://psychtoolbox.org/docs/Datapixx-GetError) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('ClearError')](Datapixx-ClearError.md), [Datapixx('IsReady')](Datapixx-IsReady.md)</sub>

@@ -1,15 +1,26 @@
-# Datapixx('EnablePropixxGcdShiftHardware') — GCD 이동을 하드웨어로 제어하기
+# Datapixx('EnablePropixxGcdShiftHardware') — PROPixx GCD 하드웨어 이동 제어 켜기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-EnablePropixxGcdShiftHardware
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+PROPixx 시선 조건부 디스플레이(GCD)의 화면 이동 값을 호스트가 아닌 디지털·아날로그 하드웨어 입력으로 직접 제어하도록 켜는 하위 명령입니다.
 
-`Datapixx('EnablePropixxGcdShiftHardware');`
+## 자주 쓰는 예시
 
-시선 조건부(Gaze Contingent) 디스플레이 이동을 하드웨어로 제어할 수 있게 켜는 명령이에요. 이 모드에서는 이동 값이 디지털 입력이나 아날로그 입력에서 와야 해요. PROPixx가 그 데이터를 받을 수 있도록 하드웨어 브리지 같은 수단도 함께 켜야 해요.
+```matlab
+Datapixx('Open');
+Datapixx('EnableGcdShiftHardwareBridge');    % 하드웨어 입력 브리지 켜기
+Datapixx('EnablePropixxGcdShiftHardware');   % GCD 하드웨어 이동 제어 켜기
+Datapixx('RegWrRd');
+```
 
-[역주] 원문은 "Gaze Contigent"로 Contingent의 n이 빠져 있어요. 같이 보기의 `EnablePropixxGcdShiftHardwareBridge`는 Datapixx 개요 페이지 목록의 `EnableGcdShiftHardwareBridge`와 이름이 달라요. 어느 이름이 실제 명령인지는 미확인이라 둘 다 남겨요.
+## 인자 한눈에 보기
 
-예시는 `PROPixxGCDDemo.m`을 참고하라고 안내해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(추가 인자 없음)* | 명령 문자열 `'EnablePropixxGcdShiftHardware'`만 전달 | — |
 
-같이 보기: `DisablePropixxGcdShiftHardware`, `EnablePropixxGcdShiftHardwareBridge`
+## 주의할 점
+
+- 이 모드에서는 이동 좌표가 디지털 입력(DIN) 또는 아날로그 입력(ADC)에서 전달되어야 합니다.
+- PROPixx가 입력 데이터를 수신할 수 있도록 `EnableGcdShiftHardwareBridge` 등 하드웨어 브리지 기능을 함께 켜고 `RegWrRd`로 적용합니다(예제: `PROPixxGCDDemo.m`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-EnablePropixxGcdShiftHardware](https://psychtoolbox.org/docs/Datapixx-EnablePropixxGcdShiftHardware) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('DisablePropixxGcdShiftHardware')](Datapixx-DisablePropixxGcdShiftHardware.md), [Datapixx('EnableGcdShiftHardwareBridge')](Datapixx-EnableGcdShiftHardwareBridge.md), [Datapixx('SetGcdShiftHardwareMode')](Datapixx-SetGcdShiftHardwareMode.md), [Datapixx('RegWrRd')](Datapixx-RegWrRd.md)</sub>

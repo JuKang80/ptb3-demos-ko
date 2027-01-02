@@ -1,17 +1,27 @@
-# Datapixx('RegWrPixelSync') — 지정 픽셀 시퀀스가 나타날 때 레지스터 캐시 쓰기
+# Datapixx('RegWrPixelSync') — 지정 픽셀 시퀀스에 맞춰 레지스터 쓰기
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-RegWrPixelSync
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 RGB 픽셀 시퀀스가 비디오 디스플레이에 나타나는 순간에 마이크로초 정밀도로 로컬 레지스터 캐시 변경을 Datapixx에 쓰는 비차단 하위 명령입니다.
 
-`Datapixx('RegWrPixelSync', pixelSequence [, timeout=255]);`
+## 자주 쓰는 예시
 
-지정한 픽셀 시퀀스가 비디오 디스플레이에 나타날 때 로컬 레지스터 캐시의 변경을 Datapixx에 쓰는 명령이에요. 비디오 프레임의 특정 위치에 마이크로초 단위로 동기화해 Datapixx 레지스터를 쓰는 좋은 방법이에요. Datapixx의 Set* 함수는 모두 호스트의 로컬 레지스터 캐시에 빠르게 쓰고, Get* 함수는 모두 이 로컬 레지스터 캐시에서 빠르게 읽어요. `RegWrPixelSync`는 캐시된 레지스터 변경을 USB로 Datapixx에 다시 쓰는데, 캐시 되쓰기 USB 메시지는 즉시 전송되고 이 함수는 빨리 반환하지만 Datapixx 자체는 지정한 픽셀 시퀀스를 받을 때까지 기다렸다가 레지스터를 써요.
+```matlab
+pixelSeq = [255 0; 0 255; 0 0];               % 빨강-초록 2픽셀 시퀀스(3×2)
+Datapixx('SetDoutValues', 1);                 % 트리거 출력 예약
+Datapixx('RegWrPixelSync', pixelSeq, 255);    % 시퀀스 감지 시 적용(최대 255프레임 대기)
+```
 
-- `pixelSequence`는 8비트 픽셀 값의 2차원 배열이에요. 각 열에는 시퀀스 안 픽셀 하나의 RGB 값이 들어 있어요. 시퀀스는 픽셀 1개에서 8개까지 담을 수 있고, 배열은 빨강·초록·파랑 픽셀 성분마다 한 행씩 총 3행이어야 해요. 예를 들어 `[255 0; 0 255; 0 0]`을 넘기면 빨강-초록 픽셀 쌍이 표시될 때까지 기다려요.
-- 디스플레이의 감마 설정이 프레임 버퍼와 디스플레이 사이에서 픽셀 값을 바꿀 수 있다는 점에 주의하세요. 픽셀 시퀀스를 프레임 버퍼에 그렸을 때 실제로 디스플레이로 전송되는 픽셀 값을 다시 읽어 오려면 `GetVideoLine` 함수를 쓰세요. `GetVideoLine`이 반환하는 픽셀 값이 `pixelSequence`에 써야 할 값이에요.
-- `timeout`은 Datapixx가 USB 트래픽 처리를 계속하기 전에 기다려야 하는 최대 비디오 프레임 수(0~65535)예요. 지정한 픽셀 시퀀스가 표시되지 않은 채 타임아웃에 닿으면, 다음 `RegWrRd`* 명령 뒤에 `GetVideoStatus`가 반환하는 `pixelSyncTimeout` 필드가 true가 돼요.
+## 인자 한눈에 보기
 
-예시는 DatapixxDacSyncDemo.m을 보세요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `pixelSequence` | 8비트 RGB 픽셀 시퀀스 `3 × N` 배열(행=R/G/B, 열=픽셀 `1`~`8`개) | 필수 |
+| `timeout` | 시퀀스를 기다릴 최대 비디오 프레임 수(`0`~`65535`) | `255` |
 
-같이 보기: `RegWr`, `RegWrVideoSync`, `RegWrRdPixelSync`, `GetVideoStatus`
+## 주의할 점
+
+- USB 메시지는 즉시 전송되고 MATLAB 함수는 곧바로 반환되지만, Datapixx 하드웨어는 지정 픽셀 시퀀스가 표시될 때까지 기다렸다가 레지스터를 적용합니다.
+- 감마 설정 때문에 프레임 버퍼 값과 실제 출력 픽셀 값이 달라질 수 있으므로, 프레임 버퍼에 시퀀스를 그린 뒤 `GetVideoLine`으로 읽어온 값을 `pixelSequence`에 넣는 것이 안전합니다.
+- 지정 프레임 내에 시퀀스가 나타나지 않아 타임아웃되면 다음 `RegWrRd*` 호출 후 `GetVideoStatus`의 `pixelSyncTimeout` 필드가 `1`이 됩니다(예제: `DatapixxDacSyncDemo.m`).
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-RegWrPixelSync](https://psychtoolbox.org/docs/Datapixx-RegWrPixelSync) · 확인: 2026-12-24 · 관련: [Datapixx](Datapixx.md), [Datapixx('RegWr')](Datapixx-RegWr.md), [Datapixx('RegWrVideoSync')](Datapixx-RegWrVideoSync.md), [Datapixx('RegWrRdPixelSync')](Datapixx-RegWrRdPixelSync.md), [Datapixx('GetVideoLine')](Datapixx-GetVideoLine.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>
