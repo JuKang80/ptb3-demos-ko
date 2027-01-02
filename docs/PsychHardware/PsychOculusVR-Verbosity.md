@@ -1,17 +1,25 @@
-# PsychOculusVR('Verbosity') — 드라이버 메시지 상세 수준 조회·설정
+# PsychOculusVR('Verbosity') — 드라이버 메시지 출력 수준 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`PsychOculusVR` 드라이버의 상태·경고·오류·디버그 메시지 출력 상세 수준을 조회하거나 변경합니다.
 
-`oldverbosity = PsychOculusVR('Verbosity' [, newverbosity]);`
+## 자주 쓰는 예시
 
-드라이버 상태 메시지, 경고 메시지, 오류 메시지 등의 상세 수준을 조회하거나 설정해요. `newverbosity`는 선택 인자로 새 상세 수준이고, `oldverbosity`는 바꾸기 전 현재 설정된 상세 수준이에요.
+```matlab
+oldVerbosity = PsychOculusVR('Verbosity', 4);   % 디버그 수준 로그 활성화
+% 작업 완료 후 복원
+PsychOculusVR('Verbosity', oldVerbosity);
+```
 
-유효한 설정은 다음과 같아요.
+## 인자 한눈에 보기
 
-- 0 = 조용함
-- 1 = 오류만
-- 2 = 경고
-- 3 = 정보
-- 4 = 디버그
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `newverbosity` | 새 출력 수준 (`0`=무출력, `1`=오류만, `2`=경고, `3`=정보, `4`=디버그) | 현재 수준만 조회 |
+| `oldverbosity` *(반환)* | 변경 전 출력 수준 | — |
+
+## 주의할 점
+
+- 문제 진단 시 `4`(디버그)로 높여 상세 로그를 확인한 뒤, 실험 실행 중에는 콘솔 지연을 막기 위해 이전 값이나 `1`~`2`로 낮추는 것이 좋습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVRCore('Verbosity')](PsychOculusVRCore-Verbosity.md)</sub>

@@ -1,9 +1,26 @@
-# PsychOculusVR('GetInfo') — HMD 정보 구조체
+# PsychOculusVR('GetInfo') — Oculus HMD 장치 정보 구조체 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+열려 있는 Oculus HMD의 핸들, 드라이버, 모델명 및 눈별 자세 지원 여부 등 장치 메타데이터 구조체를 반환합니다.
 
-`info = PsychOculusVR('GetInfo', hmd);`
+## 자주 쓰는 예시
 
-HMD `hmd`의 정보를 담은 구조체 `info`를 반환해요. 장기적으로 보장되는 필드는 `handle`(드라이버 내부 핸들), `driver`(실제 드라이버 함수 핸들, 예: `@PsychOculusVR`), `type`(장치 종류·벤더, 예: 'Oculus'), `modelName`(모델 이름, 예: 'Rift DK2'), `separateEyePosesSupported`예요. 마지막 필드는 `PsychOculusVR('GetEyePose')`를 쓰면 VR 경험 품질이 좋아지면 1, 개선이 기대되지 않아 처리 시간을 아끼려면 생략해도 되면 0이며, Rift DK1·DK2에서는 빠른 머리 움직임에서 품질이 좋아져 항상 1이에요. 구조체에 다른 필드가 더 있을 수 있지만 예고 없이 사라지거나 형식·의미가 바뀔 수 있고, 자세한 필드는 `help PsychVRHMD`를 보라고 해요.
+```matlab
+info = PsychOculusVR('GetInfo', hmd);
+fprintf('Model: %s (separateEyePoses=%d)\n', info.modelName, info.separateEyePosesSupported);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `info` *(반환)* | `handle`, `driver`, `type`, `modelName`, `separateEyePosesSupported` 등을 담은 정보 구조체 | — |
+
+## 주의할 점
+
+- 장기 호환이 보장되는 핵심 필드는 `handle`, `driver`(예: `@PsychOculusVR`), `type`(예: `'Oculus'`), `modelName`(예: `'Rift DK2'`), `separateEyePosesSupported`입니다.
+- Rift DK1·DK2에서는 빠른 머리 움직임의 품질 개선을 위해 `separateEyePosesSupported`가 항상 `1`이므로 `GetEyePose` 사용이 권장됩니다.
+- 그 외 확장 필드는 버전에 따라 변경될 수 있으며, 공통 필드 목록은 `help PsychVRHMD`를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVR('GetEyePose')](PsychOculusVR-GetEyePose.md), [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md)</sub>

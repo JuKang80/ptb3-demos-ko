@@ -1,13 +1,22 @@
 # PsychOculusVRCore('EndFrameTiming') — 렌더·제시 사이클 종료 표시
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVRCore-EndFrameTiming
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 Oculus 장치에서 헤드 트래킹 기반 3D 렌더·제시 사이클의 종료 시점을 런타임에 알립니다.
 
-`PsychOculusVRCore('EndFrameTiming', oculusPtr);`
+## 자주 쓰는 예시
 
-Oculus 장치 `oculusPtr`에서 머리 추적 3D 렌더·제시 사이클이 새로 끝났음을 표시해요.
+```matlab
+PsychOculusVRCore('EndFrameTiming', oculusPtr);
+```
 
-보통 이 함수를 직접 호출하지는 않고, Screen('Flip')이 적절한 순간에 자동으로 호출해 줘요.
+## 인자 한눈에 보기
 
-같이 보기: StartRender
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `oculusPtr` | Oculus 장치 핸들 | 필수 |
+
+## 주의할 점
+
+- 일반적인 실험 스크립트에서는 직접 호출할 필요가 없으며 `Screen('Flip')`이 적절한 시점에 자동으로 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVRCore-EndFrameTiming](https://psychtoolbox.org/docs/PsychOculusVRCore-EndFrameTiming) · 확인: 2026-12-24 · 관련: [PsychOculusVRCore](PsychOculusVRCore.md), [PsychOculusVRCore('StartRender')](PsychOculusVRCore-StartRender.md)</sub>

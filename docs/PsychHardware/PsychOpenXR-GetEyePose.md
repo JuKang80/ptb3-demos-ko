@@ -1,22 +1,29 @@
-# PsychOpenXR('GetEyePose') — 한쪽 눈 스테레오 뷰 포즈 반환 (하위 호환용)
+# PsychOpenXR('GetEyePose') — 한쪽 눈 렌더링 자세 조회 (하위 호환용)
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 렌더 패스(한쪽 눈)의 입체 뷰 렌더링에 필요한 모델뷰·카메라 행렬과 눈 인덱스를 반환합니다.
 
-`eyePose = PsychOpenXR('GetEyePose', hmd, renderPass [, userTransformMatrix][, targetTime]);`
+## 자주 쓰는 예시
 
-머리나 눈 트래킹 데이터를 바탕으로 한쪽 눈 스테레오 뷰의 3D 입체 렌더링에 유용한 정보가 담긴 구조체 `eyePose`를 반환해요. 이 함수는 본질적으로 'PrepareRender' 함수와 같은 정보를 제공하지만 한쪽 눈만 대상으로 해요. 따라서 각 렌더패스 시작 때 두 렌더패스마다 한 번씩, 총 두 번 호출해야 해요.
+```matlab
+for renderPass = 0:1
+    eyePose = PsychOpenXR('GetEyePose', hmd, renderPass, userTransformMatrix);
+    Screen('SelectStereoDrawBuffer', window, eyePose.eyeIndex);
+end
+```
 
-주의: 이 함수는 기존 오래된 VR/AR/XR 스크립트와의 하위 호환을 위해서만 존재해요. OpenXR VR/AR/XR 장치에서는 이점이 없고 오히려 성능 저하를 일으킬 수 있어요. 새 스크립트에서는 쓰지 않는 게 권장돼요.
+## 인자 한눈에 보기
 
-- `hmd`는 트래킹 데이터를 제공하고 렌더링된 콘텐츠를 표시받는 장치 핸들이에요.
-- `renderPass`는 첫 번째 렌더패스(renderPass == 0) 정보를 반환할지 두 번째 렌더패스(renderPass == 1) 정보를 반환할지 정해요. 첫 번째 렌더패스가 왼쪽 눈을 렌더링하고 두 번째 패스가 오른쪽 눈을 렌더링할지, 첫 번째 렌더패스가 오른쪽 눈을 렌더링하고 두 번째 렌더패스가 왼쪽 눈을 렌더링할지는 드라이버가 정해요. 순서는 장치 비디오 디스플레이 속성, 특히 비디오 스캔아웃 순서에 따라 달라요. 오른쪽에서 왼쪽인지, 왼쪽에서 오른쪽인지, 위에서 아래인지에 따라 인지 지연을 최소화하는 최적 렌더패스 순서가 있어요.
-- `targetTime`은 렌더링된 프레임이 표시될 것으로 예상되는 시간이에요. 드라이버가 카메라·눈·머리 포즈 예측을 더 잘하는 데 쓸 수 있어요. 생략하면 구현에 따라 정해지지만 대체로 좋은 결과를 주는 값을 써요.
-- `userTransformMatrix`는 선택적인 4x4 오른손 좌표계(RHS) 변환 행렬이에요. 트래킹된 머리 포즈에 전역 변환으로 적용된 뒤 카메라 변환 같은 머리 포즈 기반 결과가 계산돼요. "가상 머리"와 가상 눈·카메라를 3D 장면 안에서 옮겨 관찰자 움직임이 헤드셋의 실제 트래킹 볼륨에 제한되지 않게 할 수 있어요. 전형적으로는 관찰자를 3D 공간의 한 위치에 놓고 전역 바라보는 방향, 즉 헤딩 각도·요(yaw) 방향·3D 공간 y축 회전을 정하는 이동·회전 결합 행렬이에요. 헤드 포즈 트래킹 결과는 이 전역 변환을 기준으로 동작해요. 생략하면 단위 변환이 기본값이라 아무 동작도 하지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenXR 장치 핸들 | 필수 |
+| `renderPass` | 렌더 패스 번호 (`0`=첫 번째 패스, `1`=두 번째 패스) | 필수 |
+| `userTransformMatrix` | 트래킹된 머리 자세에 전역 적용할 `4x4` 오른손 좌표계(RHS) 변환 행렬 | 단위 행렬(변환 없음) |
+| `targetTime` | 프레임 표시 예상 시각(자세 예측 기준) | 드라이버 기본 예측 시각 |
+| `eyePose` *(반환)* | `eyeIndex`(`0`=좌, `1`=우), `modelView`(OpenGL `GL_MODELVIEW`), `cameraView`(`modelView`의 역행렬) 구조체 | — |
 
-## 구조체 eyePose의 반환값
+## 주의할 점
 
-- `eyeIndex`는 이 정보가 적용되는 눈이에요. 0=왼쪽 눈, 1=오른쪽 눈이에요. `eyeIndex`를 `Screen('SelectStereoDrawBuffer', win, eyeIndex)`에 전달해 적절한 눈 대상 렌더 버퍼를 선택할 수 있어요.
-- `modelView`는 장면 렌더링용 OpenGL GL_MODELVIEW 행렬로 바로 쓸 수 있는 4x4 RHS OpenGL 행렬이에요.
-- `cameraView`는 월드 기준 프레임에 대한 "눈 카메라" 위치·방향을 설명하는 4x4 RHS 카메라 행렬을 담아요. eyePose.modelView의 역행렬이에요. Horde3D 3D 엔진이나 역행렬이 아닌 절대 카메라 포즈를 원하는 다른 엔진으로 복잡한 3D 장면을 렌더링할 때 카메라를 정의하는 데 바로 쓸 수 있어요.
+- OpenXR 장치에서는 `PrepareRender` 대비 이점이 없고 오히려 오버헤드와 성능 저하를 유발할 수 있으므로, 구형 스크립트 하위 호환이 아니면 새 코드에서는 사용하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXR](https://psychtoolbox.org/docs/PsychOpenXR) · 확인: 2026-12-24 · 관련: [PsychOpenXR](PsychVRToolbox/PsychOpenXR.md), [PsychOpenXR('PrepareRender')](PsychOpenXR-PrepareRender.md), [PsychOpenXR('GetInfo')](PsychOpenXR-GetInfo.md)</sub>

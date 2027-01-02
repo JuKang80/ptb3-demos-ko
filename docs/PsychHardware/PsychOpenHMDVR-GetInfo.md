@@ -1,17 +1,25 @@
-# PsychOpenHMDVR('GetInfo') — HMD 정보 구조체
+# PsychOpenHMDVR('GetInfo') — OpenHMD 장치 정보 구조체 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+열려 있는 OpenHMD 장치의 핸들, 드라이버, 모델명 및 눈별 자세 지원 여부 등 메타데이터 구조체를 반환합니다.
 
-`info = PsychOpenHMDVR('GetInfo', hmd);`
+## 자주 쓰는 예시
 
-HMD `hmd`에 대한 정보를 담은 구조체 `info`를 가져와요. 최소한 다음 표준 필드가 들어 있어요.
+```matlab
+info = PsychOpenHMDVR('GetInfo', hmd);
+fprintf('Model: %s (separateEyePoses=%d)\n', info.modelName, info.separateEyePosesSupported);
+```
 
-- `handle` — 해당 HMD의 드라이버 내부 핸들이에요.
-- `driver` — 실제 드라이버의 함수 핸들(예: `@PsychOpenHMDVR`)이에요.
-- `type` — 장치 종류·제조사(예: 'OpenHMD')예요.
-- `modelName` — 모델 이름 문자열(예: 'Rift (DK2)')이에요.
-- `separateEyePosesSupported` — `PsychOpenHMDVR('GetEyePose')`를 쓰면 VR 경험 품질이 좋아지면 1, 개선이 기대되지 않아 처리 시간을 아끼려고 'GetEyePose'를 피할 수 있으면 0이에요. 이 드라이버에서는 항상 0을 반환해요.
+## 인자 한눈에 보기
 
-반환 구조체에는 정보가 더 있을 수 있지만, 위에 적은 필드만 장기적으로 보장돼요. 다른 필드는 예고 없이 사라지거나 형식·의미가 바뀔 수 있어요. 사용 가능한 필드의 자세한 내용은 `help PsychVRHMD`를 보라고 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenHMD 핸들 | 필수 |
+| `info` *(반환)* | `handle`, `driver`, `type`, `modelName`, `separateEyePosesSupported` 등을 담은 구조체 | — |
+
+## 주의할 점
+
+- 장기 호환이 보장되는 표준 필드는 `handle`, `driver`(`@PsychOpenHMDVR`), `type`(`'OpenHMD'`), `modelName`, `separateEyePosesSupported`(이 드라이버에서는 항상 `0`)입니다.
+- `separateEyePosesSupported`가 `0`이므로 `GetEyePose` 호출을 생략하고 `PrepareRender`만 사용하는 편이 효율적입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVR](https://psychtoolbox.org/docs/PsychOpenHMDVR) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVR('GetEyePose')](PsychOpenHMDVR-GetEyePose.md), [PsychVRHMD](PsychVRToolbox/PsychVRHMD.md)</sub>

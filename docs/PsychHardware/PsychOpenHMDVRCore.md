@@ -1,29 +1,29 @@
-# PsychOpenHMDVRCore — OpenHMD 지원 VR 하드웨어 드라이버
+# PsychOpenHMDVRCore — OpenHMD 지원 VR 하드웨어 저수준 MEX 드라이버
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (사용법 목록 전부)
+Rift DK1·DK2·CV1, HTC Vive, PSVR 등 OpenHMD가 지원하는 VR 하드웨어를 제어하는 Psychtoolbox 저수준 MEX 드라이버입니다.
 
-OpenHMD가 지원하는 VR 하드웨어용 Psychtoolbox 드라이버예요. Rift DK1/DK2/CV1, HTC Vive, PSVR 같은 OpenHMD 지원 하드웨어를 제어할 수 있어요.
+## 자주 쓰는 예시
 
-드라이버는 MIT 라이선스 조건으로 제공되고, 자세한 내용은 Psychtoolbox 루트 폴더의 `help License.txt`를 보라고 안내해요. 동작하려면 OpenHMD 라이브러리 버전 0.3 이상이 필요하고, 그 라이브러리는 Boost 1.0 라이선스로 배포돼요(http://www.openhmd.net).
+```matlab
+numHMDs = PsychOpenHMDVRCore('GetCount');
+[openhmdPtr, modelName] = PsychOpenHMDVRCore('Open', 0);
+PsychOpenHMDVRCore('Start', openhmdPtr);
+[state, touch] = PsychOpenHMDVRCore('GetTrackingState', openhmdPtr);
+PsychOpenHMDVRCore('Stop', openhmdPtr);
+PsychOpenHMDVRCore('Close', openhmdPtr);
+```
 
-사용법 목록이에요.
+## 인자 한눈에 보기
 
-- `oldVerbosity = PsychOpenHMDVRCore('Verbosity' [, verbosity]);`
-- `numHMDs = PsychOpenHMDVRCore('GetCount');`
-- `[openhmdPtr, modelName, panelSizeX, panelSizeY, controllerTypes, controllerFlags] = PsychOpenHMDVRCore('Open' [, deviceIndex=0]);`
-- `PsychOpenHMDVRCore('Close' [, openhmdPtr]);`
-- `oldPersistence = PsychOpenHMDVRCore('SetLowPersistence', openhmdPtr [, lowPersistence]);`
-- `PsychOpenHMDVRCore('Start', openhmdPtr);`
-- `PsychOpenHMDVRCore('Stop', openhmdPtr);`
-- `input = PsychOpenHMDVRCore('GetInputState', openhmdPtr, controllerType);`
-- `[state, touch] = PsychOpenHMDVRCore('GetTrackingState', openhmdPtr [, predictionTime=0]);`
-- `pulseEndTime = PsychOpenHMDVRCore('HapticPulse', openhmdPtr, controllerType [, duration=2.5][, freq=1.0][, amplitude=1.0]);`
-- `[projL, projR, ipd] = PsychOpenHMDVRCore('GetStaticRenderParameters', openhmdPtr [, clipNear=0.01][, clipFar=10000.0]);`
-- `[eyePose, eyeIndex, glModelviewMatrix] = PsychOpenHMDVRCore('GetEyePose', openhmdPtr, renderPass);`
-- `[width, height, fovPort] = PsychOpenHMDVRCore('GetFovTextureSize', openhmdPtr, eye, metersPerTanAngleAtCenter [, fov=[HMDRecommended]]);`
-- `[width, height, hmdShiftx, hmdShifty, hmdShiftz, abberation, distortion, scrnHorSize, scrnVertSize] = PsychOpenHMDVRCore('GetUndistortionParameters', openhmdPtr, eye [, inputWidth][, inputHeight][, fov]);`
-- `[vertexShaderSrc, fragmentShaderSrc] = PsychOpenHMDVRCore('GetCorrectionShaders', openhmdPtr);`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `subcommand` | `'Verbosity'`, `'GetCount'`, `'Open'`, `'Close'`, `'SetLowPersistence'`, `'Start'`, `'Stop'`, `'GetInputState'`, `'GetTrackingState'`, `'HapticPulse'`, `'GetStaticRenderParameters'`, `'GetEyePose'`, `'GetFovTextureSize'`, `'GetUndistortionParameters'`, `'GetCorrectionShaders'` 중 하나 | 필수 |
+| `openhmdPtr` | `Open`으로 얻은 장치 핸들(`Verbosity`·`GetCount`·`Open` 제외 첫 인자) | 하위 명령별 상이 |
 
-[역주] 원문은 `abberation`으로 표기해요. 올바른 철자는 aberration(수차)이에요. 변수명이라 원문 그대로 뒀어요.
+## 주의할 점
+
+- Boost 1.0 라이선스의 OpenHMD 라이브러리 `0.3` 이상(`https://www.openhmd.net`)이 필요하며, 드라이버 자체는 MIT 라이선스(`help License.txt`)입니다.
+- 일반 실험 스크립트에서는 저수준 `PsychOpenHMDVRCore` 대신 고수준 래퍼인 `PsychOpenHMDVR` 또는 `PsychVRHMD` 사용이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVRCore](https://psychtoolbox.org/docs/PsychOpenHMDVRCore) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVRCore('Open')](PsychOpenHMDVRCore-Open.md), [PsychOpenHMDVRCore('GetTrackingState')](PsychOpenHMDVRCore-GetTrackingState.md), [PsychOpenHMDVRCore('Close')](PsychOpenHMDVRCore-Close.md)</sub>

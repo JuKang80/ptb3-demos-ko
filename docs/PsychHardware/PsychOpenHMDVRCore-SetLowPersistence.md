@@ -1,17 +1,24 @@
-# PsychOpenHMDVRCore('SetLowPersistence') — 저잔상 모드 설정
+# PsychOpenHMDVRCore('SetLowPersistence') — 저잔상 모드 설정 (호환용 무동작)
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore-SetLowPersistence
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+OpenHMD 장치 디스플레이 패널의 저잔상(low persistence) 모드를 설정하는 인터페이스이지만, 현재는 아무 동작도 하지 않습니다.
 
-`oldPersistence = PsychOpenHMDVRCore('SetLowPersistence', openhmdPtr [, lowPersistence]);`
+## 자주 쓰는 예시
 
-OpenHMD 장치 `openhmdPtr`의 디스플레이 패널에서 저잔상(low persistence) 모드를 켜거나 꺼요.
+```matlab
+oldPersistence = PsychOpenHMDVRCore('SetLowPersistence', openhmdPtr, 1);
+```
 
-현재는 아무 동작도 하지 않아요!
+## 인자 한눈에 보기
 
-`lowPersistence` 1 = 저잔상 켜기, 0 = 저잔상 끄기예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openhmdPtr` | OpenHMD 장치 핸들 | 필수 |
+| `lowPersistence` | `1`=저잔상 켜기, `0`=끄기(현재 무동작) | 현재 설정만 조회 |
+| `oldPersistence` *(반환)* | 이전 저잔상 설정값 | — |
 
-저잔상 모드에서는 픽셀이 비디오 주사(refresh) 지속 시간의 일부 동안만 켜져서, 부드러운 추적 눈 움직임이나 그 밖의 셔터 효과로 인한 모션 블러가 줄어요. 다만 디스플레이 밝기가 낮아지고, 깜빡임에 민감한 사람은 깜빡임을 더 느낄 수 있어요.
+## 주의할 점
 
-이전 `oldPersistence` 설정을 반환해요.
+- 현재 OpenHMD 저수준 드라이버에서는 저잔상 제어가 구현되어 있지 않아 호출해도 하드웨어 상태가 바뀌지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVRCore-SetLowPersistence](https://psychtoolbox.org/docs/PsychOpenHMDVRCore-SetLowPersistence) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVRCore](PsychOpenHMDVRCore.md), [PsychOpenHMDVR('SetLowPersistence')](PsychOpenHMDVR-SetLowPersistence.md)</sub>

@@ -1,11 +1,23 @@
-# PsychOpenHMDVR('Close') — HMD 닫기
+# PsychOpenHMDVR('Close') — OpenHMD HMD 연결 닫기
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 OpenHMD 장치 연결을 닫으며, 핸들을 생략하면 열린 모든 HMD를 닫고 드라이버를 종료합니다.
 
-`PsychOpenHMDVR('Close' [, hmd])`
+## 자주 쓰는 예시
 
-제공된 HMD 장치 `hmd`를 닫아요. `hmd` 핸들을 제공하지 않으면 HMD를 전부 닫고 드라이버를 종료해요.
+```matlab
+PsychOpenHMDVR('Close', hmd);   % 특정 HMD만 닫기
+PsychOpenHMDVR('Close');        % 모든 HMD 닫기 및 드라이버 종료
+```
 
-[역주] 원문 호출 구문 끝에 세미콜론이 없어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | `Open` 또는 `AutoSetupHMD`로 얻은 OpenHMD 핸들 | 모든 HMD 종료 및 드라이버 정리 |
+
+## 주의할 점
+
+- `AutoSetupHMD`로 연 경우 온스크린 창이 닫힐 때 자동으로 닫히지만, 수동 `Open`으로 연 경우 종료 시 직접 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVR](https://psychtoolbox.org/docs/PsychOpenHMDVR) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVR('Open')](PsychOpenHMDVR-Open.md), [PsychOpenHMDVR('SetAutoClose')](PsychOpenHMDVR-SetAutoClose.md), [PsychOpenHMDVR('IsOpen')](PsychOpenHMDVR-IsOpen.md)</sub>

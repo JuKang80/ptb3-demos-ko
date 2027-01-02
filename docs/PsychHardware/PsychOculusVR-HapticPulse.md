@@ -1,11 +1,28 @@
-# PsychOculusVR('HapticPulse') — 햅틱 펄스 (가짜)
+# PsychOculusVR('HapticPulse') — 컨트롤러 햅틱 펄스 (호환용 무동작)
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 컨트롤러에 햅틱 피드백 펄스를 요청합니다. 클래식 Oculus 드라이버는 햅틱 하드웨어를 지원하지 않아 실제 진동 없이 호환용 종료 시각만 반환합니다.
 
-`pulseEndTime = PsychOculusVR('HapticPulse', hmd, controllerType [, duration=2.5][, freq=1.0][, amplitude=1.0]);`
+## 자주 쓰는 예시
 
-햅틱 피드백 펄스를 흉내 내요. 클래식 Oculus 드라이버는 햅틱 피드백을 지원하지 않아 실제로는 아무것도 하지 않고, 그럴듯하지만 일관된 `pulseEndTime`만 반환해요. 기본값은 `duration=2.5`, `freq=1.0`, `amplitude=1.0`이에요. 각 인자의 단위와 의미는 원문에 없어 미확인이에요.
+```matlab
+global OVR;
+pulseEndTime = PsychOculusVR('HapticPulse', hmd, OVR.ControllerType_RTouch, 0.2, 1.0, 0.8);
+```
 
-[역주] 원문에 "but return a made up"처럼 동사 형태가 어긋난 표기가 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `controllerType` | 대상 컨트롤러 상수 (`OVR.ControllerType_XXX`) | 필수 |
+| `duration` | 펄스 지속 시간 | `2.5` |
+| `freq` | 펄스 주파수 | `1.0` |
+| `amplitude` | 펄스 진폭(세기) | `1.0` |
+| `pulseEndTime` *(반환)* | 에뮬레이션된 펄스 종료 예정 시각 | — |
+
+## 주의할 점
+
+- 클래식 `PsychOculusVR` 드라이버는 햅틱 피드백을 지원하지 않으며, 다른 VR 드라이버와의 코드 호환을 위해 일관된 가상의 `pulseEndTime`만 반환합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVR('Controllers')](PsychOculusVR-Controllers.md), [PsychOculusVR('GetInputState')](PsychOculusVR-GetInputState.md)</sub>

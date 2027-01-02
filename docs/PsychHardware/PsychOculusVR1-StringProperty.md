@@ -1,16 +1,28 @@
-# PsychOculusVR1('StringProperty') — 문자열 속성
+# PsychOculusVR1('StringProperty') — 문자열 속성 조회·설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR1
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 Oculus HMD에서 `OVR.KEY_XXX` 이름의 문자열 속성 값을 조회하고, 선택적으로 새 문자열 값을 설정합니다.
 
-`oldString = PsychOculusVR1('StringProperty', hmd, property [, defaultString][, newString]);`
+## 자주 쓰는 예시
 
-`hmd`에서 이름이 `property`인 문자열 속성의 현재 문자열 `oldString`을 가져오고, 선택적으로 새 문자열 `newString`을 설정해요. 속성이 아직 없거나 문자열 값이 할당되지 않았으면 선택적으로 `defaultString`을 반환해요.
+```matlab
+global OVR;
+userName = PsychOculusVR1('StringProperty', hmd, OVR.KEY_USER, 'Unknown');
+oldGender = PsychOculusVR1('StringProperty', hmd, OVR.KEY_GENDER, 'Unknown', 'Female');
+```
 
-`property` 이름 문자열은 `OVR.KEY_XXX` 아래에 정의돼요. SDK 버전 1.11 기준으로 다음 문자열 속성이 있어요.
+## 인자 한눈에 보기
 
-- `OVR.KEY_USER` = 사용자 이름
-- `OVR.KEY_NAME` = 이름
-- `OVR.KEY_GENDER` = 성별 `'Male'`, `'Female'`, `'Unknown'` 중 하나
-- `OVR.KEY_DEFAULT_GENDER` = `'Unknown'`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `property` | `OVR.KEY_USER`, `OVR.KEY_NAME`, `OVR.KEY_GENDER`, `OVR.KEY_DEFAULT_GENDER` 등 속성 키 문자열 | 필수 |
+| `defaultString` | 속성이 아직 없거나 값이 비어 있을 때 반환할 기본 문자열 | 없음 |
+| `newString` | 새로 설정할 문자열 값 | 현재 값만 조회 |
+| `oldString` *(반환)* | 변경 전 문자열 속성 값 | — |
+
+## 주의할 점
+
+- Oculus SDK 1.11 기준 지원 문자열 속성은 `KEY_USER`(사용자 이름), `KEY_NAME`(이름), `KEY_GENDER`(`'Male'`·`'Female'`·`'Unknown'`), `KEY_DEFAULT_GENDER`(`'Unknown'`)입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR1](https://psychtoolbox.org/docs/PsychOculusVR1) · 확인: 2026-12-24 · 관련: [PsychOculusVR1](PsychVRToolbox/PsychOculusVR1.md), [PsychOculusVR1('FloatsProperty')](PsychOculusVR1-FloatsProperty.md), [PsychOculusVR1('GetInfo')](PsychOculusVR1-GetInfo.md)</sub>

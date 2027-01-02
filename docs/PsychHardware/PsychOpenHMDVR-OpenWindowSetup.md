@@ -1,9 +1,28 @@
-# PsychOpenHMDVR('OpenWindowSetup') — 창 열기 전 재정의 파라미터 계산
+# PsychOpenHMDVR('OpenWindowSetup') — 창 열기 전 오버라이드 파라미터 계산
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`Screen('OpenWindow')` 실행 직전에 OpenHMD 표시에 필요한 창 사각형·프레임버퍼·플래그·멀티샘플 오버라이드 파라미터를 계산하고 사전 준비를 수행합니다.
 
-`[winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample, screenid] = PsychOpenHMDVR('OpenWindowSetup', hmd, screenid, winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample);`
+## 자주 쓰는 예시
 
-주어진 입력·출력 인자에 대해 특정 HMD에 필요한 특수 재정의(override) 파라미터를 계산하고, `Screen('OpenWindow')` 명령이 실행되기 직전에 필요한 다른 준비 단계를 밟아요. 사용자가 준 hmd, screenid, winRect 등과 함께 `PsychImaging('OpenWindow')`의 일부로 호출돼요.
+```matlab
+[windowRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample, screenid] = ...
+    PsychOpenHMDVR('OpenWindowSetup', hmd, screenid, windowRect, ...
+                   ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenHMD 핸들 | 필수 |
+| `screenid` | 대상 디스플레이 스크린 번호 | 필수 |
+| `winRect` | 요청한 온스크린 창 사각형 영역 | 필수 |
+| `ovrfbOverrideRect`, `ovrSpecialFlags`, `ovrMultiSample` | 프레임버퍼 영역·특수 플래그·멀티샘플링 오버라이드 입력값 | 필수 |
+| 반환값 5종 *(반환)* | HMD에 맞게 조정된 `[winRect, ovrfbOverrideRect, ovrSpecialFlags, ovrMultiSample, screenid]` | — |
+
+## 주의할 점
+
+- 일반적으로 사용자가 직접 호출하지 않으며 `PsychImaging('OpenWindow')` 내부 초기화 단계에서 자동 호출됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVR](https://psychtoolbox.org/docs/PsychOpenHMDVR) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVR('AutoSetupHMD')](PsychOpenHMDVR-AutoSetupHMD.md), [PsychOpenHMDVR('GetPanelFitterParameters')](PsychOpenHMDVR-GetPanelFitterParameters.md)</sub>

@@ -1,16 +1,24 @@
 # PsychOculusVR('SetHSWDisplayDismiss') — 건강·안전 경고 해제 방식 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+Oculus HMD의 건강 및 안전 경고 표시(HSW, Health and Safety Warning)를 비활성화하거나 사용자가 해제할 수 있는 입력 방식을 지정합니다.
 
-`PsychOculusVR('SetHSWDisplayDismiss', hmd [, dismissTypes=1+2+4]);`
+## 자주 쓰는 예시
 
-사용자가 "건강 및 안전 경고 표시(Health and safety warning display)"를 어떻게 해제할 수 있는지 설정해요. `dismissTypes`가 -1이면 경고를 비활성화하고, 0 이상이면 타임아웃이 되거나 사용자가 해제할 때까지 경고를 보여줘요.
+```matlab
+PsychOculusVR('SetHSWDisplayDismiss', hmd, 1 + 2 + 4);   % 키보드·마우스·HMD 탭으로 해제 허용
+PsychOculusVR('SetHSWDisplayDismiss', hmd, -1);          % 건강·안전 경고 비활성화
+```
 
-해제 방식을 정하는 플래그는 더해서 조합할 수 있어요.
+## 인자 한눈에 보기
 
-- +0 = 타임아웃이 있으면 그때까지 표시해요. 타임아웃이 없으면 영원히 기다려요.
-- +1 = 키보드 키 입력으로 해제해요.
-- +2 = 마우스 클릭이나 마우스패드 탭으로 해제해요.
-- +4 = HMD를 두드리는 탭으로 해제해요(가속도계로 감지).
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `dismissTypes` | `-1`=경고 비활성화, `0` 이상=해제 방식 플래그 합 (`+0`=타임아웃 대기, `+1`=키보드 입력, `+2`=마우스 클릭·탭, `+4`=HMD 가속도계 탭) | `1 + 2 + 4` |
+
+## 주의할 점
+
+- `dismissTypes`를 `0`으로 두면 타임아웃이 없는 경우 경고가 해제되지 않고 무기한 대기할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVRCore('GetHSWState')](PsychOculusVRCore-GetHSWState.md), [PsychOculusVR('AutoSetupHMD')](PsychOculusVR-AutoSetupHMD.md)</sub>

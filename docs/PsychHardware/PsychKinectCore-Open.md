@@ -1,17 +1,29 @@
-# PsychKinectCore('Open') — Kinect 연결 열기
+# PsychKinectCore('Open') — Kinect 장치 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychKinectCore-Open
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+지정한 인덱스의 Microsoft Kinect 장치에 연결을 열고, 이후 명령에서 사용할 핸들 `kinectPtr`을 반환합니다.
 
-호출 구문은 `kinectPtr = PsychKinect('Open' [, deviceIndex=0][, numbuffers=2][, bayerFilterMode=1]);`이에요. Microsoft Kinect 상자에 연결을 열고 그 핸들 `kinectPtr`을 반환해요.
+## 자주 쓰는 예시
 
-인덱스 `deviceIndex`인 Kinect 상자를 열려고 시도하고, 생략하면 처음 감지된 상자를 열어요. 상자를 영상·깊이 캡처용으로 설정하며, 내부 저장에는 최대 `numbuffers`프레임까지 담는 n중 버퍼 풀을 써요. `numbuffers`를 생략하면 이중 버퍼링용 기본값 2예요.
+```matlab
+kinectPtr = PsychKinect('Open', 0, 2, 1);
+[starttime, fps] = PsychKinect('Start', kinectPtr);
+PsychKinect('Close', kinectPtr);
+```
 
-선택 인자 `bayerFilterMode`는 시각 카메라 센서 데이터에서 색상을 복원하는 방식을 골라요. 1(기본값)은 libfreenect 드라이버에 내장된 느리고 최적화되지 않은 베이어 필터 알고리즘으로 `GetImage` 함수를 통해 RGB 이미지를 반환해요. 0은 필터링을 끄고 센서 원본 데이터만 담은 2차원 이미지를 반환하므로 후처리와 필터링을 직접 해야 해요. 2는 RGB 데이터 대신 깊이 카메라의 적외선 이미지 데이터를 반환해요. 2보다 큰 값은 다른 필터링 방식을 고르겠지만 아직 구현되지 않았다고 해요.
+## 인자 한눈에 보기
 
-수고 없이 RGB 이미지에 편하게 접근하려면 기본값을 쓰라고 안내해요. 필터링하지 않은 원본 데이터는 Kinect 동작의 CPU 부하가 훨씬 낮아 더 높은 프레임률을 얻을 수 있고, 저장 메모리도 3분의 1만 필요해서 `numbuffers`를 크게 잡을 때처럼 메모리가 걱정될 때 유리해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 연결할 Kinect 장치 인덱스(`0`부터 시작) | `0` (첫 감지 장치) |
+| `numbuffers` | 내부 링 버퍼 풀의 최대 프레임 수 | `2` (이중 버퍼링) |
+| `bayerFilterMode` | `1`=내장 Bayer 필터로 RGB 변환, `0`=미필터 원본 2D 컬러 센서 데이터, `2`=적외선 깊이 센서 원본 2D 데이터 | `1` |
+| `kinectPtr` *(반환)* | 열린 Kinect 장치 핸들 | — |
 
-반환된 핸들은 다른 하위 명령에 넘겨 장치를 조작하는 데 써요.
+## 주의할 점
 
-[역주] 원문은 "visual cameras sensor data"처럼 소유격 표기가 없고, cpu를 소문자로 적어요. 또 페이지 제목은 PsychKinectCore('Open')인데 호출 구문은 PsychKinect('Open', …)으로 적혀 있어요.
+- 별도 후처리 없이 RGB 이미지를 얻으려면 기본값(`bayerFilterMode=1`)을 사용합니다.
+- CPU 부하를 낮추고 프레임률을 높이거나 `numbuffers`가 커서 메모리(1/3 수준)를 절약해야 할 때는 `bayerFilterMode=0`을 쓰고 직접 Bayer 복원을 수행합니다.
+- `bayerFilterMode > 2`는 향후 확장용 예약 값이며 현재 구현되어 있지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychKinectCore-Open](https://psychtoolbox.org/docs/PsychKinectCore-Open) · 확인: 2026-12-26 · 관련: [PsychKinect](PsychKinect.md), [PsychKinectCore](PsychKinectCore.md), [PsychKinectCore('Start')](PsychKinectCore-Start.md), [PsychKinectCore('Close')](PsychKinectCore-Close.md), [PsychKinectCore('GetImage')](PsychKinectCore-GetImage.md)</sub>
