@@ -1,5 +1,7 @@
 # DriftWaitDemo — waitframes로 프레임 갱신 간격 제어 데모
 
+> 📘 원문 번역본: [DriftWaitDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftWaitDemo.md)
+
 `Screen('DrawTexture')`와 `Screen('Flip')`의 `waitframes` 매개변수를 이용해 모니터 주사 간격마다 지정한 프레임 수만큼 대기하며 격자 애니메이션을 재생하는 데모입니다. 옛 OS 9 `Screen('WaitBlanking')` 동작을 Psychtoolbox-3 방식으로 구현하는 방법을 보여 줍니다.
 
 ## 자주 쓰는 예시

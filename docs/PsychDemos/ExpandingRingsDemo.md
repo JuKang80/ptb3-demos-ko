@@ -1,5 +1,7 @@
 # ExpandingRingsDemo — 절차적 텍스처로 확장 고리 자극 그리기 데모
 
+> 📘 원문 번역본: [ExpandingRingsDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/ExpandingRingsDemo.md)
+
 GLSL 셰이더와 Psychtoolbox 순수 가상 절차적 텍스처(procedural texture)로 확장·이동하는 동심원 고리 자극을 실시간 생성하는 데모입니다. 메모리에 이미지 행렬을 미리 만들지 않고 `Screen('DrawTexture')` 호출 시 GPU가 각 출력 픽셀을 즉석에서 계산합니다.
 
 ## 자주 쓰는 예시

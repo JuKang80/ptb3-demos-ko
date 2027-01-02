@@ -1,5 +1,7 @@
 # DriftDemo4 — GLSL 절차적 텍스처 셰이더 격자 애니메이션 데모
 
+> 📘 원문 번역본: [DriftDemo4 — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftDemo4.md)
+
 이미지 행렬을 메모리에 저장하지 않고 GPU의 GLSL 절차적 텍스처 셰이더(`CreateProceduralSineGrating`)로 격자를 실시간 계산해 그리는 고속 데모입니다. 그리는 순간 모든 격자 매개변수를 동적으로 변경할 수 있으며, 아무 키나 누르면 종료합니다.
 
 ## 자주 쓰는 예시

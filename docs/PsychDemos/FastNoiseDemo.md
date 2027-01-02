@@ -1,5 +1,7 @@
 # FastNoiseDemo — 노이즈 패치 실시간 생성·벤치마크 데모
 
+> 📘 원문 번역본: [FastNoiseDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/FastNoiseDemo.md)
+
 매 프레임 무작위 노이즈 패치를 실시간으로 생성해 화면에 빠르게 그리는 데모입니다. 패치 개수와 크기를 바꿔 가며 GPU·CPU의 자극 생성 성능을 벤치마크할 수 있습니다.
 
 ## 자주 쓰는 예시

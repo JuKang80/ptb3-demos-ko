@@ -1,5 +1,7 @@
 # GPUFFTMoviePlaybackDemo — GPGPU 2D-FFT 실시간 동영상 필터링 데모
 
+> 📘 원문 번역본: [GPUFFTMoviePlaybackDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/GPUFFTMoviePlaybackDemo.md)
+
 재생 중인 동영상 프레임에 `GPUmat` 기반 2D-FFT 저역 통과 필터링과 역 FFT를 실시간으로 적용해 화면에 표시합니다. `usegpu=0`으로 설정하면 CPU의 일반 MATLAB/Octave FFT 처리 속도와 직접 비교할 수 있습니다.
 
 ## 자주 쓰는 예시

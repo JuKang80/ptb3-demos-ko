@@ -1,5 +1,7 @@
 # DriftDemo6 — GLSL 셰이더로 두 이동 격자 합치기 데모
 
+> 📘 원문 번역본: [DriftDemo6 — 원문 충실 번역](../../docs-full-ko/PsychDemos/DriftDemo6.md)
+
 `Screen('DrawTexture')`와 `MakeTextureDrawShader()`로 만든 GLSL 텍스처 그리기 셰이더를 조합해 원형 조리개 격자와 외곽 고리(annulus) 격자를 단일 패스로 빠르게 합성하는 데모입니다. 격자 패턴을 휘도 채널에, 조리개 마스크를 같은 텍스처의 알파 채널에 저장해 알파 채널은 고정한 채 휘도 채널만 이동시킵니다.
 
 ## 자주 쓰는 예시

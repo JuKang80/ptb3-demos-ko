@@ -1,5 +1,7 @@
 # GPUTypeFromToGL — OpenGL 객체와 GPU 객체 간 데이터 전송
 
+> 📘 원문 번역본: [GPUTypeFromToGL — 원문 충실 번역](../../docs-full-ko/PsychDemos/GPUTypeFromToGL.md)
+
 Psychtoolbox의 OpenGL 객체(텍스처·오프스크린 창·프레임버퍼)와 `GPUmat` 등 GPU 컴퓨팅 객체 사이에서 데이터를 상호 변환하고 CUDA 매핑 수명 주기를 제어합니다.
 
 ## 자주 쓰는 예시

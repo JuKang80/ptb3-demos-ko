@@ -1,5 +1,7 @@
 # FitGammaDemo — 측정 감마 데이터에 함수 피팅 데모
 
+> 📘 원문 번역본: [FitGammaDemo — 원문 충실 번역](../../docs-full-ko/PsychDemos/FitGammaDemo.md)
+
 `FitGamma`로 측정된 디스플레이 감마 데이터에 여러 함수를 맞추는(fitting) 방법을 보여 주는 스크립트입니다. 보정(calibration) 스크립트에서 전체 감마 테이블을 생성하고 역변환하는 흐름을 확인할 수 있습니다.
 
 ## 자주 쓰는 예시

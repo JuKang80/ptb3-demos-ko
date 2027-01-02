@@ -1,5 +1,7 @@
 # ImageMixingTutorial — 알파 마스크로 두 이미지 섞기 튜토리얼
 
+> 📘 원문 번역본: [ImageMixingTutorial — 원문 충실 번역](../../docs-full-ko/PsychDemos/ImageMixingTutorial.md)
+
 Alpha 블렌딩, 오프스크린 창, 영상 처리 셰이더를 조합해 두 자극 이미지를 동적 가중치 마스크로 섞는 튜토리얼입니다. 복잡한 시선 연동 표시나 동적 양안 경합 자극을 구현할 때 유용합니다.
 
 ## 자주 쓰는 예시
