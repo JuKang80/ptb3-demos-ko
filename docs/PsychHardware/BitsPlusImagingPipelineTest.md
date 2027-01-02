@@ -1,5 +1,7 @@
 # BitsPlusImagingPipelineTest — Mono++/Color++ 이미징 파이프라인 검증 테스트
 
+> 📘 원문 번역본: [BitsPlusImagingPipelineTest — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusImagingPipelineTest.md)
+
 PTB 이미지 처리 파이프라인(GPU)이 CRS Bits+/Bits#(Mono++·Color++) 및 VPixx DataPixx/ViewPixx/ProPixx용 픽셀 인코딩을 MATLAB 기준 루틴과 동일하게 생성하는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

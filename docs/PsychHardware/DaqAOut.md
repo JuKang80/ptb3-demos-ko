@@ -1,5 +1,7 @@
 # DaqAOut — 아날로그 출력 채널 전압 설정
 
+> 📘 원문 번역본: [DaqAOut — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAOut.md)
+
 USB-1208FS의 아날로그 출력 채널(0 또는 1)에 `0`~`4.095 V` 범위의 직류 전압을 출력하는 함수입니다.
 
 ## 자주 쓰는 예시

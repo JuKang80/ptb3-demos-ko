@@ -1,5 +1,7 @@
 # BitsPlusEncodeClutRow — Bits++ CLUT 데이터를 이미지 행으로 인코딩
 
+> 📘 원문 번역본: [BitsPlusEncodeClutRow — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusEncodeClutRow.md)
+
 원하는 256×3 14비트 CLUT 데이터를 Cambridge Research Systems Bits++ 장치가 인식하는 unlock 코드 포함 이미지 행(첫 줄 또는 마지막 줄)으로 인코딩하는 함수입니다.
 
 ## 자주 쓰는 예시

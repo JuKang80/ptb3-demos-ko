@@ -1,5 +1,7 @@
 # DaqAInScanEnd — 비차단 아날로그 입력 스캔 종료 및 데이터 반환
 
+> 📘 원문 번역본: [DaqAInScanEnd — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAInScanEnd.md)
+
 `DaqAInScanBegin`과 `DaqAInScanContinue`로 진행하던 아날로그 입력 스캔을 마무리하고 전체 측정 데이터 행렬과 메타정보를 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

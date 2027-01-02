@@ -1,5 +1,7 @@
 # ColorCal2 — CRS ColorCal-II USB 색 측정기 제어 인터페이스
 
+> 📘 원문 번역본: [ColorCal2 — 원문 충실 번역](../../docs-full-ko/PsychHardware/ColorCal2.md)
+
 Cambridge Research Systems(CRS) ColorCal-II USB 색도계와 통신해 휘도·색도(XYZ) 측정, 색 보정 행렬 조회, 영점 보정, LED·트리거 제어를 수행하는 함수입니다.
 
 ## 자주 쓰는 예시

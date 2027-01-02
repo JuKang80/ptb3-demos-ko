@@ -1,5 +1,7 @@
 # DaqGetAll — 모든 아날로그·디지털 입력 일괄 읽기
 
+> 📘 원문 번역본: [DaqGetAll — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqGetAll.md)
+
 USB-1208FS의 모든 아날로그 입력 채널과 디지털 포트 A·B 상태를 한 번에 읽어 구조체로 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

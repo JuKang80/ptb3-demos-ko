@@ -1,5 +1,7 @@
 # Datapixx('DescribeModuleFunctionsHelper') — 하위 명령 목록 및 도움말 조회
 
+> 📘 원문 번역본: [Datapixx('DescribeModuleFunctionsHelper') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DescribeModuleFunctionsHelper.md)
+
 `Datapixx` 모듈이 지원하는 모든 하위 명령 이름을 셀 배열로 가져오거나, 특정 하위 명령의 호출 구문·도움말·관련 항목을 반환하는 보조 명령입니다.
 
 ## 자주 쓰는 예시

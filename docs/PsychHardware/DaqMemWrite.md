@@ -1,5 +1,7 @@
 # DaqMemWrite — 비휘발성 메모리(EEPROM) 쓰기
 
+> 📘 원문 번역본: [DaqMemWrite — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqMemWrite.md)
+
 USB-1208FS의 비휘발성 EEPROM 메모리에 지정한 주소부터 바이트 데이터를 기록하는 저수준 함수입니다.
 
 ## 자주 쓰는 예시

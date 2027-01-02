@@ -1,5 +1,7 @@
 # DaqDWriteBit — USB-1608FS 디지털 포트 개별 비트 쓰기
 
+> 📘 원문 번역본: [DaqDWriteBit — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDWriteBit.md)
+
 USB-1608FS의 단일 디지털 입출력(DIO) 포트에서 지정한 비트 채널에 `0` 또는 `1` 상태를 출력하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DaqAInScan — 클록 기반 아날로그 입력 연속 스캔
 
+> 📘 원문 번역본: [DaqAInScan — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAInScan.md)
+
 지정한 샘플링 주파수와 게인으로 여러 아날로그 입력 채널을 클록 동기 방식으로 연속 샘플링해 전압 행렬로 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

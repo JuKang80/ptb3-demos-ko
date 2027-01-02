@@ -1,5 +1,7 @@
 # CMCheckInit — 색 측정기(광도계·분광복사계) 초기화
 
+> 📘 원문 번역본: [CMCheckInit — 원문 충실 번역](../../docs-full-ko/PsychHardware/CMCheckInit.md)
+
 지정한 색 측정기(`meterType`)의 연결과 통신을 초기화하고, 실패 시 재시도 및 사용자 안내를 수행하는 공통 진입 함수입니다.
 
 ## 자주 쓰는 예시

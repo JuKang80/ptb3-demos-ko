@@ -1,5 +1,7 @@
 # DaqWriteCode — 프로그램 메모리 쓰기
 
+> 📘 원문 번역본: [DaqWriteCode — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqWriteCode.md)
+
 업데이트 모드로 전환된 USB-1208FS 장치의 프로그램 메모리(FLASH·ID·CONFIG·EEPROM)에 바이트 데이터를 기록하는 저수준 펌웨어 명령입니다.
 
 ## 자주 쓰는 예시

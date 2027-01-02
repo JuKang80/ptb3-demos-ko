@@ -1,5 +1,7 @@
 # DaqAInScanContinue — 진행 중인 아날로그 입력 스캔 데이터 수거
 
+> 📘 원문 번역본: [DaqAInScanContinue — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAInScanContinue.md)
+
 `DaqAInScanBegin`으로 시작한 스캔 도중 장치 FIFO에 쌓인 리포트를 `PsychHID` 버퍼로 옮기고, 필요 시 현재까지 수집된 데이터를 실시간으로 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

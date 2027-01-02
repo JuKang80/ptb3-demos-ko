@@ -1,5 +1,7 @@
 # DaqFind — 단일 연결 Daq 장치 인덱스 자동 반환
 
+> 📘 원문 번역본: [DaqFind — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqFind.md)
+
 컴퓨터에 Daq 장치가 정확히 1대만 연결되어 있을 때 `PsychHID` 열거 목록에서 해당 장치의 인덱스를 찾아 반환하는 편의 함수입니다.
 
 ## 자주 쓰는 예시

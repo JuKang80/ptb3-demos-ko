@@ -1,5 +1,7 @@
 # CMUBox — CMU·PST·Bitwhacker·fORP 시리얼 반응 박스 통합 드라이버
 
+> 📘 원문 번역본: [CMUBox — 원문 충실 번역](../../docs-full-ko/PsychHardware/CMUBox.md)
+
 CMU, PST(E-Prime), Bitwhacker(UBW32/StickOS), Curdes fORP, RTBox 단순 모드, Cedrus Lumina 등 다양한 시리얼 포트 기반 반응 박스를 통합 인터페이스로 제어하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # Datapixx('Close') — Datapixx 장치 연결 닫기
 
+> 📘 원문 번역본: [Datapixx('Close') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-Close.md)
+
 DATAPixx 장치 사용을 마친 뒤 연결을 안전하게 닫고 리소스를 해제하는 하위 명령입니다.
 
 ## 자주 쓰는 예시

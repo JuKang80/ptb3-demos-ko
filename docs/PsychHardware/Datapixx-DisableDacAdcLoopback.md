@@ -1,5 +1,7 @@
 # Datapixx('DisableDacAdcLoopback') — DAC-ADC 내부 루프백 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableDacAdcLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableDacAdcLoopback.md)
+
 DAC 출력에서 ADC 입력으로 이어지는 내부 루프백을 끄고, ADC 채널이 외부 아날로그 입력 단자의 실제 전압을 읽도록 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

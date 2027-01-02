@@ -1,5 +1,7 @@
 # CedrusResponseBox — Cedrus XID 반응 버튼 박스 드라이버
 
+> 📘 원문 번역본: [CedrusResponseBox — 원문 충실 번역](../../docs-full-ko/PsychHardware/CedrusResponseBox.md)
+
 시리얼 포트 또는 USB-시리얼 에뮬레이션으로 연결된 Cedrus 반응 박스(RB-530~830, Lumina 등 XID 호환 모델)에서 버튼 입력·타임스탬프·RJ-45 TTL 입출력을 제어하는 함수입니다.
 
 ## 자주 쓰는 예시

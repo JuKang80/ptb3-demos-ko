@@ -1,5 +1,7 @@
 # DaqReset — Daq 장치 리셋 및 통신 재수립
 
+> 📘 원문 번역본: [DaqReset — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqReset.md)
+
 USB Daq 장치나 HID 통신에 문제가 생겼을 때 장치를 다시 열거하고 리셋 명령을 보내 통신을 복구하는 함수입니다.
 
 ## 자주 쓰는 예시

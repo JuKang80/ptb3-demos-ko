@@ -1,5 +1,7 @@
 # Daq — Measurement Computing USB 데이터 수집 장치 툴박스
 
+> 📘 원문 번역본: [Daq — 원문 충실 번역](../../docs-full-ko/PsychHardware/Daq.md)
+
 USB-1024LS, USB-1208FS, USB-1408FS, USB-1608FS 데이터 수집 장치의 아날로그·디지털 입출력과 카운터를 `PsychHID` 기반으로 제어하는 툴박스 개요입니다.
 
 ## 자주 쓰는 예시

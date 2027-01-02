@@ -1,5 +1,7 @@
 # Datapixx('DisableAudioLoopback') — 오디오 출력-입력 내부 루프백 끄기
 
+> 📘 원문 번역본: [Datapixx('DisableAudioLoopback') — 원문 충실 번역](../../docs-full-ko/PsychHardware/Datapixx-DisableAudioLoopback.md)
+
 오디오 출력에서 오디오 입력으로 연결된 내부 루프백을 끄고, 외부 마이크·라인 입력 잭의 실제 오디오 신호를 수집하도록 되돌리는 하위 명령입니다.
 
 ## 자주 쓰는 예시

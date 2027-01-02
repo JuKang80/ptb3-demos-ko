@@ -1,5 +1,7 @@
 # BitsPlusSetClut — Bits++ 하드웨어 CLUT 업로드
 
+> 📘 원문 번역본: [BitsPlusSetClut — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusSetClut.md)
+
 프레임버퍼 로드 모드의 Cambridge Research Systems Bits++ 장치에 256×3 CLUT 행렬이나 미리 인코딩한 CLUT Texture를 그려 하드웨어 룩업 테이블을 갱신하는 함수입니다.
 
 ## 자주 쓰는 예시

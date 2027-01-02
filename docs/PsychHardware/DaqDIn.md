@@ -1,5 +1,7 @@
 # DaqDIn — 디지털 포트 입력 상태 읽기
 
+> 📘 원문 번역본: [DaqDIn — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDIn.md)
+
 USB Daq 장치의 디지털 입출력(DIO) 포트 핀에서 현재 관측된 8비트 상태를 읽어 반환하는 함수입니다.
 
 ## 자주 쓰는 예시

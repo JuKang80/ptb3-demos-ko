@@ -1,5 +1,7 @@
 # DaqCodes — Daq 모델별 USB HID 펌웨어 명령 코드표
 
+> 📘 원문 번역본: [DaqCodes — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqCodes.md)
+
 USB-1208FS, USB-1608FS, USB-1024LS의 저수준 USB HID 리포트 명령 코드(16진수·10진수)를 모델별로 정리한 개발자 참고 문서입니다.
 
 ## 자주 쓰는 예시

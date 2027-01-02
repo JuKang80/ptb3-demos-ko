@@ -1,5 +1,7 @@
 # DaqDConfigPort — 디지털 포트 입출력 방향 설정
 
+> 📘 원문 번역본: [DaqDConfigPort — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqDConfigPort.md)
+
 USB Daq 장치의 디지털 입출력(DIO) 포트 전체를 출력(`0`) 또는 입력(`1`) 방향으로 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

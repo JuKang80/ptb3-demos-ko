@@ -1,5 +1,7 @@
 # DaqCalibrateAIn — USB-1608FS 아날로그 입력 채널 자동 보정
 
+> 📘 원문 번역본: [DaqCalibrateAIn — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqCalibrateAIn.md)
+
 장치 내장 보정 출력 단자(17번 핀)의 기준 전압을 측정해 USB-1608FS 아날로그 입력 채널의 게인별 보정 데이터를 생성·저장하는 함수입니다.
 
 ## 자주 쓰는 예시

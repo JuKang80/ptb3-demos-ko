@@ -1,5 +1,7 @@
 # DaqSetSync — SYNC 핀 마스터·슬레이브 동기화 설정
 
+> 📘 원문 번역본: [DaqSetSync — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqSetSync.md)
+
 여러 USB-1208FS 장치나 외부 클록(최대 50kHz TTL/CMOS)에 맞춰 아날로그 입력 스캔을 동시에 수행하도록 SYNC 핀의 입출력 모드를 설정하는 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # DaqALoadQueue — 아날로그 입력 채널·게인 큐 설정
 
+> 📘 원문 번역본: [DaqALoadQueue — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqALoadQueue.md)
+
 USB-1208FS·USB-1608FS의 아날로그 입력 스캔에 사용할 채널 순서와 채널별 게인(전압 범위) 큐를 장치에 적재하는 함수입니다.
 
 ## 자주 쓰는 예시

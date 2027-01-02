@@ -1,5 +1,7 @@
 # DaqAInScanBegin — 비차단 아날로그 입력 스캔 시작
 
+> 📘 원문 번역본: [DaqAInScanBegin — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqAInScanBegin.md)
+
 아날로그 입력 연속 스캔을 시작만 하고 즉시 제어권을 돌려주어, 샘플링과 동시에 자극 제시 등 다른 작업을 수행할 수 있게 하는 래퍼 함수입니다.
 
 ## 자주 쓰는 예시

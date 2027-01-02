@@ -1,5 +1,7 @@
 # DaqPrepareDownload — 프로그램 메모리 다운로드 모드 전환
 
+> 📘 원문 번역본: [DaqPrepareDownload — 원문 충실 번역](../../docs-full-ko/PsychHardware/DaqPrepareDownload.md)
+
 `DaqWriteCode`로 펌웨어 코드를 전송하기 전에 USB Daq 장치를 프로그램 메모리 업데이트 모드로 전환하는 저수준 함수입니다.
 
 ## 자주 쓰는 예시

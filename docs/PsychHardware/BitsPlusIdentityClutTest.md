@@ -1,5 +1,7 @@
 # BitsPlusIdentityClutTest — Bits+/Bits#·VPixx 신호 및 항등 LUT 검증 테스트
 
+> 📘 원문 번역본: [BitsPlusIdentityClutTest — 원문 충실 번역](../../docs-full-ko/PsychHardware/BitsPlusIdentityClutTest.md)
+
 GPU 프레임버퍼에서 CRS Bits+/Bits#(T-Lock) 또는 VPixx DataPixx/ViewPixx/ProPixx(PSYNC)로 신호가 디더링이나 감마 왜곡 없이 정확히 전달되는지 진단하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시
