@@ -1,9 +1,24 @@
 # Joystick — Gamepad로 이름이 바뀐 옛 입력 함수
 
-- 원문: https://psychtoolbox.org/docs/PsychObsolete (PsychObsolete 목록 설명 기준, 단독 페이지 미확인)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 전체를 재구성)
+USB HID(Human Interface Device) 표준 용어에 맞춰 `Gamepad`로 이름이 변경된 구형 조이스틱·게임패드 입력 함수입니다.
 
-Joystick은 Gamepad로 이름이 바뀌었다고 PsychObsolete 목록에 적혀 있어요. Gamepad 원문도 예전 이름이 JoyStick이었고 USB HID(Human Interface Device) 용어에 맞춰 바꿨다고 설명해요.
+## 자주 쓰는 예시
 
-[역주] PsychObsolete 목록은 Joystick, Gamepad 원문은 JoyStick으로 적어 대문자 표기가 서로 달라요. 옛 이름으로 호출할 수 있는지는 원문에 없어 미확인이에요.
+```matlab
+numGamepads = Gamepad('GetNumGamepads');
+isPressed = Gamepad('GetButton', 1, 1);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(구형 함수 안내)* | 신규 코드에서는 `Joystick` 대신 `Gamepad` 함수와 하위 명령을 사용 | — |
+
+## 주의할 점
+
+- Psychtoolbox의 `PsychObsolete` 목록에서 구식(obsolete) 항목으로 분류됩니다.
+- 게임패드·조이스틱 버튼과 축 입력은 `Gamepad` 및 `PsychGamepad` 문서를 참고해 작성합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychObsolete](https://psychtoolbox.org/docs/PsychObsolete) · 확인: 2026-12-26 · 관련: [Gamepad](Gamepad.md), [PsychGamepad](PsychGamepad.md), [GetGamepadIndices](GetGamepadIndices.md)</sub>

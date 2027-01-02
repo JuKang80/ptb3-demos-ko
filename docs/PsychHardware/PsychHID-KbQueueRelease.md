@@ -1,16 +1,23 @@
-# PsychHID('KbQueueRelease') — 큐 자원 해제
+# PsychHID('KbQueueRelease') — 입력 이벤트 큐 자원 해제
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueRelease
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+`PsychHID('KbQueueCreate')`로 할당한 입력 이벤트 큐와 관련 시스템 자원을 해제합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychHID('KbQueueRelease' [, deviceIndex])
+PsychHID('KbQueueStop', deviceIndex);
+PsychHID('KbQueueRelease', deviceIndex);
 ```
 
-PsychHID('KbQueueCreate')가 할당한 큐와 그 밖의 자원을 해제해요.
+## 인자 한눈에 보기
 
-선택 인자 `deviceIndex`는 큐를 해제할 HID 입력 장치의 인덱스예요. 생략하면 기본 장치의 큐가 해제돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 큐를 해제할 HID 입력 장치 인덱스 | 기본 장치 큐 해제 |
 
-## 같이 보기
-KbQueueCreate, KbQueueStart, KbQueueStop, KbQueueCheck, KbQueueFlush
+## 주의할 점
+
+- 실험 종료나 `catch` 정리 블록에서 반드시 호출해 백그라운드 이벤트 수집 스레드와 버퍼 메모리를 정리합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-KbQueueRelease](https://psychtoolbox.org/docs/PsychHID-KbQueueRelease) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('KbQueueCreate')](PsychHID-KbQueueCreate.md), [PsychHID('KbQueueStart')](PsychHID-KbQueueStart.md), [PsychHID('KbQueueStop')](PsychHID-KbQueueStop.md), [PsychHID('KbQueueCheck')](PsychHID-KbQueueCheck.md), [PsychHID('KbQueueFlush')](PsychHID-KbQueueFlush.md)</sub>

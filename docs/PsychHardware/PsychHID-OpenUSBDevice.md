@@ -1,20 +1,28 @@
 # PsychHID('OpenUSBDevice') — 범용 USB 장치 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-OpenUSBDevice
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부)
+제조사 벤더 ID(`vendorID`)와 장치 ID(`deviceID`)로 범용 USB 장치를 열고 저수준 USB 전송용 핸들을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-usbHandle = PsychHID('OpenUSBDevice', vendorID, deviceID [, configurationId=0])
+isSupported = PsychHID('OpenUSBDevice', -1, -1);   % libusb-1 지원 여부 확인
+usbHandle = PsychHID('OpenUSBDevice', hex2dec('09db'), hex2dec('0082'));
+PsychHID('CloseUSBDevice', usbHandle);
 ```
 
-`vendorID`와 `deviceID`로 지정한 범용 USB 장치를 열고 초기화하려고 시도해요. 성공하면 연 장치의 `usbHandle`을 돌려줘요.
+## 인자 한눈에 보기
 
-`vendorID`와 `deviceID`는 숫자(정수) 값이어야 해요. 각각 장치 제조사의 공식 벤더 ID와 특정 모델의 장치 ID로 대상 장치를 식별해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `vendorID` | 장치 제조사의 정수 벤더 ID(`-1`이면 `deviceID=-1`과 함께 지원 여부 조회) | 필수 |
+| `deviceID` | 특정 모델의 정수 제품/장치 ID(`-1`이면 지원 여부 조회) | 필수 |
+| `configurationId` | 설정할 USB 구성 ID(`-1`이면 구성 변경 건너뜀) | `0` |
+| `usbHandle` *(반환)* | 열린 USB 장치 핸들(지원 조회 시 `1`=지원, `0`=미지원) | — |
 
-선택 인자 `configurationId`는 USB 장치 구성을 지정한 값으로 설정해요. 기본값은 구성 0이에요. 구성 ID 변경은 장치가 아직 사용 중이 아니고 운영체제 장치 드라이버의 제어 아래 있지 않을 때만 가능해요. 값 -1을 주면 구성 변경을 건너뛰어요.
+## 주의할 점
 
-`supported = PsychHID('OpenUSBDevice', -1, -1);`로 호출하면 USB 저수준 지원 상태를 돌려줘요. 1은 지원, 0은 미지원이에요. 예를 들어 libusb-1 라이브러리가 없으면 미지원일 수 있어요.
+- `configurationId` 변경은 해당 장치가 사용 중이 아니고 OS 커널 드라이버가 점유하지 않은 상태에서만 성공합니다.
+- 저수준 USB 전송을 쓰려면 `libusb-1.0` 라이브러리가 설치되어 있어야 하며, 사용 후 `PsychHID('CloseUSBDevice', usbHandle)`로 닫습니다.
 
-## 같이 보기
-CloseUSBDevice, USBControlTransfer, USBBulkTransfer, USBInterruptTransfer
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-OpenUSBDevice](https://psychtoolbox.org/docs/PsychHID-OpenUSBDevice) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('CloseUSBDevice')](PsychHID-CloseUSBDevice.md), [PsychHID('USBClaimInterface')](PsychHID-USBClaimInterface.md), [PsychHID('USBControlTransfer')](PsychHID-USBControlTransfer.md), [PsychHID('USBBulkTransfer')](PsychHID-USBBulkTransfer.md), [PsychHID('USBInterruptTransfer')](PsychHID-USBInterruptTransfer.md)</sub>

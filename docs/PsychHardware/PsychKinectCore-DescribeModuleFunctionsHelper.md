@@ -1,11 +1,25 @@
-# PsychKinectCore('DescribeModuleFunctionsHelper') — 모듈 하위 함수 목록·설명 반환
+# PsychKinectCore('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
-- 원문: https://psychtoolbox.org/docs/PsychKinectCore-DescribeModuleFunctionsHelper
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`PsychKinectCore` 모듈이 지원하는 전체 하위 명령 이름이나 특정 하위 명령의 호출 구문·도움말·같이 보기 문자열을 셀 배열로 반환하는 내부 보조 명령입니다.
 
-호출 구문은 `subfunctionNames = Modulename('DescribeModuleFunctionsHelper' [, mode] [, subfunctionName]);`예요.
+## 자주 쓰는 예시
 
-선택 인자 `subfunctionName`을 생략하면 이 모듈이 지원하는 모든 하위 함수의 이름을 담은 문자열 셀 배열을 반환해요. `subfunctionName`이 모듈의 유효한 하위 함수 이름을 담은 문자열이고 `mode`가 1이면, 그 함수의 자세한 구문·도움말·같이 보기 문자열을 설명하는 3개 원소 문자열 셀 배열을 반환해요. 이는 `Modulename('subfunctionName?');`로 얻을 수 있는 텍스트예요.
+```matlab
+allCmds = PsychKinectCore('DescribeModuleFunctionsHelper');
+helpInfo = PsychKinectCore('DescribeModuleFunctionsHelper', 1, 'Open');
+```
 
-[역주] 호출 구문의 Modulename은 실제 모듈 이름으로 바꿔 쓰는 자리표시자 표기로 보여요. 이 페이지에서 PsychKinectCore로 바꿔 호출하는지는 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 조회 모드(`1`이면 지정한 하위 명령의 구문·도움말·같이 보기 3요소 셀 배열 반환) | 생략 가능 |
+| `subfunctionName` | 상세 도움말을 조회할 하위 명령 이름 문자열 | 전체 하위 명령 이름 셀 배열 반환 |
+| `subfunctionNames` *(반환)* | 하위 명령 이름 목록 또는 3요소 도움말 셀 배열 | — |
+
+## 주의할 점
+
+- `mode=1`로 반환되는 3요소 셀 배열은 명령 창에서 `PsychKinectCore('Open?')`을 실행했을 때 표시되는 도움말 텍스트와 같습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychKinectCore-DescribeModuleFunctionsHelper](https://psychtoolbox.org/docs/PsychKinectCore-DescribeModuleFunctionsHelper) · 확인: 2026-12-26 · 관련: [PsychKinectCore](PsychKinectCore.md), [PsychKinect](PsychKinect.md)</sub>

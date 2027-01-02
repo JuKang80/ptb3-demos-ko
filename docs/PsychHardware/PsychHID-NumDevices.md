@@ -1,12 +1,23 @@
 # PsychHID('NumDevices') — 연결된 USB HID 장치 수 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychHID
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌 (PsychHID 메인 페이지 사용법·도움말 예시 기준, 한국어 설명·요약 재구성. 단독 페이지 미확인)
+현재 컴퓨터에 연결된 USB HID 장치의 총 개수를 반환합니다.
 
-`numberOfDevices=PsychHID('NumDevices')`
+## 자주 쓰는 예시
 
-컴퓨터에 연결된 USB HID 장치의 수를 반환해요. PsychHID 메인 페이지는 하위 명령 도움말 예시로 `PsychHID NumDevices?`를 들고, 그 사용법과 설명을 위처럼 적어요.
+```matlab
+nDevices = PsychHID('NumDevices');
+devices = PsychHID('Devices');
+```
 
-원문 설명은 "Return the the number of USB HID devices connected to your computer."예요.
-[역주] `the the`는 `the`가 중복된 오타로 보여요. 단독 페이지는 확인되지 않았고, 장치 번호가 이 개수와 어떤 범위 관계를 갖는지는 이 설명만으로는 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `numberOfDevices` *(반환)* | 시스템에 연결된 USB HID 장치의 개수 | — |
+
+## 주의할 점
+
+- 각 장치의 이름·제조사·제품 ID·시리얼 번호 등 상세 정보는 `PsychHID('Devices')`로 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID](https://psychtoolbox.org/docs/PsychHID) · 확인: 2026-12-25 · 관련: [PsychHID](PsychHID.md), [PsychHID('Devices')](PsychHID-Devices.md), [PsychHID('NumElements')](PsychHID-NumElements.md), [PsychHID('NumCollections')](PsychHID-NumCollections.md)</sub>

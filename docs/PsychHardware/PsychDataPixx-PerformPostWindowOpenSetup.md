@@ -1,11 +1,25 @@
-# PsychDataPixx('PerformPostWindowOpenSetup') — 창을 연 뒤 내부 설정 수행
+# PsychDataPixx('PerformPostWindowOpenSetup') — 창 열기 후 내부 초기화 수행
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+`PsychImaging('OpenWindow')`가 DataPixx 온스크린 창을 연 직후 필요한 저수준 설정을 모두 마무리하는 내부 명령입니다.
 
-`PsychDataPixx('PerformPostWindowOpenSetup');`
+## 자주 쓰는 예시
 
-내부 명령이에요. 원문은 내부 명령들을 "NOT FOR USE BY PURE MORTALS!"라고 표시해요.
+```matlab
+% 내부 전용 명령: 사용자 코드에서는 PsychImaging('OpenWindow')가 자동 호출
+PsychImaging('PrepareConfiguration');
+PsychImaging('AddTask', 'General', 'UseDataPixx');
+window = PsychImaging('OpenWindow', screenNumber, 0.5);
+```
 
-PsychImaging('OpenWindow')이 장치에 창을 연 뒤에 호출해요. DataPixx 사용에 필요한 저수준 설정을 전부 수행해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(내부 전용)* | 별도 인자 없이 `PsychImaging` 파이프라인이 창 생성 직후 자동 호출 | — |
+
+## 주의할 점
+
+- Psychtoolbox 내부 전용 명령이므로 사용자 스크립트에서 직접 호출하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('CheckGPUSanity')](PsychDataPixx-CheckGPUSanity.md), [PsychImaging](../PsychImaging.md)</sub>

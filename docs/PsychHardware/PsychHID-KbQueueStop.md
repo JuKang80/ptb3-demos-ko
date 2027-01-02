@@ -1,16 +1,24 @@
 # PsychHID('KbQueueStop') — 입력 이벤트 큐 수집 중단
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueStop
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+실행 중인 HID 입력 이벤트 큐의 이벤트 수집을 일시 중단합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychHID('KbQueueStop' [, deviceIndex])
+PsychHID('KbQueueStop', deviceIndex);
+[pressed, firstPress] = PsychHID('KbQueueCheck', deviceIndex);
 ```
 
-큐가 입력 이벤트를 모으는 것을 멈춰요. 이 함수 전에 PsychHID('KbQueueCreate')를 호출해야 해요.
+## 인자 한눈에 보기
 
-선택 인자 `deviceIndex`는 큐를 멈출 HID 입력 장치의 인덱스예요. 생략하면 기본 장치의 큐가 멈춰요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 수집을 멈출 HID 입력 장치 인덱스 | 기본 장치 큐 중단 |
 
-## 같이 보기
-KbQueueCreate, KbQueueStart, KbQueueCheck, KbQueueFlush, KbQueueRelease
+## 주의할 점
+
+- 호출 전에 `PsychHID('KbQueueCreate')`로 큐가 생성되어 있어야 합니다.
+- `KbQueueStop`은 이벤트 수집만 멈추며 큐 자체를 해제하지 않으므로, 다시 수집하려면 `KbQueueStart`, 완전히 정리하려면 `KbQueueRelease`를 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-KbQueueStop](https://psychtoolbox.org/docs/PsychHID-KbQueueStop) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('KbQueueCreate')](PsychHID-KbQueueCreate.md), [PsychHID('KbQueueStart')](PsychHID-KbQueueStart.md), [PsychHID('KbQueueCheck')](PsychHID-KbQueueCheck.md), [PsychHID('KbQueueFlush')](PsychHID-KbQueueFlush.md), [PsychHID('KbQueueRelease')](PsychHID-KbQueueRelease.md)</sub>

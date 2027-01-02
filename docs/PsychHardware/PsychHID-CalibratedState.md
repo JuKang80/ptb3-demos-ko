@@ -1,20 +1,25 @@
-# PsychHID('CalibratedState') — 보정된 요소 상태
+# PsychHID('CalibratedState') — 보정된 HID 요소 상태 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-CalibratedState
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부). 호출 구문은 이 페이지에 없어 PsychHID 개요의 사용법(elementState=PsychHID('CalibratedState',deviceNumber,elementNumber))을 따랐어요.
+지정한 USB HID 장치 요소의 원시 상태(`RawState`)를 관측된 최소·최대 범위(`calMin`, `calMax`)로 스케일링한 보정 값을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-elementState = PsychHID('CalibratedState', deviceNumber, elementNumber)
+state = PsychHID('CalibratedState', deviceIndex, elementIndex);
 ```
 
-지정한 장치의 지정한 요소(element)에 대해 보정된 즉각 상태를 돌려줘요. 요소 상태에는 명목 범위와 실제 범위가 둘 다 있어요. 조이스틱이나 그 밖의 회전 요소에서는 보고되는 상태값의 실제 범위가 명목 범위보다 작아요.
+## 인자 한눈에 보기
 
-HID 드라이버는 요소가 보고한 가장 극단적인 값을 PsychHID('Elements')가 돌려주는 요소 구조체의 calMin·calMax 필드에 저장해요. 'RawState'가 돌려주는 실제 상태는 calMin과 calMax로 스케일링돼 'CalibratedState'로 반환돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceNumber` | 대상 USB HID 장치 번호 | 필수 |
+| `elementNumber` | 상태를 읽을 HID 요소(element) 번호 | 필수 |
+| `elementState` *(반환)* | `calMin`~`calMax` 범위로 보정된 현재 요소 상태값 | — |
 
-[역주] 원문에 "than than"(than 중복), "scalled"(scaled의 오타), "Insure"(Ensure가 맞음)가 있어요.
+## 주의할 점
 
-'CalibratedState'를 호출하기 전에 장치 요소를 양극단까지 움직여 calMin과 calMax가 진짜 최대·최소값을 담도록 하세요.
+- 조이스틱·회전 노브 등은 실제 출력 범위가 명목 범위보다 좁을 수 있으므로, 호출 전에 장치 요소를 양극단까지 움직여 `calMin`·`calMax`를 채워 두어야 합니다.
+- 보정 전 원시 값이 필요할 때는 `PsychHID('RawState')`를 사용합니다.
 
-## 같이 보기
-원문에 같이 보기 항목이 없어요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-CalibratedState](https://psychtoolbox.org/docs/PsychHID-CalibratedState) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('RawState')](PsychHID-RawState.md), [PsychHID('Elements')](PsychHID-Elements.md)</sub>

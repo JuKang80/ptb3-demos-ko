@@ -1,9 +1,22 @@
-# MSI-Research iView — iViewXToolbox 대상 시선 추적기 표기(언급 기준)
+# MSI-Research iView — iViewXToolbox 대상 시선 추적기
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware (PsychHardware 목록 언급 기준, 단독 페이지는 검색에서 확인되지 않음)
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (목록 설명 재구성)
+Psychtoolbox의 `iViewXToolbox`가 제어 대상으로 지원하는 MSI-Research iView 시선 추적기(eye tracker)입니다.
 
-PsychHardware 목록은 iViewXToolbox를 MSI-Research iView 시선 추적기를 제어하는 툴박스로 설명해요. 장치 세부 사양과 호출 구문은 목록에 없어 미확인이에요.
+## 자주 쓰는 예시
 
-[역주] 목록 원문은 GetGamepadIndices 설명에서 gampads, XOrgConfSelector 설명에서 A assistant 같은 오타·문법 오류를 포함해요.
+```matlab
+help iViewXToolbox
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(하드웨어 안내)* | `PsychHardware`의 `iViewXToolbox`를 통해 통신·제어하는 시선 추적 장치 | — |
+
+## 주의할 점
+
+- `PsychHardware` 개요에서 `iViewXToolbox`의 대상 장비로 안내되며, 실제 제어 함수와 사용법은 `iViewXToolbox` 문서를 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-26 · 관련: [iViewXToolbox](iViewXToolbox.md), [PsychHardware](PsychHardware.md)</sub>

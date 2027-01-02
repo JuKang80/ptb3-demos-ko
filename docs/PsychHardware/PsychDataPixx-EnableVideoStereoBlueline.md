@@ -1,12 +1,22 @@
 # PsychDataPixx('EnableVideoStereoBlueline') — 블루라인 스테레오 동기 라인 감지 켜기
 
-- 원문: https://psychtoolbox.org/docs/PsychDataPixx
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+DataPixx 장치가 블루라인 스테레오 동기 라인(blue-line stereo sync lines)을 감지하고 처리하도록 활성화합니다.
 
-`PsychDataPixx('EnableVideoStereoBlueline');`
+## 자주 쓰는 예시
 
-DataPixx가 블루라인 스테레오 동기 라인(blue-line stereo sync lines)을 감지하고 처리하도록 켜요.
+```matlab
+PsychDataPixx('EnableVideoStereoBlueline');
+```
 
-원문은 이 명령들을 보통 직접 호출하지 않는다고 해요. Psychtoolbox가 DataPixx 장치와 관련된 PsychImaging() 호출 중에 필요한 설정을 자동으로 수행하기 때문이에요. 원문은 그 안내에서 "neccessary"라고 적어요.
-[역주] necessary의 오타예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(인자 없음)* | 추가 인자 없이 블루라인 스테레오 동기 라인 감지를 켬 | — |
+
+## 주의할 점
+
+- `PsychImaging()` 호출 중에 DataPixx 스테레오 설정이 자동으로 처리되므로 일반적으로 직접 호출할 필요가 없습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychDataPixx](https://psychtoolbox.org/docs/PsychDataPixx) · 확인: 2026-12-25 · 관련: [PsychDataPixx](PsychDataPixx.md), [PsychDataPixx('DisableVideoStereoBlueline')](PsychDataPixx-DisableVideoStereoBlueline.md)</sub>

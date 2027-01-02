@@ -1,15 +1,25 @@
 # LegacyXOrgConfCreator — 구형 X 서버용 X11 설정 파일 자동 생성
 
-- 원문: https://psychtoolbox.org/docs/LegacyXOrgConfCreator
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+X-Server 1.20 이하, Mesa 21.x 이하, Linux 5.14 이하 구형 환경에서 그래픽 카드와 디스플레이 구성을 분석해 `xorg.conf` 파일을 대화형으로 생성하는 도구입니다.
 
-구형 X 서버용으로 X11 설정 파일을 자동으로 만들어 주는 PsychHardware 소속 도구예요. X-Server 1.20 이하, Mesa 21.x 이하, Linux 5.14 이하 환경용 레거시 버전이며, 그런 구형 환경에서는 `XOrgConfCreator`가 이 파일을 호출해요. 앞으로 이 파일은 더 손대지 않을 계획이라고 원문은 밝혀요.
+## 자주 쓰는 예시
 
-실행하면 시스템의 그래픽 카드와 디스플레이 구성을 분석하고, 디스플레이를 어떻게 구성할지 질문한 뒤 설정 파일을 만들어요. 설정은 다음 로그아웃→로그인 주기나 재부팅 뒤에 적용돼요. 파일은 기본적으로 `XOrgConfSelector` 도우미 스크립트가 찾아 적용할 수 있는 설정 디렉터리에 저장돼요.
+```matlab
+LegacyXOrgConfCreator     % 구형 Linux X11 환경에서 대화형 설정 시작
+XOrgConfSelector          % 생성된 X11 설정 파일 선택·적용
+```
 
-활성 그래픽 카드가 여러 개인 시스템은 아직 제대로 처리하지 못해요. 일반 단일 그래픽 카드 구성이거나 활성 그래픽 카드가 하나인 하이브리드 그래픽 노트북만 대상이에요. 쓸 만한 디스플레이를 모두 감지하려면 실행 시점에 전부 연결하고 활성화해 둬야 해요.
+## 인자 한눈에 보기
 
-호출 구문은 원문에 없어 미확인이에요. 파일 위치는 `Psychtoolbox/PsychHardware/LegacyXOrgConfCreator.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(대화형 스크립트)* | 인자 없이 실행하며, 프롬프트 질문에 답해 `xorg.conf`를 생성(`PsychHardware/LegacyXOrgConfCreator.m`) | — |
 
-[역주] 원문 첫 문장의 "This it the legacy version"은 "This is the legacy version"의 오타로 보여요. "your systems graphics card"도 소유격 표기가 빠져 있어요.
+## 주의할 점
+
+- 최신 Linux 환경에서는 `XOrgConfCreator`를 직접 실행하며, 구형 X 서버·Mesa·커널이 감지되면 `XOrgConfCreator`가 내부적으로 이 레거시 버전을 호출합니다.
+- 활성 그래픽 카드가 1개인 일반 시스템이나 하이브리드 그래픽 노트북만 지원하며, 실행 전에 사용할 모든 디스플레이를 연결·활성화해 두어야 합니다.
+- 생성된 파일은 `XOrgConfSelector`로 적용한 뒤 로그아웃·재로그인 또는 재부팅해야 반영됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/LegacyXOrgConfCreator](https://psychtoolbox.org/docs/LegacyXOrgConfCreator) · 확인: 2026-12-26 · 관련: [XOrgConfCreator](XOrgConfCreator.md), [XOrgConfSelector](XOrgConfSelector.md), [LinuxX11ExampleXorgConfs](LinuxX11ExampleXorgConfs.md)</sub>

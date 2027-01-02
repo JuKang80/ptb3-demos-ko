@@ -1,16 +1,23 @@
-# PsychHID('KbQueueStart') — 입력 이벤트 큐 시작
+# PsychHID('KbQueueStart') — 입력 이벤트 큐 수집 시작
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-KbQueueStart
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+`PsychHID('KbQueueCreate')`로 생성한 HID 입력 이벤트 큐에서 이벤트 기록을 시작합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-PsychHID('KbQueueStart' [, deviceIndex])
+PsychHID('KbQueueCreate', deviceIndex);
+PsychHID('KbQueueStart', deviceIndex);
 ```
 
-장치가 만드는 입력 이벤트 큐를 시작해요. 이 루틴 전에 PsychHID('KbQueueCreate')를 호출해야 해요.
+## 인자 한눈에 보기
 
-선택 인자 `deviceIndex`는 큐를 시작할 HID 입력 장치의 인덱스예요. 생략하면 기본 장치의 큐가 시작돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 수집을 시작할 HID 입력 장치 인덱스 | 기본 장치 큐 시작 |
 
-## 같이 보기
-KbQueueCreate, KbQueueStop, KbQueueCheck, KbQueueFlush, KbQueueRelease
+## 주의할 점
+
+- 반드시 `PsychHID('KbQueueCreate')`를 먼저 호출한 뒤 실행해야 하며, 수집을 멈출 때는 `PsychHID('KbQueueStop')`을 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-KbQueueStart](https://psychtoolbox.org/docs/PsychHID-KbQueueStart) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('KbQueueCreate')](PsychHID-KbQueueCreate.md), [PsychHID('KbQueueStop')](PsychHID-KbQueueStop.md), [PsychHID('KbQueueCheck')](PsychHID-KbQueueCheck.md), [PsychHID('KbQueueFlush')](PsychHID-KbQueueFlush.md), [PsychHID('KbQueueRelease')](PsychHID-KbQueueRelease.md)</sub>

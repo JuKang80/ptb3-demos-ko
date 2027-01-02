@@ -1,15 +1,24 @@
-# PsychHID('Collections') — HID 컬렉션 목록
+# PsychHID('Collections') — HID 컬렉션 목록 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-Collections
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부, 호출 구문은 PsychHID 개요 사용법에서 가져옴)
+지정한 USB HID 장치에 포함된 모든 컬렉션(collection) 정보를 평평한(flat) 구조체 배열로 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-collections = PsychHID('Collections', deviceNumber)
+collections = PsychHID('Collections', deviceIndex);
+childIds = collections(1).memberCollectionIndices;
 ```
 
-지정한 USB HID 장치의 모든 컬렉션(collection)을 평평한 목록(flat list)으로 반환해요.
+## 인자 한눈에 보기
 
-컬렉션은 요소들의 그룹이에요. 컬렉션은 계층 구조라서 컬렉션 안에 다른 컬렉션이 들어갈 수 있어요. 계층을 드러내려면 반환된 구조체의 `memberCollectionIndices` 필드를 쓰는데, 이 필드가 멤버 컬렉션들을 인덱싱해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceNumber` | 대상 USB HID 장치 번호 | 필수 |
+| `collections` *(반환)* | 장치의 모든 컬렉션을 담은 구조체 배열 | — |
 
-단독 페이지에는 호출 구문이 없어서, 위 구문은 PsychHID 개요 페이지의 사용법 줄에서 가져왔어요.
+## 주의할 점
+
+- 컬렉션은 요소(element)들의 계층적 그룹이며, 평평하게 반환된 배열에서 각 항목의 `memberCollectionIndices` 필드를 통해 하위 컬렉션 계층 구조를 파악할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-Collections](https://psychtoolbox.org/docs/PsychHID-Collections) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('NumCollections')](PsychHID-NumCollections.md), [PsychHID('Elements')](PsychHID-Elements.md), [PsychHID('Devices')](PsychHID-Devices.md)</sub>

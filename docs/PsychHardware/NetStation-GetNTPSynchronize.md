@@ -1,13 +1,25 @@
 # NetStation('GetNTPSynchronize') — 앰프 내장 NTP 서버와 동기화
 
-- 원문: https://psychtoolbox.org/docs/NetStation
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+EGI 앰프 내장 NTP 서버와 EGI N-type(`eci_NTPClockSynch`) 방식으로 시각을 동기화합니다.
 
-`NetStation('GetNTPSynchronize', ntpserver)`
+## 자주 쓰는 예시
 
-앰프 내장 NTP 서버와 EGI N-type 동기화(eci_NTPClockSynch 방식)로 동기화해요. 지금까지는 400 시리즈 앰프와 NetStation 5.3, Linux Psychtoolbox 조합에서만 테스트됐어요. "ntpserver"는 앰프 IP예요(예: '10.10.10.51').
+```matlab
+[status, errMsg] = NetStation('GetNTPSynchronize', '10.10.10.51');
+```
 
-NTP 동기화는 300 시리즈 앰프(NetStation PC를 NTP 서버로 사용)나 다른 NetStation 버전·OS에서도 될 수 있지만 미확인이라, 다른 버전을 테스트했다면 Psychtoolbox 메일링 리스트에 보고해 달라고 안내해요(EGI 포토다이오드와 AV 테스터 박스 필요).
+## 인자 한눈에 보기
 
-Psychtoolbox 클라이언트 시간을 NTP 서버 시간에 맞출 필요는 없어요. 대신 이벤트 시점에 GetNTP 클라이언트로 현재 NTP 서버(앰프) 시간을 조회해요. 이벤트와 NTP 요청 사이의 지연과 네트워크 지연은 보정되며, 조용한 로컬 네트워크에서는 일반 동기화보다 상당히 정확할 것으로 기대해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `ntpserver` | NTP 서버(앰프) IP 주소 문자열(예: `'10.10.10.51'`) | 필수 |
+| `status`, `errormsg` *(반환)* | 성공 시 `0` / 오류 메시지 문자열 | — |
+
+## 주의할 점
+
+- Psychtoolbox 클라이언트 시계를 직접 NTP에 맞출 필요 없이 이벤트 시점에 GetNTP 클라이언트로 앰프 시각을 조회하며, 이벤트·네트워크 지연을 보정합니다.
+- 공식 검증 조합은 400 시리즈 앰프 + NetStation 5.3 + Linux Psychtoolbox이며, 다른 조합에서는 EGI 포토다이오드와 AV 테스터 박스로 타이밍을 점검해야 합니다.
+- 조용한 로컬 네트워크 환경에서는 일반 `NetStation('Synchronize')`보다 높은 정밀도를 기대할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/NetStation](https://psychtoolbox.org/docs/NetStation) · 확인: 2026-12-25 · 관련: [NetStation](NetStation.md), [NetStation('Synchronize')](NetStation-Synchronize.md), [NetStation('Event')](NetStation-Event.md)</sub>

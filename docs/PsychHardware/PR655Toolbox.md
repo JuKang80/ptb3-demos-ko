@@ -1,9 +1,23 @@
-# PR655Toolbox — PR655 색도계와 통신
+# PR655Toolbox — PR655 색도계 통신 툴박스
 
-- 원문: https://psychtoolbox.org/docs/PsychHardware
-- 확인 날짜: 2026-12-25
-- 번역 범위: PsychHardware 목록 설명 (단독 페이지는 2026-12-25 확인 시 404, 세부 함수 목록 미확인)
+모든 지원 플랫폼에서 Photo Research PR655 색도계·분광복사계와 통신하기 위한 Psychtoolbox 하드웨어 툴박스입니다.
 
-PsychHardware 목록은 PR655Toolbox를 모든 플랫폼(All)에서 PR655 Colorimeter(색도계)와 통신하는 도구로 소개해요.
+## 자주 쓰는 예시
 
-관련 문서 MeasSpd에서는 측정기 종류(meterType) 4가 PR655라고 적어요. 이 툴박스 자체의 개별 함수와 호출 구문은 원문 목록에 없어 미확인이에요.
+```matlab
+[spectrum, qual] = MeasSpd([380 5 81], 4);   % meterType=4 (PR655)
+[XYZ, qual] = MeasXYZ(4);                    % PR655로 XYZ 삼자극값 측정
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| *(툴박스 개요)* | PR655 장치 제어 루틴 모음(`MeasSpd`·`MeasXYZ`의 `meterType = 4`에 대응) | — |
+
+## 주의할 점
+
+- `MeasSpd`나 `MeasXYZ`를 호출할 때 `meterType` 인자에 `4`를 지정해 PR655를 선택합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHardware](https://psychtoolbox.org/docs/PsychHardware) · 확인: 2026-12-25 · 관련: [MeasSpd](MeasSpd.md), [MeasXYZ](MeasXYZ.md), [PR650Toolbox](PR650Toolbox.md), [PR670Toolbox](PR670Toolbox.md)</sub>

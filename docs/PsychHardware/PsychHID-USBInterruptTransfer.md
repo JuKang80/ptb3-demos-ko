@@ -1,24 +1,29 @@
-# PsychHID('USBInterruptTransfer') — USB 인터럽트 전송
+# PsychHID('USBInterruptTransfer') — 동기식 USB 인터럽트 전송
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-USBInterruptTransfer
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (핵심 전부)
+범용 USB 장치의 인터럽트(interrupt) 엔드포인트를 통해 동기식으로 데이터를 송신하거나 수신합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[countOrRecData] = PsychHID('USBInterruptTransfer', usbHandle, endPoint, length [, outData][, timeOutMSecs=10000])
+recData = PsychHID('USBInterruptTransfer', usbHandle, hex2dec('81'), 8, [], 1000);
+nSent = PsychHID('USBInterruptTransfer', usbHandle, hex2dec('01'), 0, uint8([1 0]), 1000);
 ```
 
-동기식 USB 인터럽트(interrupt) 전송을 수행해요.
+## 인자 한눈에 보기
 
-원하는 `endPoint`에 접근하려고 PsychHID('USBClaimInterface', usbHandle, interfaceId)를 먼저 호출해 다른 인터페이스 `interfaceId`를 점유하지 않으면, 이 전송을 가능하게 하려고 인터페이스 #0이 자동 점유돼요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `usbHandle` | `PsychHID('OpenUSBDevice')`로 얻은 USB 장치 핸들 | 필수 |
+| `endPoint` | USB 엔드포인트 주소(비트 7이 `1`이면 IN 수신, `0`이면 OUT 송신) | 필수 |
+| `length` | IN 전송 시 수신할 최대 바이트 수(OUT 전송에서는 무시) | 필수 |
+| `outData` | OUT 전송 시 보낼 `uint8` 데이터 벡터(IN 전송에서는 무시) | 생략 가능 |
+| `timeOutMSecs` | 타임아웃(밀리초; `0`이면 완료까지 무기한 대기) | `10000` (ms) |
+| `countOrRecData` *(반환)* | IN 전송은 수신된 `uint8` 행 벡터, OUT 전송은 실제 전송 바이트 수 | — |
 
-인(in) 전송 결과는 `countOrRecData`에 uint8() 행 벡터로 돌아와요. 실제로 받은 데이터 양은 요청한 `length`보다 적을 수 있어요. 아웃(out) 전송에서는 `countOrRecData`가 실제로 보낸 데이터 양을 알려줘요.
+## 주의할 점
 
-- `usbHandle`: 전송 대상 USB 장치의 핸들
-- `endPoint`: USB 엔드포인트 주소. 비트 7이 설정돼 있으면 장치에서 호스트로의 인 전송을 요청하고, `countOrRecData`에는 장치에서 받은 최대 `length`바이트가 들어가요. 그렇지 않으면 호스트에서 장치로의 아웃 전송을 요청하고 `outData`를 장치로 보내요.
-- `length`: 인 전송에서 돌려줄 데이터 양. 아웃 전송에서는 무시돼요.
-- `outData`: 보낼 uint8() 데이터 벡터. 인 전송에서는 무시돼요.
-- `timeOutMSecs`: 선택 인자로, 밀리초 단위 작업 타임아웃이에요. 기본값은 10000밀리초예요. 0이면 타임아웃 없이 전송 완료까지 무한정 기다려요.
+- 미리 `PsychHID('USBClaimInterface')`로 다른 인터페이스를 점유하지 않으면 인터페이스 `#0`이 자동으로 점유됩니다.
+- IN 전송에서 실제 수신 데이터 길이는 요청한 `length`보다 짧을 수 있습니다.
 
-## 같이 보기
-OpenUSBDevice, USBClaimInterface, USBControlTransfer, USBBulkTransfer
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-USBInterruptTransfer](https://psychtoolbox.org/docs/PsychHID-USBInterruptTransfer) · 확인: 2026-12-23 · 관련: [PsychHID](PsychHID.md), [PsychHID('OpenUSBDevice')](PsychHID-OpenUSBDevice.md), [PsychHID('USBClaimInterface')](PsychHID-USBClaimInterface.md), [PsychHID('USBControlTransfer')](PsychHID-USBControlTransfer.md), [PsychHID('USBBulkTransfer')](PsychHID-USBBulkTransfer.md)</sub>

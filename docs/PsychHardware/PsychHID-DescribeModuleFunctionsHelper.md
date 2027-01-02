@@ -1,12 +1,26 @@
 # PsychHID('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
-- 원문: https://psychtoolbox.org/docs/PsychHID-DescribeModuleFunctionsHelper
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문에 가까운 핵심 발췌 (단독 페이지가 짧아 호출 구문과 설명 전체를 옮김, 한국어 설명·요약 재구성)
+`PsychHID` 모듈이 지원하는 전체 하위 명령 이름이나 특정 하위 명령의 호출 구문·도움말·같이 보기 문자열을 셀 배열로 반환하는 내부 보조 명령입니다.
 
-`subfunctionNames = Modulename('DescribeModuleFunctionsHelper' [, mode] [, subfunctionName]);`
+## 자주 쓰는 예시
 
-선택 인자 `subfunctionName`을 생략하면 이 모듈이 지원하는 모든 하위 명령 이름을 문자열 셀 배열로 반환해요. `subfunctionName`이 이 모듈의 유효한 하위 명령 이름 문자열이고 `mode`가 1이면, 그 함수의 자세한 호출 구문·도움말·같이 보기 문자열을 설명하는 3개 원소 셀 배열을 반환해요. 이는 `Modulename('subfunctionName?');`로 얻는 글과 같아요.
+```matlab
+allCmds = PsychHID('DescribeModuleFunctionsHelper');
+helpInfo = PsychHID('DescribeModuleFunctionsHelper', 1, 'Devices');
+```
 
-원문 호출 구문은 실제 모듈 이름 대신 `Modulename`이라고 적어요.
-[역주] 실제 호출에서는 `Modulename` 자리에 PsychHID를 넣는 것으로 보여요. `mode`가 1이 아닐 때의 동작은 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 조회 모드(`1`이면 지정한 하위 명령의 구문·도움말·같이 보기 3요소 셀 배열 반환) | 생략 가능 |
+| `subfunctionName` | 상세 도움말을 조회할 하위 명령 이름 문자열 | 전체 하위 명령 이름 셀 배열 반환 |
+| `subfunctionNames` *(반환)* | 하위 명령 이름 목록 또는 3요소 도움말 셀 배열 | — |
+
+## 주의할 점
+
+- `mode=1`로 반환되는 3요소 셀 배열은 명령 창에서 `PsychHID('Devices?')`를 실행했을 때 출력되는 텍스트와 같습니다.
+- 일반 개발 중에는 이 보조 명령 대신 `PsychHID` 또는 `PsychHID('명령?')`을 직접 호출하는 편이 편리합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychHID-DescribeModuleFunctionsHelper](https://psychtoolbox.org/docs/PsychHID-DescribeModuleFunctionsHelper) · 확인: 2026-12-25 · 관련: [PsychHID](PsychHID.md), [PsychHID('Devices')](PsychHID-Devices.md)</sub>

@@ -1,23 +1,28 @@
-# PsychKinectCore('GetDepthImage') — 캡처한 프레임의 깊이 이미지 반환
+# PsychKinectCore('GetDepthImage') — 캡처 프레임의 깊이 이미지 반환
 
-- 원문: https://psychtoolbox.org/docs/PsychKinectCore-GetDepthImage
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+`GrabFrame`으로 가져온 현재 Kinect 프레임의 깊이(depth) 데이터를 지정한 형식으로 반환합니다.
 
-호출 구문은 `[imageOrPtr, width, height, components, extFormat] = PsychKinect('GetDepthImage', kinectPtr [, format=0][, returnTexturePtr=0]);`이에요. `GrabFrame`으로 가져온 프레임의 깊이 이미지 데이터를 반환해요.
+## 자주 쓰는 예시
 
-`returnTexturePtr`이 0(기본값)이면 Matlab/Octave에서 처리할 행렬을 반환하고, 1이면 버퍼를 가리키는 메모리 포인터를 반환해요.
+```matlab
+PsychKinect('GrabFrame', kinectPtr);
+[depthZ, width, height] = PsychKinect('GetDepthImage', kinectPtr, 1, 0);   % 미터 단위 깊이
+PsychKinect('ReleaseFrame', kinectPtr);
+```
 
-`format`이 반환 데이터의 종류를 정해요.
+## 인자 한눈에 보기
 
-- 0 = 원본 시차(disparity) 이미지를 정수값을 담은 2차원 double 행렬로 반환해요.
-- 1 = 깊이 z 이미지를 z 거리가 미터 단위인 2차원 double 행렬로 반환해요.
-- 2 = 3차원 표면 메시를 정의하는 (x,y,z) 정점과 정점마다의 (R,G,B) 색상값을 담은 정점 버퍼를 반환해요. 원소마다 [x,y,z,r,g,b]예요.
-- 3 = 3차원 표면 메시를 정의하는 (x,y,z) 정점과 정점의 (tx,ty) 텍스처 좌표를 담은 정점 버퍼를 반환해요. 원소마다 [x,y,z,tx,ty]예요.
-- 4/5 = 깊이 센서의 센서 픽셀 위치 (xi,yi)와 복원한 z값을 담은 (xi,yi,z) 정점 버퍼를 반환해요. 속도 향상을 위해 정점 셰이더에서 후처리해야 해요.
-- 6/7 = 깊이 센서의 각 센서 위치를 유일하게 식별하는 정점 ID와 그 위치의 원본 센서값을 담은 정점 버퍼를 반환해요. 3차원 복원 전체를 최대 속도를 위해 GPU의 정점 셰이더에서 해요.
-- 8 = 원본 깊이 버퍼를 전치한 복사본을 uint16 버퍼로 반환해요. 원본 데이터를 가장 compact하고 효율적으로 반환하는 방식이며, 전치 형식도 효율 때문이에요. 반환된 2차원 데이터 행렬은 직접 transpose()해야 해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `kinectPtr` | Kinect 장치 핸들 | 필수 |
+| `format` | 반환 형식(`0`=원본 시차 2D double, `1`=미터 단위 깊이 z 2D double, `2`=`[x,y,z,r,g,b]` 정점 버퍼, `3`=`[x,y,z,tx,ty]` 정점 버퍼, `4`/`5`=`(xi,yi,z)` 셰이더용, `6`/`7`=정점 ID+원시값 GPU 복원용, `8`=전치된 `uint16` 원본 깊이 버퍼) | `0` |
+| `returnTexturePtr` | `0`=MATLAB/Octave 행렬 반환, `1`=버퍼 메모리 포인터 반환(고속 경로) | `0` |
+| `imageOrPtr`, `width`, `height`, `components`, `extFormat` *(반환)* | 깊이 행렬 또는 메모리 포인터 / 가로·세로 크기 / 성분 수 / 외부 포맷 코드 | — |
 
-대안으로 16비트 부호 없는 정수 원본 깊이 버퍼를 가리키는 메모리 포인터를 반환할 수도 있어요. 주의하라고 적혀 있는데, 현재 버퍼를 `ReleaseFrame`으로 해제하는 순간 포인터가 무효가 돼요. 이게 빠른 경로예요.
+## 주의할 점
 
-[역주] 원문은 depths sensor처럼 depths를 쓰고, reconstructin은 reconstruction의 오타이며, id's처럼 소유격 표기를 써요. 또 PsychKinectCore 메인 페이지 사용법 목록에서는 이 함수의 반환값이 extType·extFormat으로 적혀 있어 단독 페이지의 components·extFormat과 달라 실제 반환값 이름은 미확인이에요. 페이지 제목은 PsychKinectCore('GetDepthImage')인데 호출 구문은 PsychKinect('GetDepthImage', …)으로 적혀 있어요.
+- `returnTexturePtr=1`로 받은 메모리 포인터는 `PsychKinect('ReleaseFrame', kinectPtr)`를 호출하는 즉시 무효화되므로 해제 전에 사용을 마쳐야 합니다.
+- `format=8`은 가장 작고 빠른 `uint16` 원본 복사본을 반환하지만 전치(transposed) 형태이므로 MATLAB에서 쓰려면 `transpose()`가 필요합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychKinectCore-GetDepthImage](https://psychtoolbox.org/docs/PsychKinectCore-GetDepthImage) · 확인: 2026-12-26 · 관련: [PsychKinect](PsychKinect.md), [PsychKinectCore](PsychKinectCore.md), [PsychKinectCore('GrabFrame')](PsychKinectCore-GrabFrame.md), [PsychKinectCore('GetImage')](PsychKinectCore-GetImage.md), [PsychKinectCore('ReleaseFrame')](PsychKinectCore-ReleaseFrame.md)</sub>

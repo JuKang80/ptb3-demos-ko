@@ -1,13 +1,26 @@
 # OptiCAL('Open') — CRS OptiCAL 휘도계 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/OptiCAL
-- 확인 날짜: 2026-12-26
-- 번역 범위: 핵심 발췌 (OptiCAL 메인 페이지 사용법 기준, 한국어 설명·요약 재구성. 단독 페이지 미확인)
+`IOPort` 시리얼 인터페이스를 통해 CRS OptiCAL 휘도계(luminance meter) 연결을 열고 장치 핸들을 반환합니다.
 
-`handle = OptiCAL('Open', port)`
+## 자주 쓰는 예시
 
-CRS OptiCAL 휘도계(luminance meter)에 IOPort 인터페이스로 연결을 열고, 이후 명령에 쓸 double형 핸들 `handle`을 돌려줘요. `port`는 `/dev/ttyS0` 같은 문자열 형태의 직렬 포트 장치 이름이에요.
+```matlab
+optHandle = OptiCAL('Open', '/dev/ttyS0');
+lum = OptiCAL('Read', optHandle);
+OptiCAL('Close', optHandle);
+```
 
-원문 주의 사항으로, 직렬 포트에 대한 읽기와 쓰기 권한이 필요해요(Ubuntu에서는 사용자를 dialout 그룹에 추가). USB-직렬 어댑터로는 아직 테스트되지 않았다고 적혀 있어요.
+## 인자 한눈에 보기
 
-파일 위치는 `Psychtoolbox/PsychHardware/OptiCAL.m`이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `port` | 시리얼 포트 장치 이름 문자열(예: `'/dev/ttyS0'`) | 필수 |
+| `handle` *(반환)* | 후속 `Read`·`Close` 호출에 전달하는 double형 장치 핸들 | — |
+
+## 주의할 점
+
+- 시리얼 포트에 대한 읽기·쓰기 권한이 필요합니다(Ubuntu에서는 사용자를 `dialout` 그룹에 추가).
+- USB-시리얼 어댑터 환경은 공식적으로 테스트되지 않았습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/OptiCAL](https://psychtoolbox.org/docs/OptiCAL) · 확인: 2026-12-26 · 관련: [OptiCAL](OptiCAL.md), [OptiCAL('Read')](OptiCAL-Read.md), [OptiCAL('Close')](OptiCAL-Close.md), [IOPort](IOPort.md)</sub>

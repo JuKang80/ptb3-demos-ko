@@ -1,13 +1,28 @@
 # NetStation('Connect') — NetStation 호스트 연결
 
-- 원문: https://psychtoolbox.org/docs/NetStation
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 명령 설명 (단독 페이지 미확인)
+TCP/IP 네트워크를 통해 EGI NetStation EEG 기록 호스트 컴퓨터에 연결합니다.
 
-일반 구문은 `[status, errormsg] = NetStation('command', …)`예요. status가 0이면 명령이 성공적으로 실행된 것이고, 그렇지 않으면 문자열 "errormsg"에서 오류 메시지를 보세요.
+## 자주 쓰는 예시
 
-[역주] 원문의 "succesfully"는 successfully의 오타예요.
+```matlab
+[status, errMsg] = NetStation('Connect', '10.10.10.42', 55513);
+if status ~= 0
+    error('NetStation 연결 실패: %s', errMsg);
+end
+```
 
-`NetStation('Connect', host [, port])`
+## 인자 한눈에 보기
 
-NetStation 호스트 컴퓨터와 TCP/IP 연결을 수립해요. "host"는 문자열 호스트 이름이에요(예: 'anything.com'이나 '187.14.176.12'). "port"는 사용할 이더넷 포트이고 기본값은 55513이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `host` | NetStation 호스트 이름 또는 IP 주소 문자열(예: `'187.14.176.12'`) | 필수 |
+| `port` | 통신에 사용할 TCP/이더넷 포트 번호 | `55513` |
+| `status`, `errormsg` *(반환)* | 성공 시 `0`, 실패 시 0이 아닌 코드 / 오류 메시지 문자열 | — |
+
+## 주의할 점
+
+- 모든 `NetStation` 하위 명령은 `[status, errormsg]` 형태로 성공 여부(`0`)와 오류 내용을 반환합니다.
+- 연결 직후 기록을 시작하기 전에 `NetStation('Synchronize')` 또는 `NetStation('GetNTPSynchronize')`로 시계를 동기화합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/NetStation](https://psychtoolbox.org/docs/NetStation) · 확인: 2026-12-25 · 관련: [NetStation](NetStation.md), [NetStation('Disconnect')](NetStation-Disconnect.md), [NetStation('Synchronize')](NetStation-Synchronize.md)</sub>
