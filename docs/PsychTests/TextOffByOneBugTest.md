@@ -1,5 +1,7 @@
 # TextOffByOneBugTest — DrawText 1픽셀 밀림 버그 테스트
 
+> 📘 원문 번역본: [TextOffByOneBugTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextOffByOneBugTest.md)
+
 `Screen('DrawText')`에서 텍스트가 오른쪽으로 1픽셀 밀려 맨 오른쪽 픽셀이 잘리는 오프바이원(off-by-one) 버그와 경계 상자 오차를 점검하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

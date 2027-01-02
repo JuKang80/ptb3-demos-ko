@@ -1,5 +1,7 @@
 # PerceptualVBLSyncTest — VBL 동기화 육안 지각 테스트
 
+> 📘 원문 번역본: [PerceptualVBLSyncTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PerceptualVBLSyncTest.md)
+
 `Screen('Flip')`과 `Screen('WaitBlanking')`이 모니터 VBL(vertical blanking)에 정상 동기화되는지 균일한 깜빡임과 티어링(tearing) 유무로 육안 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

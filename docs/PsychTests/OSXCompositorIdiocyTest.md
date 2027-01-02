@@ -1,5 +1,7 @@
 # OSXCompositorIdiocyTest — macOS 컴포지터 Flip 간섭 테스트
 
+> 📘 원문 번역본: [OSXCompositorIdiocyTest — 원문 충실 번역](../../docs-full-ko/PsychTests/OSXCompositorIdiocyTest.md)
+
 macOS(OS X) 데스크톱 컴포지터가 전체 화면 창의 `Screen('Flip')` 페이지 플리핑을 방해하는지, 특히 이중 디스플레이·이중 창 구성에서 타이밍 결함이 발생하는지 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

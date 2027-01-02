@@ -1,5 +1,7 @@
 # TextureSharingTest — OpenGL 컨텍스트 간 Texture 공유 테스트
 
+> 📘 원문 번역본: [TextureSharingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextureSharingTest.md)
+
 한 온스크린 창에서 만든 Texture를 다른 온스크린 창에서도 문제없이 그릴 수 있는지 OpenGL 컨텍스트 자원 공유 기능을 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

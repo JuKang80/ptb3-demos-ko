@@ -1,5 +1,7 @@
 # MultiWindowLockStepTest — 다중 창 병렬 비동기 Flip 테스트
 
+> 📘 원문 번역본: [MultiWindowLockStepTest — 원문 충실 번역](../../docs-full-ko/PsychTests/MultiWindowLockStepTest.md)
+
 `Screen('AsyncFlipBegin')`과 `Screen('AsyncFlipCheckEnd')`를 사용해 여러 온스크린 창에서 독립적인 비동기 Flip을 병렬로 몇 개까지 안정적으로 처리할 수 있는지 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

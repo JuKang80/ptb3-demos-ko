@@ -1,5 +1,7 @@
 # OSAUCSTest — OSA UCS 색공간 변환 루틴 테스트
 
+> 📘 원문 번역본: [OSAUCSTest — 원문 충실 번역](../../docs-full-ko/PsychTests/OSAUCSTest.md)
+
 CIE XYZ 색공간과 OSA UCS(`Ljg`) 좌표계 사이의 순방향(`XYZToLjg`)·역방향(`LjgToXYZ`) 변환 루틴이 기준 표 값과 일치하는지 확인하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

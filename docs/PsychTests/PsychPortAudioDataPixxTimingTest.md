@@ -1,5 +1,7 @@
 # PsychPortAudioDataPixxTimingTest — DataPixx 기반 PsychPortAudio 타이밍 테스트
 
+> 📘 원문 번역본: [PsychPortAudioDataPixxTimingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PsychPortAudioDataPixxTimingTest.md)
+
 VPixx DataPixx 장치를 이용해 `PsychPortAudio` 사운드 드라이버의 소리 시작 타이밍 정확도와 출력 지연을 10회 시행으로 자동 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

@@ -1,5 +1,7 @@
 # OMLBasicTest — OpenML 타임스탬핑 기본 정확성 테스트
 
+> 📘 원문 번역본: [OMLBasicTest — 원문 충실 번역](../../docs-full-ko/PsychTests/OMLBasicTest.md)
+
 300회의 연속 `Screen('Flip')`을 수행하며 `OML_sync_control` Flip 완료 시각, 스왑 직후 `GetSecs` 시각, 마지막 VBL 시각을 비교해 OpenML 타임스탬핑의 기본 정확성을 점검하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

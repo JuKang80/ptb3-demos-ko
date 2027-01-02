@@ -1,5 +1,7 @@
 # PutImageTest — NormalizedHighresColorRange 환경 PutImage 테스트
 
+> 📘 원문 번역본: [PutImageTest — 원문 충실 번역](../../docs-full-ko/PsychTests/PutImageTest.md)
+
 `PsychImaging`의 `'NormalizedHighresColorRange'` 모드에서 `Screen('PutImage')`가 정규화 부동소수점(`0~1`)과 `uint8`(`0~255`) 이미지를 올바르게 표시하는지 확인하는 회귀 테스트 함수입니다.
 
 ## 자주 쓰는 예시

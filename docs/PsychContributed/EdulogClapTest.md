@@ -1,5 +1,7 @@
 # EdulogClapTest — 박수 소리 주변 데이터로 스트레스 측정 확인
 
+> 📘 원문 번역본: [EdulogClapTest — 원문 충실 번역](../../docs-full-ko/PsychContributed/EdulogClapTest.md)
+
 - 원문: https://psychtoolbox.org/docs/EdulogClapTest
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)

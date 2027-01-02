@@ -1,5 +1,7 @@
 # ResolutionTest — 화면 해상도 보고 테스트
 
+> 📘 원문 번역본: [ResolutionTest — 원문 충실 번역](../../docs-full-ko/PsychTests/ResolutionTest.md)
+
 `Screen('Resolution')`과 `Screen('Resolutions')`가 반환하는 디스플레이 해상도·주사율 정보를 콘솔에 출력해 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

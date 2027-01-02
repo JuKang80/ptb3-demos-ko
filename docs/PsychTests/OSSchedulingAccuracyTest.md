@@ -1,5 +1,7 @@
 # OSSchedulingAccuracyTest — 운영체제 CPU 스케줄링 정확도 테스트
 
+> 📘 원문 번역본: [OSSchedulingAccuracyTest — 원문 충실 번역](../../docs-full-ko/PsychTests/OSSchedulingAccuracyTest.md)
+
 Psychtoolbox와 MATLAB/Octave 스크립트 코드가 CPU에서 실행될 때 운영체제의 스레드 스케줄링 정확도와 지연 분포를 측정하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

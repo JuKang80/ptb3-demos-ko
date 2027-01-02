@@ -1,5 +1,7 @@
 # SyncedCLUTUpdateTest — CLUT 업데이트 VBL 동기화 테스트
 
+> 📘 원문 번역본: [SyncedCLUTUpdateTest — 원문 충실 번역](../../docs-full-ko/PsychTests/SyncedCLUTUpdateTest.md)
+
 하드웨어 감마 테이블(CLUT) 교체가 VBL 및 `Screen('Flip')`과 정확히 동기화되는지 지각적으로 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

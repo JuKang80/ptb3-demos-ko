@@ -1,5 +1,7 @@
 # PsychContributed — 사용자 기여 스크립트와 서드파티 도구 폴더
 
+> 📘 원문 번역본: [PsychContributed — 원문 충실 번역](../../docs-full-ko/PsychContributed/PsychContributed.md)
+
 - 원문: https://psychtoolbox.org/docs/PsychContributed
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (폴더 성격·지원 조건 중심, 개별 항목은 별도 파일)

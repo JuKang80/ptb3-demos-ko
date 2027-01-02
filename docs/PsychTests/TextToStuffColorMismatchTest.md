@@ -1,5 +1,7 @@
 # TextToStuffColorMismatchTest — 텍스트 색상 일치 테스트
 
+> 📘 원문 번역본: [TextToStuffColorMismatchTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TextToStuffColorMismatchTest.md)
+
 `Screen('DrawText')`로 지정한 색상이 실제 화면에 정확히 동일한 픽셀 색상으로 렌더링되는지 확인하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

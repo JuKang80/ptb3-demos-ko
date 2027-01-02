@@ -1,5 +1,7 @@
 # HighColorPrecisionDrawingTest — GPU 2D 그리기 수치 정밀도 테스트
 
+> 📘 원문 번역본: [HighColorPrecisionDrawingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/HighColorPrecisionDrawingTest.md)
+
 2D 도형·Texture·Alpha 블렌딩 결과를 프레임버퍼에서 다시 읽어 배정밀도 기대값과 비교함으로써 GPU의 최대 색 오차와 유효 비트 깊이를 평가하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시

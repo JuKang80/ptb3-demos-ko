@@ -1,5 +1,7 @@
 # MacDisplaySettings — macOS 디스플레이 설정 읽고 임시로 바꾸기
 
+> 📘 원문 번역본: [MacDisplaySettings — 원문 충실 번역](../../docs-full-ko/PsychContributed/MacDisplaySettings.md)
+
 - 원문: https://psychtoolbox.org/docs/MacDisplaySettings
 - 확인 날짜: 2026-12-26
 - 번역 범위: 핵심 발췌 (호출·필드·오류·요구 조건 중심, 이력 요약)

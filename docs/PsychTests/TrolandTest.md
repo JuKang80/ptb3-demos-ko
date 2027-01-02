@@ -1,5 +1,7 @@
 # TrolandTest — 단색광 Troland 및 강도 단위 변환 테스트
 
+> 📘 원문 번역본: [TrolandTest — 원문 충실 번역](../../docs-full-ko/PsychTests/TrolandTest.md)
+
 단색광(monochromatic light)을 대상으로 망막 조도(Troland)와 여러 광도·방사 강도 측정값 사이를 변환하는 색채학 루틴을 검증하는 테스트 스크립트입니다.
 
 ## 자주 쓰는 예시

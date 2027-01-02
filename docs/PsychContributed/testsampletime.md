@@ -1,5 +1,7 @@
 # testsampletime — 눈 위치 샘플링 함수 타이밍 테스트
 
+> 📘 원문 번역본: [testsampletime — 원문 충실 번역](../../docs-full-ko/PsychContributed/testsampletime.md)
+
 - 원문: https://psychtoolbox.org/docs/testsampletime
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)

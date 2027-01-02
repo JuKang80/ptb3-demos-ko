@@ -1,5 +1,7 @@
 # AutoBrightness — Mac 자동 밝기 조절 켜고 끄기 (구식)
 
+> 📘 원문 번역본: [AutoBrightness — 원문 충실 번역](../../docs-full-ko/PsychContributed/AutoBrightness.md)
+
 - 원문: https://psychtoolbox.org/docs/AutoBrightness
 - 확인 날짜: 2026-12-26
 - 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)

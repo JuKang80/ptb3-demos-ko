@@ -1,5 +1,7 @@
 # LosslessMovieWritingTest — 무손실 동영상 인코딩·디코딩 검증 테스트
 
+> 📘 원문 번역본: [LosslessMovieWritingTest — 원문 충실 번역](../../docs-full-ko/PsychTests/LosslessMovieWritingTest.md)
+
 `Screen`의 동영상 쓰기 기능과 GStreamer 비디오 코덱을 실행해 테스트 영상이 정보 손실 없이 동영상 파일로 인코딩되고 다시 디코딩되는지 검증하는 테스트 함수입니다.
 
 ## 자주 쓰는 예시
