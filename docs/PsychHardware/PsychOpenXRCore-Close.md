@@ -1,13 +1,23 @@
 # PsychOpenXRCore('Close') — OpenXR 장치 연결 닫기
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXRCore-Close
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+열려 있는 OpenXR 장치 연결을 닫고 드라이버 자원을 정리합니다.
 
-`PsychOpenXRCore('Close' [, openxrPtr]);`
+## 자주 쓰는 예시
 
-열려 있고 활성 상태인 OpenXR 장치 `openxrPtr`의 연결을 닫아요.
+```matlab
+PsychOpenXRCore('Close', openxrPtr);
+PsychOpenXRCore('Close');   % 열려 있는 모든 OpenXR 장치 닫기
+```
 
-선택 인자 `openxrPtr`를 생략하면 열려 있는 모든 장치를 닫아요. 마지막으로 열린 장치가 닫히면 드라이버를 종료하는데, 이는 `clear PsychOpenXRCore`를 실행한 것과 같은 정리를 수행해요.
+## 인자 한눈에 보기
 
-같이 보기: Open
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openxrPtr` | 닫을 OpenXR 장치 핸들 | 열려 있는 모든 장치 닫기 |
+
+## 주의할 점
+
+- 마지막으로 열려 있던 장치를 닫으면 드라이버가 종료되며 `clear PsychOpenXRCore`와 동일한 정리 작업을 수행합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXRCore-Close](https://psychtoolbox.org/docs/PsychOpenXRCore-Close) · 확인: 2026-12-24 · 관련: [PsychOpenXRCore](PsychOpenXRCore.md), [PsychOpenXRCore('Open')](PsychOpenXRCore-Open.md)</sub>

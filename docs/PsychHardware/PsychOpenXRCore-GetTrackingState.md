@@ -1,52 +1,31 @@
 # PsychOpenXRCore('GetTrackingState') — 위치·방향 추적 상태 반환
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXRCore-GetTrackingState
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 목표 시점에 예측된 OpenXR HMD의 머리·눈, 터치 컨트롤러, 시선, 관절 손 추적 상태를 반환합니다.
 
-`[state, touch, gaze, hands] = PsychOpenXRCore('GetTrackingState', openxrPtr [, predictionTime=nextFrame][, reqMask=all]);`
+## 자주 쓰는 예시
 
-OpenXR 장치 `openxrPtr`의 현재 위치·방향 추적 상태를 반환해요.
+```matlab
+[state, touch, gaze, hands] = PsychOpenXRCore('GetTrackingState', openxrPtr);
+state = PsychOpenXRCore('GetTrackingState', openxrPtr, 0, 1);   % 머리·눈 추적만 조회
+```
 
-위치와 방향은 추적 하드웨어의 최신 측정값을 바탕으로, 제공되면 목표 시간 `predictionTime`(초)에 대해 예측돼요. `predictionTime`을 생략하거나 0으로 두면, 장치의 다음 가능한 비디오 프레임 중간 지점, 즉 즉시 렌더링한 이미지의 가장 가능성 높은 표시 시간에 대해 예측해요.
+## 인자 한눈에 보기
 
-`reqMask`는 반환할 정보를 정의하는 마스크예요. 기본값은 모든 정보예요. 값은 머리·눈 추적 +1, 손 컨트롤러 추적 +2, 눈 응시 추적 +4, 관절 손·손가락 추적 +8이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openxrPtr` | OpenXR 장치 핸들 | 필수 |
+| `predictionTime` | 위치·방향을 예측할 목표 시점(초; `0`이면 다음 가능한 프레임 중간 시점) | 다음 프레임 중간 시점 |
+| `reqMask` | 요청할 추적 데이터 비트마스크(`+1`=머리·눈, `+2`=손 컨트롤러, `+4`=눈 응시, `+8`=관절 손·손가락) | 모든 정보 반환 |
+| `state` *(반환)* | 머리·세션 구조체(`Time`, `Status`, `SessionState`, `CalibratedOrigin`, `EyePoseLeft`, `EyePoseRight`) | — |
+| `touch` *(반환)* | 왼손(`1`)·오른손(`2`) 터치 컨트롤러 구조체 배열(`Time`, `Status`, `HandPose`, `HandLinearSpeed`, `HandAngularSpeed`) | — |
+| `gaze` *(반환)* | 눈 응시 추적 구조체 배열(`Time`, `Status`, `GazePose`; 양안은 `1`=왼눈·`2`=오른눈, 단안은 1개) | — |
+| `hands` *(반환)* | 왼손(`1`)·오른손(`2`) 관절 손 추적 구조체 배열(`Tracked`, `Joints` `9×26`, `JointPosesMatrix` `4×4×26`, 선택 `AimPoseStatus`·`AimPoseMatrix`·`PinchStrengths`) | — |
 
-## `state` 구조체
+## 주의할 점
 
-- `Time`: 반환된 추적 상태의 시간(초)이에요.
-- `Status`: 추적 상태 플래그예요. +1 = 모든 눈의 방향이 추적됨, +2 = 모든 눈의 위치가 추적됨, +4 = 자세의 적어도 일부가 추적되지는 않았어도 추론으로 어느 정도 유효함, +128 = 장치 디스플레이가 연결돼 있고 사용 가능하며 실제로 사용자의 머리에 있고 우리 콘텐츠를 표시 중임.
-- `SessionState`: VR 세션 상태 플래그를 더한 값이에요. +1 = 우리 렌더링이 장치로 가고 있음, 즉 우리가 장치를 제어 중임(다른 앱이 제어 중이면 이 플래그가 없어요), +2 = 장치가 있고 활성 상태임, +4 = 장치가 사용자의 머리에 착용됨(예를 들어 Rift CV1은 머리에 없으면 꺼지거나 화면이 비어요), +8 = DisplayLost 상태, 하드웨어·소프트웨어 오작동이라 복구하려면 완전히 종료해야 함, +16 = ShouldQuit, 사용자 인터페이스가 이 세션을 자발적으로 종료하라고 요청함.
-- `CalibratedOrigin`: 마지막 재보정 때 세계 좌표계 원점의 자세를 이전 자세 기준으로 나타낸 `[x,y,z,rx,ry,rz,rw]` 벡터예요.
-- `EyePoseLeft` / `EyePoseRight`: 왼쪽·오른쪽 눈 가상 카메라의 위치와 방향 벡터예요. `[tx, ty, tz, rx, ry, rz, rw]` 형식으로, 3성분 3D 위치 뒤에 4성분 회전 쿼터니언이 와요.
+- `state.SessionState`에 `+8`(DisplayLost)이 켜지면 하드웨어·소프트웨어 오작동이므로 세션을 완전히 종료해 복구해야 하고, `+16`(ShouldQuit)이 켜지면 사용자 인터페이스의 종료 요청에 따라 세션을 정리합니다.
+- `gaze.Status`가 `+1`이면 실측이 아닌 추정 정보이므로 신뢰하면 안 되며, 실제 추적된 응시 데이터는 `+2` 플래그로 확인합니다(시간 산출 불가 시 `gaze.Time`은 `NaN`).
+- 자세 벡터는 `[x, y, z, rx, ry, rz, rw]`(3D 위치 + 쿼터니언) 형식이며, `hands.Joints`의 26개 열 순서는 OpenXR `XR_EXT_hand_tracking` 사양을 따릅니다(1행 상태: `0`=없음, `1`=보간·외삽, `3`=완전 추적).
 
-## 터치 컨트롤러 위치·방향 (`touch`)
-
-`touch`는 구조체 2개로 이뤄진 구조체 배열이에요. `touch(1)`은 사용자의 왼손(왼쪽 터치 컨트롤러), `touch(2)`는 오른손(오른쪽 터치 컨트롤러)의 추적 상태와 추적된 자세 정보를 담아요. 구조는 `state`가 반환하는 머리(장치) 추적 데이터와 매우 비슷해요.
-
-- `Time`: 반환된 손·컨트롤러 추적 상태의 시간(초)이에요.
-- `Status`: 추적 상태 플래그예요. 0 = 손·컨트롤러 추적 정보 없음, 즉 연결된 OpenXR 터치 센서가 없음, +1 = 손 방향 추적됨, +2 = 손 위치 추적됨, +4 = 손 선형 속도 사용 가능, +8 = 손 각속도 사용 가능.
-- `HandPose`: 일반적인 `[x,y,z,rx,ry,rz,rw]` 벡터 형식의 손 위치와 방향이에요.
-- `HandLinearSpeed`: 손 선형 속도 `[vx,vy,vz]`(미터/초)예요.
-- `HandAngularSpeed`: 손 각속도 `[rx,ry,rz]`(라디안/초)예요.
-
-## 눈 응시 추적 (`gaze`, 지원하는 하드웨어에서)
-
-`gaze`는 최대 구조체 2개로 이뤄진 구조체 배열이에요. 양안 눈 추적을 지원하는 시스템에서는 `gaze(1)`이 왼쪽 눈, `gaze(2)`가 오른쪽 눈의 추적 상태와 추적된 응시 정보를 담아요. 단안 눈 추적만 있는 시스템에서는 사용 가능한 유일한 응시 정보, 흔히 합성된 "사이클롭스 눈"의 응시를 담아요.
-
-- `Time`: 반환된 응시 추적 샘플의 시간(초)이에요. 요청한 `predictionTime`에 시간상 가장 가까운 응시 샘플의 실제 획득 시간일 수도 있고, `predictionTime`을 기준으로 사용자 응시 위치를 보간·외삽한 시간일 수도 있어요. 샘플 획득 시간, 반환 시간 대 요청 시간, 응시 보간·외삽 관련 동작은 시스템에 따라 다르고 장치·런타임·운영체제마다 달라질 수 있어요. 주어진 시스템으로 응시 샘플 시간을 정할 수 없으면 NaN을 반환해요.
-- `Status`: 추적 상태 플래그예요. 0 = 응시 추적 정보 없음, +1 = 응시 정보가 일부 있지만 측정에 기반하지 않음, 전혀 신뢰하지 마세요, +2 = 추적된 응시 위치 사용 가능, 보간·외삽의 영향을 받을 수 있음.
-- `GazePose`: 일반적인 `[x,y,z,rx,ry,rz,rw]` 형식으로 응시 벡터를 나타내는 눈의 위치와 방향이며, 머리·HMD 기준 프레임 기준이에요.
-
-## 관절 손 추적 (`hands`, 지원하는 하드웨어에서)
-
-`hands`는 손마다 하나씩 구조체 2개로 이뤄진 구조체 배열이에요. `hands(1)`은 왼손, `hands(2)`는 오른손 정보를 반환해요.
-
-- `Tracked`: 손의 추적 상태예요. 손이 추적되지 않아 이후 정보가 모두 무효하면 0, 손의 적어도 일부가 추적돼 관절별 추적 정보 일부가 유효하면 1이에요.
-- `Joints`: 9행 26열 double 행렬로, 각 열의 행이 관절 하나의 추적 정보를 인코딩해요. 특정 열 인덱스는 손의 특정 이름 있는 관절에 대응해요. 인덱스는 XR_EXT_hand_tracking 확장에 대한 OpenXR 사양에서 표준화돼 있고, 손마다 26개의 관절을 정해요. 관절 이름·인덱스·참조는 OpenXR 확장 사양 12.30.6절 "Conventions of hand joints"를 보세요. 1행은 추적 상태를 인코딩해요(0 = 이 관절 정보 없음, 1 = 보간·외삽된 정보 일부, 3 = 완전히 추적됨). 2행은 이 관절의 반경(미터), 즉 관절 축에서 손 피부까지의 추정 거리예요. 3~5행은 추적 기준 공간에서 관절의 3D `[x; y; z]` 위치(미터)를 인코딩해요. 6~9행은 추적 기준 공간에 대한 관절의 상대 방향을 인코딩하는 `[rx; ry; rz; rw]` 쿼터니언을 정의해요.
-- `JointPosesMatrix`: 모든 관절 자세를 인코딩한 OpenGL 스타일 RHS 변환 행렬로, 4x4x26 행렬, 즉 관절마다 4x4 행렬 하나예요.
-- 일부 시스템에서는 추적된 손마다 다음 필드도 유효한 값으로 반환돼요. `AimPoseStatus`는 OpenXR 사양의 XrHandTrackingAimFlagsFB에 정의된 이진 상태 플래그예요(1 = 조준 자세 계산됨, 2 = 조준 자세 유효, 4 = 검지-엄지 집기, 8 = 중지-엄지 집기, 16 = 약지-엄지 집기, 32 = 새끼손가락-엄지 집기). `AimPoseMatrix`는 추적된 손의 조준 자세를 인코딩한 OpenGL 스타일 RHS 변환 행렬이고, 지원하지 않으면 모두 0인 행렬이에요. `PinchStrengths`는 손가락과 엄지 사이의 집기 동작 가능성과 강도를 분류한 집기 강도 값 4성분 벡터예요. (1) = 검지-엄지, (2) = 중지-엄지, (3) = 약지-엄지, (4) = 새끼손가락-엄지 집기 강도예요. 값은 그런 동작이 인식되지 않는 0.0부터 손가락이 서로 단단히 집는 1.0까지예요.
-
-[역주] 원문에 "likelyhood"와 "strenght"라고 적혀 있어요. 각각 "likelihood"와 "strength"의 오타예요. 또 "users head"에는 소유격 아포스트로피가 빠져 있어요.
-
-같이 보기: Start, Stop, GetTrackersState, GetInputState
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXRCore-GetTrackingState](https://psychtoolbox.org/docs/PsychOpenXRCore-GetTrackingState) · 확인: 2026-12-24 · 관련: [PsychOpenXRCore](PsychOpenXRCore.md), [PsychOpenXRCore('Start')](PsychOpenXRCore-Start.md), [PsychOpenXRCore('Stop')](PsychOpenXRCore-Stop.md), [PsychOpenXRCore('GetInputState')](PsychOpenXRCore-GetInputState.md), [PsychOpenXRCore('ReferenceSpaceType')](PsychOpenXRCore-ReferenceSpaceType.md)</sub>

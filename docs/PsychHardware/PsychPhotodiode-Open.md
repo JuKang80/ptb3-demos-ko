@@ -1,11 +1,26 @@
 # PsychPhotodiode('Open') — 녹음용 오디오 장치 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychPhotodiode
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+포토다이오드가 연결된 사운드카드 오디오 입력 장치를 녹음용으로 열고 핸들을 반환합니다.
 
-`pdiode = PsychPhotodiode('Open' [deviceIndex][, sampleRate][, lrMode]);`
+## 자주 쓰는 예시
 
-녹음용으로 오디오 장치 'deviceIndex'를 열어요. 오디오 샘플링은 선택 인자인 'sampleRate'와 지정한 오디오 입력 채널 수로 수행돼요. 'lrMode'는 0 = 모노(왼쪽과 오른쪽 채널의 합), 1 = 왼쪽 채널만, 2 = 오른쪽 채널만, 3 = 채널 평균이에요.
+```matlab
+pdiode = PsychPhotodiode('Open');
+pdiode = PsychPhotodiode('Open', deviceIndex, 48000, 1);   % 왼쪽 채널만 48 kHz로 녹음
+```
 
-[역주] 원문 호출 구문은 'Open' 뒤 deviceIndex 앞에 쉼표가 없어요. 다른 선택 인자 표기와 달라 쉼표 누락으로 보여요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | 녹음할 오디오 입력 장치 인덱스 | 기본 오디오 입력 장치 |
+| `sampleRate` | 오디오 샘플링 주파수(Hz) | 장치 기본 샘플링 주파수 |
+| `lrMode` | 입력 채널 모드(`0`=모노 좌우 합, `1`=왼쪽 채널만, `2`=오른쪽 채널만, `3`=좌우 채널 평균) | 기본 채널 모드 |
+| `pdiode` *(반환)* | 후속 `PsychPhotodiode` 명령에 전달할 장치 핸들 | — |
+
+## 주의할 점
+
+- 내부적으로 `PsychPortAudio`를 사용해 포토다이오드 신호를 녹음하며, 사용을 마친 뒤에는 `PsychPhotodiode('Close', pdiode)`로 닫아야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychPhotodiode](https://psychtoolbox.org/docs/PsychPhotodiode) · 확인: 2026-12-25 · 관련: [PsychPhotodiode](PsychPhotodiode.md), [PsychPhotodiode('Close')](PsychPhotodiode-Close.md), [PsychPhotodiode('Start')](PsychPhotodiode-Start.md), [PsychPortAudio](../PsychSound/PsychPortAudio.md)</sub>
