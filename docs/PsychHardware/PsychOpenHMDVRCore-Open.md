@@ -1,21 +1,26 @@
-# PsychOpenHMDVRCore('Open') — OpenHMD VR HMD 연결 열기
+# PsychOpenHMDVRCore('Open') — OpenHMD VR HMD 저수준 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore-Open
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 인덱스의 OpenHMD 장치(또는 에뮬레이션 HMD)에 저수준 연결을 열고, 핸들·모델명·패널 해상도·컨트롤러 정보를 반환합니다.
 
-`[openhmdPtr, modelName, panelSizeX, panelSizeY, controllerTypes, controllerFlags] = PsychOpenHMDVRCore('Open' [, deviceIndex=0]);`
+## 자주 쓰는 예시
 
-OpenHMD가 제어하는 VR HMD에 연결을 열고, 그 핸들인 `openhmdPtr`를 반환해요.
+```matlab
+[openhmdPtr, modelName, panelX, panelY, ctrlTypes, ctrlFlags] = PsychOpenHMDVRCore('Open', 0);
+PsychOpenHMDVRCore('Close', openhmdPtr);
+```
 
-인덱스가 `deviceIndex`인 HMD를 열려고 시도하고, 생략하면 처음 감지된 HMD를 열어요. `deviceIndex`에 -1을 넘기면 에뮬레이션된 HMD를 열 수 있는데, 센서 입력은 제공하지 않지만 VR 소프트웨어의 기본 테스트와 디버깅은 가능해요.
+## 인자 한눈에 보기
 
-반환된 핸들은 다른 하위 명령에 넘겨 장치를 조작하는 데 써요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | HMD 장치 인덱스 (`0`부터 시작; `-1`=센서 입력 없는 디버깅용 에뮬레이션 HMD) | `0` (첫 감지 장치) |
+| `openhmdPtr`, `modelName` *(반환)* | 열린 OpenHMD 핸들 / 장치 모델명 문자열 | — |
+| `panelSizeX`, `panelSizeY` *(반환)* | 디스플레이 패널 가로·세로 해상도(픽셀) | — |
+| `controllerTypes`, `controllerFlags` *(반환)* | 연결 컨트롤러 `OVR.ControllerType_XXX` 비트마스크 / 기능 비트마스크 (`+1`=회전, `+2`=위치, `+4`=햅틱) | — |
 
-- `modelName` — OpenHMD 장치의 모델 이름 문자열이에요.
-- `panelSizeX` — 픽셀 단위 가로 패널 해상도예요.
-- `panelSizeY` — 픽셀 단위 세로 패널 해상도예요.
-- `controllerTypes` — 현재 연결된 입력 컨트롤러를 설명하는 OVR.ControllerType_XXX 플래그의 비트 마스크예요.
-- `controllerFlags` — 컨트롤러 기능의 비트 마스크로, +1은 회전 추적, +2는 위치 추적, +4는 햅틱 피드백이에요.
+## 주의할 점
 
-같이 보기: `GetCount`, `Close`
+- 실제 HMD가 연결되어 있지 않아도 `deviceIndex=-1`로 에뮬레이션 장치를 열어 VR 렌더링 코드를 테스트·디버깅할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVRCore-Open](https://psychtoolbox.org/docs/PsychOpenHMDVRCore-Open) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVRCore](PsychOpenHMDVRCore.md), [PsychOpenHMDVRCore('GetCount')](PsychOpenHMDVRCore-GetCount.md), [PsychOpenHMDVRCore('Close')](PsychOpenHMDVRCore-Close.md)</sub>

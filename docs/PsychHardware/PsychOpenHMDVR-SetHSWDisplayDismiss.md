@@ -1,16 +1,24 @@
 # PsychOpenHMDVR('SetHSWDisplayDismiss') — 건강·안전 경고 해제 방식 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+건강 및 안전 경고 표시(HSW, Health and Safety Warning)를 비활성화하거나 사용자가 해제할 수 있는 입력 방식을 지정합니다.
 
-`PsychOpenHMDVR('SetHSWDisplayDismiss', hmd [, dismissTypes=1+2+4]);`
+## 자주 쓰는 예시
 
-사용자가 "건강·안전 경고 표시(Health and safety warning display)"를 어떻게 해제할 수 있는지 설정해요. `dismissTypes`가 -1이면 이 경고 표시(HSWD)를 비활성화하고, 0 이상이면 시간 제한이 끝날 때까지, 또는 사용자가 해제할 때까지 경고 표시를 보여 줘요.
+```matlab
+PsychOpenHMDVR('SetHSWDisplayDismiss', hmd, 1 + 2 + 4);   % 키보드·마우스·VR 컨트롤러 버튼으로 해제
+PsychOpenHMDVR('SetHSWDisplayDismiss', hmd, -1);          % 건강·안전 경고 비활성화
+```
 
-해제 방식은 다음 플래그를 더해 정해요.
+## 인자 한눈에 보기
 
-- +0 — 시간 제한이 있으면 그때까지 표시해요. 시간 제한이 없으면 영원히 기다려요.
-- +1 — 키보드 키 입력으로 해제해요.
-- +2 — 마우스 클릭이나 마우스패드 탭으로 해제해요.
-- +4 — 연결된 VR 컨트롤러(예: 터치 컨트롤러)의 버튼을 눌러 해제해요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenHMD 핸들 | 필수 |
+| `dismissTypes` | `-1`=경고 비활성화, `0` 이상=해제 방식 플래그 합 (`+0`=타임아웃 대기, `+1`=키보드 입력, `+2`=마우스 클릭·탭, `+4`=연결된 VR 컨트롤러 버튼) | `1 + 2 + 4` |
+
+## 주의할 점
+
+- `dismissTypes=0`일 때 타임아웃이 없으면 경고가 자동으로 사라지지 않고 무기한 대기할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVR](https://psychtoolbox.org/docs/PsychOpenHMDVR) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVR('AutoSetupHMD')](PsychOpenHMDVR-AutoSetupHMD.md)</sub>

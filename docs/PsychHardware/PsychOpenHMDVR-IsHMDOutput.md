@@ -1,9 +1,25 @@
-# PsychOpenHMDVR('IsHMDOutput') — HMD 연결 출력인지 확인
+# PsychOpenHMDVR('IsHMDOutput') — HMD 연결 비디오 출력 확인
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 디스플레이 스캔아웃(`scanout`) 정보가 해당 OpenHMD 장치가 연결된 비디오 출력인지 여부를 반환합니다.
 
-`isOutput = PsychOpenHMDVR('IsHMDOutput', hmd, scanout);`
+## 자주 쓰는 예시
 
-`scanout`이 HMD `hmd`가 연결된 비디오 출력을 설명하면 1(참)을 반환해요. `scanout`은 `Screen('ConfigureDisplay', 'Scanout', screenid, outputid);`가 반환하는 구조체예요. 비디오 출력들을 살펴보며 HMD에 영상을 보내는 출력을 찾을 수 있어요.
+```matlab
+scanout = Screen('ConfigureDisplay', 'Scanout', screenid, outputid);
+isOutput = PsychOpenHMDVR('IsHMDOutput', hmd, scanout);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenHMD 핸들 | 필수 |
+| `scanout` | `Screen('ConfigureDisplay', 'Scanout', screenid, outputid)`가 반환한 출력 정보 구조체 | 필수 |
+| `isOutput` *(반환)* | 해당 출력이 HMD 연결 출력이면 `1`, 아니면 `0` | — |
+
+## 주의할 점
+
+- 멀티 디스플레이 환경에서 비디오 출력을 순회하며 HMD 신호가 연결된 출력을 식별할 때 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVR](https://psychtoolbox.org/docs/PsychOpenHMDVR) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVR](PsychVRToolbox/PsychOpenHMDVR.md), [PsychOpenHMDVR('OpenWindowSetup')](PsychOpenHMDVR-OpenWindowSetup.md), [PsychOpenHMDVR('GetInfo')](PsychOpenHMDVR-GetInfo.md)</sub>

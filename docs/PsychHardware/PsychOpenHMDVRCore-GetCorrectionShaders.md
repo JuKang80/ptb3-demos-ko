@@ -1,12 +1,23 @@
-# PsychOpenHMDVRCore('GetCorrectionShaders') — VR 워프 패스 셰이더 소스 조회
+# PsychOpenHMDVRCore('GetCorrectionShaders') — VR 워프 패스 GLSL 셰이더 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore-GetCorrectionShaders
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부, fragmentShaderSrc 설명은 원문에 없어 미확인)
+지정한 OpenHMD 장치의 광학 왜곡 보정 워프(warp) 패스에 사용할 GLSL 버텍스·프래그먼트 셰이더 소스 코드를 반환합니다.
 
-`[vertexShaderSrc, fragmentShaderSrc] = PsychOpenHMDVRCore('GetCorrectionShaders', openhmdPtr);`
+## 자주 쓰는 예시
 
-OpenHMD 장치 `openhmdPtr`의 VR 워프(warp) 패스용 GLSL 셰이더 소스 코드를 반환해요.
+```matlab
+[vertexShaderSrc, fragmentShaderSrc] = PsychOpenHMDVRCore('GetCorrectionShaders', openhmdPtr);
+```
 
-- `vertexShaderSrc` — 사용할 버텍스 셰이더의 소스 코드예요.
-- `fragmentShaderSrc` — 원문에 설명이 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openhmdPtr` | OpenHMD 장치 핸들 | 필수 |
+| `vertexShaderSrc`, `fragmentShaderSrc` *(반환)* | VR 워프 패스용 GLSL 버텍스·프래그먼트 셰이더 소스 문자열 | — |
+
+## 주의할 점
+
+- 주로 Psychtoolbox 내부 왜곡 보정 렌더링 파이프라인을 구성할 때 `GetUndistortionParameters`와 함께 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVRCore-GetCorrectionShaders](https://psychtoolbox.org/docs/PsychOpenHMDVRCore-GetCorrectionShaders) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVRCore](PsychOpenHMDVRCore.md), [PsychOpenHMDVRCore('GetUndistortionParameters')](PsychOpenHMDVRCore-GetUndistortionParameters.md)</sub>

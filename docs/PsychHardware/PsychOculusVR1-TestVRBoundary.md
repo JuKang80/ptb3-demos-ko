@@ -1,15 +1,27 @@
 # PsychOculusVR1('TestVRBoundary') — 트래킹 장치와 VR 경계 충돌 검사
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR1
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+HMD·컨트롤러 등 지정한 트래킹 장치가 가디언(Guardian) VR 플레이 영역 또는 바깥 경계와 충돌·근접했는지 검사합니다.
 
-`[isTriggering, closestDistance, closestPointxyz, surfaceNormal] = PsychOculusVR1('TestVRBoundary', oculusPtr, trackedDeviceType, boundaryType);`
+## 자주 쓰는 예시
 
-`hmd`에 연결된, 종류가 `trackedDeviceType`인 트래킹 장치가 `boundaryType` VR 영역 경계와 충돌하는지 반환해요. 의미 있는 결과를 얻으려면 요청한 장치가 온라인 상태여야 하고 경계가 제대로 설정돼 있어야 해요.
+```matlab
+global OVR;
+[isTriggering, dist, closestPt, normal] = ...
+    PsychOculusVR1('TestVRBoundary', hmd, OVR.TrackedDevice_Touch, 0);
+```
 
-`trackedDeviceType`은 다음 상수들의 비트마스크(합)예요. `OVR.TrackedDevice_HMD`는 HMD 헤드셋 자체, `OVR.TrackedDevice_LTouch`는 왼쪽 터치 컨트롤러/왼손, `OVR.TrackedDevice_RTouch`는 오른쪽 터치 컨트롤러/오른손, `OVR.TrackedDevice_Touch`는 왼쪽·오른쪽 터치 컨트롤러 중 하나 또는 둘 다, `OVR.TrackedDevice_Object0`부터 `OVR.TrackedDevice_Object3`까지는 트래킹 객체 0~3, `OVR.TrackedDevice_All`은 연결된 모든 트래킹 장치예요. `boundaryType` 0은 플레이 영역, 1은 바깥 경계예요.
+## 인자 한눈에 보기
 
-반환값 `isTriggering`은 충돌이 임박하면 1, 아니면 0이에요. `closestDistance`는 경계에서 가장 가까운 점까지의 거리, `closestPointxyz`는 경계에서 가장 가까운 점의 [x;y;z] 3D 위치, `surfaceNormal`은 가장 가까운 점의 [nx;ny;nz] 3D 표면 법선이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `trackedDeviceType` | `OVR.TrackedDevice_HMD`, `_LTouch`, `_RTouch`, `_Touch`, `_Object0`~`_Object3`, `_All` 상수 비트마스크(합) | 필수 |
+| `boundaryType` | 검사할 경계 종류 (`0`=플레이 영역, `1`=바깥 경계) | 필수 |
+| `isTriggering`, `closestDistance`, `closestPointxyz`, `surfaceNormal` *(반환)* | 충돌 임박 여부(`1`/`0`) / 최단 거리 / 최근접점 `[x;y;z]` / 표면 법선 `[nx;ny;nz]` | — |
 
-[역주] 호출 구문 인자는 `oculusPtr`로 적혀 있지만 설명에서는 `hmd`라고 해요.
+## 주의할 점
+
+- 유효한 결과를 얻으려면 대상 트래킹 장치가 온라인 상태이고 Oculus Guardian 경계가 사전에 설정되어 있어야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR1](https://psychtoolbox.org/docs/PsychOculusVR1) · 확인: 2026-12-24 · 관련: [PsychOculusVR1](PsychVRToolbox/PsychOculusVR1.md), [PsychOculusVR1('TestVRBoundaryPoint')](PsychOculusVR1-TestVRBoundaryPoint.md), [PsychOculusVR1('VRAreaBoundary')](PsychOculusVR1-VRAreaBoundary.md)</sub>

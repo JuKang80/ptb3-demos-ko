@@ -1,17 +1,26 @@
-# PsychOculusVRCore('Open') — Oculus VR HMD 연결 열기
+# PsychOculusVRCore('Open') — Oculus VR HMD 저수준 연결 열기
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVRCore-Open
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 인덱스의 Oculus VR HMD(또는 에뮬레이션 HMD)에 저수준 연결을 열고 장치 핸들과 모델명을 반환합니다.
 
-`[oculusPtr, modelName] = PsychOculusVRCore('Open' [, deviceIndex=0]);`
+## 자주 쓰는 예시
 
-Oculus VR HMD에 연결을 열고 그 핸들 `oculusPtr`을 반환해요.
+```matlab
+[oculusPtr, modelName] = PsychOculusVRCore('Open', 0);
+fprintf('연결된 HMD: %s\n', modelName);
+PsychOculusVRCore('Close', oculusPtr);
+```
 
-호출은 인덱스 `deviceIndex`의 HMD를 열려고 시도하고, `deviceIndex`를 생략하면 처음 감지된 HMD를 열어요. `deviceIndex`로 -1을 넘기면 에뮬레이션된 HMD를 열 수 있어요. 센서 입력은 제공하지 않지만, 그래도 VR 소프트웨어의 기본 테스트와 디버깅은 가능해요.
+## 인자 한눈에 보기
 
-반환된 핸들은 다른 하위 함수에 넘겨 장치를 조작하는 데 쓸 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `deviceIndex` | HMD 장치 인덱스 (`0`부터 시작; `-1`=센서 입력 없는 디버깅용 에뮬레이션 HMD) | `0` (첫 감지 장치) |
+| `oculusPtr` *(반환)* | 열린 Oculus 장치 핸들 | — |
+| `modelName` *(반환)* | Oculus 장치 모델명 문자열 | — |
 
-- `modelName` — 두 번째 반환 인자로, Oculus 장치의 모델 이름 문자열을 반환해요.
+## 주의할 점
 
-같이 보기: GetCount, Close
+- 물리 HMD가 없을 때도 `deviceIndex=-1`로 에뮬레이션 HMD를 열어 VR 렌더링 코드를 기본 테스트·디버깅할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVRCore-Open](https://psychtoolbox.org/docs/PsychOculusVRCore-Open) · 확인: 2026-12-24 · 관련: [PsychOculusVRCore](PsychOculusVRCore.md), [PsychOculusVRCore('GetCount')](PsychOculusVRCore-GetCount.md), [PsychOculusVRCore('Close')](PsychOculusVRCore-Close.md)</sub>

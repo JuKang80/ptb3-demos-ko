@@ -1,11 +1,24 @@
-# PsychOpenXR('SetFastResponse') — FastResponse 모드 조회·설정 (deprecated, 아무 동작 안 함)
+# PsychOpenXR('SetFastResponse') — 빠른 응답 모드 설정 (하위 호환용)
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`'FastResponse'` 모드를 조회·전환하는 인터페이스이지만, `PsychOpenXR`에서는 사용 중단(deprecated)된 하위 호환용 무동작 명령입니다.
 
-`oldSetting = PsychOpenXR('SetFastResponse', hmd [, enable]);`
+## 자주 쓰는 예시
 
-'FastResponse' 모드의 이전 설정을 `oldSetting`으로 반환하고, 선택적으로 `enable` 파라미터를 0이나 0보다 큰 값으로 지정해 모드를 끄거나 켜요.
+```matlab
+oldSetting = PsychOpenXR('SetFastResponse', hmd, 0);
+```
 
-Deprecated: 이 함수는 아무 동작도 하지 않아요. PsychVRHMD와의 (하위) 호환을 위해서만 존재해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenXR 장치 핸들 | 필수 |
+| `enable` | `0`=끄기, 양수=켜기(하위 호환용, 무시됨) | 현재 설정만 조회 |
+| `oldSetting` *(반환)* | 이전 설정값(호환용) | — |
+
+## 주의할 점
+
+- `PsychVRHMD`와의 하위 호환을 위해서만 유지되며 `PsychOpenXR`에서는 실제로 아무 동작도 하지 않습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXR](https://psychtoolbox.org/docs/PsychOpenXR) · 확인: 2026-12-24 · 관련: [PsychOpenXR](PsychVRToolbox/PsychOpenXR.md), [PsychOpenXR('PanelOverdriveParameters')](PsychOpenXR-PanelOverdriveParameters.md)</sub>

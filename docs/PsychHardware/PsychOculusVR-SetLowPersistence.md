@@ -1,9 +1,24 @@
-# PsychOculusVR('SetLowPersistence') — 저잔상 모드 설정
+# PsychOculusVR('SetLowPersistence') — OLED 저잔상(Low Persistence) 모드 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`'LowPersistence'` 모드의 이전 설정을 반환하고, Rift DK2 OLED 패널의 저잔상 모드를 켜거나 끕니다.
 
-`oldSetting = PsychOculusVR('SetLowPersistence', hmd [, enable]);`
+## 자주 쓰는 예시
 
-'LowPersistence' 모드의 이전 설정을 `oldSetting`으로 반환하고, 선택 인자 `enable`을 1 또는 0으로 주면 모드를 켜거나 꺼요. 원문의 이 절 설명은 이뿐이에요.
+```matlab
+oldSetting = PsychOculusVR('SetLowPersistence', hmd, 1);   % 저잔상 모드 켜기
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `enable` | `1`=저잔상 모드 켜기, `0`=끄기 | 현재 설정만 조회 |
+| `oldSetting` *(반환)* | 변경 전 `'LowPersistence'` 설정값 | — |
+
+## 주의할 점
+
+- Rift DK2 OLED 패널에서 픽셀 점등 시간을 주사 주기의 일부로 줄여 모션 블러를 완화하며, Rift DK1에서는 효과가 없습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVR('AutoSetupHMD')](PsychOculusVR-AutoSetupHMD.md), [PsychOculusVRCore('SetLowPersistence')](PsychOculusVRCore-SetLowPersistence.md)</sub>

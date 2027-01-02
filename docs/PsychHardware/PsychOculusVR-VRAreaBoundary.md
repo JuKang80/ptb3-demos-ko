@@ -1,11 +1,24 @@
-# PsychOculusVRCore('VRAreaBoundary') — VR 플레이 영역 경계
+# PsychOculusVR('VRAreaBoundary') — VR 플레이 영역 경계 조회 (호환용 무동작)
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+VR 플레이 영역 경계 표시를 요청하고 경계 좌표를 반환합니다. 클래식 Oculus 드라이버는 경계 시스템을 지원하지 않아 호환용 빈 결과를 반환합니다.
 
-`[isVisible, playAreaBounds, OuterAreaBounds] = PsychOculusVRCore('VRAreaBoundary', hmd [, requestVisible]);`
+## 자주 쓰는 예시
 
-`hmd`의 VR 플레이 영역 경계 표시를 요청하고 현재 범위를 반환해요. 클래식 Oculus 드라이버는 VR 영역 경계를 실제로 지원하지 않아, 새 Oculus 드라이버에서 가디언 시스템이 설정되지 않았을 때(예: Oculus Touch 컨트롤러가 없는 하드웨어 구성) 반환할 것과 호환되는 무동작 결과를 반환해요. 입력 플래그 `requestVisible`은 조용히 무시돼요(1=경계 표시 요청, 0=요청 안 함). `isVisible`은 경계 표시 상태로 항상 0(보이지 않음)이고, `playAreaBounds`와 `OuterAreaBounds`는 경계가 정의되지 않았음을 뜻하는 빈 행렬이에요.
+```matlab
+[isVisible, playAreaBounds, outerAreaBounds] = PsychOculusVR('VRAreaBoundary', hmd, 1);
+```
 
-[역주] 호출 구문은 `PsychOculusVRCore`로 적혀 있고, 세 번째 반환값 이름만 `OuterAreaBounds`로 첫 글자가 대문자예요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `requestVisible` | 경계 표시 요청 (`1`=표시 요청, `0`=미요청; 클래식 드라이버에서는 무시) | 선택 |
+| `isVisible`, `playAreaBounds`, `OuterAreaBounds` *(반환)* | 경계 표시 상태(항상 `0`) / 플레이 영역 경계(항상 `[]`) / 외부 영역 경계(항상 `[]`) | — |
+
+## 주의할 점
+
+- 클래식 `PsychOculusVR` 드라이버(DK1·DK2)는 가디언(Guardian) 영역 경계를 지원하지 않으며, 상위 드라이버(`PsychOculusVR1` 등)와의 호환을 위해 항상 `isVisible=0`과 빈 행렬을 반환합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR](https://psychtoolbox.org/docs/PsychOculusVR) · 확인: 2026-12-24 · 관련: [PsychOculusVR](PsychVRToolbox/PsychOculusVR.md), [PsychOculusVR1('VRAreaBoundary')](PsychOculusVR1-VRAreaBoundary.md)</sub>

@@ -1,17 +1,31 @@
-# PsychOculusVR1('GetEyePose') — 한쪽 눈 스테레오 뷰 정보 조회
+# PsychOculusVR1('GetEyePose') — 한쪽 눈 렌더링 자세 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR1
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+헤드 트래킹 데이터를 바탕으로 지정한 렌더 패스(한쪽 눈)의 입체 뷰 렌더링에 필요한 모델뷰·카메라 행렬과 눈 인덱스를 반환합니다.
 
-`eyePose = PsychOculusVR1('GetEyePose', hmd, renderPass [, userTransformMatrix][, targetTime]);`
+## 자주 쓰는 예시
 
-헤드 트래킹 데이터를 바탕으로 한쪽 눈의 스테레오 뷰를 3D 입체 렌더링하는 데 유용한 여러 정보를 담은 구조체 `eyePose`를 반환해요. 이 함수는 본질적으로 `PrepareRender` 함수와 같은 정보를 제공하지만 한쪽 눈용만 제공해요. 그래서 각 렌더 패스 시작에서 두 렌더 패스 각각에 한 번씩, 이 함수를 두 번 호출해야 해요.
+```matlab
+for renderPass = 0:1
+    eyePose = PsychOculusVR1('GetEyePose', hmd, renderPass, userTransformMatrix);
+    Screen('SelectStereoDrawBuffer', window, eyePose.eyeIndex);
+    % eyePose.modelView 또는 eyePose.cameraView로 장면 렌더링
+end
+```
 
-`hmd`는 트래킹 데이터를 제공하고 표시할 렌더링 콘텐츠를 받는 HMD의 핸들이에요. `renderPass`는 1차 렌더 패스(`renderPass == 0`) 정보를 반환할지 2차 렌더 패스(`renderPass == 1`) 정보를 반환할지 정의해요. 1차 렌더 패스가 왼쪽 눈을 렌더링하고 2차 패스가 오른쪽 눈을 렌더링할지, 아니면 1차 렌더 패스가 오른쪽 눈을 렌더링하고 2차 렌더 패스가 왼쪽 눈을 렌더링할지는 드라이버가 정해요. 순서는 HMD 비디오 디스플레이의 속성, 구체적으로 비디오 스캔아웃 순서에 따라 달라져요. 오른쪽에서 왼쪽인지, 왼쪽에서 오른쪽인지, 위에서 아래인지에 따라 각 스캔아웃 순서마다 지각 지연을 최소화하는 최적의 렌더 패스 순서가 있어요.
+## 인자 한눈에 보기
 
-`targetTime`은 렌더링한 프레임이 표시될 것으로 예상되는 시각이에요. 드라이버가 이를 이용해 이미지에 쓸 카메라/눈/머리 자세를 더 잘 예측할 수 있어요. 값을 생략하면 구현에 따라 다르지만 대체로 좋은 결과를 주는 것으로 알려진 목표 시각을 써요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | Oculus HMD 핸들 | 필수 |
+| `renderPass` | 렌더 패스 번호 (`0`=첫 번째 패스, `1`=두 번째 패스) | 필수 |
+| `userTransformMatrix` | 트래킹된 머리 자세에 전역 적용할 `4x4` 오른손 좌표계(RHS) 변환 행렬 | 단위 행렬(변환 없음) |
+| `targetTime` | 프레임 표시 예상 시각(자세 예측 기준) | 드라이버 기본 예측 시각 |
+| `eyePose` *(반환)* | `eyeIndex`, `modelView`, `cameraView` 필드를 담은 구조체 | — |
 
-`userTransformMatrix`는 선택 사항인 4x4 오른손 좌표계(RHS) 변환 행렬이에요. 카메라 변환처럼 머리 자세를 바탕으로 결과를 계산하기 전에, 트래킹한 머리 자세에 전역 변환으로 적용돼요. 이를 이용해 "가상 머리"와 그에 따른 가상 눈/카메라를 3D 장면 안에서 이동시킬 수 있어, 관찰자 움직임이 헤드셋의 실제 트래킹 볼륨에 제한되지 않아요. 전형적인 `userTransformMatrix`는 관찰자를 공간의 어떤 3D 위치에 놓고 전역으로 바라보는 방향, 즉 헤딩 각도, 요 방향, 또는 3D 공간에서 y축 둘레 회전을 정의하는 이동과 회전의 결합 행렬이에요. 그러면 머리 자세 트래킹 결과는 이 전역 변환을 기준으로 동작해요. `userTransformMatrix`를 생략하면 기본값은 단위 변환, 즉 아무것도 하지 않아요.
+## 주의할 점
 
-구조체 `eyePose`의 반환값은 다음과 같아요. `eyeIndex`는 이 정보가 적용되는 눈으로, 0은 왼쪽 눈, 1은 오른쪽 눈이에요. `eyeIndex`를 `Screen('SelectStereoDrawBuffer', win, eyeIndex)`에 전달해 적절한 눈 대상 렌더 버퍼를 고를 수 있어요. `modelView`는 장면 렌더링에 OpenGL GL_MODELVIEW 행렬로 직접 쓸 수 있는 4x4 RHS OpenGL 행렬이에요. `cameraView`는 세계 기준 프레임에 대한 "눈 카메라"의 위치와 방향을 설명하는 4x4 RHS 카메라 행렬을 담아요. 이는 `eyePose.modelView`의 역행렬이에요. 이 행렬은 Horde3D 3D 엔진이나 역행렬 대신 절대 카메라 자세를 원하는 다른 엔진으로 복잡한 3D 장면을 렌더링할 카메라를 정의하는 데 직접 쓸 수 있어요.
+- HMD 스캔아웃 방향에 따라 지각 지연을 줄이도록 드라이버가 1차·2차 렌더 패스의 눈 순서를 결정하므로, `eyePose.eyeIndex`(`0`=왼쪽, `1`=오른쪽)를 `Screen('SelectStereoDrawBuffer')`에 그대로 전달합니다.
+- `eyePose.modelView`는 OpenGL `GL_MODELVIEW`에 바로 쓰고, 그 역행렬인 `eyePose.cameraView`는 월드 기준 카메라 자세가 필요한 3D 엔진(예: Horde3D)에 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR1](https://psychtoolbox.org/docs/PsychOculusVR1) · 확인: 2026-12-24 · 관련: [PsychOculusVR1](PsychVRToolbox/PsychOculusVR1.md), [PsychOculusVR1('PrepareRender')](PsychOculusVR1-PrepareRender.md), [PsychOculusVR1('GetEyeShiftVector')](PsychOculusVR1-GetEyeShiftVector.md), [PsychOculusVR1('GetInfo')](PsychOculusVR1-GetInfo.md)</sub>

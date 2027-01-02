@@ -1,24 +1,26 @@
-# PsychOculusVRCore('LatencyTester') — 지연 테스터 구동·조회
+# PsychOculusVRCore('LatencyTester') — Rift DK2 내장 지연 테스터 구동·조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVRCore-LatencyTester
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+Oculus Rift DK2에 내장된 광학 지연 테스터(Latency Tester)의 테스트 색상을 얻거나 최근 지연 측정 결과를 조회합니다.
 
-`result = PsychOculusVRCore('LatencyTester', oculusPtr, cmd);`
+## 자주 쓰는 예시
 
-Oculus Rift DK2 장치 `oculusPtr`의 지연 테스터를 구동하거나 조회해요.
+```matlab
+testColor = PsychOculusVRCore('LatencyTester', oculusPtr, 0);   % [r, g, b] (0~255)
+latency = PsychOculusVRCore('LatencyTester', oculusPtr, 1);     % 5개 지연 지표(초)
+```
 
-`cmd`는 명령 코드예요.
+## 인자 한눈에 보기
 
-- 0 — 다음 테스트 그리기 색상을 0~255 범위의 `[r, g, b]` 벡터로 가져와요.
-- 1 — 가장 최근 지연 테스트 결과를 초 단위 5개 성분 벡터 `latency`로 가져와요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `oculusPtr` | Oculus Rift DK2 장치 핸들 | 필수 |
+| `cmd` | 명령 코드 (`0`=다음 테스트 색상 `[r, g, b]` 조회, `1`=최근 지연 측정 5요소 벡터 조회) | 필수 |
+| `result` *(반환)* | `[r, g, b]` 또는 `[LatencyRender, LatencyTimewarp, LatencyPostPresent, ErrorRender, ErrorTimewarp]`(초 단위; 실행 불가 시 `[]`) | — |
 
-latency 성분이에요.
+## 주의할 점
 
-- `latency[1]` LatencyRender — 렌더 IMU 샘플과 스캔아웃 사이 마지막 시간(초)이에요.
-- `latency[2]` LatencyTimewarp — 타임워프 IMU 샘플과 스캔아웃 사이 마지막 시간(초)이에요.
-- `latency[3]` LatencyPostPresent — 수직 동기(Vsync)와 스캔아웃 사이 평균 시간(초)이에요.
-- `latency[4]` ErrorRender — 렌더 예측 스캔아웃 시각의 마지막 오차(초)예요.
-- `latency[5]` ErrorTimewarp — 타임워프 예측 스캔아웃 시각의 마지막 오차(초)예요.
+- `cmd=1`의 5개 성분은 각각 IMU→스캔아웃 렌더 지연, 타임워프 지연, Vsync→스캔아웃 평균 지연, 렌더 예측 오차, 타임워프 예측 오차(모두 초 단위)입니다.
+- 지연 테스터 명령을 수행할 수 없는 상태에서는 빈 행렬 `[]`을 반환합니다.
 
-cmd를 실행할 수 없으면 빈 결과 `[]`가 반환돼요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVRCore-LatencyTester](https://psychtoolbox.org/docs/PsychOculusVRCore-LatencyTester) · 확인: 2026-12-24 · 관련: [PsychOculusVRCore](PsychOculusVRCore.md), [PsychOculusVRCore('StartRender')](PsychOculusVRCore-StartRender.md)</sub>

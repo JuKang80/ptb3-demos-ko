@@ -1,11 +1,26 @@
 # PsychKinectCore('SetAngle') — Kinect 기울기 각도 설정
 
-- 원문: https://psychtoolbox.org/docs/PsychKinectCore-SetAngle
-- 확인 날짜: 2026-12-26
-- 번역 범위: 전문 (짧은 문서라 전체를 설명으로 재구성)
+지정한 Microsoft Kinect 장치의 모터 기울기(tilt) 각도를 도(degree) 단위로 설정합니다.
 
-호출 구문은 `PsychKinect('SetAngle', kinectPtr, angle);`이에요. 상자 `kinectPtr`의 기울기 각도를 `angle`도로 설정해요.
+## 자주 쓰는 예시
 
-허용 범위는 -30도부터 +30도까지예요.
+```matlab
+kinectPtr = PsychKinect('Open', 0);
+PsychKinect('SetAngle', kinectPtr, 10);   % 위쪽으로 +10도 기울이기
+PsychKinect('Close', kinectPtr);
+```
 
-[역주] 페이지 제목은 PsychKinectCore('SetAngle')인데 호출 구문은 PsychKinect('SetAngle', …)으로 적혀 있어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `kinectPtr` | `PsychKinect('Open')`으로 얻은 Kinect 장치 핸들 | 필수 |
+| `angle` | 설정할 기울기 각도(허용 범위 `-30` ~ `+30`도) | 필수 |
+
+## 주의할 점
+
+- 허용 각도 범위는 `-30`도에서 `+30`도까지입니다.
+- 대부분의 스크립트에서는 `PsychKinectCore` 대신 고수준 래퍼인 `PsychKinect('SetAngle', kinectPtr, angle)` 형식으로 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychKinectCore-SetAngle](https://psychtoolbox.org/docs/PsychKinectCore-SetAngle) · 확인: 2026-12-26 · 관련: [PsychKinect](PsychKinect.md), [PsychKinectCore](PsychKinectCore.md), [PsychKinectCore('Open')](PsychKinectCore-Open.md), [PsychKinectCore('Close')](PsychKinectCore-Close.md)</sub>

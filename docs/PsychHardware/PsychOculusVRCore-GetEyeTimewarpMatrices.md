@@ -1,14 +1,25 @@
-# PsychOculusVRCore('GetEyeTimewarpMatrices') — 타임워프 회전 행렬
+# PsychOculusVRCore('GetEyeTimewarpMatrices') — 타임워프 회전 행렬 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVRCore-GetEyeTimewarpMatrices
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 눈의 타임워프(TimeWarp) 왜곡 보정에 사용할 시작·종료 시점 `4x4` 회전 행렬을 반환합니다.
 
-`[eyeRotStartMatrix, eyeRotEndMatrix] = PsychOculusVRCore('GetEyeTimewarpMatrices', oculusPtr, eye [, waitForTimewarpPoint=0]);`
+## 자주 쓰는 예시
 
-Oculus 장치 `oculusPtr`에서 타임워프된 왜곡 보정(timewarped undistortion)에 쓸 눈 워프 회전 행렬을 반환해요.
+```matlab
+[eyeRotStart, eyeRotEnd] = PsychOculusVRCore('GetEyeTimewarpMatrices', oculusPtr, 0, 0);
+```
 
-- `eye` — 데이터를 제공할 눈으로, 0은 왼쪽, 1은 오른쪽이에요.
-- `waitForTimewarpPoint` — 1로 설정하면 다음 타임워프 지점에 도달할 때까지 호출 스레드 실행을 멈춰요. 기본값은 0이에요.
+## 인자 한눈에 보기
 
-반환값은 해당 눈의 4x4 `eyeRotStartMatrix`와 `eyeRotEndMatrix`예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `oculusPtr` | Oculus 장치 핸들 | 필수 |
+| `eye` | 눈 인덱스 (`0`=왼쪽 눈, `1`=오른쪽 눈) | 필수 |
+| `waitForTimewarpPoint` | `1`=다음 타임워프 시점까지 호출 스레드 대기, `0`=즉시 반환 | `0` |
+| `eyeRotStartMatrix`, `eyeRotEndMatrix` *(반환)* | 해당 눈의 타임워프 시작·종료 `4x4` 회전 행렬 | — |
+
+## 주의할 점
+
+- `waitForTimewarpPoint=1`로 설정하면 타임워프 기준 시점에 도달할 때까지 호출 스레드가 블로킹됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVRCore-GetEyeTimewarpMatrices](https://psychtoolbox.org/docs/PsychOculusVRCore-GetEyeTimewarpMatrices) · 확인: 2026-12-24 · 관련: [PsychOculusVRCore](PsychOculusVRCore.md), [PsychOculusVR('SetTimeWarp')](PsychOculusVR-SetTimeWarp.md)</sub>

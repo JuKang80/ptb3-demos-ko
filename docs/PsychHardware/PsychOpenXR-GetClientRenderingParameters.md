@@ -1,11 +1,25 @@
 # PsychOpenXR('GetClientRenderingParameters') — 클라이언트 렌더링 파라미터 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+`SetupRenderingParameters`로 계산해 둔 눈별 권장 렌더 버퍼 크기, Screen 이미징 플래그, 입체 모드를 반환합니다.
 
-`[bufferSize, imagingFlags, stereoMode] = PsychOpenXR('GetClientRenderingParameters', hmd);`
+## 자주 쓰는 예시
 
-장치에 렌더링할 때 눈마다 쓰는 클라이언트 렌더버퍼의 권장 크기(픽셀 단위) `bufferSize = [width, height]`를 가져와요. `PsychOpenXR('SetupRenderingParameters', hmd)`가 앞서 계산한 파라미터를 반환해요.
+```matlab
+[bufferSize, imagingFlags, stereoMode] = PsychOpenXR('GetClientRenderingParameters', hmd);
+```
 
-`Screen` 이미징 파이프라인 설정에 필요한 이미징 모드 플래그 `imagingFlags`와, 파이프라인에 필요한 `stereoMode`도 함께 반환해요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenXR 장치 핸들 | 필수 |
+| `bufferSize` *(반환)* | 눈당 권장 클라이언트 렌더 버퍼 픽셀 크기 `[width, height]` | — |
+| `imagingFlags` *(반환)* | `Screen` 이미징 파이프라인에 필요한 이미징 모드 플래그 | — |
+| `stereoMode` *(반환)* | `Screen` 이미징 파이프라인에 필요한 입체(`stereoMode`) 값 | — |
+
+## 주의할 점
+
+- 호출 전에 `SetupRenderingParameters`로 내부 렌더링 파라미터가 먼저 계산되어 있어야 합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXR](https://psychtoolbox.org/docs/PsychOpenXR) · 확인: 2026-12-24 · 관련: [PsychOpenXR](PsychVRToolbox/PsychOpenXR.md), [PsychOpenXR('GetPanelFitterParameters')](PsychOpenXR-GetPanelFitterParameters.md), [PsychOpenXR('AutoSetupHMD')](PsychOpenXR-AutoSetupHMD.md)</sub>

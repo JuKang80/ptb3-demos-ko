@@ -1,15 +1,27 @@
-# PsychOculusVRCore('GetHSWState') — 건강·안전 경고 팝업 표시 여부
+# PsychOculusVRCore('GetHSWState') — 건강·안전 경고 표시 상태 조회·해제
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVRCore-GetHSWState
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+Oculus 장치에 건강 및 안전 경고(HSW) 팝업을 표시해야 하는지 확인하고, 선택적으로 사용자가 경고를 닫았음을 런타임에 알립니다.
 
-`showHSW = PsychOculusVRCore('GetHSWState', oculusPtr [, dismiss]);`
+## 자주 쓰는 예시
 
-Oculus 장치 `oculusPtr`에 건강·안전 경고 팝업을 표시해야 하는지 반환해요.
+```matlab
+showHSW = PsychOculusVRCore('GetHSWState', oculusPtr);
+if showHSW && KbCheck
+    PsychOculusVRCore('GetHSWState', oculusPtr, 1);   % 경고 닫힘 알림
+end
+```
 
-`showHSW`는 지금 팝업을 표시해야 하면 1, 그렇지 않으면 0이에요.
+## 인자 한눈에 보기
 
-선택 인자 `dismiss`를 1로 설정하면 사용자가 건강·안전 경고 팝업을 닫았다고 런타임에 알릴 수 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `oculusPtr` | Oculus 장치 핸들 | 필수 |
+| `dismiss` | `1`=사용자가 건강·안전 경고를 해제했음을 런타임에 알림 | 상태만 조회 |
+| `showHSW` *(반환)* | 현재 경고 팝업을 표시해야 하면 `1`, 아니면 `0` | — |
 
-이 경고 표시는 Oculus VR 라이선스 약관에서 의무로 정해져 있어요.
+## 주의할 점
+
+- 건강·안전 경고 표시는 Oculus VR 라이선스 약관상 필수 요구사항입니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVRCore-GetHSWState](https://psychtoolbox.org/docs/PsychOculusVRCore-GetHSWState) · 확인: 2026-12-24 · 관련: [PsychOculusVRCore](PsychOculusVRCore.md), [PsychOculusVR('SetHSWDisplayDismiss')](PsychOculusVR-SetHSWDisplayDismiss.md)</sub>

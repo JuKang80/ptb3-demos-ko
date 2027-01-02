@@ -1,21 +1,27 @@
-# PsychOpenHMDVRCore('GetEyePose') — 눈 포즈 벡터 조회
+# PsychOpenHMDVRCore('GetEyePose') — 렌더 패스별 한쪽 눈 포즈 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenHMDVRCore-GetEyePose
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+지정한 렌더 패스(`0` 또는 `1`)에 해당하는 한쪽 눈의 포즈 벡터, 대상 눈 인덱스 및 OpenGL 모델뷰 행렬을 반환합니다.
 
-`[eyePose, eyeIndex, glModelviewMatrix] = PsychOpenHMDVRCore('GetEyePose', openhmdPtr, renderPass);`
+## 자주 쓰는 예시
 
-OpenHMD 장치 `openhmdPtr`에서 한쪽 눈의 현재 예측 포즈 벡터를 반환해요.
+```matlab
+for renderPass = 0:1
+    [eyePose, eyeIndex, glModelviewMatrix] = PsychOpenHMDVRCore('GetEyePose', openhmdPtr, renderPass);
+    Screen('SelectStereoDrawBuffer', window, eyeIndex);
+end
+```
 
-주의: 2017년 8월 기준으로 이 함수는 최적화된 예측 포즈를 제공하지 않고 하위 호환용으로만 있어요. OpenHMD가 눈별 트래킹 정보를 제공하지 않기 때문이에요.
+## 인자 한눈에 보기
 
-- `renderPass` — 데이터를 제공할 뷰 렌더링 패스예요. 0 = 첫 번째 패스, 1 = 두 번째 패스예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `openhmdPtr` | OpenHMD 장치 핸들 | 필수 |
+| `renderPass` | 뷰 렌더 패스 번호 (`0`=첫 번째 패스, `1`=두 번째 패스) | 필수 |
+| `eyePose`, `eyeIndex`, `glModelviewMatrix` *(반환)* | 눈 위치·회전 쿼터니언 `[posX, posY, posZ, rotX, rotY, rotZ, rotW]` / 눈 인덱스(`0`=좌, `1`=우) / OpenGL 모델뷰 행렬 | — |
 
-### 반환 인자
+## 주의할 점
 
-- `eyePose` — 요청한 renderPass에 해당하는 눈의 위치와 방향을 정하는 벡터예요. `eyePose = [posX, posY, posZ, rotX, rotY, rotZ, rotW]`예요.
-- `eyeIndex` — 렌더링해야 할 눈의 인덱스예요. 왼쪽 눈은 0, 오른쪽 눈은 1이고, 예를 들어 `Screen('SelectStereoDrawBuffer', window, eyeIndex)`로 대상 렌더 뷰를 고르는 데 쓸 수 있어요.
-- `glModelviewMatrix` — OpenHMD가 트래킹 데이터로 계산한 OpenGL 모델뷰 행렬이에요.
+- OpenHMD 라이브러리가 눈별 개별 예측 트래킹을 제공하지 않으므로 이 함수는 최적화된 예측 포즈를 제공하지 않으며 하위 호환용으로만 유지됩니다.
 
-첫 번째·두 번째 renderPass에 어느 eyeIndex가 대응하는지, 즉 왼쪽 눈을 먼저 렌더링할지 오른쪽 눈을 먼저 렌더링할지는 HMD 디스플레이 패널의 시각 스캔 순서(위에서 아래인지, 왼쪽에서 오른쪽인지, 오른쪽에서 왼쪽인지)에 따라 달라져요. 이 함수는 그 최적화된 대응을 제공해요. 눈의 렌더링 설정 파라미터를 이 함수로 조회하면 렌더링 정확도를 조금 높일 수 있지만, 사용자 코드가 더 복잡해져요.
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenHMDVRCore-GetEyePose](https://psychtoolbox.org/docs/PsychOpenHMDVRCore-GetEyePose) · 확인: 2026-12-24 · 관련: [PsychOpenHMDVRCore](PsychOpenHMDVRCore.md), [PsychOpenHMDVRCore('GetTrackingState')](PsychOpenHMDVRCore-GetTrackingState.md)</sub>

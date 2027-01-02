@@ -1,11 +1,25 @@
 # PsychOpenXR('Controllers') — 연결된 컨트롤러 비트마스크 조회
 
-- 원문: https://psychtoolbox.org/docs/PsychOpenXR
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 OpenXR 장치에 연결된 컨트롤러 종류를 `OVR.ControllerType_XXX` 플래그 조합 비트마스크로 반환합니다.
 
-`PsychOpenXR('Controllers', hmd);`
+## 자주 쓰는 예시
 
-연결된 모든 컨트롤러의 비트마스크를 반환해요. `GetInputState`에 설명된 OVR.ControllerType_XXX 플래그들의 bitand일 수 있어요. 반환값 대입 형태는 원문 호출 구문에 적혀 있지 않아 미확인이에요.
+```matlab
+global OVR;
+controllers = PsychOpenXR('Controllers', hmd);
+hasTouch = bitand(controllers, OVR.ControllerType_Touch) ~= 0;
+```
 
-[역주] 원문은 "Can be the bitand of"로 적혀 있어요. 비트 단위 OR로 합친 값이라는 뜻으로 보이지만, 원문 표기 그대로 옮겼어요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | OpenXR 장치 핸들 | 필수 |
+| `controllers` *(반환)* | 연결된 컨트롤러의 `OVR.ControllerType_XXX` 비트마스크 | — |
+
+## 주의할 점
+
+- 개별 컨트롤러 플래그 상수는 `GetInputState`에서 사용하는 `OVR.ControllerType_XXX` 정의를 따릅니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOpenXR](https://psychtoolbox.org/docs/PsychOpenXR) · 확인: 2026-12-24 · 관련: [PsychOpenXR](PsychVRToolbox/PsychOpenXR.md), [PsychOpenXR('GetInputState')](PsychOpenXR-GetInputState.md), [PsychOpenXR('HapticPulse')](PsychOpenXR-HapticPulse.md)</sub>

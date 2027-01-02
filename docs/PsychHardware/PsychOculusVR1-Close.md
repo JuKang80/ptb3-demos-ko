@@ -1,9 +1,23 @@
-# PsychOculusVR1('Close') — HMD 닫기
+# PsychOculusVR1('Close') — Oculus SDK 1.x HMD 닫기
 
-- 원문: https://psychtoolbox.org/docs/PsychOculusVR1
-- 확인 날짜: 2026-12-24
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지의 해당 하위 명령 설명 전부, 단독 페이지 존재는 미확인)
+지정한 Oculus HMD 장치 연결을 닫고, 핸들을 생략하면 열린 모든 HMD를 닫고 드라이버를 종료합니다.
 
-`PsychOculusVR1('Close' [, hmd]);`
+## 자주 쓰는 예시
 
-지정한 HMD 장치 `hmd`를 닫아요. `hmd` 핸들을 주지 않으면 모든 HMD를 닫고 드라이버를 종료해요.
+```matlab
+PsychOculusVR1('Close', hmd);   % 특정 HMD만 닫기
+PsychOculusVR1('Close');        % 모든 HMD 닫기 및 드라이버 종료
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `hmd` | `Open` 또는 `AutoSetupHMD`로 얻은 HMD 핸들 | 모든 HMD 종료 및 드라이버 정리 |
+
+## 주의할 점
+
+- `AutoSetupHMD`로 연 경우 온스크린 창을 닫을 때 자동으로 닫히지만, 수동으로 `Open`한 경우 세션 종료 시 직접 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/PsychOculusVR1](https://psychtoolbox.org/docs/PsychOculusVR1) · 확인: 2026-12-24 · 관련: [PsychOculusVR1](PsychVRToolbox/PsychOculusVR1.md), [PsychOculusVR1('Open')](PsychOculusVR1-Open.md), [PsychOculusVR1('SetAutoClose')](PsychOculusVR1-SetAutoClose.md), [PsychOculusVR1('IsOpen')](PsychOculusVR1-IsOpen.md)</sub>
