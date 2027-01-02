@@ -1,13 +1,24 @@
 # Datapixx('SetVideoStereoEye') — VESA 스테레오 커넥터 눈 신호 수동 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoStereoEye
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+VESA 스테레오 커넥터가 왼쪽 눈 신호를 낼지 오른쪽 눈 신호를 낼지 수동으로 지정합니다.
 
-`Datapixx('SetVideoStereoEye', eye(1=Left,0=Right));`
+## 자주 쓰는 예시
 
-VESA 스테레오 커넥터가 왼쪽 눈 신호를 낼지 오른쪽 눈 신호를 낼지 수동으로 설정해요. `eye`가 1이면 왼쪽, 0이면 오른쪽이에요.
+```matlab
+Datapixx('SetVideoStereoEye', 1);   % 1=왼쪽 눈, 0=오른쪽 눈
+Datapixx('RegWrRd');
+```
 
-원문은 수동 제어가 꼭 필요할 때를 위해 이 함수가 있다고 하면서도, 스테레오 고글을 구동하는 훨씬 견고한 방법으로 `SetVideoVerticalStereo`를 보라고 안내해요.
+## 인자 한눈에 보기
 
-같이 보기: `SetVideoVerticalStereo`, `GetVideoStatus`
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `eye` | 출력할 스테레오 눈 신호(`1`=왼쪽 눈, `0`=오른쪽 눈) | 필수 |
+
+## 주의할 점
+
+- 이 명령은 수동 제어가 반드시 필요한 경우에만 사용합니다.
+- 스테레오 고글을 안정적으로 구동하려면 Datapixx가 VESA 신호를 자동 제어하는 `SetVideoVerticalStereo` 사용이 권장됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoStereoEye](https://psychtoolbox.org/docs/Datapixx-SetVideoStereoEye) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('SetVideoVerticalStereo')](Datapixx-SetVideoVerticalStereo.md), [Datapixx('GetVideoStatus')](Datapixx-GetVideoStatus.md)</sub>

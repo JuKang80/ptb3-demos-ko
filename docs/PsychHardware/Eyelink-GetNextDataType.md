@@ -1,13 +1,25 @@
-# Eyelink('GetNextDataType') — 큐의 다음 항목 유형 확인
+# Eyelink('GetNextDataType') — 링크 큐의 다음 항목 유형 확인
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-GetNextDataType
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+EyeLink 링크 수신 큐에서 다음에 꺼낼 항목이 샘플인지 이벤트인지 유형 코드를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-type = Eyelink('GetNextDataType')
+dataType = Eyelink('GetNextDataType');
+if dataType > 0
+    item = Eyelink('GetFloatData', dataType);
+end
 ```
 
-큐에 있는 다음 항목의 유형을 반환해요. 샘플이면 `SAMPLE_TYPE`, 항목이 없으면 0, 그 밖의 경우에는 이벤트 코드를 반환해요.
+## 인자 한눈에 보기
 
-[역주] `SAMPLE_TYPE`의 숫자값은 원문에 없어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `type` *(반환)* | 큐 다음 항목 유형(`SAMPLE_TYPE`=샘플, `0`=항목 없음, 그 외=이벤트 코드) | — |
+
+## 주의할 점
+
+- 반환된 `type`이 `0`이 아니면 이어서 `Eyelink('GetFloatData', type)` 또는 `Eyelink('GetFloatDataRaw', type, eye)`를 호출해 실제 데이터를 꺼냅니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-GetNextDataType](https://psychtoolbox.org/docs/Eyelink-GetNextDataType) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('GetFloatData')](Eyelink-GetFloatData.md), [Eyelink('GetFloatDataRaw')](Eyelink-GetFloatDataRaw.md), [Eyelink('GetQueuedData')](Eyelink-GetQueuedData.md)</sub>

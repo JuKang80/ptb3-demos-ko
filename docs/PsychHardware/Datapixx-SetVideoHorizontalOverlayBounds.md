@@ -1,16 +1,25 @@
-# Datapixx('SetVideoHorizontalOverlayBounds') — 수평 오버레이 합성 직사각형 설정
+# Datapixx('SetVideoHorizontalOverlayBounds') — 수평 오버레이 합성 영역 설정
 
-- 원문: https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayBounds
-- 확인 날짜: 2026-12-23
-- 번역 범위: 핵심 발췌·설명 재구성 (호출 구문과 설명 전부)
+수평 오버레이 모드에서 비디오 프레임 왼쪽 절반 위에 오른쪽 절반 이미지를 합성할 직사각형 영역을 지정합니다.
 
-`Datapixx('SetVideoHorizontalOverlayBounds', boundsRect);`
+## 자주 쓰는 예시
 
-수평 오버레이는 비디오 프레임의 왼쪽 절반과 오른쪽 절반을 따로 합성(블렌딩)할 두 이미지로 취급해요. 합성된 이미지는 디스플레이 전체를 채우도록 늘어나요. 예를 들어 그래픽 보드가 2048x768 이미지를 만들면 최종 디스플레이는 주로 왼쪽 1024x768 이미지로 이루어지고, 일부가 오른쪽 1024x768 이미지로 덮여요. 합성은 이 명령으로 정한 직사각형 안에서 이뤄져요.
+```matlab
+boundsRect = [200 200 600 600];   % [left top right bottom] 픽셀 좌표
+Datapixx('SetVideoHorizontalOverlayBounds', boundsRect);
+Datapixx('RegWrRd');
+```
 
-`boundsRect`는 합성 직사각형의 왼쪽/위쪽/오른쪽/아래쪽 픽셀 좌표를 담은 4원소 배열이에요. 경계 직사각형 안에서는 `Datapixx('SetVideoHorizontalOverlayAlpha', alphaTable)`로 정한 알파 함수에 따라 두 이미지가 블렌딩돼요. `SetVideoHorizontalOverlayBounds`는 비디오 프레임마다 여러 번 호출할 수 있어서, 수평 오버레이로 OpenGL 페이지 Flip을 기다리지 않고 지연이 매우 낮은 시선 연동 디스플레이를 만들 수 있어요. 예시는 `DatapixxGazeContingentDemo.m`을 보라고 안내해요.
+## 인자 한눈에 보기
 
-원문은 overlayed로 적어요.
-[역주] overlaid의 오타예요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `boundsRect` | 합성 직사각형의 `[left, top, right, bottom]` 픽셀 좌표 4원소 배열 | 필수 |
 
-같이 보기: `EnableVideoHorizontalOverlay`, `SetVideoHorizontalOverlayAlpha`
+## 주의할 점
+
+- 수평 오버레이는 프레임 좌·우 절반을 두 이미지로 취급해 전체 화면으로 늘려 표시하며, `boundsRect` 내부는 `SetVideoHorizontalOverlayAlpha`로 지정한 알파 함수에 따라 블렌딩됩니다.
+- 한 비디오 프레임 안에서도 여러 번 호출해 갱신할 수 있으므로 OpenGL Flip을 기다리지 않는 초저지연 시선 연동(gaze-contingent) 디스플레이에 유용합니다. 예시는 `DatapixxGazeContingentDemo.m`을 참고합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayBounds](https://psychtoolbox.org/docs/Datapixx-SetVideoHorizontalOverlayBounds) · 확인: 2026-12-23 · 관련: [Datapixx](Datapixx.md), [Datapixx('EnableVideoHorizontalOverlay')](Datapixx-EnableVideoHorizontalOverlay.md), [Datapixx('SetVideoHorizontalOverlayAlpha')](Datapixx-SetVideoHorizontalOverlayAlpha.md)</sub>

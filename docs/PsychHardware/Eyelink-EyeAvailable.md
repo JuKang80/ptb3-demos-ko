@@ -1,13 +1,25 @@
-# Eyelink('EyeAvailable') — 사용 가능한 눈 데이터 확인
+# Eyelink('EyeAvailable') — 추적 중인 눈 데이터 확인
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-EyeAvailable
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+현재 기록 중인 EyeLink 데이터에서 어느 눈(왼쪽·오른쪽·양안)의 시선 데이터를 사용할 수 있는지 확인합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-eyeused = Eyelink('EyeAvailable')
+eyeUsed = Eyelink('EyeAvailable');   % 0=LEFT_EYE, 1=RIGHT_EYE, 2=BINOCULAR, -1=없음
+if eyeUsed == el.BINOCULAR
+    eyeUsed = el.LEFT_EYE;           % 양안 기록 시 기준 눈 선택
+end
 ```
 
-어떤 눈 데이터가 사용 가능한지에 따라 0(`LEFT_EYE`), 1(`RIGHT_EYE`), 2(`BINOCULAR`) 중 하나를 반환해요. 사용 가능한 데이터가 없으면 -1을 반환해요. 이 값은 `STARTSAMPLES` 이벤트를 읽은 뒤에만 유효해요.
+## 인자 한눈에 보기
 
-[역주] 원문은 "...none available.ONLY VALID AFTER STARTSAMPLES EVENT READ"처럼 마침표 뒤 공백 없이 이어져 있어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `eyeused` *(반환)* | 사용 가능한 눈 코드(`0`=`LEFT_EYE`, `1`=`RIGHT_EYE`, `2`=`BINOCULAR`, `-1`=사용 불가) | — |
+
+## 주의할 점
+
+- 반환값은 기록 시작 후 `STARTSAMPLES` 이벤트를 읽은 뒤부터 유효하므로, 기록 직후 루프에서 `eyeUsed == -1`이 아닐 때까지 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-EyeAvailable](https://psychtoolbox.org/docs/Eyelink-EyeAvailable) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('StartRecording')](Eyelink-StartRecording.md), [EyelinkInitDefaults](EyelinkInitDefaults.md)</sub>

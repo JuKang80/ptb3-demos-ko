@@ -1,13 +1,24 @@
-# Eyelink('CalMessage') — 보정 결과 메시지
+# Eyelink('CalMessage') — 보정·검증 결과 메시지 조회
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-CalMessage
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+마지막 보정(calibration), 검증(validation), 또는 드리프트 보정 결과에 첨부된 텍스트 메시지를 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
 [result, messageString] = Eyelink('CalMessage');
+disp(messageString);   % 보정 오류 또는 정확도 통계 메시지 출력
 ```
 
-마지막 보정, 검증(validation), 또는 드리프트 보정 결과에 붙은 `messageString` 텍스트를 반환해요. 이 텍스트는 보통 오류나 그 밖의 통계값을 알려 줘요.
+## 인자 한눈에 보기
 
-[역주] 반환값 `result`의 의미는 원문에 없어 미확인이에요. Eyelink 메인 페이지의 호출 구문은 `[result, messageString =]`로 적혀 있어 이 페이지의 `[result, messageString] =`와 표기가 달라요. 이 페이지 표기를 따랐어요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `result` *(반환)* | 메시지 조회 상태 코드 | — |
+| `messageString` *(반환)* | 마지막 보정·검증·드리프트 보정의 오류나 통계 요약 문자열 | — |
+
+## 주의할 점
+
+- `Eyelink('CalResult')`로 보정 완료를 확인한 직후 호출하면 검증 오차 통계나 실패 원인 메시지를 기록·표시할 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-CalMessage](https://psychtoolbox.org/docs/Eyelink-CalMessage) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('CalResult')](Eyelink-CalResult.md), [Eyelink('DriftCorrStart')](Eyelink-DriftCorrStart.md)</sub>

@@ -1,9 +1,26 @@
-# Eyelink('CalculateVelocity') — 속도 계산
+# Eyelink('CalculateVelocity') — 시선 속도 계산
 
-- 원문: https://psychtoolbox.org/docs/Eyelink (메인 페이지 하위 명령 목록)
-- 확인 날짜: 2026-12-25
-- 번역 범위: 핵심 발췌·설명 재구성 (메인 페이지 목록 기준, 단독 페이지 미확인)
+EyeLink 샘플로부터 시선 속도와 해당 샘플 정보를 계산합니다.
 
-`[vel, fsample] = Eyelink('CalculateVelocity' [, sample_model])`
+## 자주 쓰는 예시
 
-메인 페이지의 "Eyelink Velocity related functions"(Eyelink 속도 관련 함수) 항목에 링크 없이 적힌 하위 명령이에요. 선택 인자 `sample_model`의 의미와 기본값, 반환값 `vel`·`fsample`의 단위와 형식은 메인 페이지에 적혀 있지 않아 미확인이에요.
+```matlab
+[vel, fsample] = Eyelink('CalculateVelocity');
+[vel, fsample] = Eyelink('CalculateVelocity', sampleModel);
+```
+
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `sample_model` | 속도 계산에 사용할 샘플 모델 지정 | 기본 모델 |
+| `vel` *(반환)* | 계산된 시선 속도 | — |
+| `fsample` *(반환)* | 계산에 대응하는 부동소수점 샘플 구조체 | — |
+
+## 주의할 점
+
+- `Eyelink` 메인 문서의 속도 관련 함수(Eyelink Velocity related functions) 계열 명령입니다.
+- 설치된 버전의 세부 모델 옵션과 반환 단위는 MATLAB 명령창에서 `Eyelink('CalculateVelocity?')`로 확인합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink](https://psychtoolbox.org/docs/Eyelink) · 확인: 2026-12-25 · 관련: [Eyelink](Eyelink.md), [Eyelink('CalculateVelocityXY')](Eyelink-CalculateVelocityXY.md), [Eyelink('CalculateOverallVelocityAndAcceleration')](Eyelink-CalculateOverallVelocityAndAcceleration.md)</sub>

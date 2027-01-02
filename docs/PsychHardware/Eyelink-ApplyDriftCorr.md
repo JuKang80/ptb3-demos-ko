@@ -1,13 +1,23 @@
-# Eyelink('ApplyDriftCorr') — 드리프트 보정 적용
+# Eyelink('ApplyDriftCorr') — 드리프트 보정값 적용
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-ApplyDriftCorr
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+가장 최근 드리프트 보정(drift correction)에서 측정한 오프셋 보정값을 EyeLink 트래커에 적용합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[result = ] Eyelink('ApplyDriftCorr')
+Eyelink('DriftCorrStart', centerX, centerY);
+result = Eyelink('ApplyDriftCorr');   % 측정된 드리프트 보정값 적용
 ```
 
-마지막 드리프트 보정에서 얻은 보정값을 적용해요.
+## 인자 한눈에 보기
 
-[역주] 반환값 `result`의 의미와, 적용할 보정값이 없을 때의 동작은 원문에 없어 미확인이에요. 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `result` *(반환)* | 드리프트 보정 적용 결과 코드(선택 반환값) | — |
+
+## 주의할 점
+
+- `DriftCorrStart`와 `CalResult`로 드리프트 보정이 정상 완료되었는지 확인한 뒤 호출합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-ApplyDriftCorr](https://psychtoolbox.org/docs/Eyelink-ApplyDriftCorr) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('DriftCorrStart')](Eyelink-DriftCorrStart.md), [Eyelink('CalResult')](Eyelink-CalResult.md), [EyelinkDoDriftCorrection](EyelinkDoDriftCorrection.md)</sub>

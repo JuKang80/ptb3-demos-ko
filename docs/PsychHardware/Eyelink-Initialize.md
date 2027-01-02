@@ -1,17 +1,27 @@
-# Eyelink('Initialize') — Eyelink와 이더넷 시스템 초기화
+# Eyelink('Initialize') — Eyelink 및 이더넷 연결 초기화
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-Initialize
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+EyeLink 라이브러리와 이더넷 통신을 초기화하고 트래커와의 실제 연결을 엽니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[status =] Eyelink('Initialize' [, displayCallbackFunction])
+status = Eyelink('Initialize', 'PsychEyelinkDispatchCallback');
+if status ~= 0
+    error('EyeLink 초기화 실패');
+end
 ```
 
-Eyelink와 이더넷 시스템을 초기화해요. 트래커 연결을 열고 문제가 있으면 보고해요.
+## 인자 한눈에 보기
 
-선택 인자 `displayCallbackFunction`은 eyelink 콜백을 처리할, 경로상의 m 파일 이름을 등록해요. 보통 PTB에 카메라 이미지를 표시하는 'PsychEyelinkDispatchCallback'예요. 이 인자를 생략하면 콜백이 생성되지 않아요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `displayCallbackFunction` | EyeLink 콜백을 처리할 경로상의 M 파일 이름(보통 `'PsychEyelinkDispatchCallback'`) | 콜백 미등록 |
+| `status` *(반환)* | 초기화 결과(`0`=성공, `-1`=오류, 선택 반환값) | — |
 
-반환값은 정상이면 0, 오류면 -1이에요.
+## 주의할 점
 
-[역주] 원문 끝의 같이 보기 목록은 확인한 범위에서 비어 있어 미확인이에요.
+- `'PsychEyelinkDispatchCallback'`을 지정하면 캘리브레이션·카메라 이미지 등의 PTB 화면 표시 콜백이 자동으로 연결됩니다.
+- 실제 트래커 장비 없이 개발·디버깅할 때는 `Eyelink('InitializeDummy')`를, 간편 초기화를 원할 때는 `EyelinkInit`을 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-Initialize](https://psychtoolbox.org/docs/Eyelink-Initialize) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('InitializeDummy')](Eyelink-InitializeDummy.md), [Eyelink('IsConnected')](Eyelink-IsConnected.md), [Eyelink('Shutdown')](Eyelink-Shutdown.md), [EyelinkInit](EyelinkInit.md)</sub>

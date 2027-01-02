@@ -1,13 +1,27 @@
-# Eyelink('GetFloatData') — 마지막 항목 복사
+# Eyelink('GetFloatData') — 버퍼에서 다음 샘플·이벤트 복사
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-GetFloatData
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+`Eyelink('GetNextDataType')`로 확인한 링크 버퍼의 마지막 항목(샘플 또는 이벤트)을 부동소수점 구조체로 복사해 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-item = Eyelink('GetFloatData', type)
+dataType = Eyelink('GetNextDataType');
+if dataType == el.SAMPLE_TYPE
+    sample = Eyelink('GetFloatData', dataType);
+end
 ```
 
-마지막 항목의 복사본을 만들어요. 유형(`type`)은 `Eyelink('GetNextDataType')`가 반환한 값을 넘겨야 해요. 복사한 항목을 반환해요.
+## 인자 한눈에 보기
 
-[역주] 원문은 이 유형을 가져오는 명령을 `Eyelink('GetNextDatatype')`라고 적어, 실제 하위 명령 표기 `GetNextDataType`과 대소문자가 달라요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `type` | `Eyelink('GetNextDataType')`가 반환한 항목 유형 코드 | 필수 |
+| `item` *(반환)* | 복사된 샘플 또는 이벤트 부동소수점 구조체 | — |
+
+## 주의할 점
+
+- 반드시 직전에 호출한 `Eyelink('GetNextDataType')`의 반환값을 `type` 인자로 전달해야 합니다.
+- 원시 각막 반사(raw) 샘플까지 필요할 때는 `Eyelink('GetFloatDataRaw')`를 사용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-GetFloatData](https://psychtoolbox.org/docs/Eyelink-GetFloatData) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('GetNextDataType')](Eyelink-GetNextDataType.md), [Eyelink('GetFloatDataRaw')](Eyelink-GetFloatDataRaw.md), [Eyelink('NewestFloatSample')](Eyelink-NewestFloatSample.md)</sub>

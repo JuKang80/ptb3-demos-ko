@@ -1,11 +1,24 @@
-# DatapixxAudioKey('AutoTriggerLevel') — 오디오 시작 트리거 수준 자동 선택
+# DatapixxAudioKey('AutoTriggerLevel') — 오디오 트리거 수준 자동 설정
 
-- 원문: https://psychtoolbox.org/docs/DatapixxAudioKey
-- 확인 날짜: 2026-12-25
-- 번역 범위: 메인 페이지 하위 함수 설명 (단독 페이지 미확인)
+오디오 캡처 시작 직후의 침묵 구간 잡음을 측정해 음성 시작 타임스탬프용 트리거 임계 수준을 자동으로 설정합니다.
 
-`DatapixxAudioKey('AutoTriggerLevel', silenceSecs);`
+## 자주 쓰는 예시
 
-오디오 신호 시작 시점 타임스탬프용 트리거 임계 수준을 자동으로 골라요. 오디오 캡처가 시작된 뒤에는 실제 신호가 아니라 마이크·앰프 등의 잡음만 녹음되는 침묵 구간이 있어야 해요. 그 침묵 구간의 최소 길이를 `silenceSecs` 매개변수로 줘야 해요. 예를 들어 1.5는 녹음 시작 시점에 1.5초 동안 침묵이 보장된다는 뜻이에요.
+```matlab
+DatapixxAudioKey('Open');
+DatapixxAudioKey('AutoTriggerLevel', 1.5);   % 시작 후 1.5초 침묵 구간 기준 자동 설정
+```
 
-녹음 중에는 이 침묵 구간을 이용해 최적의 트리거 수준을 계산해요. 그 수준은 침묵 구간에서 가장 큰 샘플보다 10% 큰 값이며, 이후에는 그 자동 선택 수준으로 `DatapixxAudioKey('TriggerLevel')`을 호출한 것처럼 트리거 수준으로 써요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `silenceSecs` | 캡처 시작 직후 실제 신호 없이 배경 잡음만 녹음되는 침묵 구간의 최소 길이(초, 예: `1.5`) | 필수 |
+
+## 주의할 점
+
+- 침묵 구간에서 측정된 최대 샘플보다 10% 높은 값을 트리거 임계 수준으로 자동 계산하며, 이후 `DatapixxAudioKey('TriggerLevel')`로 직접 설정한 것과 동일하게 적용됩니다.
+- `silenceSecs` 동안 실제 음성이나 신호가 섞이면 임계값이 과도하게 높아질 수 있습니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/DatapixxAudioKey](https://psychtoolbox.org/docs/DatapixxAudioKey) · 확인: 2026-12-25 · 관련: [DatapixxAudioKey](DatapixxAudioKey.md), [DatapixxAudioKey('TriggerLevel')](DatapixxAudioKey-TriggerLevel.md), [DatapixxAudioKey('GetResponse')](DatapixxAudioKey-GetResponse.md)</sub>

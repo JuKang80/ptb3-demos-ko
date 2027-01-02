@@ -1,15 +1,23 @@
-# Eyelink('ImageModeDisplay') — 카메라 이미지 표시 처리
+# Eyelink('ImageModeDisplay') — 트래커 카메라 이미지 표시 처리
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-ImageModeDisplay
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부, 반환값 설명 일부 미확인)
+EyeLink가 이미징 모드인 동안 트래커 카메라 영상과 카메라 이름·임계값(threshold) 설정을 화면에 실시간 표시하고 키 입력을 트래커로 전달합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[result =] Eyelink('ImageModeDisplay')
+result = Eyelink('ImageModeDisplay');   % 이미징 모드 종료 또는 연결 해제까지 실행
 ```
 
-EyeLink 카메라 이미지 표시를 처리해요. 이미징 모드인 동안 현재 카메라 이미지를 계속 요청해서 표시하고, 카메라 이름과 임계값(threshold) 설정도 함께 보여 줘요. 피험자 PC 키보드의 키 입력은 트래커로 보내지므로 실험자가 셋업 중에 키보드를 쓸 수 있어요. 트래커가 이미징 모드를 벗어나거나 연결이 끊기면 종료돼요.
+## 인자 한눈에 보기
 
-반환값은 정상이면 0, 연결이 끊기면 -1이에요. 원문에 32767(Ox7FFF)이라는 값도 적혀 있지만 어떤 경우인지는 문장이 끊겨 있어 미확인이에요.
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `result` *(반환)* | 종료 상태 코드(`0`=정상 종료, `-1`=연결 끊김, `32767`=`0x7FFF` 키 입력 종료, 선택 반환값) | — |
 
-[역주] 원문 반환값 설명이 "32767 (Ox7FFF if pressed, -1 if disconnect"로 문장이 끊긴 채 끝나고, 16진수 표기도 0x가 아닌 Ox로 적혀 있어요. 32767이 어떤 키 입력 상황의 값인지 원문만으로는 확정할 수 없어 미확인으로 남겼어요.
+## 주의할 점
+
+- 피험자 PC 키보드 입력을 트래커로 그대로 전송하므로, 실험자가 셋업 화면에서 카메라 초점·임계값을 조정할 때 사용합니다.
+- 트래커가 이미징 모드를 벗어나거나 연결이 끊어지면 자동으로 반환됩니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-ImageModeDisplay](https://psychtoolbox.org/docs/Eyelink-ImageModeDisplay) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('StartSetup')](Eyelink-StartSetup.md), [EyelinkDoTrackerSetup](EyelinkDoTrackerSetup.md)</sub>

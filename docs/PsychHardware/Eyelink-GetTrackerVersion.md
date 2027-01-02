@@ -1,11 +1,24 @@
-# Eyelink('GetTrackerVersion') — 트래커 버전 조회
+# Eyelink('GetTrackerVersion') — 연결된 트래커 버전 조회
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-GetTrackerVersion
-- 확인 날짜: 2026-12-23
-- 번역 범위: 전문 (짧은 문서라 핵심 전부)
+연결된 EyeLink 트래커의 세대 번호와 소프트웨어 버전 문자열을 반환합니다.
+
+## 자주 쓰는 예시
 
 ```matlab
-[version, versionString] = Eyelink('GetTrackerVersion')
+[version, versionString] = Eyelink('GetTrackerVersion');
+fprintf('Tracker v%d: %s\n', version, versionString);
 ```
 
-연결되지 않았으면 0, EyeLink I이면 1, EyeLink II이면 2를 반환해요. versionString은 'EYELINK I' 또는 'EYELINK II x.xx' 형태이고, x.xx가 소프트웨어 버전이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `version` *(반환)* | 트래커 세대 번호(`0`=미연결, `1`=EyeLink I, `2`=EyeLink II 이상) | — |
+| `versionString` *(반환)* | `'EYELINK I'` 또는 `'EYELINK II x.xx'` 형식의 소프트웨어 버전 문자열 | — |
+
+## 주의할 점
+
+- 연결 상태를 확인한 뒤 트래커 세대·펌웨어 버전에 따라 명령 호환성을 분기할 때 활용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-GetTrackerVersion](https://psychtoolbox.org/docs/Eyelink-GetTrackerVersion) · 확인: 2026-12-23 · 관련: [Eyelink](Eyelink.md), [Eyelink('EDKVersion')](Eyelink-EDKVersion.md), [Eyelink('IsConnected')](Eyelink-IsConnected.md)</sub>

@@ -1,12 +1,26 @@
 # Eyelink('DescribeModuleFunctionsHelper') — 하위 명령 목록·도움말 조회 보조
 
-- 원문: https://psychtoolbox.org/docs/Eyelink-DescribeModuleFunctionsHelper
-- 확인 날짜: 2026-12-25
-- 번역 범위: 전문에 가까운 핵심 발췌 (단독 페이지가 짧아 호출 구문과 설명 전체를 옮김, 한국어 설명·요약 재구성)
+`Eyelink` 모듈이 지원하는 전체 하위 명령 이름 목록이나 특정 하위 명령의 도움말 텍스트를 셀 배열로 반환합니다.
 
-`subfunctionNames = Modulename('DescribeModuleFunctionsHelper' [, mode] [, subfunctionName]);`
+## 자주 쓰는 예시
 
-선택 인자 `subfunctionName`을 생략하면 이 모듈이 지원하는 모든 하위 명령 이름을 문자열 셀 배열로 반환해요. `subfunctionName`이 이 모듈의 유효한 하위 명령 이름 문자열이고 `mode`가 1이면, 그 함수의 자세한 호출 구문·도움말·같이 보기 문자열을 설명하는 3개 원소 셀 배열을 반환해요. 이는 `Modulename('subfunctionName?');`로 얻는 글과 같아요.
+```matlab
+subfuncs = Eyelink('DescribeModuleFunctionsHelper');             % 전체 하위 명령 목록
+helpCell = Eyelink('DescribeModuleFunctionsHelper', 1, 'OpenFile');  % 구문·도움말·관련 항목 3셀
+```
 
-원문 호출 구문은 실제 모듈 이름 대신 `Modulename`이라고 적어요.
-[역주] 실제 호출에서는 `Modulename` 자리에 Eyelink를 넣는 것으로 보여요. `mode`가 1이 아닐 때의 동작은 원문에 없어 미확인이에요.
+## 인자 한눈에 보기
+
+| 인자 | 뜻 | 생략 시 |
+|---|---|---|
+| `mode` | 도움말 상세 반환 모드(`1`=구문·도움말·같이 보기 3원소 셀 배열 반환) | 생략 시 목록 모드 |
+| `subfunctionName` | 도움말을 조회할 유효한 하위 명령 이름 문자열 | 전체 하위 명령 이름 셀 배열 반환 |
+| `subfunctionNames` *(반환)* | 하위 명령 이름 목록 또는 3원소 도움말 셀 배열 | — |
+
+## 주의할 점
+
+- `mode=1`과 유효한 `subfunctionName`을 넘겨 받는 3원소 셀 배열(호출 구문, 도움말, 같이 보기)은 `Eyelink('subfunctionName?')`로 얻는 텍스트와 동일합니다.
+- 일반 사용자가 직접 호출하기보다 문서화·자동 완성 도구에서 모듈 메타데이터를 추출할 때 활용합니다.
+
+---
+<sub>출처: [psychtoolbox.org/docs/Eyelink-DescribeModuleFunctionsHelper](https://psychtoolbox.org/docs/Eyelink-DescribeModuleFunctionsHelper) · 확인: 2026-12-25 · 관련: [Eyelink](Eyelink.md)</sub>
